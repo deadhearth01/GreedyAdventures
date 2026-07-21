@@ -31,3 +31,7 @@ yarn-error.log*
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Unreferenced client drop-ins (wire in intentionally when needed)
+/public/images.zip
+/public/russia-brochure.pdf
