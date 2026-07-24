@@ -1,13 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Box } from '@mui/material';
-import { color, font } from '@/theme/tokens';
 
 /**
- * Interactive altitude meter tied to scroll progress — a fixed side rail that
- * "descends" from 13,000 ft at the top of the page to 0 at the bottom.
- * Desktop only; hidden for reduced-motion users.
+ * Scroll progress as a fixed BOTTOM bar, themed as an altitude "descent" from
+ * 13,000 ft (top of page) to 0 (bottom). Blue fill on a thin track, with a live
+ * FT readout. Hidden for reduced-motion users.
  */
 export default function AltitudeMeter() {
   const [p, setP] = useState(0);
@@ -38,31 +36,47 @@ export default function AltitudeMeter() {
   const alt = Math.round((13000 * (1 - p)) / 100) * 100;
 
   return (
-    <Box
+    <div
       aria-hidden
-      sx={{
+      style={{
         position: 'fixed',
-        right: 24,
-        top: '50%',
-        transform: 'translateY(-50%)',
+        left: 0,
+        right: 0,
+        bottom: 0,
         zIndex: 1100,
-        display: { xs: 'none', lg: 'flex' },
-        flexDirection: 'column',
+        display: 'flex',
         alignItems: 'center',
-        gap: 1.5,
+        gap: 14,
+        padding: '0 16px 0 0',
         pointerEvents: 'none',
-        mixBlendMode: 'difference',
-        color: '#fff',
       }}
     >
-      <Box sx={{ fontFamily: font.mono, fontSize: 10, letterSpacing: '0.14em' }}>ALT</Box>
-      <Box sx={{ position: 'relative', width: 3, height: 180, background: 'rgba(255,255,255,0.3)', borderRadius: 3 }}>
-        <Box sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: `${p * 100}%`, background: '#fff', borderRadius: 3 }} />
-        <Box sx={{ position: 'absolute', left: '50%', top: `${p * 100}%`, transform: 'translate(-50%, -50%)', width: 9, height: 9, borderRadius: '50%', background: '#fff' }} />
-      </Box>
-      <Box className="tnum" sx={{ fontFamily: font.mono, fontSize: 11, letterSpacing: '0.06em', writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>
+      <div style={{ position: 'relative', flexGrow: 1, height: 4, background: 'rgba(5,16,54,0.10)' }}>
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            top: 0,
+            height: '100%',
+            width: `${p * 100}%`,
+            background: 'var(--color-blue-1, #3554d1)',
+            transition: 'width .1s linear',
+          }}
+        />
+      </div>
+      <div
+        className="tnum"
+        style={{
+          fontSize: 11,
+          fontWeight: 600,
+          letterSpacing: '0.1em',
+          color: 'var(--color-blue-1, #3554d1)',
+          whiteSpace: 'nowrap',
+          padding: '4px 0',
+        }}
+      >
         {alt.toLocaleString()} FT
-      </Box>
-    </Box>
+      </div>
+    </div>
   );
 }
