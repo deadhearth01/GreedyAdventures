@@ -1,46 +1,56 @@
 'use client';
 
 import { createTheme } from '@mui/material/styles';
-import { color, font, radius } from './tokens';
+import { color, font } from './tokens';
 
 /**
- * MUI theme hard-tuned to the Greedy Adventures brand so components never read
- * as stock Material UI. Buttons are square-ish, weighty, uppercase-tracked.
+ * MUI theme mirrored to the GoTrip template: light surfaces, Jost type,
+ * navy #051036 text, blue #3554d1 primary, flat 4px corners, fill-on-hover
+ * buttons (padding 14×30 / 19×30, weight 500, 15px).
  */
 const theme = createTheme({
   cssVariables: true,
   palette: {
     mode: 'light',
-    primary: { main: color.blue, dark: color.blue700, light: color.blue500, contrastText: color.white },
-    secondary: { main: color.coral, contrastText: color.white },
-    background: { default: color.paper, paper: color.white },
-    text: { primary: color.ink800, secondary: color.slate },
-    divider: color.line,
+    primary: { main: color.blue, dark: color.dark3, light: color.blue300, contrastText: color.white },
+    secondary: { main: color.yellowBright, contrastText: color.dark },
+    background: { default: color.white, paper: color.white },
+    text: { primary: color.dark, secondary: color.lightText },
+    divider: color.border,
   },
-  shape: { borderRadius: 12 },
+  shape: { borderRadius: 4 },
   typography: {
     fontFamily: font.body,
-    // Big Shoulders is a tall condensed display face — uppercase, tracked open.
-    h1: { fontFamily: font.display, fontWeight: 800, letterSpacing: '0.01em', lineHeight: 0.92, textTransform: 'uppercase' },
-    h2: { fontFamily: font.display, fontWeight: 800, letterSpacing: '0.01em', lineHeight: 0.95, textTransform: 'uppercase' },
-    h3: { fontFamily: font.display, fontWeight: 700, letterSpacing: '0.015em', textTransform: 'uppercase' },
-    h4: { fontFamily: font.display, fontWeight: 700, letterSpacing: '0.015em', textTransform: 'uppercase' },
-    h5: { fontFamily: font.display, fontWeight: 700, textTransform: 'uppercase' },
-    h6: { fontFamily: font.display, fontWeight: 700, textTransform: 'uppercase' },
-    button: { fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' },
-    overline: { fontFamily: font.mono, letterSpacing: '0.18em', fontWeight: 400 },
+    // Gotrip headings: Jost, weight 600, line-height 1.45 (tightened for display).
+    h1: { fontFamily: font.display, fontWeight: 600, lineHeight: 1.1, letterSpacing: '-0.01em' },
+    h2: { fontFamily: font.display, fontWeight: 600, lineHeight: 1.2 },
+    h3: { fontFamily: font.display, fontWeight: 600, lineHeight: 1.25 },
+    h4: { fontFamily: font.display, fontWeight: 600, lineHeight: 1.3 },
+    h5: { fontFamily: font.display, fontWeight: 600 },
+    h6: { fontFamily: font.display, fontWeight: 600 },
+    button: { fontWeight: 500, letterSpacing: 0, textTransform: 'none' },
+    overline: { fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase' },
   },
   components: {
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
-        root: { borderRadius: radius.pill, paddingInline: '1.6rem', paddingBlock: '0.75rem' },
-        outlined: { borderWidth: 2, '&:hover': { borderWidth: 2 } },
+        root: {
+          borderRadius: 4,
+          fontSize: 15,
+          fontWeight: 500,
+          lineHeight: 1.2,
+          textTransform: 'none',
+          padding: '14px 30px',
+          transition: 'all 0.3s cubic-bezier(0.25,1,0.5,1)',
+        },
+        sizeLarge: { padding: '19px 30px' },
+        outlined: { borderWidth: 1, '&:hover': { borderWidth: 1 } },
       },
       variants: [
         {
           props: { variant: 'contained', color: 'primary' },
-          style: { background: color.blue, '&:hover': { background: color.blue700 } },
+          style: { background: color.blue, color: color.white, '&:hover': { background: color.dark3 } },
         },
       ],
     },
@@ -48,7 +58,10 @@ const theme = createTheme({
       defaultProps: { elevation: 0, color: 'transparent' },
     },
     MuiContainer: {
-      defaultProps: { maxWidth: 'lg' },
+      defaultProps: { maxWidth: 'xl' },
+    },
+    MuiPaper: {
+      styleOverrides: { rounded: { borderRadius: 4 } },
     },
   },
 });

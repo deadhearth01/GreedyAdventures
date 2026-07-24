@@ -1,14 +1,25 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/big-shoulders';
-import '@fontsource-variable/manrope';
-import '@fontsource/space-mono/400.css';
-import '@fontsource/space-mono/700.css';
+import { Jost } from 'next/font/google';
+
+// GoTrip template stylesheet + its slider/scroll libs (imported verbatim).
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import 'aos/dist/aos.css';
+import '@/styles/gotrip.scss';
 import './globals.css';
 
-import ThemeRegistry from '@/theme/ThemeRegistry';
-import SmoothScroll from '@/components/providers/SmoothScroll';
+import AosInit from '@/components/providers/AosInit';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+
+// GoTrip's single type family. Exposed as --font-primary for CSS + tokens.
+const jost = Jost({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-primary',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: {
@@ -21,22 +32,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#1a42f0',
+  themeColor: '#3554d1',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={jost.variable}>
       <body>
-        <ThemeRegistry>
-          <a href="#main" className="skip-link">Skip to content</a>
-          <SmoothScroll />
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-        </ThemeRegistry>
+        <AosInit />
+        <a href="#main" className="skip-link">Skip to content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   );
