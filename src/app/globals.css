@@ -5,6 +5,15 @@
 
 html {
   color-scheme: light;
+  /* Prevent horizontal scroll here instead of on <main>, so descendant
+     position:sticky (the jump timeline) keeps working. */
+  overflow-x: hidden;
+}
+
+/* GoTrip's base sets `main { overflow: hidden }`, which silently breaks
+   position:sticky for anything inside it. Restore visible overflow. */
+main#main {
+  overflow: visible;
 }
 
 /* Visible keyboard focus everywhere (never remove without replacement) */
@@ -33,6 +42,235 @@ html {
 
 [id] {
   scroll-margin-top: 90px;
+}
+
+/* ---- Sticky jump-story timeline ---- */
+.ga-timeline {
+  background: var(--light-3, #fbfcff);
+}
+.ga-timeline__sticky {
+  position: sticky;
+  /* Height MUST equal .ga-step min-height (34vh). top = 50vh - 17vh puts the
+     diver's centre exactly at the viewport's vertical centre AND — with
+     equal-height columns — makes the diver meet the last card at the bottom of
+     the row. Start / middle / end all stay aligned. */
+  top: 33vh;
+  height: 34vh;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.ga-timeline__stage {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  flex: 1;
+}
+.ga-timeline__rail {
+  position: relative;
+  width: 4px;
+  min-height: 320px;
+  border-radius: 999px;
+  background: rgba(5, 16, 54, 0.1);
+  flex: 0 0 auto;
+}
+.ga-timeline__railFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--brand-blue, #3554d1);
+  transition: height 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.ga-timeline__diver {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+/* Idle float — layered on an inner element so it never fights the
+   scroll-driven transform on the parent. */
+.ga-timeline__diverInner {
+  animation: ga-float 6s ease-in-out infinite;
+}
+.ga-timeline__diver img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 30px 40px rgba(5, 16, 54, 0.18));
+}
+@keyframes ga-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1.5deg);
+  }
+}
+
+/* Wind streaks rushing up past the falling diver */
+.ga-air {
+  position: absolute;
+  inset: -6% 8%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ga-air__line {
+  position: absolute;
+  top: 100%;
+  width: 2px;
+  height: 46px;
+  border-radius: 999px;
+  background: linear-gradient(to top, rgba(53, 84, 209, 0), rgba(53, 84, 209, 0.45));
+  animation: ga-airflow 2.4s linear infinite;
+}
+.ga-air__line:nth-child(1) { left: 12%; animation-delay: 0s; }
+.ga-air__line:nth-child(2) { left: 26%; animation-delay: 0.9s; height: 32px; }
+.ga-air__line:nth-child(3) { left: 40%; animation-delay: 0.4s; }
+.ga-air__line:nth-child(4) { left: 55%; animation-delay: 1.4s; height: 60px; }
+.ga-air__line:nth-child(5) { left: 68%; animation-delay: 0.2s; height: 30px; }
+.ga-air__line:nth-child(6) { left: 80%; animation-delay: 1.1s; }
+.ga-air__line:nth-child(7) { left: 90%; animation-delay: 0.6s; height: 38px; }
+@keyframes ga-airflow {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-380px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ga-timeline__diverInner {
+    animation: none;
+  }
+  .ga-air {
+    display: none;
+  }
+}
+.ga-timeline__readout {
+  flex: 0 0 auto;
+}
+.ga-timeline__steps {
+  display: flex;
+  flex-direction: column;
+}
+/* Each step is a fixed-height anchor that centres a boxy card. */
+.ga-step {
+  display: flex;
+  align-items: center;
+  min-height: 34vh;
+}
+.ga-step__card {
+  width: 100%;
+  max-width: 500px;
+  background: #fff;
+  border: 1px solid var(--border, #e2e5ee);
+  border-radius: 4px;
+  padding: 22px 24px;
+  opacity: 0.45;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.ga-step.is-past .ga-step__card {
+  opacity: 0.6;
+}
+.ga-step.is-active .ga-step__card {
+  opacity: 1;
+  transform: translateY(0);
+  border-color: var(--brand-blue, #3554d1);
+  box-shadow: 0 24px 50px -30px rgba(5, 16, 54, 0.35);
+}
+.ga-step__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ga-step__num {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand-blue, #3554d1);
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  background: var(--blue-tint, #e5f0fd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+.ga-step.is-active .ga-step__num {
+  background: var(--brand-blue, #3554d1);
+  color: #fff;
+}
+.ga-step__title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink, #051036);
+  line-height: 1.1;
+  margin: 0;
+}
+.ga-step__alt {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--light-1, #697488);
+  background: #f2f4f9;
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+.ga-step__text {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--light-1, #697488);
+  margin-top: 14px;
+}
+.ga-step__note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: var(--blue-tint, #e5f0fd);
+  color: var(--brand-blue, #3554d1);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.ga-step__note .icon-shield {
+  font-size: 15px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 991px) {
+  .ga-timeline__sticky {
+    position: static;
+    min-height: 0;
+    margin-bottom: 30px;
+    justify-content: center;
+  }
+  .ga-step {
+    min-height: 0;
+    margin-bottom: 36px;
+    opacity: 1;
+  }
+  .ga-timeline__rail {
+    min-height: 220px;
+  }
 }
 
 /* ---- Footer ---- */

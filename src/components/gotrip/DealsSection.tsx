@@ -7,8 +7,8 @@ import { IMG } from '@/lib/images';
  * the left beside a set of experience tourCards on the right.
  */
 const DEALS = [
-  { id: 'early', img: IMG.advLearn, duration: '7', kind: 'Course', title: 'AFF Certification', location: 'USPA A-License pathway', reviews: 318, price: '1,899', tag: 'best seller' },
-  { id: 'group', img: IMG.community, duration: '5', kind: 'Group', title: 'Group Adventure', location: 'Squads, stags & corporates', reviews: 542, price: '279', tag: '' },
+  { id: 'early', img: IMG.advLearn, duration: '7', kind: 'Course', title: 'AFF Certification', location: 'USPA A-License pathway', reviews: 318, price: '89,000', tag: 'best seller' },
+  { id: 'group', img: IMG.community, duration: '5', kind: 'Group', title: 'Group Adventure', location: 'Squads, stags & corporates', reviews: 542, price: '9,900', tag: '' },
 ];
 
 export default function DealsSection() {
@@ -73,7 +73,7 @@ export default function DealsSection() {
                     </div>
                     <div className="col-auto">
                       <div className="text-14 text-light-1">
-                        From <span className="text-16 fw-500 text-dark-1">₹{item.price}</span>
+                        From <span className="text-16 fw-500 text-dark-1">฿{item.price}</span>
                       </div>
                     </div>
                   </div>

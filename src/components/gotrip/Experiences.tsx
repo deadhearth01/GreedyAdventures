@@ -10,10 +10,10 @@ import { IMG } from '@/lib/images';
 
 /** GoTrip tourCard (-type-1) carousel — Greedy's signature experiences. */
 const EXPERIENCES = [
-  { id: 'tandem', img: IMG.advExperience, duration: '4', kind: 'Tandem', title: 'Tandem Skydive', location: 'Freefall from 13,000 ft', reviews: 1240, price: '299', tag: 'best seller' },
-  { id: 'aff', img: IMG.advLearn, duration: '7', kind: 'Course', title: 'AFF Certification', location: 'USPA A-License pathway', reviews: 318, price: '1,899', tag: 'top rated' },
-  { id: 'group', img: IMG.community, duration: '5', kind: 'Group', title: 'Group Adventure', location: 'Squads, stags & corporates', reviews: 542, price: '279', tag: '' },
-  { id: 'vip', img: IMG.advPrivate, duration: '6', kind: 'Private', title: 'VIP Experience', location: 'Private, filmed, first-class', reviews: 96, price: '649', tag: 'likely to sell out*' },
+  { id: 'tandem', img: IMG.advExperience, duration: '4', kind: 'Tandem', title: 'Tandem Skydive', location: 'Freefall from 13,000 ft', reviews: 1240, price: '10,900', tag: 'best seller' },
+  { id: 'aff', img: IMG.advLearn, duration: '7', kind: 'Course', title: 'AFF Certification', location: 'USPA A-License pathway', reviews: 318, price: '89,000', tag: 'top rated' },
+  { id: 'group', img: IMG.community, duration: '5', kind: 'Group', title: 'Group Adventure', location: 'Squads, stags & corporates', reviews: 542, price: '9,900', tag: '' },
+  { id: 'vip', img: IMG.advPrivate, duration: '6', kind: 'Private', title: 'VIP Experience', location: 'Private, filmed, first-class', reviews: 96, price: '19,900', tag: 'likely to sell out*' },
 ];
 
 function badgeClass(tag: string) {
@@ -81,7 +81,7 @@ export default function Experiences() {
                     </div>
                     <div className="col-auto">
                       <div className="text-14 text-light-1">
-                        From <span className="text-16 fw-500 text-dark-1">₹{item.price}</span>
+                        From <span className="text-16 fw-500 text-dark-1">฿{item.price}</span>
                       </div>
                     </div>
                   </div>

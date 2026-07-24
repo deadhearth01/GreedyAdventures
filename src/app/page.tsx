@@ -3,6 +3,7 @@ import Intro from '@/components/intro/Intro';
 import AltitudeMeter from '@/components/home/AltitudeMeter';
 import Masthead from '@/components/gotrip/Masthead';
 import Experiences from '@/components/gotrip/Experiences';
+import JumpTimeline from '@/components/gotrip/JumpTimeline';
 import DealsSection from '@/components/gotrip/DealsSection';
 import JumpTypes from '@/components/gotrip/JumpTypes';
 import Destinations from '@/components/gotrip/Destinations';
@@ -44,7 +45,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Deals & Discounts */}
+      {/* The jump — sticky story */}
+      <JumpTimeline />
+
+      {/* Featured Packages */}
       <section className="layout-pt-md layout-pb-md">
         <div className="container">
           <div className="row y-gap-20 justify-between items-end">
