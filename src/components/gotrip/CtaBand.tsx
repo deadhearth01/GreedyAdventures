@@ -19,7 +19,7 @@ export default function CtaBand() {
           </div>
 
           <div className="col-auto">
-            <div className="d-flex x-gap-15 y-gap-15 flex-wrap">
+            <div className="d-flex flex-wrap" style={{ gap: 16 }}>
               <Link href="https://wa.me/919535768554" target="_blank" rel="noopener" className="button -md h-60 px-40 bg-blue-1 text-white">
                 Book a Jump <span className="icon-arrow-top-right ml-10" />
               </Link>

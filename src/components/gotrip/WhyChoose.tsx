@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import { IMG } from '@/lib/images';
+import LottieIcon from '@/components/ui/LottieIcon';
 
-/** GoTrip WhyChooseUs layout — image + icon feature list. */
+/** GoTrip WhyChooseUs layout — animated Lottie icons + feature list. */
 const FEATURES = [
-  { icon: 'icon-shield', title: 'Safety-obsessed', text: 'Modern rigs, audible altimeters and USPA-standard checks on every single jump.' },
-  { icon: 'icon-award', title: "India's most trusted", text: 'Led by the country’s most experienced skydiver with thousands of tandems flown.' },
-  { icon: 'icon-customer', title: 'Care from first call to landing', text: 'We handle the briefing, the nerves and the photos so you just enjoy the sky.' },
+  { icon: 'shield', title: 'Safety-obsessed', text: 'Modern rigs, audible altimeters and USPA-standard checks on every single jump.' },
+  { icon: 'trophy', title: "India's most trusted", text: 'Led by the country’s most experienced skydiver with thousands of tandems flown.' },
+  { icon: 'support', title: 'Care from first call to landing', text: 'We handle the briefing, the nerves and the photos so you just enjoy the sky.' },
 ];
 
 export default function WhyChoose() {
@@ -17,9 +18,11 @@ export default function WhyChoose() {
           <p className="mt-10">The details that turn a jump into the best story you own.</p>
           <div className="row y-gap-30 pt-40">
             {FEATURES.map((item) => (
-              <div className="col-12" key={item.title}>
-                <div className="d-flex pr-30">
-                  <i className={`${item.icon} text-40 text-blue-1`} />
+              <div className="col-12" key={item.title} data-lottie-hover>
+                <div className="d-flex items-start pr-30">
+                  <div style={{ flex: '0 0 auto' }}>
+                    <LottieIcon name={item.icon} size={64} blendWhite={item.icon === 'compass'} />
+                  </div>
                   <div className="ml-15">
                     <h4 className="text-18 fw-500">{item.title}</h4>
                     <p className="text-15 mt-10">{item.text}</p>
@@ -32,7 +35,7 @@ export default function WhyChoose() {
 
         <div className="col-lg-6" data-aos="fade-left">
           <div className="rounded-4 overflow-hidden" style={{ position: 'relative', aspectRatio: '4 / 3' }}>
-            <Image src={IMG.founder} alt="Greedy Adventures instructor gearing up" fill sizes="(max-width: 992px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
+            <Image src={IMG.advExperience} alt="Tandem skydiver grinning in freefall" fill sizes="(max-width: 992px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
           </div>
         </div>
       </div>

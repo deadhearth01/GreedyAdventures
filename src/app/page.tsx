@@ -50,8 +50,8 @@ export default function Home() {
           <div className="row y-gap-20 justify-between items-end">
             <div className="col-auto">
               <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Deals &amp; Discounts</h2>
-                <p className="sectionTitle__text mt-5">Book ahead and save on the season&rsquo;s best jumps.</p>
+                <h2 className="sectionTitle__title">Featured Packages</h2>
+                <p className="sectionTitle__text mt-5">Our most-booked jumps this season.</p>
               </div>
             </div>
           </div>
@@ -128,7 +128,7 @@ export default function Home() {
             </div>
           </div>
           <div className="row justify-center pt-40">
-            <div className="col-xl-7 col-lg-9">
+            <div className="col-xl-10 col-lg-11">
               <Testimonials />
             </div>
           </div>

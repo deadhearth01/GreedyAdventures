@@ -35,6 +35,183 @@ html {
   scroll-margin-top: 90px;
 }
 
+/* ---- Footer ---- */
+.ga-footer {
+  background: var(--light-2, #f5f5f5);
+  border-top: 1px solid var(--border, #e6e8ee);
+  padding-top: 60px;
+}
+.ga-footer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 36px;
+}
+.ga-footer__brand {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink, #051036);
+}
+.ga-footer__cta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.ga-footer__social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ga-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--border, #e6e8ee);
+  color: var(--ink, #051036);
+  font-size: 18px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.ga-footer__social a:hover {
+  background: var(--brand-blue, #3554d1);
+  border-color: var(--brand-blue, #3554d1);
+  color: #fff;
+}
+.ga-footer__divider {
+  height: 1px;
+  background: var(--border, #e2e5ee);
+  margin-bottom: 44px;
+}
+.ga-footer .container > .row {
+  padding-bottom: 50px;
+}
+.ga-footer__link {
+  color: var(--light-1, #697488);
+  transition: color 0.2s;
+}
+.ga-footer__link:hover {
+  color: var(--brand-blue, #3554d1);
+}
+.ga-footer__bottom {
+  border-top: 1px solid var(--border, #e2e5ee);
+  padding: 22px 0;
+}
+
+/* ---- Hero accent word (white text, blue underline stroke) ---- */
+.ga-hero-accent {
+  color: #fff;
+}
+.ga-hero-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.08em;
+  height: 0.12em;
+  border-radius: 999px;
+  background: var(--brand-blue, #3554d1);
+}
+
+/* ---- Custom review card ---- */
+.ga-reviewCard {
+  position: relative;
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--border, #eef);
+  border-top: 3px solid var(--brand-blue, #3554d1);
+  border-radius: 12px;
+  padding: 32px 32px 30px;
+  text-align: left;
+  box-shadow: 0 24px 60px -34px rgba(5, 16, 54, 0.28);
+}
+.ga-reviewCard__quote {
+  font-size: 56px;
+  line-height: 0.6;
+  color: var(--blue-tint, #cddcff);
+  font-weight: 700;
+}
+.ga-reviewCard__text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink, #051036);
+  font-weight: 500;
+}
+.ga-reviewCard__author {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.ga-reviewCard__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--blue-tint, #e5f0fd);
+  color: var(--brand-blue, #3554d1);
+  font-weight: 600;
+  font-size: 15px;
+}
+.ga-reviews__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border, #ddd);
+  background: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.ga-reviews__nav:hover {
+  background: var(--brand-blue, #3554d1);
+  border-color: var(--brand-blue, #3554d1);
+  color: #fff;
+}
+
+/* ---- Destination carousel card (always-visible name + hover zoom) ---- */
+.ga-destCard {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  z-index: 0;
+}
+.ga-destCard__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.ga-destCard__img :global(img),
+.ga-destCard__img img {
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.ga-destCard:hover .ga-destCard__img img {
+  transform: scale(1.08);
+}
+.ga-destCard__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(5, 16, 54, 0) 45%, rgba(5, 16, 54, 0.85) 100%);
+}
+.ga-destCard__content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

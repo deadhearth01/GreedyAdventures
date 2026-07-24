@@ -1,36 +1,58 @@
 'use client';
 
+import { useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination } from 'swiper/modules';
+import { Pagination } from 'swiper/modules';
+import type { Swiper as SwiperType } from 'swiper';
 
-/** GoTrip testimonials (-type-2) carousel. */
+/**
+ * Review carousel — shows two clean review cards at a time (one on mobile),
+ * each with a star rating, quote, and initial-avatar author. Swiper-driven.
+ */
 const REVIEWS = [
-  { meta: 'A story I’ll tell forever', text: 'The whole team made me feel safe from the first briefing. The exit was pure magic — I’ve never felt more alive.', name: 'Ananya R.', role: 'Tandem, Thailand' },
-  { meta: 'Best decision of my life', text: 'Did my AFF course here and got my license. The coaching was patient, professional and genuinely fun.', name: 'Vikram S.', role: 'AFF graduate' },
-  { meta: 'Worth every rupee', text: 'Booked a group jump for my brother’s stag. Flawless organisation and photos we still can’t stop looking at.', name: 'Meera T.', role: 'Group jump, Dubai' },
+  { rating: 5, meta: 'A story I’ll tell forever', text: 'The whole team made me feel safe from the first briefing. The exit was pure magic — I’ve never felt more alive.', name: 'Ananya R.', role: 'Tandem · Thailand' },
+  { rating: 5, meta: 'Best decision of my life', text: 'Did my AFF course here and got my licence. The coaching was patient, professional and genuinely fun the whole way.', name: 'Vikram S.', role: 'AFF graduate' },
+  { rating: 5, meta: 'Worth every rupee', text: 'Booked a group jump for my brother’s stag. Flawless organisation and photos we still can’t stop looking at.', name: 'Meera T.', role: 'Group jump · Dubai' },
+  { rating: 5, meta: 'Felt safe the whole time', text: 'First-timer nerves gone in minutes. The instructors are calm pros and the views over the coast were unreal.', name: 'Rohan K.', role: 'Tandem · Dubai' },
 ];
 
+function initials(name: string) {
+  return name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase();
+}
+
 export default function Testimonials() {
+  const swiperRef = useRef<SwiperType | null>(null);
   return (
-    <>
+    <div className="ga-reviews">
       <Swiper
-        modules={[Navigation, Pagination]}
+        modules={[Pagination]}
         spaceBetween={30}
-        navigation={{ nextEl: '.js-review-next', prevEl: '.js-review-prev' }}
+        onSwiper={(s) => (swiperRef.current = s)}
         pagination={{ el: '.js-review-pag', clickable: true }}
+        breakpoints={{
+          0: { slidesPerView: 1 },
+          768: { slidesPerView: 2 },
+        }}
       >
         {REVIEWS.map((item, i) => (
-          <SwiperSlide key={i}>
-            <div className="testimonials -type-2 text-center">
-              <div className="testimonials__image mb-24 md:mb-20">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/img/testimonials/2/quote.svg" alt="" />
+          <SwiperSlide key={i} style={{ height: 'auto' }}>
+            <div className="ga-reviewCard">
+              <div className="d-flex items-center justify-between">
+                <div className="d-flex x-gap-5" style={{ gap: 4 }}>
+                  {Array.from({ length: item.rating }).map((_, s) => (
+                    <span key={s} className="icon-star text-yellow-1 text-14" />
+                  ))}
+                </div>
+                <span className="ga-reviewCard__quote" aria-hidden>“</span>
               </div>
-              <h4 className="text-16 fw-500 text-blue-1">{item.meta}</h4>
-              <div className="fw-500 text-dark-1 mt-20">{item.text}</div>
-              <div className="testimonials__author mt-40">
-                <h5 className="text-15 lh-14 fw-500">{item.name}</h5>
-                <div className="text-14 text-light-1 mt-5">{item.role}</div>
+              <h4 className="text-18 fw-600 text-dark-1 mt-15">{item.meta}</h4>
+              <p className="ga-reviewCard__text mt-10">{item.text}</p>
+              <div className="ga-reviewCard__author mt-30">
+                <span className="ga-reviewCard__avatar" aria-hidden>{initials(item.name)}</span>
+                <span>
+                  <span className="d-block text-15 fw-600 text-dark-1">{item.name}</span>
+                  <span className="d-block text-14 text-light-1">{item.role}</span>
+                </span>
               </div>
             </div>
           </SwiperSlide>
@@ -38,14 +60,14 @@ export default function Testimonials() {
       </Swiper>
 
       <div className="d-flex x-gap-15 items-center justify-center pt-40 sm:pt-20">
-        <button className="d-flex items-center text-24 arrow-left-hover js-review-prev" aria-label="Previous">
+        <button className="ga-reviews__nav" aria-label="Previous" onClick={() => swiperRef.current?.slidePrev()}>
           <i className="icon icon-arrow-left" />
         </button>
         <div className="pagination -dots text-border js-review-pag" />
-        <button className="d-flex items-center text-24 arrow-right-hover js-review-next" aria-label="Next">
+        <button className="ga-reviews__nav" aria-label="Next" onClick={() => swiperRef.current?.slideNext()}>
           <i className="icon icon-arrow-right" />
         </button>
       </div>
-    </>
+    </div>
   );
 }

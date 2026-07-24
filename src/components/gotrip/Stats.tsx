@@ -1,9 +1,11 @@
-/** GoTrip Counter3-style stat band. */
+import CountUp from '@/components/ui/CountUp';
+
+/** GoTrip Counter3-style stat band with count-up-on-scroll animation. */
 const STATS = [
-  { number: '25,000', meta: 'Jumps logged', unit: '+' },
-  { number: '4.9', meta: 'Average rating', unit: '★' },
-  { number: '12', meta: 'Years flying', unit: '' },
-  { number: '100', meta: 'Safety record', unit: '%' },
+  { value: 25000, suffix: '+', meta: 'Jumps logged' },
+  { value: 4.9, decimals: 1, suffix: '★', meta: 'Average rating' },
+  { value: 12, suffix: '', meta: 'Years flying' },
+  { value: 100, suffix: '%', meta: 'Safety record' },
 ];
 
 export default function Stats() {
@@ -12,8 +14,7 @@ export default function Stats() {
       {STATS.map((item, i) => (
         <div className="col-xl-3 col-6" key={item.meta} data-aos="fade" data-aos-delay={i * 100}>
           <div className="text-40 lh-13 text-blue-1 fw-600">
-            {item.number}
-            {item.unit}
+            <CountUp value={item.value} decimals={item.decimals ?? 0} suffix={item.suffix} />
           </div>
           <div className="text-14 lh-14 text-blue-1 mt-5">{item.meta}</div>
         </div>

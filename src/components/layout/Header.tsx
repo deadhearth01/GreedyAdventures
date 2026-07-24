@@ -26,9 +26,12 @@ export default function Header() {
         <div className="row justify-between items-center">
           <div className="col-auto">
             <div className="d-flex items-center">
-              <Link href="/" className="header-logo mr-20 text-white" aria-label="Greedy Adventures — home" style={{ lineHeight: 1 }}>
-                <span style={{ fontSize: 22, fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }} translate="no">
-                  Greedy <span className="text-blue-1">Adventures</span>
+              <Link href="/" className="header-logo mr-20 text-white" aria-label="Greedy Adventures — home" style={{ lineHeight: 1, display: 'inline-flex', flexDirection: 'column', gap: 3 }}>
+                <span style={{ fontSize: 22, fontWeight: 800, letterSpacing: '0.02em', textTransform: 'uppercase', color: '#fff' }} translate="no">
+                  Greedy
+                </span>
+                <span style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.42em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.82)' }} translate="no">
+                  Adventures
                 </span>
               </Link>
 
