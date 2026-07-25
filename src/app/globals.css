@@ -750,7 +750,7 @@ main#main {
 .ga-destCard:focus-visible .ga-destCard__overlay {
   background: linear-gradient(180deg, rgba(5, 16, 54, 0.62) 0%, rgba(5, 16, 54, 0.48) 45%, rgba(5, 16, 54, 0.9) 100%);
 }
-/* Drop-zone stats, pinned to the top of the frame */
+/* Drop-zone stats, pinned to the top of the frame — hover only */
 .ga-destCard__meta {
   position: absolute;
   top: 24px;
@@ -760,8 +760,8 @@ main#main {
   color: #fff;
   font-size: 14px;
   line-height: 1.45;
-  opacity: 0.82;
-  transform: translateY(-4px);
+  opacity: 0;
+  transform: translateY(-10px);
   transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ga-destCard:hover .ga-destCard__meta,
@@ -811,10 +811,9 @@ main#main {
 }
 /* No hover on touch — show the full state at rest. */
 @media (hover: none) {
-  .ga-destCard__content {
-    transform: translateY(0);
-  }
-  .ga-destCard__cta {
+  .ga-destCard__content,
+  .ga-destCard__cta,
+  .ga-destCard__meta {
     opacity: 1;
     transform: translateY(0);
   }
