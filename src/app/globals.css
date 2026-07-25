@@ -743,14 +743,86 @@ main#main {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(5, 16, 54, 0) 45%, rgba(5, 16, 54, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(5, 16, 54, 0.34) 0%, rgba(5, 16, 54, 0.1) 38%, rgba(5, 16, 54, 0.86) 100%);
+  transition: background 0.45s ease;
 }
+.ga-destCard:hover .ga-destCard__overlay,
+.ga-destCard:focus-visible .ga-destCard__overlay {
+  background: linear-gradient(180deg, rgba(5, 16, 54, 0.62) 0%, rgba(5, 16, 54, 0.48) 45%, rgba(5, 16, 54, 0.9) 100%);
+}
+/* Drop-zone stats, pinned to the top of the frame */
+.ga-destCard__meta {
+  position: absolute;
+  top: 24px;
+  left: 22px;
+  right: 22px;
+  text-align: center;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.45;
+  opacity: 0.82;
+  transform: translateY(-4px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ga-destCard:hover .ga-destCard__meta,
+.ga-destCard:focus-visible .ga-destCard__meta {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Name + Discover button — the block lifts and the button slides in */
 .ga-destCard__content {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 24px;
+  padding: 26px 22px 30px;
+  text-align: center;
+  transform: translateY(38px);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ga-destCard:hover .ga-destCard__content,
+.ga-destCard:focus-visible .ga-destCard__content {
+  transform: translateY(0);
+}
+.ga-destCard__city {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+.ga-destCard__cta {
+  display: block;
+  margin-top: 18px;
+  padding: 15px 20px;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink, #051036);
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease, color 0.25s ease;
+}
+.ga-destCard:hover .ga-destCard__cta,
+.ga-destCard:focus-visible .ga-destCard__cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+.ga-destCard:hover .ga-destCard__cta {
+  background: var(--brand-blue, #3554d1);
+  color: #fff;
+}
+/* No hover on touch — show the full state at rest. */
+@media (hover: none) {
+  .ga-destCard__content {
+    transform: translateY(0);
+  }
+  .ga-destCard__cta {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

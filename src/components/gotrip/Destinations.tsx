@@ -10,15 +10,16 @@ import { IMG } from '@/lib/images';
 
 /**
  * Featured drop zones — a horizontal Swiper carousel of large image cards.
- * The destination name sits over a permanent bottom gradient so it stays
- * readable, and the photo zooms on hover.
+ * At rest: the drop-zone stats sit at the top and the name near the bottom.
+ * On hover/focus the scrim deepens, the block lifts and a Discover button
+ * slides in underneath.
  */
 const DEST = [
-  { img: IMG.destThailand, city: 'Thailand', meta: 'Sea-view tandems' },
-  { img: IMG.destDubai, city: 'Dubai', meta: 'Jump over the Palm' },
-  { img: IMG.destNepal, city: 'Nepal', meta: 'The Himalayas' },
-  { img: IMG.destRussia, city: 'Russia', meta: 'Big-way boogies' },
-  { img: IMG.destAustralia, city: 'Australia', meta: 'Coastal drop zones' },
+  { img: IMG.destThailand, city: 'Thailand', meta: '3 drop zones · 12 aircraft · 4 coastlines' },
+  { img: IMG.destDubai, city: 'Dubai', meta: '2 drop zones · Palm Jumeirah · Desert Campus' },
+  { img: IMG.destNepal, city: 'Nepal', meta: '1 drop zone · 8 peaks · Everest boogie' },
+  { img: IMG.destRussia, city: 'Russia', meta: '4 drop zones · big-way boogies · 6 camps' },
+  { img: IMG.destAustralia, city: 'Australia', meta: '5 drop zones · 9 beaches · year-round' },
 ];
 
 export default function Destinations() {
@@ -45,9 +46,10 @@ export default function Destinations() {
                 <Image src={item.img} alt={`${item.city} drop zone`} fill sizes="(max-width: 768px) 90vw, 25vw" style={{ objectFit: 'cover' }} />
               </div>
               <div className="ga-destCard__overlay" />
+              <div className="ga-destCard__meta">{item.meta}</div>
               <div className="ga-destCard__content">
-                <h4 className="text-26 md:text-22 text-white fw-600 lh-13">{item.city}</h4>
-                <div className="text-15 text-white" style={{ opacity: 0.9 }}>{item.meta}</div>
+                <h4 className="ga-destCard__city">{item.city}</h4>
+                <span className="ga-destCard__cta">Discover</span>
               </div>
             </Link>
           </SwiperSlide>
