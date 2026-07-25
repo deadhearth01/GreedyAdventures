@@ -81,6 +81,65 @@ function skyAt(f: number) {
   return `rgb(${ch(1)},${ch(3)},${ch(5)})`;
 }
 
+/* ---- Parallax cloud deck -------------------------------------------------
+ * Three layers of soft cumulus tiled over a `CLOUD_WRAP`-tall strip. Each
+ * layer scrolls at its own rate against the fall (near layers move faster than
+ * far ones), which is what actually sells the sense of speed — the diver stays
+ * sharp, the world blurs past. Positions are fixed (not random) so the intro
+ * is identical on every load and between server/client.
+ */
+const CLOUD_WRAP = 1800;
+type Cloud = { x: number; y: number; s: number; o: number };
+const CLOUD_LAYERS: { k: number; blur: number; fill: string; clouds: Cloud[] }[] = [
+  {
+    k: 0.24,
+    blur: 3,
+    fill: '#dce6fb',
+    clouds: [
+      { x: 210, y: 120, s: 0.5, o: 0.55 },
+      { x: 980, y: 340, s: 0.42, o: 0.45 },
+      { x: 540, y: 700, s: 0.55, o: 0.5 },
+      { x: 1280, y: 980, s: 0.48, o: 0.42 },
+      { x: 300, y: 1290, s: 0.5, o: 0.5 },
+      { x: 1020, y: 1560, s: 0.45, o: 0.45 },
+    ],
+  },
+  {
+    k: 0.58,
+    blur: 7,
+    fill: '#eef3ff',
+    clouds: [
+      { x: 640, y: 250, s: 0.9, o: 0.7 },
+      { x: 1340, y: 640, s: 0.8, o: 0.6 },
+      { x: 160, y: 900, s: 0.95, o: 0.65 },
+      { x: 900, y: 1240, s: 0.85, o: 0.6 },
+      { x: 1420, y: 1620, s: 0.9, o: 0.62 },
+    ],
+  },
+  {
+    k: 1.25,
+    blur: 14,
+    fill: '#ffffff',
+    clouds: [
+      { x: 380, y: 420, s: 1.6, o: 0.85 },
+      { x: 1180, y: 1080, s: 1.75, o: 0.8 },
+      { x: 700, y: 1640, s: 1.5, o: 0.82 },
+    ],
+  },
+];
+
+function CloudCluster({ fill, opacity }: { fill: string; opacity: number }) {
+  return (
+    <g fill={fill} opacity={opacity}>
+      <ellipse cx="0" cy="0" rx="150" ry="44" />
+      <ellipse cx="-78" cy="14" rx="96" ry="34" />
+      <ellipse cx="76" cy="18" rx="112" ry="32" />
+      <ellipse cx="6" cy="-26" rx="80" ry="38" />
+      <ellipse cx="-140" cy="24" rx="66" ry="22" />
+    </g>
+  );
+}
+
 type ArtRefs = {
   propSeated: SVGPathElement[];
   propStanding: SVGPathElement[];
@@ -103,6 +162,8 @@ export default function Intro() {
   const emptyRef = useRef<HTMLDivElement>(null);
   const ffRef = useRef<HTMLDivElement>(null);
   const linesRef = useRef<SVGGElement>(null);
+  const cloudRefs = useRef<(SVGGElement | null)[]>([]);
+  const vignetteRef = useRef<HTMLDivElement>(null);
   const altRef = useRef<HTMLSpanElement>(null);
   const partsRef = useRef<ArtRefs | null>(null);
 
@@ -243,7 +304,12 @@ export default function Intro() {
           const carry = 130 * (1 - Math.exp(-jumpTau * 1.35));
           const dx = XC + DOOR_OFF_X - carry * 0.4 - lerp(0, 60, smooth(jumpTau / 2.2));
           // Damped aerodynamic righting into the art's stable belly pose.
-          const rot = -64 * Math.exp(-2.5 * jumpTau) + 7 * Math.exp(-1.3 * jumpTau) * Math.sin(7.2 * jumpTau);
+          // …plus a wind buffet that only shows up once there's real air speed.
+          const buffet = clamp01(v / VT);
+          const rot =
+            -64 * Math.exp(-2.5 * jumpTau) +
+            7 * Math.exp(-1.3 * jumpTau) * Math.sin(7.2 * jumpTau) +
+            buffet * (Math.sin(jumpTau * 11.3) * 1.5 + Math.sin(jumpTau * 6.7) * 0.9);
           const w = lerp(150, 430, smooth(y / FALL_TOTAL)); // camera approach
           const h = (w / (meta.freefall.crop?.w ?? 952)) * (meta.freefall.crop?.h ?? 662);
           ffRef.current.style.opacity = String(ffIn);
@@ -253,9 +319,25 @@ export default function Intro() {
         }
       }
 
+      const strength = clamp01(v / VT);
+
+      // ---- Cloud deck: per-layer parallax + velocity-scaled motion blur.
+      // Pre-jump the layers drift sideways against the plane's own motion;
+      // once falling they rush upward at their own rate.
+      cloudRefs.current.forEach((g, i) => {
+        if (!g) return;
+        const L = CLOUD_LAYERS[i];
+        const drift = (t * 26 * L.k) % 260; // gentle sideways air movement
+        const scroll = (worldUp * L.k) % CLOUD_WRAP;
+        g.setAttribute('transform', `translate(${drift - 130}, ${-scroll})`);
+        g.style.filter = `blur(${L.blur * (0.35 + strength * 1.3)}px)`;
+      });
+
+      // ---- Vignette + haze tighten as the air speed builds.
+      if (vignetteRef.current) vignetteRef.current.style.opacity = String(strength * 0.55);
+
       // ---- Speed lines ∝ real velocity.
       if (linesRef.current) {
-        const strength = clamp01(v / VT);
         linesRef.current.setAttribute('opacity', String(strength * 0.45));
         Array.from(linesRef.current.children).forEach((line, i) => {
           const speed = 1.2 + (i % 4) * 0.24;
@@ -264,8 +346,13 @@ export default function Intro() {
         });
       }
 
-      // ---- Cinematic push-in, sky, HUD.
-      if (zoomRef.current) zoomRef.current.style.transform = `scale(${1 + 0.08 * clamp01(y / FALL_TOTAL)})`;
+      // ---- Cinematic push-in + hand-held camera shake ∝ air speed².
+      if (zoomRef.current) {
+        const sh = strength * strength;
+        const sx = (Math.sin(t * 37.4) * 2.4 + Math.sin(t * 17.1) * 1.2) * sh;
+        const sy = (Math.cos(t * 31.2) * 2.1 + Math.cos(t * 12.7) * 1.0) * sh;
+        zoomRef.current.style.transform = `translate(${sx}px, ${sy}px) scale(${1 + 0.08 * clamp01(y / FALL_TOTAL)})`;
+      }
       if (stageRef.current) stageRef.current.style.background = skyAt(y / FALL_TOTAL);
       if (altRef.current) {
         const alt = Math.round((START_ALT - (START_ALT - END_ALT) * clamp01(y / FALL_TOTAL)) / 10) * 10;
@@ -313,6 +400,30 @@ export default function Intro() {
         }}
       >
         <div ref={zoomRef} style={{ position: 'absolute', inset: 0, transformOrigin: '50% 58%' }}>
+          {/* Parallax cloud deck — each layer tiled twice so it wraps seamlessly */}
+          <svg
+            viewBox={`0 0 ${DESIGN_W} ${DESIGN_H}`}
+            preserveAspectRatio="xMidYMid slice"
+            style={{ position: 'absolute', inset: '-12%', width: '124%', height: '124%' }}
+          >
+            {CLOUD_LAYERS.map((L, li) => (
+              <g
+                key={li}
+                ref={(el) => {
+                  cloudRefs.current[li] = el;
+                }}
+              >
+                {[0, 1].map((copy) =>
+                  L.clouds.map((c, ci) => (
+                    <g key={`${copy}-${ci}`} transform={`translate(${c.x} ${c.y + copy * CLOUD_WRAP}) scale(${c.s})`}>
+                      <CloudCluster fill={L.fill} opacity={c.o} />
+                    </g>
+                  ))
+                )}
+              </g>
+            ))}
+          </svg>
+
           {/* Speed lines behind the aircraft */}
           <svg viewBox={`0 0 ${DESIGN_W} ${DESIGN_H}`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
             <g ref={linesRef} opacity="0" stroke="#b9c8f2" strokeWidth="2.5" strokeLinecap="round">
@@ -336,6 +447,18 @@ export default function Intro() {
           {/* Freefall diver — the client's detailed art */}
           <div ref={ffRef} style={{ position: 'absolute', left: 0, top: 0, opacity: 0, willChange: 'transform' }} dangerouslySetInnerHTML={{ __html: art.diver }} />
         </div>
+
+        {/* Lens vignette — deepens with air speed, sits above the world */}
+        <div
+          ref={vignetteRef}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            opacity: 0,
+            pointerEvents: 'none',
+            background: 'radial-gradient(72% 62% at 50% 52%, rgba(5,16,54,0) 55%, rgba(5,16,54,0.42) 100%)',
+          }}
+        />
       </div>
 
       {/* HUD */}

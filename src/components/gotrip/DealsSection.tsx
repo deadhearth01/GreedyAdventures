@@ -38,17 +38,13 @@ export default function DealsSection() {
           {DEALS.map((item, i) => (
             <div className="col-md-6" key={item.id} data-aos="fade" data-aos-delay={i * 100}>
               <Link href="/services/one-time-experience" className="tourCard -type-1 rounded-4">
-                <div className="tourCard__image">
+                <div className="tourCard__image ga-cardMedia">
                   <div className="cardImage ratio ratio-1:1">
                     <div className="cardImage__content">
                       <Image src={item.img} alt={item.title} fill sizes="(max-width: 768px) 100vw, 30vw" className="rounded-4" style={{ objectFit: 'cover' }} />
                     </div>
-                    {item.tag && (
-                      <div className="cardImage__leftBadge">
-                        <div className="py-5 px-15 rounded-right-4 text-12 lh-16 fw-500 uppercase bg-blue-1 text-white">{item.tag}</div>
-                      </div>
-                    )}
                   </div>
+                  {item.tag && <span className="ga-badge -blue">{item.tag}</span>}
                 </div>
                 <div className="tourCard__content mt-10">
                   <div className="d-flex items-center lh-14 mb-5">

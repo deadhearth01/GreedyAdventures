@@ -17,10 +17,9 @@ const EXPERIENCES = [
 ];
 
 function badgeClass(tag: string) {
-  if (tag === 'likely to sell out*') return 'bg-dark-1 text-white';
-  if (tag === 'best seller') return 'bg-blue-1 text-white';
-  if (tag === 'top rated') return 'bg-yellow-1 text-dark-1';
-  return '';
+  if (tag === 'likely to sell out*') return '-dark';
+  if (tag === 'best seller') return '-blue';
+  return '-yellow';
 }
 
 export default function Experiences() {
@@ -43,17 +42,14 @@ export default function Experiences() {
           <SwiperSlide key={item.id}>
             <div data-aos="fade" data-aos-delay={i * 100}>
               <Link href="/services/one-time-experience" className="tourCard -type-1 rounded-4">
-                <div className="tourCard__image">
+                <div className="tourCard__image ga-cardMedia">
                   <div className="cardImage ratio ratio-1:1">
                     <div className="cardImage__content">
                       <Image src={item.img} alt={item.title} fill sizes="(max-width: 768px) 100vw, 25vw" className="rounded-4" style={{ objectFit: 'cover' }} />
                     </div>
-                    {item.tag && (
-                      <div className="cardImage__leftBadge">
-                        <div className={`py-5 px-15 rounded-right-4 text-12 lh-16 fw-500 uppercase ${badgeClass(item.tag)}`}>{item.tag}</div>
-                      </div>
-                    )}
                   </div>
+                  {/* Sits outside `.ratio` — that wrapper stretches any direct child */}
+                  {item.tag && <span className={`ga-badge ${badgeClass(item.tag)}`}>{item.tag}</span>}
                 </div>
 
                 <div className="tourCard__content mt-10">

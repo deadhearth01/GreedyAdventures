@@ -1,19 +1,45 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination } from 'swiper/modules';
+import { Autoplay, EffectCreative } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
 
 /**
- * Review carousel — shows two clean review cards at a time (one on mobile),
- * each with a star rating, quote, and initial-avatar author. Swiper-driven.
+ * Reviews — a dark, editorial band: the pitch + headline numbers on the left,
+ * a stacked-card carousel on the right. Cards animate in on a "creative"
+ * effect (lift + rotate off the stack) so the deck reads as a physical pile.
  */
 const REVIEWS = [
-  { rating: 5, meta: 'A story I’ll tell forever', text: 'The whole team made me feel safe from the first briefing. The exit was pure magic — I’ve never felt more alive.', name: 'Ananya R.', role: 'Tandem · Thailand' },
-  { rating: 5, meta: 'Best decision of my life', text: 'Did my AFF course here and got my licence. The coaching was patient, professional and genuinely fun the whole way.', name: 'Vikram S.', role: 'AFF graduate' },
-  { rating: 5, meta: 'Worth every rupee', text: 'Booked a group jump for my brother’s stag. Flawless organisation and photos we still can’t stop looking at.', name: 'Meera T.', role: 'Group jump · Dubai' },
-  { rating: 5, meta: 'Felt safe the whole time', text: 'First-timer nerves gone in minutes. The instructors are calm pros and the views over the coast were unreal.', name: 'Rohan K.', role: 'Tandem · Dubai' },
+  {
+    headline: 'A story I’ll tell forever',
+    text: 'The whole team made me feel safe from the first briefing. The exit was pure magic — I have never felt more alive than in those sixty seconds.',
+    name: 'Ananya R.',
+    role: 'Tandem · Thailand',
+  },
+  {
+    headline: 'Best decision of my life',
+    text: 'I did my AFF course here and walked out with a licence. The coaching was patient, properly professional, and genuinely fun the whole way through.',
+    name: 'Vikram S.',
+    role: 'AFF graduate',
+  },
+  {
+    headline: 'Worth every single baht',
+    text: 'Booked a group jump for my brother’s stag. Flawless organisation, zero waiting around, and photos the eight of us still cannot stop looking at.',
+    name: 'Meera T.',
+    role: 'Group jump · Dubai',
+  },
+  {
+    headline: 'Felt safe the whole time',
+    text: 'First-timer nerves gone within minutes. The instructors are calm pros, the gear checks were thorough, and the coastline from 13,000 ft was unreal.',
+    name: 'Rohan K.',
+    role: 'Tandem · Dubai',
+  },
+];
+
+const STATS = [
+  { value: '25k+', label: 'Jumps flown' },
+  { value: '4.9', label: 'Overall rating', stars: true },
 ];
 
 function initials(name: string) {
@@ -22,52 +48,103 @@ function initials(name: string) {
 
 export default function Testimonials() {
   const swiperRef = useRef<SwiperType | null>(null);
-  return (
-    <div className="ga-reviews">
-      <Swiper
-        modules={[Pagination]}
-        spaceBetween={30}
-        onSwiper={(s) => (swiperRef.current = s)}
-        pagination={{ el: '.js-review-pag', clickable: true }}
-        breakpoints={{
-          0: { slidesPerView: 1 },
-          768: { slidesPerView: 2 },
-        }}
-      >
-        {REVIEWS.map((item, i) => (
-          <SwiperSlide key={i} style={{ height: 'auto' }}>
-            <div className="ga-reviewCard">
-              <div className="d-flex items-center justify-between">
-                <div className="d-flex x-gap-5" style={{ gap: 4 }}>
-                  {Array.from({ length: item.rating }).map((_, s) => (
-                    <span key={s} className="icon-star text-yellow-1 text-14" />
-                  ))}
-                </div>
-                <span className="ga-reviewCard__quote" aria-hidden>“</span>
-              </div>
-              <h4 className="text-18 fw-600 text-dark-1 mt-15">{item.meta}</h4>
-              <p className="ga-reviewCard__text mt-10">{item.text}</p>
-              <div className="ga-reviewCard__author mt-30">
-                <span className="ga-reviewCard__avatar" aria-hidden>{initials(item.name)}</span>
-                <span>
-                  <span className="d-block text-15 fw-600 text-dark-1">{item.name}</span>
-                  <span className="d-block text-14 text-light-1">{item.role}</span>
-                </span>
-              </div>
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+  const [index, setIndex] = useState(0);
 
-      <div className="d-flex x-gap-15 items-center justify-center pt-40 sm:pt-20">
-        <button className="ga-reviews__nav" aria-label="Previous" onClick={() => swiperRef.current?.slidePrev()}>
-          <i className="icon icon-arrow-left" />
-        </button>
-        <div className="pagination -dots text-border js-review-pag" />
-        <button className="ga-reviews__nav" aria-label="Next" onClick={() => swiperRef.current?.slideNext()}>
-          <i className="icon icon-arrow-right" />
-        </button>
+  return (
+    <section className="ga-reviews">
+      <div className="container">
+        <div className="row y-gap-40 items-center">
+          {/* Pitch + numbers */}
+          <div className="col-lg-5" data-aos="fade-up">
+            <div className="ga-reviews__eyebrow">Reviews</div>
+            <h2 className="ga-reviews__title">
+              What our jumpers
+              <br />
+              say about us.
+            </h2>
+            <p className="ga-reviews__lede">
+              Thousands of first jumps, licence courses and group adventures — here is
+              what it felt like, in their words.
+            </p>
+
+            <div className="ga-reviews__stats">
+              {STATS.map((s) => (
+                <div key={s.label}>
+                  <div className="ga-reviews__statValue">{s.value}</div>
+                  <div className="ga-reviews__statLabel">{s.label}</div>
+                  {s.stars && (
+                    <div className="ga-reviews__stars" aria-hidden>
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <span key={i} className="icon-star" />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Stacked deck */}
+          <div className="col-lg-6 offset-lg-1" data-aos="fade-up" data-aos-delay="100">
+            <div className="ga-deck">
+              <span className="ga-deck__ghost ga-deck__ghost--2" aria-hidden />
+              <span className="ga-deck__ghost ga-deck__ghost--1" aria-hidden />
+
+              <Swiper
+                modules={[Autoplay, EffectCreative]}
+                effect="creative"
+                grabCursor
+                speed={700}
+                loop
+                autoplay={{ delay: 6000, disableOnInteraction: false }}
+                creativeEffect={{
+                  prev: { translate: ['-8%', -26, -1], rotate: [0, 0, -3], opacity: 0 },
+                  next: { translate: ['0%', 30, -1], scale: 0.94, opacity: 0 },
+                }}
+                onSwiper={(s) => (swiperRef.current = s)}
+                onSlideChange={(s) => setIndex(s.realIndex)}
+              >
+                {REVIEWS.map((item) => (
+                  <SwiperSlide key={item.name}>
+                    <article className="ga-reviewCard">
+                      <h3 className="ga-reviewCard__headline">{item.headline}</h3>
+                      <p className="ga-reviewCard__text">&ldquo;{item.text}&rdquo;</p>
+                      <div className="ga-reviewCard__rule" />
+                      <div className="ga-reviewCard__author">
+                        <span className="ga-reviewCard__avatar" aria-hidden>{initials(item.name)}</span>
+                        <span>
+                          <span className="ga-reviewCard__name">{item.name}</span>
+                          <span className="ga-reviewCard__role">{item.role}</span>
+                        </span>
+                      </div>
+                    </article>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </div>
+
+            <div className="ga-reviews__controls">
+              <button className="ga-reviews__nav" aria-label="Previous review" onClick={() => swiperRef.current?.slidePrev()}>
+                <i className="icon icon-arrow-left" />
+              </button>
+              <div className="ga-reviews__dots">
+                {REVIEWS.map((r, i) => (
+                  <button
+                    key={r.name}
+                    className={`ga-reviews__dot ${i === index ? 'is-active' : ''}`}
+                    aria-label={`Review ${i + 1}`}
+                    aria-current={i === index}
+                    onClick={() => swiperRef.current?.slideToLoop(i)}
+                  />
+                ))}
+              </div>
+              <button className="ga-reviews__nav" aria-label="Next review" onClick={() => swiperRef.current?.slideNext()}>
+                <i className="icon icon-arrow-right" />
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

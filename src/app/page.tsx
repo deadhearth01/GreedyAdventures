@@ -120,24 +120,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="layout-pt-md layout-pb-lg">
-        <div className="container">
-          <div className="row justify-center text-center">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Customer reviews</h2>
-                <p className="sectionTitle__text mt-5">Real jumpers, real stories.</p>
-              </div>
-            </div>
-          </div>
-          <div className="row justify-center pt-40">
-            <div className="col-xl-10 col-lg-11">
-              <Testimonials />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Reviews — self-contained dark band */}
+      <Testimonials />
 
       <CtaBand />
     </>

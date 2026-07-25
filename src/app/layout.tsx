@@ -5,6 +5,7 @@ import { Jost } from 'next/font/google';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import 'swiper/css/effect-creative';
 import 'aos/dist/aos.css';
 import '@/styles/gotrip.scss';
 import './globals.css';

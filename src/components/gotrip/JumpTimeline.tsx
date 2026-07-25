@@ -19,6 +19,16 @@ const STAGES = [
   { k: 'Land', d: 'Feet down. Grinning. Completely changed.', alt: '0 ft', note: 'We guide you in for a soft, gentle touchdown.' },
 ];
 
+/** Reassurance mark — inline so it renders crisply at any weight. */
+function ShieldIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden focusable="false">
+      <path d="M12 2.8 4.8 5.9v5.3c0 4.4 3 8.4 7.2 9.9 4.2-1.5 7.2-5.5 7.2-9.9V5.9L12 2.8Z" />
+      <path d="m9.2 12.1 1.9 1.9 3.8-3.9" />
+    </svg>
+  );
+}
+
 export default function JumpTimeline() {
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -146,7 +156,10 @@ export default function JumpTimeline() {
                     <p className="ga-step__text">{s.d}</p>
                     {s.note && (
                       <p className="ga-step__note">
-                        <span className="icon-shield" aria-hidden /> {s.note}
+                        <span className="ga-step__noteIcon" aria-hidden>
+                          <ShieldIcon />
+                        </span>
+                        <span>{s.note}</span>
                       </p>
                     )}
                   </div>
