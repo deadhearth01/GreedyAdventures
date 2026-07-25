@@ -802,17 +802,12 @@ main#main {
   font-weight: 500;
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.25s ease, color 0.25s ease;
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ga-destCard:hover .ga-destCard__cta,
 .ga-destCard:focus-visible .ga-destCard__cta {
   opacity: 1;
   transform: translateY(0);
-}
-.ga-destCard:hover .ga-destCard__cta {
-  background: var(--brand-blue, #3554d1);
-  color: #fff;
 }
 /* No hover on touch — show the full state at rest. */
 @media (hover: none) {
