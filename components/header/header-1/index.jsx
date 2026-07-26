@@ -73,7 +73,7 @@ const Header1 = () => {
                     href="/login"
                     className="button px-30 fw-400 text-14 -white bg-white h-50 text-dark-1"
                   >
-                    Become An Expert
+                    Become an Instructor
                   </Link>
                   <Link
                     href="/signup"

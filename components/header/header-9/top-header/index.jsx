@@ -39,7 +39,7 @@ const HeaderBanner = () => {
               {/* End .col-auto */}
               <div className="col-auto md:d-none">
                 <Link href="/login" className="text-12 text-white">
-                  Become An Expert
+                  Become an Instructor
                 </Link>
               </div>
               {/* End .col-auto */}

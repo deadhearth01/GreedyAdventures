@@ -25,7 +25,7 @@ const BecomeExpert = () => {
           <Image
             width={1920}
             height={400}
-            src="/img/pages/about/1.png"
+            src="/img/client/learn.jpg"
             alt="image"
             priority
           />
@@ -36,10 +36,10 @@ const BecomeExpert = () => {
           <div className="row justify-center text-center">
             <div className="col-xl-6 col-lg-8 col-md-10">
               <h1 className="text-40 md:text-25 fw-600 text-white">
-                Let&apos;s Show the Beauty of Your City to the World
+                Fly With Us. Teach the Sky.
               </h1>
               <div className="text-white mt-15">
-                Discover amzaing places at exclusive deals
+                Instructors, camera flyers and riggers — we are always hiring
               </div>
               <div className="d-inline-block">
                 <Link
