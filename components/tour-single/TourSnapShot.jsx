@@ -5,8 +5,8 @@ const TourSnapShot = () => {
         <div className="d-flex">
           <i className="icon-clock text-22 text-blue-1 mr-10"></i>
           <div className="text-15 lh-15">
-            Duration:
-            <br /> 11h
+            At the dropzone:
+            <br /> 3–4h
           </div>
         </div>
       </div>
@@ -16,8 +16,8 @@ const TourSnapShot = () => {
         <div className="d-flex">
           <i className="icon-customer text-22 text-blue-1 mr-10"></i>
           <div className="text-15 lh-15">
-            Group size:
-            <br /> 52
+            Exit altitude:
+            <br /> 13,000 ft
           </div>
         </div>
       </div>
@@ -27,8 +27,8 @@ const TourSnapShot = () => {
         <div className="d-flex">
           <i className="icon-route text-22 text-blue-1 mr-10"></i>
           <div className="text-15 lh-15">
-            Near public
-            <br /> transportation
+            60 seconds
+            <br /> of freefall
           </div>
         </div>
       </div>

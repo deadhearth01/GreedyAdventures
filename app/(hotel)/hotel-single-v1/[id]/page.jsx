@@ -265,7 +265,7 @@ const HotelSingleV1Dynamic = ({ params }) => {
               <div className="col-lg-4">
                 <h2 className="text-22 fw-500">
                   FAQs about
-                  <br /> The Crown Hotel
+                  <br /> this jump
                 </h2>
               </div>
               {/* End .row */}
@@ -291,7 +291,7 @@ const HotelSingleV1Dynamic = ({ params }) => {
             <div className="col-auto">
               <div className="sectionTitle -md">
                 <h2 className="sectionTitle__title">
-                  Popular properties similar to The Crown Hotel
+                  Popular properties similar to this jump
                 </h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
                   Interdum et malesuada fames ac ante ipsum

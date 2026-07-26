@@ -4,27 +4,28 @@ const ImportantInfo = () => {
       <div className="col-lg-4 col-md-6">
         <div className="fw-500 mb-10">Inclusions</div>
         <ul className="list-disc">
-          <li>Superior Coach, Wi-Fi and USB Charging On-board</li>
-          <li>Expert guide</li>
-          <li>Admission to Windsor Castle (if option selected)</li>
-          <li>Admission to Stonehenge</li>
+          <li>Tandem jump from 13,000 ft with a USPA-certified instructor</li>
+          <li>Full safety briefing and gear fitting</li>
+          <li>Handy-cam video and high-resolution photos</li>
+          <li>Certificate of completion</li>
         </ul>
       </div>
 
       <div className="col-lg-4 col-md-6">
-        <div className="fw-500 mb-10">Departure details</div>
+        <div className="fw-500 mb-10">Reporting details</div>
         <div className="text-15">
-          Departures from 01st April 2022: Tour departs at 8 am (boarding at
-          7.30 am), Victoria Coach Station Gate 1-5
+          Report at the Sea View Dropzone, Pattaya. Loads run from 7.30 am until
+          sunset — we confirm your slot time on WhatsApp the day before.
         </div>
       </div>
 
       <div className="col-lg-3 col-md-6">
         <div className="fw-500 mb-10">Know before you go</div>
         <ul className="list-disc">
-          <li>Duration: 11h</li>
-          <li>Mobile tickets accepted</li>
-          <li>Instant confirmation</li>
+          <li>At the dropzone: 3–4h</li>
+          <li>Minimum age 18, photo ID required</li>
+          <li>Maximum weight 100 kg</li>
+          <li>No advance payment — pay on the day</li>
         </ul>
       </div>
 
@@ -32,29 +33,28 @@ const ImportantInfo = () => {
         <div className="fw-500 mb-10">Exclusions</div>
         <ul className="list-disc">
           <li>Hotel pick-up and drop-off</li>
-          <li>Gratuities</li>
-          <li>Lunch</li>
+          <li>Food and drinks</li>
+          <li>Personal cameraman (VIP package only)</li>
         </ul>
       </div>
 
       <div className="col-12">
         <div className="fw-500 mb-10">Additional information</div>
         <ul className="list-disc">
-          <li>Confirmation will be received at time of booking</li>
+          <li>Confirmation is sent on WhatsApp once your date is held</li>
           <li>
-            Departs at 8am (boarding at 7.30am), Victoria Coach Station Gate
-            1-5, 164 Buckingham Palace Road, London, SW1W 9TP
+            Wear comfortable clothes and trainers — no sandals, slip-ons or
+            loose jewellery on the aircraft
           </li>
           <li>
-            As Windsor Castle is a working royal palace, sometimes the entire
-            Castle or the State Apartments within the Castle need to be closed
-            at short notice. (if selected this option)
+            Jumps run on wind and cloud conditions. If a load is held you wait
+            for the next window that day, or move to another date free of charge
           </li>
           <li>
-            Stonehenge is closed on 21 June due to the Summer Solstice. During
-            this time, we will instead visit the Avebury Stone Circle.
+            Tell us in advance about any heart condition, recent surgery,
+            pregnancy or shoulder/back injury so we can advise you properly
           </li>
-          <li>Please note: the tour itinerary and order may change</li>
+          <li>Alcohol in the last 12 hours means you cannot jump</li>
         </ul>
       </div>
     </div>

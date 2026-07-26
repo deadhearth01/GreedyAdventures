@@ -136,7 +136,7 @@ const TourSingleV1Dynamic = ({ params }) => {
 
       <section className="border-top-light  mt-40 pt-40">
         <div className="container">
-          <h3 className="text-22 fw-500 mb-20">Itinerary</h3>
+          <h3 className="text-22 fw-500 mb-20">How the day runs</h3>
           <Itinerary />
         </div>
       </section>
@@ -149,7 +149,7 @@ const TourSingleV1Dynamic = ({ params }) => {
               <div className="col-lg-4">
                 <h2 className="text-22 fw-500">
                   FAQs about
-                  <br /> The Crown Hotel
+                  <br /> this jump
                 </h2>
               </div>
               {/* End .row */}
@@ -229,9 +229,9 @@ const TourSingleV1Dynamic = ({ params }) => {
           <div className="row y-gap-20 justify-between items-end">
             <div className="col-auto">
               <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Most Popular Tours</h2>
+                <h2 className="sectionTitle__title">Most Popular Jumps</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Interdum et malesuada fames ac ante ipsum
+                  Tandem jumps, courses and group adventures
                 </p>
               </div>
             </div>

@@ -170,7 +170,7 @@ const TourSingleV1Dynamic = ({ params }) => {
               <div className="col-lg-4">
                 <h2 className="text-22 fw-500">
                   FAQs about
-                  <br /> The Crown Hotel
+                  <br /> this jump
                 </h2>
               </div>
               {/* End .row */}
