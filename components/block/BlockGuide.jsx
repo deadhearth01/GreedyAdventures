@@ -3,22 +3,22 @@ const BlockGuide = () => {
     {
       id: 1,
       icon: "/img/featureIcons/1/1.svg",
-      title: "Best Price Guarantee",
-      text: `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,
+      title: "USPA-Certified Instructors",
+      text: `Every jump is led by a licensed instructor with thousands of jumps logged.`,
       delayAnim: "100",
     },
     {
       id: 2,
       icon: "/img/featureIcons/1/2.svg",
-      title: "Easy & Quick Booking",
-      text: `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,
+      title: "Book On WhatsApp In Minutes",
+      text: `Message us, pick your date, pay at the dropzone. No advance payment needed.`,
       delayAnim: "200",
     },
     {
       id: 3,
       icon: "/img/featureIcons/1/3.svg",
-      title: "Customer Care 24/7",
-      text: `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,
+      title: "First-Timers Welcome",
+      text: `No experience required. We handle the training, the gear and the exit.`,
       delayAnim: "300",
     },
   ];

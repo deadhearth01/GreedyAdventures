@@ -31,7 +31,7 @@ const About = () => {
           <Image
             width={1920}
             height={400}
-            src="/img/pages/about/1.png"
+            src="/img/client/gal-1.jpg"
             alt="image"
             priority
           />
@@ -42,10 +42,10 @@ const About = () => {
           <div className="row justify-center text-center">
             <div className="col-xl-6 col-lg-8 col-md-10">
               <h1 className="text-40 md:text-25 fw-600 text-white">
-                Looking for joy?
+                Chasing the sky since 2014
               </h1>
               <div className="text-white mt-15">
-                Your trusted trip companion
+                India&rsquo;s most trusted skydiving crew
               </div>
             </div>
           </div>
@@ -61,7 +61,7 @@ const About = () => {
               <div className="sectionTitle -md">
                 <h2 className="sectionTitle__title">Why Choose Us</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  These popular destinations have a lot to offer
+                  Thrill you will remember, safety you can check
                 </p>
               </div>
             </div>
@@ -102,9 +102,9 @@ const About = () => {
           <div className="row y-gap-20 justify-between items-end">
             <div className="col-auto">
               <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Our Team</h2>
+                <h2 className="sectionTitle__title">Our Instructors</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Lorem ipsum dolor sit amet
+                  The people strapped to you at 13,000 ft
                 </p>
               </div>
             </div>
@@ -129,10 +129,10 @@ const About = () => {
             <div className="col-auto">
               <div className="sectionTitle -md">
                 <h2 className="sectionTitle__title">
-                  Overheard from travelers
+                  Overheard after landing
                 </h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  These popular destinations have a lot to offer
+                  First-timers, students and returning jumpers
                 </p>
               </div>
             </div>

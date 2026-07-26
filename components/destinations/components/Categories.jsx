@@ -6,13 +6,13 @@ import { Pagination } from "swiper/modules";
 
 const Categories = () => {
   const catContent = [
-    { id: 1, icon: "icon-bed", catName: "Hotel" },
-    { id: 2, icon: "icon-destination", catName: "Tour" },
-    { id: 3, icon: "icon-ski", catName: "Activity" },
-    { id: 4, icon: "icon-home", catName: "Holiday Rentals" },
-    { id: 5, icon: "icon-car", catName: "Car" },
-    { id: 6, icon: "icon-yatch", catName: " Cruise" },
-    { id: 7, icon: "icon-tickets", catName: " Flights" },
+    { id: 1, icon: "icon-destination", catName: "Tandem" },
+    { id: 2, icon: "icon-ski", catName: "AFF Course" },
+    { id: 3, icon: "icon-tickets", catName: "A License" },
+    { id: 4, icon: "icon-home", catName: "Group Jumps" },
+    { id: 5, icon: "icon-bed", catName: "Stay Nearby" },
+    { id: 6, icon: "icon-car", catName: "Airport Pickup" },
+    { id: 7, icon: "icon-yatch", catName: "Sea View" },
   ];
   return (
     <Swiper

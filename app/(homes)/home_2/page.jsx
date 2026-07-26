@@ -46,7 +46,7 @@ const home_2 = () => {
                   Connect With Other Travellers
                 </h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  These popular destinations have a lot to offer
+                  Thrill you will remember, safety you can check
                 </p>
               </div>
             </div>

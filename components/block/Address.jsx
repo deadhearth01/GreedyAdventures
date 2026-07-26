@@ -5,7 +5,7 @@ const Address = () => {
       colClass: "col-lg-3",
       title: "Address",
       content: (
-        <>328 Queensberry Street, North Melbourne VIC 3051, Australia.</>
+        <>Sea View Dropzone, Pattaya, Chonburi 20150, Thailand.</>
       ),
     },
     {
@@ -14,7 +14,7 @@ const Address = () => {
       title: "WhatsApp Booking",
       content: (
         <>
-          <a href="tel:+4733378901">+47 333 78 901</a>
+          <a href="https://wa.me/919535768554">+91 95357 68554</a>
         </>
       ),
     },
@@ -25,7 +25,7 @@ const Address = () => {
       content: (
         <>
           {" "}
-          <a href="mailto:i@gotrip.com">hello@greedyadventures.com</a>
+          <a href="mailto:hello@greedyadventures.com">hello@greedyadventures.com</a>
         </>
       ),
     },

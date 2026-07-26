@@ -35,7 +35,7 @@ const home_7 = () => {
                   Explore by Types of Stays
                 </h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  These popular destinations have a lot to offer
+                  Thrill you will remember, safety you can check
                 </p>
               </div>
             </div>
@@ -80,7 +80,7 @@ const home_7 = () => {
               <div className="sectionTitle -md">
                 <h2 className="sectionTitle__title">Top Destinations</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  These popular destinations have a lot to offer
+                  Thrill you will remember, safety you can check
                 </p>
               </div>
             </div>
@@ -165,7 +165,7 @@ const home_7 = () => {
               <div className="sectionTitle -md">
                 <h2 className="sectionTitle__title">Why Choose Us</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  These popular destinations have a lot to offer
+                  Thrill you will remember, safety you can check
                 </p>
               </div>
             </div>

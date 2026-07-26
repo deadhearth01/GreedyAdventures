@@ -29,7 +29,7 @@ const Contact = () => {
       <div className="map-outer">
         <div className="map-canvas">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d182586.0420340798!2d-73.99038430252834!3d40.749936548349346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sbd!4v1670824458615!5m2!1sen!2sbd"
+            src="https://www.google.com/maps?q=Pattaya,+Chonburi,+Thailand&output=embed"
             loading="lazy"
           ></iframe>
         </div>
@@ -52,7 +52,7 @@ const Contact = () => {
         <div className="container">
           <div className="row x-gap-80 y-gap-20 justify-between">
             <div className="col-12">
-              <div className="text-30 sm:text-24 fw-600">Contact Us</div>
+              <div className="text-30 sm:text-24 fw-600">Talk to the crew</div>
             </div>
             {/* End .col */}
 
@@ -81,7 +81,7 @@ const Contact = () => {
               <div className="sectionTitle -md">
                 <h2 className="sectionTitle__title">Why Choose Us</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  These popular destinations have a lot to offer
+                  Thrill you will remember, safety you can check
                 </p>
               </div>
             </div>

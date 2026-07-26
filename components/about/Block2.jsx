@@ -59,7 +59,7 @@ const Block2 = () => {
           <div className="col-xl-4 col-md-7">
             <h2 className="text-30 fw-600">Why be a Local Expert</h2>
             <p className="mt-5">
-              These popular destinations have a lot to offer
+              Thrill you will remember, safety you can check
             </p>
             <div className="row y-gap-30 pt-60 md:pt-40">
               {expertContent.map((item) => (

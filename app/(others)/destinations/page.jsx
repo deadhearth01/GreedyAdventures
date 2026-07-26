@@ -53,7 +53,7 @@ const Destinations = () => {
 
           <div className="row y-gap-20 pt-40">
             <div className="col-auto">
-              <h2>What to know before visiting London</h2>
+              <h2>What to know before jumping in Pattaya</h2>
             </div>
             {/* End .col-auto */}
 
@@ -127,7 +127,7 @@ const Destinations = () => {
           <div className="row y-gap-20 justify-between items-end">
             <div className="col-auto">
               <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Most Popular Tours</h2>
+                <h2 className="sectionTitle__title">Most Popular Jumps</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
                   Interdum et malesuada fames ac ante ipsum
                 </p>
@@ -289,9 +289,9 @@ const Destinations = () => {
           <div className="row">
             <div className="col-auto">
               <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Top sights in London</h2>
+                <h2 className="sectionTitle__title">Top sights from 13,000 ft</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  These popular destinations have a lot to offer
+                  Thrill you will remember, safety you can check
                 </p>
               </div>
             </div>
@@ -317,7 +317,7 @@ const Destinations = () => {
         </div>
         {/* End .container */}
       </section>
-      {/* End Top sights in London */}
+      {/* End Top sights */}
 
       <section className="layout-pt-lg layout-pb-lg bg-light-2">
         <div className="container">
@@ -350,7 +350,7 @@ const Destinations = () => {
               <h2 className="text-30 fw-500">
                 FAQs about
                 <br />
-                London
+                jumping here
               </h2>
             </div>
             {/* End .col */}
@@ -374,10 +374,10 @@ const Destinations = () => {
             <div className="col-auto">
               <div className="sectionTitle -md">
                 <h2 className="sectionTitle__title">
-                  Destinations near London
+                  Dropzones near Pattaya
                 </h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  These popular destinations have a lot to offer
+                  Thrill you will remember, safety you can check
                 </p>
               </div>
             </div>

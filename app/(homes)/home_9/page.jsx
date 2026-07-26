@@ -120,7 +120,7 @@ const home_9 = () => {
             <div className="col-xl-4 col-lg-5">
               <h2 className="text-30 fw-600">Why Choose Us</h2>
               <p className="mt-5">
-                These popular destinations have a lot to offer
+                Thrill you will remember, safety you can check
               </p>
               <p className="text-dark-1 mt-40 sm:mt-20">
                 Ut enim ad minim veniam, quis nostrud exercitation ullamco
