@@ -34,7 +34,7 @@ const TourSingleV1Dynamic = ({ params }) => {
       <Header11 />
       {/* End Header 1 */}
 
-      <TopBreadCrumb />
+      <TopBreadCrumb tour={tour} />
       {/* End top breadcrumb */}
 
       <section className="pt-40">
@@ -126,7 +126,7 @@ const TourSingleV1Dynamic = ({ params }) => {
               </div>
             </div>
             {/* End row */}
-            <ImportantInfo />
+            <ImportantInfo tour={tour} />
           </div>
           {/* End pt-40 */}
         </div>

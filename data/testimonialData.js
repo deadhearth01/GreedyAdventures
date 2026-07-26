@@ -2,7 +2,7 @@
 export const testimonial1 = [
   {
     id: 1,
-    avatar: "/img/avatars/testimonials/1.png",
+    avatar: "/img/client/avatar/1.jpg",
     name: "Ananya R.",
     designation: "Tandem · Pattaya, Thailand",
     text: `"The team made me feel safe from the first briefing. The exit was pure magic — I have never felt more alive than in those sixty seconds."`,
@@ -10,7 +10,7 @@ export const testimonial1 = [
   },
   {
     id: 2,
-    avatar: "/img/avatars/testimonials/2.png",
+    avatar: "/img/client/avatar/2.jpg",
     name: "Vikram S.",
     designation: "AFF graduate · A-License",
     text: `"I did my AFF course here and walked out with a licence. The coaching was patient, properly professional and genuinely fun the whole way."`,
@@ -18,7 +18,7 @@ export const testimonial1 = [
   },
   {
     id: 3,
-    avatar: "/img/avatars/testimonials/3.png",
+    avatar: "/img/client/avatar/3.jpg",
     name: "Meera T.",
     designation: "Group jump · Dubai",
     text: `"Booked a group jump for my brother's stag. Flawless organisation, zero waiting around, and photos the eight of us still cannot stop looking at."`,
@@ -26,7 +26,7 @@ export const testimonial1 = [
   },
   {
     id: 4,
-    avatar: "/img/avatars/testimonials/4.png",
+    avatar: "/img/client/avatar/4.jpg",
     name: "Rohan K.",
     designation: "Tandem · Palm Dropzone",
     text: `"First-timer nerves gone within minutes. The instructors are calm pros, the gear checks were thorough, and the coastline from 13,000 ft was unreal."`,
@@ -38,7 +38,7 @@ export const testimonial2 = [
   {
     id: 1,
     meta: "Sea View VIP Package",
-    avatar: "/img/avatars/testimonials/1.png",
+    avatar: "/img/client/avatar/1.jpg",
     name: "Ananya R.",
     designation: "Tandem · Pattaya, Thailand",
     text: `"The team made me feel safe from the first briefing. The exit was pure magic — I have never felt more alive than in those sixty seconds."`,
@@ -47,7 +47,7 @@ export const testimonial2 = [
   {
     id: 2,
     meta: "AFF Course",
-    avatar: "/img/avatars/testimonials/2.png",
+    avatar: "/img/client/avatar/2.jpg",
     name: "Vikram S.",
     designation: "AFF graduate · A-License",
     text: `"I did my AFF course here and walked out with a licence. The coaching was patient, properly professional and genuinely fun the whole way."`,
@@ -56,7 +56,7 @@ export const testimonial2 = [
   {
     id: 3,
     meta: "Group Adventure",
-    avatar: "/img/avatars/testimonials/3.png",
+    avatar: "/img/client/avatar/3.jpg",
     name: "Meera T.",
     designation: "Group jump · Dubai",
     text: `"Booked a group jump for my brother's stag. Flawless organisation, zero waiting around, and photos the eight of us still cannot stop looking at."`,
@@ -65,7 +65,7 @@ export const testimonial2 = [
   {
     id: 4,
     meta: "Sea View DELUXE Package",
-    avatar: "/img/avatars/testimonials/4.png",
+    avatar: "/img/client/avatar/4.jpg",
     name: "Rohan K.",
     designation: "Tandem · Palm Dropzone",
     text: `"First-timer nerves gone within minutes. The instructors are calm pros, the gear checks were thorough, and the coastline from 13,000 ft was unreal."`,
@@ -74,7 +74,7 @@ export const testimonial2 = [
   {
     id: 5,
     meta: "Everest Skydive",
-    avatar: "/img/avatars/testimonials/5.png",
+    avatar: "/img/client/avatar/5.jpg",
     name: "Priya N.",
     designation: "Tandem · Pokhara, Nepal",
     text: `"Jumping with the Himalayas on the horizon is something I will talk about for the rest of my life. Booking over WhatsApp took two messages."`,
@@ -86,7 +86,7 @@ export const testimonial3 = [
   {
     id: 1,
     meta: "Sea View VIP Package",
-    avatar: "/img/testimonials/2/1.png",
+    avatar: "/img/client/avatar/1.jpg",
     name: "Ananya R.",
     designation: "Tandem · Pattaya, Thailand",
     text: `"The team made me feel safe from the first briefing. The exit was pure magic — I have never felt more alive than in those sixty seconds."`,
@@ -94,7 +94,7 @@ export const testimonial3 = [
   {
     id: 2,
     meta: "AFF Course",
-    avatar: "/img/testimonials/2/2.png",
+    avatar: "/img/client/avatar/2.jpg",
     name: "Vikram S.",
     designation: "AFF graduate · A-License",
     text: `"I did my AFF course here and walked out with a licence. The coaching was patient, properly professional and genuinely fun the whole way."`,
@@ -102,7 +102,7 @@ export const testimonial3 = [
   {
     id: 3,
     meta: "Group Adventure",
-    avatar: "/img/testimonials/2/3.png",
+    avatar: "/img/client/avatar/3.jpg",
     name: "Meera T.",
     designation: "Group jump · Dubai",
     text: `"Booked a group jump for my brother's stag. Flawless organisation, zero waiting around, and photos the eight of us still cannot stop looking at."`,
@@ -110,7 +110,7 @@ export const testimonial3 = [
   {
     id: 4,
     meta: "Sea View DELUXE Package",
-    avatar: "/img/testimonials/2/4.png",
+    avatar: "/img/client/avatar/4.jpg",
     name: "Rohan K.",
     designation: "Tandem · Palm Dropzone",
     text: `"First-timer nerves gone within minutes. The instructors are calm pros, the gear checks were thorough, and the coastline from 13,000 ft was unreal."`,
@@ -118,7 +118,7 @@ export const testimonial3 = [
   {
     id: 5,
     meta: "Everest Skydive",
-    avatar: "/img/testimonials/2/5.png",
+    avatar: "/img/client/avatar/5.jpg",
     name: "Priya N.",
     designation: "Tandem · Pokhara, Nepal",
     text: `"Jumping with the Himalayas on the horizon is something I will talk about for the rest of my life. Booking over WhatsApp took two messages."`,

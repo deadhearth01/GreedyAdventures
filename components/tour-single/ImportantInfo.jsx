@@ -1,13 +1,12 @@
-const ImportantInfo = () => {
+const ImportantInfo = ({ tour }) => {
   return (
     <div className="row x-gap-40 y-gap-40 justify-between pt-20">
       <div className="col-lg-4 col-md-6">
         <div className="fw-500 mb-10">Inclusions</div>
         <ul className="list-disc">
-          <li>Tandem jump from 13,000 ft with a USPA-certified instructor</li>
-          <li>Full safety briefing and gear fitting</li>
-          <li>Handy-cam video and high-resolution photos</li>
-          <li>Certificate of completion</li>
+          {tour?.included?.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
       </div>
 
@@ -22,19 +21,20 @@ const ImportantInfo = () => {
       <div className="col-lg-3 col-md-6">
         <div className="fw-500 mb-10">Know before you go</div>
         <ul className="list-disc">
-          <li>At the dropzone: 3–4h</li>
+          {tour?.snapshot?.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
           <li>Minimum age 18, photo ID required</li>
           <li>Maximum weight 100 kg</li>
-          <li>No advance payment — pay on the day</li>
         </ul>
       </div>
 
       <div className="col-lg-4 col-md-6">
         <div className="fw-500 mb-10">Exclusions</div>
         <ul className="list-disc">
-          <li>Hotel pick-up and drop-off</li>
-          <li>Food and drinks</li>
-          <li>Personal cameraman (VIP package only)</li>
+          {tour?.excluded?.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
       </div>
 
@@ -55,6 +55,7 @@ const ImportantInfo = () => {
             pregnancy or shoulder/back injury so we can advise you properly
           </li>
           <li>Alcohol in the last 12 hours means you cannot jump</li>
+          {tour?.note && <li>{tour.note}</li>}
         </ul>
       </div>
     </div>
