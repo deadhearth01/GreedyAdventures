@@ -1,8 +1,8 @@
 import InvoiceComponent from "@/components/invoice/Invoice";
 
 export const metadata = {
-  title: "Invoice || GoTrip - Travel & Tour React NextJS Template",
-  description: "GoTrip - Travel & Tour React NextJS Template",
+  title: "Invoice || Greedy Adventures - Skydiving Experiences",
+  description: "Greedy Adventures - Skydiving Experiences",
 };
 
 const Invoice = () => {

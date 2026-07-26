@@ -2,15 +2,15 @@ const ContactInfo = () => {
   const contactContent = [
     {
       id: 1,
-      title: "Toll Free Customer Care",
-      action: "tel:+(1) 123 456 7890",
-      text: "+(1) 123 456 7890",
+      title: "WhatsApp Booking",
+      action: "tel:+919535768554",
+      text: "+91 95357 68554",
     },
     {
       id: 2,
-      title: "Need live support?",
-      action: "mailto:xyz@abc.com",
-      text: "hi@gotrip.com",
+      title: "Prefer email?",
+      action: "mailto:hello@greedyadventures.com",
+      text: "hello@greedyadventures.com",
     },
   ];
   return (

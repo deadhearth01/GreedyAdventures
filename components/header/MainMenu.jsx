@@ -59,7 +59,7 @@ const MainMenu = ({ style = "" }) => {
         {/* End categories menu items */}
 
         <li className={pathname === "/destinations" ? "current" : ""}>
-          <Link href="/destinations">Destinations</Link>
+          <Link href="/destinations">Destinations (used)</Link>
         </li>
         {/* End Destinatinos single menu */}
 
@@ -136,7 +136,7 @@ const MainMenu = ({ style = "" }) => {
         </li>
 
         <li className={pathname === "/contact" ? "current" : ""}>
-          <Link href="/contact">Contact</Link>
+          <Link href="/contact">Contact (used)</Link>
         </li>
       </ul>
     </nav>

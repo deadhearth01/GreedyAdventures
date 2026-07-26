@@ -16,8 +16,8 @@ import MapPropertyFinder from "@/components/rental-single/MapPropertyFinder";
 import HelpfulFacts from "@/components/rental-single/HelpfulFacts";
 
 export const metadata = {
-  title: "Rental Single || GoTrip - Travel & Tour React NextJS Template",
-  description: "GoTrip - Travel & Tour React NextJS Template",
+  title: "Rental Single || Greedy Adventures - Skydiving Experiences",
+  description: "Greedy Adventures - Skydiving Experiences",
 };
 
 const TourSingleV1Dynamic = ({ params }) => {

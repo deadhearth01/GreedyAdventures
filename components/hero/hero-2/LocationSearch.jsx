@@ -10,28 +10,28 @@ const LocationSearch = () => {
   const locationSearchContent = [
     {
       id: 1,
-      name: "London",
-      address: "Greater London, United Kingdom",
+      name: "Pattaya",
+      address: "Chonburi, Thailand",
     },
     {
       id: 2,
-      name: "New York",
-      address: "New York State, United States",
+      name: "Dubai",
+      address: "Palm Dropzone, UAE",
     },
     {
       id: 3,
-      name: "Paris",
-      address: "France",
+      name: "Pokhara",
+      address: "Gandaki, Nepal",
     },
     {
       id: 4,
-      name: "Madrid",
-      address: "Spain",
+      name: "Kolomna",
+      address: "Moscow Oblast, Russia",
     },
     {
       id: 5,
-      name: "Santorini",
-      address: "Greece",
+      name: "Byron Bay",
+      address: "New South Wales, Australia",
     },
   ];
 
@@ -48,7 +48,7 @@ const LocationSearch = () => {
           data-bs-auto-close="true"
           data-bs-offset="0,22"
         >
-          <h4 className="text-15 fw-500 ls-2 lh-16">Location</h4>
+          <h4 className="text-15 fw-500 ls-2 lh-16">Dropzone</h4>
           <div className="text-15 text-light-1 ls-2 lh-16">
             <input
               autoComplete="off"

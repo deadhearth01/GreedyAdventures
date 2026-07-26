@@ -5,7 +5,7 @@ const Seo = ({ pageTitle }) => (
     {/* <Head>
       <title>
         {pageTitle &&
-          `${pageTitle} || GoTrip - Travel & Tour React NextJS Template}`}
+          `${pageTitle} || Greedy Adventures - Skydiving Experiences}`}
       </title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
     </Head> */}

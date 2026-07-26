@@ -8,8 +8,8 @@ import Pagination from "@/components/flight-list/common/Pagination";
 import Sidebar from "@/components/flight-list/flight-list-v1/Sidebar";
 
 export const metadata = {
-  title: "Flight List v1 || GoTrip - Travel & Tour React NextJS Template",
-  description: "GoTrip - Travel & Tour React NextJS Template",
+  title: "Flight List v1 || Greedy Adventures - Skydiving Experiences",
+  description: "Greedy Adventures - Skydiving Experiences",
 };
 
 const index = () => {

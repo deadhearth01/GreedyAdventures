@@ -2,8 +2,8 @@ import React from "react";
 import DashboardPage from "../../../../components/dashboard/vendor-dashboard/recovery";
 
 export const metadata = {
-  title: "Vendor Recovery || GoTrip - Travel & Tour React NextJS Template",
-  description: "GoTrip - Travel & Tour React NextJS Template",
+  title: "Vendor Recovery || Greedy Adventures - Skydiving Experiences",
+  description: "Greedy Adventures - Skydiving Experiences",
 };
 
 export default function page() {

@@ -7,8 +7,8 @@ import MainFilterSearchBox from "@/components/hotel-list/hotel-list-v3/MainFilte
 import TopHeaderFilter from "@/components/hotel-list/hotel-list-v3/TopHeaderFilter";
 
 export const metadata = {
-  title: "Hotel List v3 || GoTrip - Travel & Tour React NextJS Template",
-  description: "GoTrip - Travel & Tour React NextJS Template",
+  title: "Hotel List v3 || Greedy Adventures - Skydiving Experiences",
+  description: "Greedy Adventures - Skydiving Experiences",
 };
 
 const index = () => {

@@ -4,8 +4,8 @@ const ContactInfo = () => {
   return (
     <div className="row x-gap-15 y-gap-15 items-center">
       <div className="col-auto md:d-none">
-        <a href="tel:+(1) 123 456 7890" className="text-12 text-white">
-          +(1) 123 456 7890
+        <a href="tel:+919535768554" className="text-12 text-white">
+          +91 95357 68554
         </a>
       </div>
       {/* End .col-auto */}
@@ -14,8 +14,8 @@ const ContactInfo = () => {
       </div>
       {/* End .col-auto */}
       <div className="col-auto">
-        <a href="mailto:xyz@abc.com" className="text-12 text-white">
-          hi@gotrip.com
+        <a href="mailto:hello@greedyadventures.com" className="text-12 text-white">
+          hello@greedyadventures.com
         </a>
       </div>
       {/* End .col-auto */}

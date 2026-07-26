@@ -25,7 +25,7 @@ const Locations = () => {
               <div className="col-auto">
                 <div className="text-18 fw-500">{item.location}</div>
                 <div className="text-14 lh-14 text-light-1 mt-5">
-                  {item.properties} properties
+                  {item.properties} jump packages
                 </div>
               </div>
             </div>

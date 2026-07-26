@@ -16,7 +16,7 @@ export const homeItems = [
     routePath: "/home_4",
   },
   {
-    name: "Home 05",
+    name: "Home 05 (used)",
     routePath: "/home_5",
   },
   {
@@ -42,7 +42,7 @@ export const homeItems = [
 ];
 export const blogItems = [
   {
-    name: "Blog List V1",
+    name: "Blog List V1 (used)",
     routePath: "/blog-list-v1",
   },
   {
@@ -50,7 +50,7 @@ export const blogItems = [
     routePath: "/blog-list-v2",
   },
   {
-    name: "Blog Single",
+    name: "Blog Single (used)",
     routePath: "/blog-details/1",
   },
 ];
@@ -60,7 +60,7 @@ export const pageItems = [
     routePath: "/404",
   },
   {
-    name: "About",
+    name: "About (used)",
     routePath: "/about",
   },
   {
@@ -211,7 +211,7 @@ export const categorieMegaMenuItems = [
             title: "Tour List",
             menuList: [
               {
-                name: "Tour List v1",
+                name: "Tour List v1 (used)",
                 routePath: "/tour-list-v1",
               },
               {
@@ -229,7 +229,7 @@ export const categorieMegaMenuItems = [
                 routePath: "/tour-list-v3",
               },
               {
-                name: "Tour Single",
+                name: "Tour Single (used)",
                 routePath: "/tour-single/5",
               },
             ],
@@ -500,7 +500,7 @@ export const categorieMobileItems = [
         title: "Tour List",
         menuList: [
           {
-            name: "Tour List v1",
+            name: "Tour List v1 (used)",
             routePath: "/tour-list-v1",
           },
           {
@@ -518,7 +518,7 @@ export const categorieMobileItems = [
             routePath: "/tour-list-v3",
           },
           {
-            name: "Tour Single",
+            name: "Tour Single (used)",
             routePath: "/tour-single/5",
           },
         ],

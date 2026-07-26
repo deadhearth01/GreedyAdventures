@@ -10,8 +10,9 @@ import "../styles/index.scss";
 import "rc-slider/assets/index.css";
 
 export const metadata = {
-  title: "GoTrip - Travel & Tour Booking System",
-  description: "Next.js Travel Booking System Template",
+  title: "Greedy Adventures - Skydiving Experiences",
+  description:
+    "Tandem skydives, AFF courses and solo progression with Greedy Adventures — sea-view jumps from 13,000 ft.",
 };
 
 export default function RootLayout({ children }) {

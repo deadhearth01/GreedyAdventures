@@ -8,8 +8,8 @@ import Faq from "@/components/faq/Faq";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Become Expert || GoTrip - Travel & Tour React NextJS Template",
-  description: "GoTrip - Travel & Tour React NextJS Template",
+  title: "Become Expert || Greedy Adventures - Skydiving Experiences",
+  description: "Greedy Adventures - Skydiving Experiences",
 };
 
 const BecomeExpert = () => {

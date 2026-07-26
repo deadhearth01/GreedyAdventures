@@ -11,8 +11,8 @@ import BlogNavigator from "@/components/blog/blog-details/BlogNavigator";
 import Comments from "@/components/blog/blog-details/Comments";
 
 export const metadata = {
-  title: "Blog Single || GoTrip - Travel & Tour React NextJS Template",
-  description: "GoTrip - Travel & Tour React NextJS Template",
+  title: "Blog Single || Greedy Adventures - Skydiving Experiences",
+  description: "Greedy Adventures - Skydiving Experiences",
 };
 
 const BlogSingleDynamic = async props => {
@@ -53,7 +53,7 @@ const BlogSingleDynamic = async props => {
 
           <div className="row y-gap-30 justify-center">
             <div className="col-xl-8 col-lg-10 layout-pt-md">
-              <DetailsContent />
+              <DetailsContent blog={blog} />
               {/* Details content */}
 
               <div className="border-top-light border-bottom-light py-30 mt-30">

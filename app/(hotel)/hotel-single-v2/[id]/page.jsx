@@ -21,8 +21,8 @@ import StickyHeader2 from "@/components/hotel-single/StickyHeader2";
 import GalleryTwo from "@/components/hotel-single/GalleryTwo";
 
 export const metadata = {
-  title: "Hotel Single v2 || GoTrip - Travel & Tour React NextJS Template",
-  description: "GoTrip - Travel & Tour React NextJS Template",
+  title: "Hotel Single v2 || Greedy Adventures - Skydiving Experiences",
+  description: "Greedy Adventures - Skydiving Experiences",
 };
 
 const HotelSingleV2Dynamic = ({ params }) => {

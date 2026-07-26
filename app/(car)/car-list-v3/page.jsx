@@ -7,8 +7,8 @@ import DropdownSelelctBar from "@/components/car-list/common/DropdownSelelctBar"
 import MapPropertyFinder from "@/components/car-list/common/MapPropertyFinder";
 
 export const metadata = {
-  title: "Car List v3 || GoTrip - Travel & Tour React NextJS Template",
-  description: "GoTrip - Travel & Tour React NextJS Template",
+  title: "Car List v3 || Greedy Adventures - Skydiving Experiences",
+  description: "Greedy Adventures - Skydiving Experiences",
 };
 
 const index = () => {

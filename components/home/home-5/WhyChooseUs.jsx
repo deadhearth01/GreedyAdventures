@@ -5,20 +5,20 @@ const WhyChooseUs = () => {
     {
       id: 1,
       icon: "/img/featureIcons/1/1.svg",
-      title: "Best Price Guarantee",
-      text: `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,
+      title: "USPA-Certified Instructors",
+      text: `Every jump is led by a licensed instructor with thousands of jumps logged.`,
     },
     {
       id: 2,
       icon: "/img/featureIcons/1/2.svg",
-      title: "Easy & Quick Booking",
-      text: `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,
+      title: "Book On WhatsApp In Minutes",
+      text: `Message us, pick your date, pay at the dropzone. No advance payment needed.`,
     },
     {
       id: 3,
       icon: "/img/featureIcons/1/3.svg",
-      title: "Customer Care 24/7",
-      text: `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,
+      title: "First-Timers Welcome",
+      text: `No experience required. We handle the training, the gear and the exit.`,
     },
   ];
 
@@ -28,7 +28,7 @@ const WhyChooseUs = () => {
         <Image
           width={450}
           height={350}
-          src="/img/backgrounds/5.png"
+          src="/img/client/adv-private.jpg"
           alt="image"
         />
       </div>
@@ -37,9 +37,9 @@ const WhyChooseUs = () => {
       <div className="container">
         <div className="row">
           <div className="col-xl-4 col-md-7">
-            <h2 className="text-30 fw-600">Why be a Local Expert</h2>
+            <h2 className="text-30 fw-600">Why jump with us</h2>
             <p className="mt-5">
-              These popular destinations have a lot to offer
+              Thrill you will remember, safety you can check
             </p>
             <div className="row y-gap-30 pt-60 md:pt-40">
               {expertContent.map((item) => (

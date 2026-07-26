@@ -16,19 +16,19 @@ const Index = () => {
               data-aos="fade-up"
               data-aos-delay="400"
             >
-              Best Travel{" "}
+              Your First{" "}
               <span className="text-blue-1 relative">
-                Experience{" "}
+                Skydive{" "}
                 <span className="-line">
                   <img src="/img/general/line.png" alt="image" />
                 </span>
               </span>
             </h1>
             <p className="mt-20" data-aos="fade-up" data-aos-delay="500">
-              Experience the various exciting tour and travel packages and Make
-              hotel reservations, find
-              <br className="lg:d-none" /> vacation packages, search cheap
-              hotels and events
+              Tandem jumps from 13,000 ft, AFF courses and group adventures.
+              Book on WhatsApp,
+              <br className="lg:d-none" /> pay at the dropzone — no experience
+              needed.
             </p>
 
             <MainFilterSearchBox />
@@ -39,7 +39,7 @@ const Index = () => {
       {/* End .container */}
 
       <div className="masthead__image" data-aos="fade">
-        <img src="/img/masthead/5/1.png" alt="image" />
+        <img src="/img/client/hero.jpg" alt="image" />
       </div>
       {/* End .masthead__image */}
     </section>

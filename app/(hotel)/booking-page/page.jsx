@@ -4,8 +4,8 @@ import DefaultFooter from "@/components/footer/default";
 import StepperBooking from "@/components/booking-page/stepper-booking";
 
 export const metadata = {
-  title: "Hotel Booking Page || GoTrip - Travel & Tour React NextJS Template",
-  description: "GoTrip - Travel & Tour React NextJS Template",
+  title: "Hotel Booking Page || Greedy Adventures - Skydiving Experiences",
+  description: "Greedy Adventures - Skydiving Experiences",
 };
 
 const index = () => {

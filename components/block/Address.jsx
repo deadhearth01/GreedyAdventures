@@ -11,7 +11,7 @@ const Address = () => {
     {
       id: 2,
       colClass: "col-auto",
-      title: "Toll Free Customer Care",
+      title: "WhatsApp Booking",
       content: (
         <>
           <a href="tel:+4733378901">+47 333 78 901</a>
@@ -21,11 +21,11 @@ const Address = () => {
     {
       id: 3,
       colClass: "col-auto",
-      title: "Need live support?",
+      title: "Prefer email?",
       content: (
         <>
           {" "}
-          <a href="mailto:i@gotrip.com">hi@gotrip.com</a>
+          <a href="mailto:i@gotrip.com">hello@greedyadventures.com</a>
         </>
       ),
     },

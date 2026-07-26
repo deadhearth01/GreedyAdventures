@@ -15,8 +15,8 @@ import Testimonial from "@/components/home/home-5/Testimonial";
 import Brand2 from "@/components/brand/Brand2";
 
 export const metadata = {
-  title: "Home-5 || GoTrip - Travel & Tour React NextJS Template",
-  description: "GoTrip - Travel & Tour React NextJS Template",
+  title: "Home-5 || Greedy Adventures - Skydiving Experiences",
+  description: "Greedy Adventures - Skydiving Experiences",
 };
 
 const home_5 = () => {
@@ -35,9 +35,9 @@ const home_5 = () => {
           <div className="row y-gap-20 justify-between items-end">
             <div className="col-auto">
               <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Most Popular Tours</h2>
+                <h2 className="sectionTitle__title">Most Popular Jumps</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Interdum et malesuada fames ac ante ipsum
+                  Tandem jumps, courses and group adventures — booked in minutes
                 </p>
               </div>
             </div>
@@ -45,7 +45,7 @@ const home_5 = () => {
 
             <div className="col-auto">
               <Link
-                href="#"
+                href="/tour-list-v1"
                 className="button -md -blue-1 bg-blue-1-05 text-blue-1"
               >
                 More <div className="icon-arrow-top-right ml-15" />
@@ -69,9 +69,9 @@ const home_5 = () => {
           <div className="row y-gap-20 justify-between items-end">
             <div className="col-auto">
               <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Choose Tour Types</h2>
+                <h2 className="sectionTitle__title">Choose Your Jump</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Interdum et malesuada fames ac ante ipsum
+                  From your first tandem to a full USPA licence
                 </p>
               </div>
             </div>
@@ -115,21 +115,21 @@ const home_5 = () => {
           <div className="row y-gap-20 justify-between items-end">
             <div className="col-auto">
               <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Explore Hot Locations</h2>
+                <h2 className="sectionTitle__title">Explore Our Dropzones</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Interdum et malesuada fames ac ante ipsum
+                  Sea, desert and mountain views from 13,000 ft
                 </p>
               </div>
             </div>
             {/* End .col */}
 
             <div className="col-auto">
-              <a
-                href="#"
+              <Link
+                href="/destinations"
                 className="button -md -blue-1 bg-blue-1-05 text-blue-1"
               >
                 More <div className="icon-arrow-top-right ml-15" />
-              </a>
+              </Link>
             </div>
             {/* End .col */}
           </div>
@@ -151,7 +151,7 @@ const home_5 = () => {
               <div className="sectionTitle -md">
                 <h2 className="sectionTitle__title">Deals &amp; Discounts</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Interdum et malesuada fames ac ante ipsum
+                  Season slots at our best prices
                 </p>
               </div>
             </div>
@@ -224,7 +224,7 @@ const home_5 = () => {
               <div className="sectionTitle -md">
                 <h2 className="sectionTitle__title">Customer Reviews</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Interdum et malesuada fames ac ante ipsum
+                  What first-timers and students say after landing
                 </p>
               </div>
             </div>
@@ -250,7 +250,7 @@ const home_5 = () => {
         <div className="container">
           <div className="row justify-center text-center">
             <div className="col-auto">
-              <div className="text-15 lh-1">Trusted by the world’s best</div>
+              <div className="text-15 lh-1">Trusted by jumpers and dropzones worldwide</div>
             </div>
           </div>
           {/* End .row */}
@@ -270,10 +270,10 @@ const home_5 = () => {
             <div className="col-auto">
               <div className="sectionTitle -md">
                 <h2 className="sectionTitle__title">
-                  Get inspiration for your next trip
+                  Learn before you jump
                 </h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Interdum et malesuada fames
+                  Guides, costs and dropzone breakdowns from our instructors
                 </p>
               </div>
             </div>

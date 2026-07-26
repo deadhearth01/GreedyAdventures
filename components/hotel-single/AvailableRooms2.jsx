@@ -123,12 +123,12 @@ const AvailableRooms2 = ({ hotel }) => {
                             className="form-select dropdown__button d-flex items-center rounded-4 border-light px-15 h-50 text-14"
                           >
                             <option value="1" defaultValue>
-                              1 (US$ 3,120)
+                              1 (฿ 3,120)
                             </option>
-                            <option value="2">2 (US$ 3,120)</option>
-                            <option value="3"> 3 (US$ 3,120)</option>
-                            <option value="4"> 4 (US$ 3,120)</option>
-                            <option value="5"> 5 (US$ 3,120)</option>
+                            <option value="2">2 (฿ 3,120)</option>
+                            <option value="3"> 3 (฿ 3,120)</option>
+                            <option value="4"> 4 (฿ 3,120)</option>
+                            <option value="5"> 5 (฿ 3,120)</option>
                           </select>
                         </div>
                       </div>
@@ -141,7 +141,7 @@ const AvailableRooms2 = ({ hotel }) => {
                           3 rooms for
                         </div>
                         <div className="text-20 lh-14 fw-500">
-                          US${hotel?.price}
+                          ฿{hotel?.price}
                         </div>
                         <a
                           href="#"

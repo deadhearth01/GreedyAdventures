@@ -127,7 +127,7 @@ const PopularRoutes = () => {
                   <div className="text-14">{item.date}</div>
                 </div>
                 <div className="text-light-1  mt-5">
-                  <span className="fw-500 text-dark-1">US${item.price}</span>/
+                  <span className="fw-500 text-dark-1">฿{item.price}</span>/
                   per night
                 </div>
               </div>
