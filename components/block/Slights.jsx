@@ -5,34 +5,30 @@ const Slights = () => {
   const slightContent = [
     {
       id: 1,
-      img: "/img/backgrounds/1.png",
-      title: "The British Museum",
-      text: ` Learn about British history at the Tower of London, a medieval
-            castle that was first built in 1066 by William the Conqueror.`,
+      img: "/img/client/aerial-2.jpg",
+      title: "Koh Larn & the Gulf",
+      text: `The island chain sits right under the exit point — on a clear load you can see the reefs from 13,000 ft.`,
       delayAnimation: "100",
     },
     {
       id: 2,
-      img: "/img/backgrounds/2.png",
-      title: "London Eye",
-      text: ` Learn about British history at the Tower of London, a medieval
-            castle that was first built in 1066 by William the Conqueror.`,
+      img: "/img/client/thailand.jpg",
+      title: "The Pattaya coastline",
+      text: `Twelve kilometres of beach curving north, in view for most of the canopy flight.`,
       delayAnimation: "200",
     },
     {
       id: 3,
-      img: "/img/backgrounds/3.png",
-      title: "Tower of London",
-      text: ` Learn about British history at the Tower of London, a medieval
-            castle that was first built in 1066 by William the Conqueror.`,
+      img: "/img/client/aerial-3.jpg",
+      title: "Silverlake vineyard",
+      text: `Green all the way to the Khao Chi Chan hills, directly below the jump run.`,
       delayAnimation: "300",
     },
     {
       id: 4,
-      img: "/img/backgrounds/4.png",
-      title: "Tower Bridge",
-      text: ` Learn about British history at the Tower of London, a medieval
-            castle that was first built in 1066 by William the Conqueror.`,
+      img: "/img/client/aerial-1.jpg",
+      title: "Buddha Mountain",
+      text: `The 130-metre carving on Khao Chi Chan, visible on the climb to altitude.`,
       delayAnimation: "400",
     },
   ];

@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import blogsData from "../../data/blogs";
-import BlogPagination from "./BlogPagination";
 
 const Blog1 = () => {
   const [filterOption, setFilterOption] = useState("all");
@@ -79,7 +78,6 @@ const Blog1 = () => {
         </div>
         {/* End .row */}
 
-        <BlogPagination />
       </div>
     </>
   );

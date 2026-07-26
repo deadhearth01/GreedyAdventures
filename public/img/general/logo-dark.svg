@@ -1,7 +1,5 @@
 <svg width="120" height="42" viewBox="0 0 120 42" fill="none" xmlns="http://www.w3.org/2000/svg">
 <title>Greedy Adventures</title>
-<path d="M3.4 16.8 L9.2 11.8 L15.1 16.8" stroke="#3554d1" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M3.4 23.5 L9.2 18.5 L15.1 23.5" stroke="#3554d1" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.55"/>
-<text x="20.1" y="21.0" fill="#051036" font-family="Jost, 'Helvetica Neue', Arial, sans-serif" font-size="14.7" font-weight="700" letter-spacing="0.34">GREEDY</text>
-<text x="20.6" y="33.6" fill="#051036" font-family="Jost, 'Helvetica Neue', Arial, sans-serif" font-size="6.4" font-weight="500" letter-spacing="1.97" opacity="0.85">ADVENTURES</text>
+<text x="0" y="21.0" fill="#051036" font-family="Jost, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0.34">GREEDY</text>
+<text x="0.7" y="33.6" fill="#051036" font-family="Jost, 'Helvetica Neue', Arial, sans-serif" font-size="6.7" font-weight="500" letter-spacing="2.18" opacity="0.85">ADVENTURES</text>
 </svg>

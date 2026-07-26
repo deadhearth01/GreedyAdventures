@@ -56,7 +56,7 @@ const TopDestinations2 = () => {
                   {item.location}
                 </h4>
                 <div className="text-14 text-light-1">
-                  {item.properties} properties
+                  {item.properties} jump packages
                 </div>
               </div>
             </Link>

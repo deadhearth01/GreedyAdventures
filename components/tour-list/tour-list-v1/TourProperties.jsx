@@ -3,13 +3,26 @@
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
-import toursData from "../../../data/tours";
 import Link from "next/link";
+import { useTourFilters } from "./FilterContext";
 
 const TourProperties = () => {
+  const { pageResults, results } = useTourFilters();
+
+  if (!results.length) {
+    return (
+      <div className="col-12">
+        <div className="border-top-light pt-30 text-15 text-light-1">
+          No experiences match those filters yet — try widening the price range
+          or clearing a category.
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
-      {toursData.slice(0, 5).map((item) => (
+      {pageResults.map((item) => (
         <div
           className="col-12"
           key={item?.id}

@@ -1,8 +1,8 @@
-import CategoryTypes from "../sidebar/CategoryTypes";
-import OthersFilter from "../sidebar/OthersFilter";
-import Duration from "../sidebar/Duration";
-import Languages from "../sidebar/Languages";
-import PirceSlider from "../sidebar/PirceSlider";
+import CategoryTypes from "./filters/CategoryTypes";
+import OthersFilter from "./filters/OthersFilter";
+import Duration from "./filters/Duration";
+import Languages from "./filters/Languages";
+import PriceSlider from "./filters/PriceSlider";
 
 const Sidebar = () => {
   return (
@@ -29,7 +29,7 @@ const Sidebar = () => {
         <h5 className="text-18 fw-500 mb-10">Price</h5>
         <div className="row x-gap-10 y-gap-30">
           <div className="col-12">
-            <PirceSlider />
+            <PriceSlider />
           </div>
         </div>
       </div>

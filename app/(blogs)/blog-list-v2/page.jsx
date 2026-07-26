@@ -5,7 +5,6 @@ import DefaultFooter from "@/components/footer/default";
 import LocationTopBar from "@/components/common/LocationTopBar";
 import Blog2 from "@/components/blog/Blog2";
 import BlogSidebar from "@/components/blog/blog-sidebar";
-import BlogPagination from "@/components/blog/BlogPagination";
 
 export const metadata = {
   title: "Blog List V2 || Greedy Adventures - Skydiving Experiences",
@@ -48,7 +47,6 @@ const BlogListV2 = () => {
                 <Blog2 />
               </div>
               {/* End .row */}
-              <BlogPagination />
             </div>
             {/* End .col */}
 

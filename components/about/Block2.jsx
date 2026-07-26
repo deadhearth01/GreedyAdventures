@@ -11,20 +11,20 @@ const Block2 = () => {
     {
       id: 1,
       icon: "/img/featureIcons/1/1.svg",
-      title: "Best Price Guarantee",
-      text: `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,
+      title: "Fly with a growing crew",
+      text: `We run tandem, AFF and group loads across five countries — there is always a slot to fly.`,
     },
     {
       id: 2,
       icon: "/img/featureIcons/1/2.svg",
-      title: "Easy & Quick Booking",
-      text: `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,
+      title: "Loads all year round",
+      text: `Year-round operation in Thailand plus seasonal camps in Nepal, Dubai and Russia.`,
     },
     {
       id: 3,
       icon: "/img/featureIcons/1/3.svg",
-      title: "Customer Care 24/7",
-      text: `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,
+      title: "Gear and currency support",
+      text: `Rig checks, currency jumps and rating renewals handled by our riggers on site.`,
     },
   ];
 

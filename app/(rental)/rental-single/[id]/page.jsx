@@ -20,7 +20,8 @@ export const metadata = {
   description: "Greedy Adventures - Skydiving Experiences",
 };
 
-const TourSingleV1Dynamic = ({ params }) => {
+const TourSingleV1Dynamic = async (props) => {
+  const params = await props.params;
   const id = params.id;
   const rental = rentalsData.find((item) => item.id == id) || rentalsData[0];
 

@@ -1,6 +1,8 @@
 module.exports = [
   {
     id: 1,
+    languages: ["English", "Hindi", "Thai"],
+    freeCancellation: true,
     tag: "best seller",
     slideImg: [
       "/img/client/sq/tandem-sea-view.jpg",
@@ -23,6 +25,8 @@ module.exports = [
   },
   {
     id: 2,
+    languages: ["English", "Hindi", "Thai"],
+    freeCancellation: true,
     tag: "",
     slideImg: [
       "/img/client/sq/instructor-with-customer.jpg",
@@ -46,6 +50,8 @@ module.exports = [
 
   {
     id: 3,
+    languages: ["English", "Hindi"],
+    freeCancellation: false,
     tag: "top rated",
     slideImg: [
       "/img/client/sq/aff-student.jpg",
@@ -68,6 +74,8 @@ module.exports = [
   },
   {
     id: 4,
+    languages: ["English", "Hindi"],
+    freeCancellation: false,
     tag: "LIKELY TO SELL OUT*",
     slideImg: [
       "/img/client/sq/student-solo.jpg",
@@ -90,6 +98,8 @@ module.exports = [
   },
   {
     id: 5,
+    languages: ["English", "Thai"],
+    freeCancellation: true,
     tag: "",
     slideImg: [
       "/img/client/sq/tandem-india.jpg",
@@ -111,6 +121,8 @@ module.exports = [
   },
   {
     id: 6,
+    languages: ["English", "Hindi", "Thai"],
+    freeCancellation: true,
     tag: "",
     slideImg: [
       "/img/client/sq/community.jpg",
@@ -133,6 +145,8 @@ module.exports = [
   },
   {
     id: 7,
+    languages: ["English", "Hindi"],
+    freeCancellation: true,
     tag: "best seller",
     slideImg: [
       "/img/client/sq/dubai-palm.jpg",
@@ -154,6 +168,8 @@ module.exports = [
   },
   {
     id: 8,
+    languages: ["English", "Hindi"],
+    freeCancellation: false,
     tag: "top rated",
     slideImg: [
       "/img/client/sq/pokhara.jpg",
@@ -175,6 +191,8 @@ module.exports = [
   },
   {
     id: 9,
+    languages: ["English", "Hindi", "Russian"],
+    freeCancellation: true,
     tag: "",
     slideImg: [
       "/img/client/sq/consulting.jpg",
