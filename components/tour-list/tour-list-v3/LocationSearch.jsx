@@ -10,28 +10,28 @@ const SearchBar = () => {
   const locationSearchContent = [
     {
       id: 1,
-      name: "London",
-      address: "Greater London, United Kingdom",
+      name: "Pattaya",
+      address: "Chonburi, Thailand",
     },
     {
       id: 2,
-      name: "New York",
-      address: "New York State, United States",
+      name: "Dubai",
+      address: "Palm Dropzone, UAE",
     },
     {
       id: 3,
-      name: "Paris",
-      address: "France",
+      name: "Pokhara",
+      address: "Gandaki, Nepal",
     },
     {
       id: 4,
-      name: "Madrid",
-      address: "Spain",
+      name: "Kolomna",
+      address: "Moscow Oblast, Russia",
     },
     {
       id: 5,
-      name: "Santorini",
-      address: "Greece",
+      name: "Byron Bay",
+      address: "New South Wales, Australia",
     },
   ];
 
@@ -52,12 +52,12 @@ const SearchBar = () => {
             <i className="icon-location-2 text-20 text-light-1 mt-5"></i>
 
             <div className="ml-10 flex-grow-1">
-              <h4 className="text-15 fw-500 ls-2 lh-16">Location</h4>
+              <h4 className="text-15 fw-500 ls-2 lh-16">Dropzone</h4>
               <div className="text-15 text-light-1 ls-2 lh-16">
                 <input
                   autoComplete="off"
                   type="search"
-                  placeholder="Where are you going?"
+                  placeholder="Which dropzone?"
                   className="js-search js-dd-focus"
                   value={searchValue}
                   onChange={(e) => setSearchValue(e.target.value)}

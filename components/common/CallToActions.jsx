@@ -10,10 +10,10 @@ const CallToActions = () => {
               </div>
               <div className="col-auto">
                 <h4 className="text-26 text-white fw-600">
-                  Your Travel Journey Starts Here
+                  Your First Jump Starts Here
                 </h4>
                 <div className="text-white">
-                  Sign up and we`&apos;ll send the best deals to you
+                  Get season slots, course dates and dropzone news in your inbox
                 </div>
               </div>
             </div>

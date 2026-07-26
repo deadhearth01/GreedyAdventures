@@ -1,9 +1,9 @@
 const Languages = () => {
   const languages = [
-    { name: "English", count: 92 },
-    { name: "Spanish", count: 45 },
-    { name: "French", count: 21 },
-    { name: "Turkish", count: 78 },
+    { name: "English", count: 15 },
+    { name: "Hindi", count: 12 },
+    { name: "Thai", count: 9 },
+    { name: "Russian", count: 4 },
   ];
 
   return (

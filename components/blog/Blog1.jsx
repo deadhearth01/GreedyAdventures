@@ -8,23 +8,26 @@ import blogsData from "../../data/blogs";
 import BlogPagination from "./BlogPagination";
 
 const Blog1 = () => {
-  const [filterOption, setFilterOption] = useState("art_culture");
+  const [filterOption, setFilterOption] = useState("all");
   const [filteredItems, setFilteredItems] = useState([])
 
   useEffect(() => {
-    setFilteredItems(blogsData.filter(elm=>elm.tags?.includes(filterOption)))
+    setFilteredItems(
+      filterOption === "all"
+        ? blogsData
+        : blogsData.filter((elm) => elm.tags?.includes(filterOption))
+    );
   
   }, [filterOption])
   
   const filterOptions = [
-    { label: "Art and culture", value: "art_culture" },
-    { label: "Beaches", value: "beaches" },
-    { label: "Adventure travel", value: "adventure_travel" },
-    { label: "Explore", value: "explore" },
-    { label: "Family holidays", value: "family_holidays" },
-    { label: "Air travel", value: "air_travel" },
-    { label: "Food and drink", value: "food_drink" },
-    // add more options as needed
+    { label: "All articles", value: "all" },
+    { label: "Learn to skydive", value: "learn-skydiving" },
+    { label: "AFF course", value: "aff-course" },
+    { label: "Solo skydiving", value: "solo-skydiving" },
+    { label: "Tandem skydiving", value: "tandem-skydiving" },
+    { label: "Costs", value: "skydiving-cost" },
+    { label: "Wingsuiting", value: "wingsuiting" },
   ];
 
   return (

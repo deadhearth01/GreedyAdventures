@@ -1,10 +1,10 @@
 const CategoryTypes = () => {
   const categories = [
-    { name: "Tours", count: 92 },
-    { name: "Attractions", count: 45 },
-    { name: "Day Trips", count: 21 },
-    { name: "Outdoor Activities", count: 78 },
-    { name: "Concerts & Shows", count: 679 },
+    { name: "Tandem Skydiving", count: 6 },
+    { name: "AFF Course", count: 3 },
+    { name: "A License Course", count: 2 },
+    { name: "Group Jumps", count: 4 },
+    { name: "Consulting", count: 2 },
   ];
 
   return (

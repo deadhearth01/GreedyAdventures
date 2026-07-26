@@ -1,8 +1,8 @@
 const Duration = () => {
   const durationOptions = [
-    { label: "Up to 1 hour", count: 92 },
-    { label: "1 to 4 hours", count: 45 },
-    { label: "4 hours to 1 day", count: 21 },
+    { label: "Half day", count: 6 },
+    { label: "Full day", count: 4 },
+    { label: "Multi-day course", count: 5 },
   ];
 
   return (
