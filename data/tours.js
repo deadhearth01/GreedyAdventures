@@ -2,7 +2,11 @@ module.exports = [
   {
     id: 1,
     tag: "best seller",
-    slideImg: ["/img/client/adv-experience.jpg"],
+    slideImg: [
+      "/img/client/sq/tandem-sea-view.jpg",
+      "/img/client/sq/jump-post-exit.jpg",
+      "/img/client/sq/aerial-2.jpg",
+    ],
     title: "Sea View Skydiving VIP Package — 13,000 ft Tandem",
     location: "Pattaya Dropzone, Thailand",
     duration: "4",
@@ -15,9 +19,9 @@ module.exports = [
     id: 2,
     tag: "",
     slideImg: [
-      "/img/client/gal-3.jpg",
-      "/img/client/hero.jpg",
-      "/img/client/dest-thailand.jpg",
+      "/img/client/sq/instructor-with-customer.jpg",
+      "/img/client/sq/thailand.jpg",
+      "/img/client/sq/jump-after-exit.jpg",
     ],
     title: "Sea View Skydiving DELUXE Package — Video & Photos",
     location: "Pattaya Dropzone, Thailand",
@@ -31,7 +35,11 @@ module.exports = [
   {
     id: 3,
     tag: "top rated",
-    slideImg: ["/img/client/adv-learn.jpg"],
+    slideImg: [
+      "/img/client/sq/aff-student.jpg",
+      "/img/client/sq/ground-school.jpg",
+      "/img/client/sq/student-freefall-instructors.jpg",
+    ],
     title: "AFF Course — Accelerated Freefall Solo Training",
     location: "Pattaya Dropzone, Thailand",
     duration: "7",
@@ -43,7 +51,11 @@ module.exports = [
   {
     id: 4,
     tag: "LIKELY TO SELL OUT*",
-    slideImg: ["/img/client/learn.jpg"],
+    slideImg: [
+      "/img/client/sq/student-solo.jpg",
+      "/img/client/sq/student-solo-3.jpg",
+      "/img/client/sq/student-landing.jpg",
+    ],
     title: "A License Course — Full USPA Certification",
     location: "Pattaya Dropzone, Thailand",
     duration: "21",
@@ -55,7 +67,10 @@ module.exports = [
   {
     id: 5,
     tag: "",
-    slideImg: ["/img/client/gal-1.jpg"],
+    slideImg: [
+      "/img/client/sq/tandem-india.jpg",
+      "/img/client/sq/freefall-wide.jpg",
+    ],
     title: "Sea View Skydiving ECO Package — The First Jump",
     location: "Pattaya Dropzone, Thailand",
     duration: "3",
@@ -68,9 +83,9 @@ module.exports = [
     id: 6,
     tag: "",
     slideImg: [
-      "/img/client/community.jpg",
-      "/img/client/gal-8.jpg",
-      "/img/client/gal-5.jpg",
+      "/img/client/sq/community.jpg",
+      "/img/client/sq/team.jpg",
+      "/img/client/sq/collab-skydive-india.jpg",
     ],
     title: "Group Adventure — Squads, Stags & Corporate Jumps",
     location: "Pattaya Dropzone, Thailand",
@@ -83,7 +98,10 @@ module.exports = [
   {
     id: 7,
     tag: "best seller",
-    slideImg: ["/img/client/dest-dubai.jpg"],
+    slideImg: [
+      "/img/client/sq/dubai-palm.jpg",
+      "/img/client/sq/dubai-palm-2.jpg",
+    ],
     title: "Skydive Dubai — Tandem Jump Over The Palm",
     location: "Palm Dropzone, Dubai",
     duration: "4",
@@ -95,7 +113,10 @@ module.exports = [
   {
     id: 8,
     tag: "top rated",
-    slideImg: ["/img/client/dest-nepal.jpg"],
+    slideImg: [
+      "/img/client/sq/pokhara.jpg",
+      "/img/client/sq/pokhara-3.jpg",
+    ],
     title: "Everest Skydive — Tandem Over The Himalayas, Pokhara",
     location: "Pokhara Dropzone, Nepal",
     duration: "6",
@@ -107,7 +128,10 @@ module.exports = [
   {
     id: 9,
     tag: "",
-    slideImg: ["/img/client/adv-private.jpg"],
+    slideImg: [
+      "/img/client/sq/consulting.jpg",
+      "/img/client/sq/first-chat.jpg",
+    ],
     title: "Skydive Consulting — Plan Your Licence Pathway",
     location: "Online · Worldwide",
     duration: "1",

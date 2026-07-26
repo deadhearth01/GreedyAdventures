@@ -3,7 +3,7 @@ const Banner = () => {
     <div className="col-12">
       <div className="relative d-flex">
         <img
-          src="/img/client/dest-thailand.jpg"
+          src="/img/client/thailand.jpg"
           alt="image"
           className="col-12 rounded-4"
           style={{ minHeight: " 300px" }}

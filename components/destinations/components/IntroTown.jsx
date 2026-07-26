@@ -32,7 +32,7 @@ const IntroTown = () => {
       <div className="col-xl-4">
         <div className="relative d-flex ml-35 xl:ml-0">
           <img
-            src="/img/client/gal-3.jpg"
+            src="/img/client/tandem-sea-view.jpg"
             alt="image"
             className="col-12 rounded-4"
           />

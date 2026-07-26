@@ -31,7 +31,7 @@ const About = () => {
           <Image
             width={1920}
             height={400}
-            src="/img/client/gal-1.jpg"
+            src="/img/client/freefall-wide.jpg"
             alt="image"
             priority
           />

@@ -75,13 +75,10 @@ const TourProperties = () => {
                   {/* End col-auto */}
                 </div>
                 {/* End .row */}
-                <h3 className="text-18 lh-16 fw-500">
-                  {item?.title} <br />
-                  London with Guided Cathedral Tour
-                </h3>
+                <h3 className="text-18 lh-16 fw-500">{item?.title}</h3>
                 <p className="text-14 lh-14 mt-5">{item?.location}</p>
                 <div className="text-14 lh-15 fw-500 mt-20">
-                  Taking safety measures
+                  USPA-certified instructors
                 </div>
                 <div className="text-14 text-green-2 fw-500 lh-15 mt-5">
                   Free cancellation
@@ -106,7 +103,7 @@ const TourProperties = () => {
                 <div className="text-22 lh-12 fw-600 mt-5">
                   ฿{item?.price}
                 </div>
-                <div className="text-14 text-light-1 mt-5">per adult</div>
+                <div className="text-14 text-light-1 mt-5">per jumper</div>
 
                 <Link
                   href={`/tour-single/${item.id}`}

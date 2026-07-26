@@ -27,10 +27,10 @@ const HelpCenter = () => {
             <div className="col-xl-6 col-lg-8 col-md-10">
               <div className="sectionTitle -md">
                 <h2 className="sectionTitle__title">
-                  Welcome to the Help Center
+                  How can we help?
                 </h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Lorem ipsum is placeholder text commonly used in site.
+                  Booking, safety, weather and course questions — answered.
                 </p>
               </div>
               {/* End .sectiontitle */}
@@ -57,7 +57,7 @@ const HelpCenter = () => {
                   Frequently Asked Questions
                 </h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Interdum et malesuada fames
+                  Guides, costs and dropzone breakdowns from our instructors
                 </p>
               </div>
             </div>

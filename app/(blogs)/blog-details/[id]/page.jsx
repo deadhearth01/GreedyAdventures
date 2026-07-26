@@ -98,7 +98,7 @@ const BlogSingleDynamic = async props => {
               <div className="sectionTitle -md">
                 <h2 className="sectionTitle__title">Related content</h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Interdum et malesuada fames
+                  Guides, costs and dropzone breakdowns from our instructors
                 </p>
               </div>
             </div>

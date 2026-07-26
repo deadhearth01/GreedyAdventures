@@ -26,7 +26,7 @@ const Block1 = () => {
         <Image
           width={400}
           height={400}
-          src="/img/client/founder.jpg"
+          src="/img/client/instructor-portrait.jpg"
           alt="image"
           className="rounded-4 w-100"
         />

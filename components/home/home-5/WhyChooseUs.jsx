@@ -28,7 +28,7 @@ const WhyChooseUs = () => {
         <Image
           width={450}
           height={350}
-          src="/img/client/adv-private.jpg"
+          src="/img/client/belly-formation.jpg"
           alt="image"
         />
       </div>

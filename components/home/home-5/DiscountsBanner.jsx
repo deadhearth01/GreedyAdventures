@@ -8,7 +8,7 @@ const DiscountsBanner = () => {
       <div className="ctaCard__image ratio ratio-63:55">
         <img
           className="img-ratio js-lazy"
-          src="/img/client/cta.jpg"
+          src="/img/client/aerial-2.jpg"
           alt="image"
         />
       </div>

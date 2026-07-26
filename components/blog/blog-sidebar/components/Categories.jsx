@@ -2,11 +2,11 @@ import Link from "next/link";
 
 const Categories = () => {
   const catContent = [
-    { id: 1, name: "Hotel", number: "92" },
-    { id: 2, name: "Car", number: "55" },
-    { id: 3, name: "Holiday Rental", number: "75" },
-    { id: 4, name: "Travel Guides", number: "62" },
-    { id: 5, name: "Flights", number: "34" },
+    { id: 1, name: "Solo Skydiving", number: "5" },
+    { id: 2, name: "Tandem Skydiving", number: "2" },
+    { id: 3, name: "AFF Course", number: "2" },
+    { id: 4, name: "Costs & Gear", number: "2" },
+    { id: 5, name: "Dropzone Guides", number: "2" },
   ];
   return (
     <>

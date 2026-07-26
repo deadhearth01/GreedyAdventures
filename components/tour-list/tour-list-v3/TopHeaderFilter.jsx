@@ -3,7 +3,7 @@ const TopHeaderFilter = () => {
     <>
       <div className="col-auto">
         <div className="text-18">
-          <span className="fw-500">3,269 properties</span> in Europe
+          <span className="fw-500">9 experiences</span> across 8 dropzones
         </div>
       </div>
       {/* End .col */}

@@ -25,7 +25,7 @@ const BecomeExpert = () => {
           <Image
             width={1920}
             height={400}
-            src="/img/client/learn.jpg"
+            src="/img/client/ground-school.jpg"
             alt="image"
             priority
           />
@@ -93,7 +93,7 @@ const BecomeExpert = () => {
                   Frequently Asked Questions
                 </h2>
                 <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Interdum et malesuada fames
+                  Guides, costs and dropzone breakdowns from our instructors
                 </p>
               </div>
             </div>

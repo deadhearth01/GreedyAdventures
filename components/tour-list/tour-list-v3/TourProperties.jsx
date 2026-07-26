@@ -105,7 +105,7 @@ const TourProperties = () => {
                 <div className="text-22 lh-12 fw-600 mt-5">
                   ฿{item?.price}
                 </div>
-                <div className="text-14 text-light-1 mt-5">per adult</div>
+                <div className="text-14 text-light-1 mt-5">per jumper</div>
 
                 <Link
                   href={`/tour-single/${item.id}`}
