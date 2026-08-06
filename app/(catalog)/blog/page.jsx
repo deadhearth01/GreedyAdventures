@@ -1,8 +1,8 @@
 /* /blog — the index, using the template's blog list page. */
 
 import CallToActions from "@/components/common/CallToActions";
-import DefaultHeader from "@/components/header/default-header";
-import DefaultFooter from "@/components/footer/default";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
 import Blog1 from "@/components/blog/Blog1";
 
 import { site } from "@/data/catalog";
@@ -19,7 +19,7 @@ export const metadata = {
 const BlogIndex = () => (
   <>
     <div className="header-margin" />
-    <DefaultHeader />
+    <SiteHeader />
 
     <section className="layout-pt-md layout-pb-md">
       <div className="container">
@@ -39,7 +39,7 @@ const BlogIndex = () => (
     </section>
 
     <CallToActions />
-    <DefaultFooter />
+    <SiteFooter />
   </>
 );
 

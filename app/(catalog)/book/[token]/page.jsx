@@ -16,6 +16,7 @@ import {
   getAdventures,
   getBookableCountries,
   getProductsByCountry,
+  isBookable,
   parseBookToken,
   toTourView,
 } from "@/lib/catalog";
@@ -23,7 +24,7 @@ import {
 /** Prerender every adventure × bookable country pair. */
 export function generateStaticParams() {
   const params = [];
-  for (const adventure of getAdventures()) {
+  for (const adventure of getAdventures().filter(isBookable)) {
     for (const country of getBookableCountries()) {
       params.push({ token: buildBookHref(adventure, country).split("/").pop() });
     }
@@ -48,7 +49,9 @@ const BookPage = async (props) => {
 
   // A made-up token must 404 rather than quietly showing the first thing on
   // the list, which is what the template's pages used to do.
-  if (!adventure || !country) notFound();
+  // A made-up token, or a pair for an adventure that is not bookable yet, must
+  // 404 rather than render an empty listing.
+  if (!adventure || !country || !isBookable(adventure)) notFound();
 
   const { experiences, courses, trips } = getProductsByCountry(country.id);
   const forAdventure = (rows) => rows.filter((r) => r.adventure_id === adventure.id);

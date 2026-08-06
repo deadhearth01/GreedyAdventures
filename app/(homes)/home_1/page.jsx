@@ -1,6 +1,6 @@
 import AddBanner from "@/components/add-banner/AddBanner";
 import PopularDestinations from "@/components/destinations/PopularDestinations";
-import DefaultFooter from "@/components/footer/default";
+import SiteFooter from "@/components/layout/SiteFooter";
 import Header1 from "@/components/header/header-1";
 import Hero1 from "@/components/hero/hero-1";
 import BlockGuide from "@/components/block/BlockGuide";
@@ -179,7 +179,7 @@ const Home_1 = () => {
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
       {/* End Footer Section */}
     </>
   );

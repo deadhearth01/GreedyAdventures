@@ -1,6 +1,6 @@
 import "photoswipe/dist/photoswipe.css";
 import carsData from "@/data/cars";
-import Header11 from "@/components/header/header-11";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Overview from "@/components/car-single/Overview";
 import PropertyHighlights from "@/components/car-single/PropertyHighlights";
 import TopBreadCrumb from "@/components/car-single/TopBreadCrumb";
@@ -9,7 +9,7 @@ import DetailsReview2 from "@/components/car-single/guest-reviews/DetailsReview2
 import ReplyForm from "@/components/car-single/ReplyForm";
 import ReplyFormReview2 from "@/components/car-single/ReplyFormReview2";
 import CallToActions from "@/components/common/CallToActions";
-import DefaultFooter from "@/components/footer/default";
+import SiteFooter from "@/components/layout/SiteFooter";
 import SlideGallery from "@/components/car-single/SlideGallery";
 import FilterBox from "@/components/car-single/filter-box";
 import Faq from "@/components/faq/Faq";
@@ -32,7 +32,7 @@ const TourSingleV1Dynamic = async (props) => {
       <div className="header-margin"></div>
       {/* header top margin */}
 
-      <Header11 />
+      <SiteHeader />
       {/* End Header 1 */}
 
       <TopBreadCrumb />
@@ -259,7 +259,7 @@ const TourSingleV1Dynamic = async (props) => {
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
     </>
   );
 };

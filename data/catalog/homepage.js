@@ -99,9 +99,9 @@ export const sections = [
     source: "courses",
     limit: 4,
     cta: { label: "All courses", href: "/learn" },
-    // Beginner guides shown under the course cards, pulled from blogPosts.js
-    // where is_beginner_guide is true.
-    show_beginner_guides: true,
+    // The "Guides and stories" section lower down covers the articles, so the
+    // Learn section does not repeat them. Set this to true to bring them back.
+    show_beginner_guides: false,
     beginner_guides_limit: 3,
   },
 

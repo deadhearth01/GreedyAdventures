@@ -1,6 +1,6 @@
 import CallToActions from "@/components/common/CallToActions";
-import DefaultHeader from "@/components/header/default-header";
-import DefaultFooter from "@/components/footer/default";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
 import Image from "next/image";
 import HowWorks from "@/components/block/HowWorks";
 import Block2 from "@/components/about/Block2";
@@ -116,13 +116,13 @@ const BecomeExpert = () => {
       </section>
       {/* End faq section block */}
 
-      <DefaultHeader />
+      <SiteHeader />
       {/* End Header 1 */}
 
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
       {/* End Call To Actions Section */}
     </>
   );

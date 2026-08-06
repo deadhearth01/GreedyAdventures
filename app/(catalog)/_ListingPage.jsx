@@ -10,8 +10,8 @@
 import Link from "next/link";
 
 import CallToActions from "@/components/common/CallToActions";
-import Header11 from "@/components/header/header-11";
-import DefaultFooter from "@/components/footer/default";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
 import TopHeaderFilter from "@/components/tour-list/tour-list-v1/TopHeaderFilter";
 import TourProperties from "@/components/tour-list/tour-list-v1/TourProperties";
 import Sidebar from "@/components/tour-list/tour-list-v1/Sidebar";
@@ -48,7 +48,7 @@ const ListingPage = ({
 }) => (
   <>
     <div className="header-margin" />
-    <Header11 />
+    <SiteHeader />
 
     <section className="pt-40 pb-40 bg-light-2">
       <div className="container">
@@ -127,7 +127,7 @@ const ListingPage = ({
     )}
 
     <CallToActions />
-    <DefaultFooter />
+    <SiteFooter />
   </>
 );
 

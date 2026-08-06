@@ -1,4 +1,4 @@
-import DefaultFooter from "@/components/footer/default";
+import SiteFooter from "@/components/layout/SiteFooter";
 import Header7 from "@/components/header/header-7";
 import Hero7 from "@/components/hero/hero-7";
 import BlockGuide from "@/components/block/BlockGuide";
@@ -184,7 +184,7 @@ const home_7 = () => {
       <Subscribe />
       {/* End Subscribe Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
       {/* End Footer Section */}
     </>
   );

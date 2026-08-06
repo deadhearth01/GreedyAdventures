@@ -1,7 +1,7 @@
 import CallToActions from "@/components/common/CallToActions";
 import Faq from "@/components/faq/Faq";
-import DefaultHeader from "@/components/header/default-header";
-import DefaultFooter from "@/components/footer/default";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
 import HelpSearchBlock from "@/components/block/HelpSearchBlock";
 import HelpBlock from "@/components/block/HelpBlock";
 
@@ -18,7 +18,7 @@ const HelpCenter = () => {
       <div className="header-margin"></div>
       {/* header top margin */}
 
-      <DefaultHeader />
+      <SiteHeader />
       {/* End Header 1 */}
 
       <section className="layout-pt-md">
@@ -83,7 +83,7 @@ const HelpCenter = () => {
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
       {/* End Call To Actions Section */}
     </>
   );

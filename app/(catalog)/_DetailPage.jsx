@@ -15,8 +15,8 @@ import "photoswipe/dist/photoswipe.css";
 
 import Link from "next/link";
 
-import Header11 from "@/components/header/header-11";
-import DefaultFooter from "@/components/footer/default";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
 import CallToActions from "@/components/common/CallToActions";
 import TourGallery from "@/components/tour-single/TourGallery";
 import TourSnapShot from "@/components/tour-single/TourSnapShot";
@@ -53,7 +53,7 @@ const DetailPage = ({ tour, breadcrumbs = [], relatedTitle, related = null }) =>
   return (
     <>
       <div className="header-margin" />
-      <Header11 />
+      <SiteHeader />
 
       {/* Breadcrumb — real links now, not the template's fixed trail. */}
       <section className="py-10 d-flex items-center bg-light-2">
@@ -265,7 +265,7 @@ const DetailPage = ({ tour, breadcrumbs = [], relatedTitle, related = null }) =>
       {related}
 
       <CallToActions />
-      <DefaultFooter />
+      <SiteFooter />
     </>
   );
 };

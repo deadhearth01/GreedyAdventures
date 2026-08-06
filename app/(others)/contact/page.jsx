@@ -1,6 +1,6 @@
 import CallToActions from "@/components/common/CallToActions";
-import DefaultHeader from "@/components/header/default-header";
-import DefaultFooter from "@/components/footer/default";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
 import WhyChoose from "@/components/block/BlockGuide";
 import Address from "@/components/block/Address";
 import Social from "@/components/common/social/Social";
@@ -20,7 +20,7 @@ const Contact = () => {
       <div className="header-margin"></div>
       {/* header top margin */}
 
-      <DefaultHeader />
+      <SiteHeader />
       {/* End Header 1 */}
 
       <LocationTopBar />
@@ -100,7 +100,7 @@ const Contact = () => {
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
       {/* End Call To Actions Section */}
     </>
   );

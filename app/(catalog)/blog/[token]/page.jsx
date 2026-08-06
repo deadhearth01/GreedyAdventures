@@ -8,8 +8,8 @@
 import { notFound } from "next/navigation";
 
 import CallToActions from "@/components/common/CallToActions";
-import DefaultHeader from "@/components/header/default-header";
-import DefaultFooter from "@/components/footer/default";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
 import DetailsContent from "@/components/blog/blog-details/DetailsContent";
 import RelatedBlog from "@/components/blog/blog-details/RelatedBlog";
 
@@ -43,7 +43,7 @@ const BlogPost = async (props) => {
   return (
     <>
       <div className="header-margin" />
-      <DefaultHeader />
+      <SiteHeader />
 
       <section className="layout-pt-md layout-pb-md">
         <div className="container">
@@ -88,7 +88,7 @@ const BlogPost = async (props) => {
       </section>
 
       <CallToActions />
-      <DefaultFooter />
+      <SiteFooter />
     </>
   );
 };

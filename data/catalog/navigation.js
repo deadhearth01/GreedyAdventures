@@ -183,8 +183,8 @@ export const pageHeadings = {
     subtitle: "Skydiving today, with more on the way",
   },
   book: {
-    title: "Book a jump",
-    subtitle: "Every experience we run, across all our dropzones",
+    title: "Book",
+    subtitle: "Every jump, course and trip we run — filter it down to yours",
   },
   learn: {
     title: "Learn",

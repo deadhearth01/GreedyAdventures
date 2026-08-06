@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import defaultTours from "../../data/tours";
 import isTextMatched from "../../utils/isTextMatched";
 import { useRef } from "react";
@@ -16,6 +16,7 @@ const Tours2 = ({
   navNext = ".js-tour-next_active",
   pagEl = ".js-tour-pag_active",
 }) => {
+  const cardSwipers = useRef({});
   const toursData = items?.length ? items : defaultTours;
   const outerSwiperRef = useRef(null);
 
@@ -36,7 +37,18 @@ const Tours2 = ({
       >
         {toursData.slice(0, 6).map((item) => (
           <SwiperSlide key={item.id}>
-            <div data-aos="fade" data-aos-delay={item?.delayAnimation}>
+            {/* Hovering the card cycles its photos; leaving stops it. Before
+                this most people only ever saw the first image of a package. */}
+            <div
+              data-aos="fade"
+              data-aos-delay={item?.delayAnimation}
+              onMouseEnter={() => cardSwipers.current[item.id]?.autoplay?.start()}
+              onMouseLeave={() => {
+                const sw = cardSwipers.current[item.id];
+                sw?.autoplay?.stop();
+                sw?.slideToLoop?.(0);
+              }}
+            >
               <Link
                 href={item.href || `/tour-single/${item.id}`}
                 className="tourCard -type-1 rounded-4 hover-inside-slider"
@@ -47,9 +59,14 @@ const Tours2 = ({
                       {/* ✅ INNER SWIPER */}
                       <div className="cardImage-slider rounded-4 overflow-hidden custom_inside-slider">
                         <Swiper
-                          modules={[Navigation, Pagination]}
+                          modules={[Navigation, Pagination, Autoplay]}
+                          onSwiper={(sw) => {
+                            cardSwipers.current[item.id] = sw;
+                            sw.autoplay?.stop();
+                          }}
+                          autoplay={{ delay: 1200, disableOnInteraction: false }}
                           pagination={{
-                            el: `.js-pagination-${item.id}`,
+         el: `.js-pagination-${item.id}`,
                             clickable: true,
                           }}
                           navigation={{
@@ -135,7 +152,7 @@ const Tours2 = ({
                 <div className="tourCard__content mt-10">
                   <div className="d-flex items-center lh-14 mb-5">
                     <div className="text-14 text-light-1">
-                      {item?.duration}+ hours
+                      {item?.duration}
                     </div>
                     <div className="size-3 bg-light-1 rounded-full ml-10 mr-10" />
                     <div className="text-14 text-light-1">{item?.tourType}</div>
@@ -151,18 +168,28 @@ const Tours2 = ({
 
                   <div className="row justify-between items-center pt-15">
                     <div className="col-auto">
-                      <div className="d-flex items-center">
-                        <div className="d-flex items-center x-gap-5">
-                          <div className="icon-star text-yellow-1 text-10" />
-                          <div className="icon-star text-yellow-1 text-10" />
-                          <div className="icon-star text-yellow-1 text-10" />
-                          <div className="icon-star text-yellow-1 text-10" />
-                          <div className="icon-star text-yellow-1 text-10" />
+                      {/* Stars only when there are reviews behind them. Five
+                          gold stars above "0 reviews" contradicts itself. */}
+                      {item?.numberOfReviews > 0 && (
+                        <div className="d-flex items-center">
+                          <div className="d-flex items-center x-gap-5">
+                            {[1, 2, 3, 4, 5].map((n) => (
+                              <div
+                                key={n}
+                                className={`icon-star text-10 ${
+                                  n <= Math.round(item?.rating?.average ?? 5)
+                                    ? "text-yellow-1"
+                                    : "text-light-1"
+                                }`}
+                              />
+                            ))}
+                          </div>
+                          <div className="text-14 text-light-1 ml-10">
+                            {item.numberOfReviews}{" "}
+                            {item.numberOfReviews === 1 ? "review" : "reviews"}
+                          </div>
                         </div>
-                        <div className="text-14 text-light-1 ml-10">
-                          {item?.numberOfReviews} reviews
-                        </div>
-                      </div>
+                      )}
                     </div>
 
                     <div className="col-auto">
@@ -181,30 +208,9 @@ const Tours2 = ({
         ))}
       </Swiper>
 
-      {/* ✅ OUTER NAVIGATION */}
-      <div className="d-flex x-gap-15 items-center justify-center pt-40 sm:pt-20">
-        <div className="col-auto">
-          <button
-            className="d-flex items-center text-24 arrow-left-hover"
-            onClick={() => outerSwiperRef.current?.slidePrev()}
-          >
-            <i className="icon icon-arrow-left" />
-          </button>
-        </div>
-
-        <div className="col-auto">
-          <div className="pagination -dots text-border js-tour-pag_active" />
-        </div>
-
-        <div className="col-auto">
-          <button
-            className="d-flex items-center text-24 arrow-right-hover"
-            onClick={() => outerSwiperRef.current?.slideNext()}
-          >
-            <i className="icon icon-arrow-right" />
-          </button>
-        </div>
-      </div>
+      {/* The controls live at the top of the section, next to the heading —
+          see CarouselNav on the homepage. This component used to draw a second
+          set underneath, which is what left stray arrows floating mid-page. */}
     </>
   );
 };

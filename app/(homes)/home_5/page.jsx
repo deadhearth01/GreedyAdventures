@@ -20,9 +20,9 @@
 
 import Link from "next/link";
 
-import Header5 from "@/components/header/header-5";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Hero5 from "@/components/hero/hero-5";
-import Footer4 from "@/components/footer/footer-4";
+import SiteFooter from "@/components/layout/SiteFooter";
 import Tours2 from "@/components/tours/Tours2";
 import Tours3 from "@/components/tours/Tours3";
 import TourCategories from "@/components/home/home-5/TourCategories";
@@ -168,9 +168,11 @@ const Home = () => {
       href: buildHref("blog_post", p),
     }));
 
-  // The Learn section already shows the beginner guides, so the blog strip
-  // below it skips them rather than printing the same two cards twice.
-  const guideIds = new Set(guides.slice(0, 3).map((g) => g.id));
+  // Only filtered when the Learn section above is also showing guides, so the
+  // same card never appears twice on the page.
+  const guideIds = new Set(
+    sections.learn?.show_beginner_guides ? guides.slice(0, 3).map((g) => g.id) : []
+  );
   const posts = getBlogPosts()
     .filter((p) => !guideIds.has(p.id))
     .map((p) => ({
@@ -185,7 +187,7 @@ const Home = () => {
 
   return (
     <>
-      <Header5 />
+      <SiteHeader />
 
       {/* 1. Hero — no search box, per the plan. */}
       <Hero5 />
@@ -397,7 +399,7 @@ const Home = () => {
       )}
 
       <CallToActions />
-      <Footer4 />
+      <SiteFooter />
     </>
   );
 };

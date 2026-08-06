@@ -1,13 +1,13 @@
 import "photoswipe/dist/photoswipe.css";
 import toursData from "@/data/tours";
-import Header11 from "@/components/header/header-11";
+import SiteHeader from "@/components/layout/SiteHeader";
 import TopBreadCrumb from "@/components/tour-single/TopBreadCrumb";
 import ReviewProgress2 from "@/components/tour-single/guest-reviews/ReviewProgress2";
 import DetailsReview2 from "@/components/tour-single/guest-reviews/DetailsReview2";
 import ReplyForm from "@/components/tour-single/ReplyForm";
 import ReplyFormReview2 from "@/components/tour-single/ReplyFormReview2";
 import CallToActions from "@/components/common/CallToActions";
-import DefaultFooter from "@/components/footer/default";
+import SiteFooter from "@/components/layout/SiteFooter";
 import Tours from "@/components/tours/Tours";
 import Faq from "@/components/faq/Faq";
 import Link from "next/link";
@@ -32,7 +32,7 @@ const TourSingleV1Dynamic = async (props) => {
       <div className="header-margin"></div>
       {/* header top margin */}
 
-      <Header11 />
+      <SiteHeader />
       {/* End Header 1 */}
 
       <TopBreadCrumb tour={tour} />
@@ -262,7 +262,7 @@ const TourSingleV1Dynamic = async (props) => {
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
     </>
   );
 };

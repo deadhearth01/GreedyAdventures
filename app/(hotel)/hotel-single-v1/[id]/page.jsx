@@ -1,6 +1,6 @@
 import "photoswipe/dist/photoswipe.css";
 import { hotelsData } from "@/data/hotels";
-import Header11 from "@/components/header/header-11";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Overview from "@/components/hotel-single/Overview";
 import PopularFacilities from "@/components/hotel-single/PopularFacilities";
 import PropertyHighlights from "@/components/hotel-single/PropertyHighlights";
@@ -20,7 +20,7 @@ import HelpfulFacts from "@/components/hotel-single/HelpfulFacts";
 import Faq from "@/components/faq/Faq";
 import Hotels2 from "@/components/hotels/Hotels2";
 import CallToActions from "@/components/common/CallToActions";
-import DefaultFooter from "@/components/footer/default";
+import SiteFooter from "@/components/layout/SiteFooter";
 import GalleryOne from "@/components/hotel-single/GalleryOne";
 
 export const metadata = {
@@ -40,7 +40,7 @@ const HotelSingleV1Dynamic = async (props) => {
       <div className="header-margin"></div>
       {/* header top margin */}
 
-      <Header11 />
+      <SiteHeader />
       {/* End Header 1 */}
 
       <TopBreadCrumb />
@@ -316,7 +316,7 @@ const HotelSingleV1Dynamic = async (props) => {
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
     </>
   );
 };

@@ -8,8 +8,8 @@
 import { notFound } from "next/navigation";
 
 import CallToActions from "@/components/common/CallToActions";
-import Header11 from "@/components/header/header-11";
-import DefaultFooter from "@/components/footer/default";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
 
 import { site } from "@/data/catalog";
 import { formatPrice, img } from "@/data/catalog/_helpers";
@@ -40,7 +40,7 @@ const ShopProduct = async (props) => {
   return (
     <>
       <div className="header-margin" />
-      <Header11 />
+      <SiteHeader />
 
       <section className="layout-pt-md layout-pb-lg">
         <div className="container">
@@ -133,7 +133,7 @@ const ShopProduct = async (props) => {
       </section>
 
       <CallToActions />
-      <DefaultFooter />
+      <SiteFooter />
     </>
   );
 };

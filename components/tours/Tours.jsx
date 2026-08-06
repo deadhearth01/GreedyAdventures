@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import toursData from "../../data/tours";
 import isTextMatched from "../../utils/isTextMatched";
 
@@ -117,7 +117,7 @@ const Tours = () => {
                 <div className="tourCard__content mt-10">
                   <div className="d-flex items-center lh-14 mb-5">
                     <div className="text-14 text-light-1">
-                      {item?.duration}+ hours
+                      {item?.duration}
                     </div>
                     <div className="size-3 bg-light-1 rounded-full ml-10 mr-10" />
                     <div className="text-14 text-light-1">{item?.tourType}</div>
@@ -141,7 +141,8 @@ const Tours = () => {
                         </div>
 
                         <div className="text-14 text-light-1 ml-10">
-                          {item?.numberOfReviews} reviews
+                          {item?.numberOfReviews}{" "}
+                          {item?.numberOfReviews === 1 ? "review" : "reviews"}
                         </div>
                       </div>
                     </div>

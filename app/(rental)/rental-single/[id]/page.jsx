@@ -1,6 +1,6 @@
 import "photoswipe/dist/photoswipe.css";
 import rentalsData from "@/data/rentals";
-import Header11 from "@/components/header/header-11";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Overview from "@/components/rental-single/Overview";
 import PropertyHighlights from "@/components/rental-single/PropertyHighlights";
 import TopBreadCrumb from "@/components/rental-single/TopBreadCrumb";
@@ -10,7 +10,7 @@ import DetailsReview2 from "@/components/rental-single/guest-reviews/DetailsRevi
 import ReplyForm from "@/components/rental-single/ReplyForm";
 import ReplyFormReview2 from "@/components/rental-single/ReplyFormReview2";
 import CallToActions from "@/components/common/CallToActions";
-import DefaultFooter from "@/components/footer/default";
+import SiteFooter from "@/components/layout/SiteFooter";
 import SlideGallery from "@/components/rental-single/SlideGallery";
 import MapPropertyFinder from "@/components/rental-single/MapPropertyFinder";
 import HelpfulFacts from "@/components/rental-single/HelpfulFacts";
@@ -32,7 +32,7 @@ const TourSingleV1Dynamic = async (props) => {
       <div className="header-margin"></div>
       {/* header top margin */}
 
-      <Header11 />
+      <SiteHeader />
       {/* End Header 1 */}
 
       <TopBreadCrumb />
@@ -218,7 +218,7 @@ const TourSingleV1Dynamic = async (props) => {
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
     </>
   );
 };

@@ -9,8 +9,8 @@
 import Link from "next/link";
 
 import CallToActions from "@/components/common/CallToActions";
-import Header11 from "@/components/header/header-11";
-import DefaultFooter from "@/components/footer/default";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
 
 import { site } from "@/data/catalog";
 import { pageHeadings } from "@/data/catalog/navigation";
@@ -32,7 +32,7 @@ const Shop = () => {
   return (
     <>
       <div className="header-margin" />
-      <Header11 />
+      <SiteHeader />
 
       <section className="pt-40 pb-40 bg-light-2">
         <div className="container">
@@ -90,7 +90,7 @@ const Shop = () => {
       </section>
 
       <CallToActions />
-      <DefaultFooter />
+      <SiteFooter />
     </>
   );
 };

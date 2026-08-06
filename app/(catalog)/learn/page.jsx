@@ -10,8 +10,8 @@
 import Link from "next/link";
 
 import CallToActions from "@/components/common/CallToActions";
-import Header11 from "@/components/header/header-11";
-import DefaultFooter from "@/components/footer/default";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
 import Blog3 from "@/components/blog/Blog3";
 import PackageCard from "@/components/catalog/PackageCard";
 
@@ -65,7 +65,7 @@ const Learn = () => {
   return (
     <>
       <div className="header-margin" />
-      <Header11 />
+      <SiteHeader />
 
       <section className="pt-40 pb-40 bg-light-2">
         <div className="container">
@@ -189,7 +189,7 @@ const Learn = () => {
       )}
 
       <CallToActions />
-      <DefaultFooter />
+      <SiteFooter />
     </>
   );
 };

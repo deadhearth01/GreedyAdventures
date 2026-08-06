@@ -1,7 +1,7 @@
 import ListingPage from "../_ListingPage";
 import { site } from "@/data/catalog";
 import { pageHeadings } from "@/data/catalog/navigation";
-import { getExperiences, toTourView } from "@/lib/catalog";
+import { getCourses, getExperiences, getTrips, toTourView } from "@/lib/catalog";
 
 const heading = pageHeadings.book;
 
@@ -12,7 +12,14 @@ export const metadata = {
 };
 
 const BookIndex = () => {
-  const items = getExperiences().map((e) => toTourView(e, "experience"));
+  // Everything bookable, in one place: jumps, courses and trips. The filter
+  // sidebar is what makes a mixed list workable — the "Type" group separates
+  // them, and the type is on every card.
+  const items = [
+    ...getExperiences().map((e) => toTourView(e, "experience")),
+    ...getCourses().map((c) => toTourView(c, "course")),
+    ...getTrips().map((t) => toTourView(t, "group_trip")),
+  ];
 
   return (
     <ListingPage
