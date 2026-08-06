@@ -36,9 +36,10 @@
  *   the client has not supplied a product list, prices or product photography.
  *   That means:
  *     · every `price` is a placeholder — change it to the real one
- *     · every image is a Greedy Adventures dropzone photo standing in for a
- *       product shot. They look fine, but they are not photographs of the
- *       item being sold. Replace them before this goes live.
+ *     · the product images are generated studio shots of a generic navy tee,
+ *       hoodie, logbook and altimeter — deliberately unbranded. They show the
+ *       right kind of thing, not the exact item you will ship. Swap them for
+ *       photographs of real stock before taking orders.
  *   Everything is editable here: titles, prices, sizes, stock and images.
  * ========================================================================== */
 
@@ -61,9 +62,8 @@ const shopProducts = [
     description:
       "A plain cotton t-shirt with the wordmark across the chest. Cut to be worn under a rig without bunching.",
 
-    // TODO (client): replace with flat-lay photographs of the actual tee.
     images_json: [
-      { file: "lifestyle.jpg", alt: "Jumper wearing a Greedy Adventures t-shirt" },
+      { file: "shop-greedy-adventures-jump-tshirt.jpg", alt: "Navy cotton t-shirt, laid flat" },
       { file: "community.jpg", alt: "The crew at the dropzone" },
     ],
 
@@ -98,8 +98,8 @@ const shopProducts = [
     description:
       "Heavyweight hoodie for the hour before the first load, when the dropzone is still cold and nothing has started yet.",
 
-    // TODO (client): replace with photographs of the actual hoodie.
     images_json: [
+      { file: "shop-greedy-adventures-hoodie.jpg", alt: "Navy heavyweight hoodie, laid flat" },
       { file: "gearing-up.jpg", alt: "Gearing up on a cold morning load" },
       { file: "before-boarding.jpg", alt: "Waiting to board" },
     ],
@@ -135,9 +135,8 @@ const shopProducts = [
     description:
       "A standard logbook with space for two hundred jumps, signature boxes for instructor sign-offs and a reference section at the back.",
 
-    // TODO (client): replace with a photograph of the logbook itself.
     images_json: [
-      { file: "packing-gear.jpg", alt: "Packing gear at the dropzone" },
+      { file: "shop-logbook.jpg", alt: "Skydiving logbook, closed" },
       { file: "started-skydiving.jpg", alt: "Signing off a jump" },
     ],
 
@@ -168,9 +167,8 @@ const shopProducts = [
     description:
       "Wrist-mount analogue altimeter — the first piece of gear most students buy, and the one you keep using long after you have a rig.",
 
-    // TODO (client): replace with a photograph of the altimeter itself.
     images_json: [
-      { file: "rigs.jpg", alt: "Rigs laid out for packing" },
+      { file: "shop-altimeter.jpg", alt: "Wrist-mount altimeter on a webbing strap" },
       { file: "instructor-with-customer.jpg", alt: "Checking altitude before a jump" },
     ],
 

@@ -112,10 +112,10 @@ const LearnAdventure = async (props) => {
             <div className="row justify-center text-center">
               <div className="col-lg-6">
                 <img
-                  src={`/img/empty-states/${adventure.slug}.svg`}
+                  src={`/img/empty-states/${adventure.slug}.jpg`}
                   alt=""
-                  className="mb-30"
-                  style={{ maxWidth: "320px", width: "100%" }}
+                  className="mb-30 rounded-4"
+                  style={{ maxWidth: "420px", width: "100%" }}
                 />
                 <h3 className="text-22 fw-500">
                   {adventure.name} courses are not open yet

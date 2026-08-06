@@ -1,6 +1,10 @@
 # Image prompts
 
-Prompts for the artwork the site still needs. Each one says where the image
+**Status: the artwork from these prompts has been generated and is live.** What
+landed where is listed at the bottom under "What is in place". The prompts stay
+here so anything can be regenerated in the same style.
+
+Prompts for the artwork the site needs. Each one says where the image
 goes, what size and shape it has to be, and what file to save it as — so it
 drops straight in with no code change.
 
@@ -277,3 +281,31 @@ image problems.
    - about image → set the `src` in `components/about/Block2.jsx`
 4. Check every one against a light *and* a dark card background before
    accepting it. Several existing icons only work on pale blue.
+
+
+---
+
+# What is in place
+
+Generated from the prompts above and wired in.
+
+| Asset | Path | Used by |
+|---|---|---|
+| Adventure icons ×4 | `public/img/adventureIcons/<slug>.png` | Homepage "Choose your adventure", adventure pages |
+| Empty states ×4 | `public/img/empty-states/<slug>.jpg` | `/learn/<adventure>` when it has no courses |
+| Shop products ×4 | `public/img/client/{,sq/,pt/}shop-<slug>.jpg` | `/shop`, product pages, homepage Shop |
+| About hero | `public/img/client/about-hero.jpg` | `/about`, beside the story |
+
+Icons were exported from the `_white bg` variants with the background made
+transparent, so they sit on the pale blue cards without a white square behind
+them. Shop photos exist in all three crops the site uses (wide, square, tall),
+like every other image in `public/img/client/`.
+
+**Still outstanding, and still the important one:** the About page names five
+people next to photographs that are not of them. See the note at the top of
+`data/teamData.js`. Also open: partner logos, and per-trip photography.
+
+**On the shop images** — these are unbranded studio shots of a generic navy tee,
+hoodie, logbook and altimeter. They show the right kind of thing, not the exact
+item that will ship. Fine for review; swap for photographs of real stock before
+taking orders.

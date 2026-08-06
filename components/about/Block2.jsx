@@ -36,7 +36,7 @@ const Block2 = () => {
           width={450}
           height={350}
           src="/img/client/instructor-teaching.jpg"
-          alt="An instructor briefing a student before a jump"
+          alt="An instructor briefing a student"
         />
       </div>
 

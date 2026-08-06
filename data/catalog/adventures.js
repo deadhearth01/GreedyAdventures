@@ -42,11 +42,10 @@ const adventures = [
     description:
       "Everything Greedy Adventures was built around. First tandem jumps over the Gulf of Thailand, full AFF and A-Licence training, group loads for squads and stags, and the coaching that comes after your licence. We run in Thailand year round and travel for seasonal camps.",
 
-    // Either a path to an SVG (e.g. "/img/adventureIcons/skydiving.svg") or a
-    // class from the theme's icon font. The font has no parachute, wing or dive
-    // glyph, so these are stand-ins — see docs/image-prompts.md for the
-    // artwork that replaces them.
-    icon: "icon-airplane",
+    // Drawn as a matching set — see docs/image-prompts.md. A class from the
+    // theme's icon font also works here, but that font has no parachute, wing
+    // or dive glyph, which is why these exist.
+    icon: "/img/adventureIcons/skydiving.png",
 
     // Big banner on the adventure page. Wide crop.
     hero_image: { file: "hero.jpg", alt: "Tandem skydiver in freefall over the coastline" },
@@ -73,7 +72,7 @@ const adventures = [
     description:
       "Paragliding joins the Greedy Adventures line-up next. Tandem flights for first-timers and structured pilot training, run with the same instructors and the same safety standards as our skydiving operation. Tell us where you want to fly and we will let you know the moment slots open.",
 
-    icon: "icon-hiking",
+    icon: "/img/adventureIcons/paragliding.png",
     hero_image: { file: "canopy-tall.jpg", alt: "Canopy flying above the coast" },
     card_image: { file: "canopy-portrait.jpg", alt: "Pilot under canopy" },
 
@@ -97,7 +96,7 @@ const adventures = [
     description:
       "Scuba is next after paragliding. Discover dives for people who have never breathed underwater, and full certification courses for those who want to keep going. Same approach as our skydiving courses: small groups, proper briefings, no rushing.",
 
-    icon: "icon-beach-umbrella",
+    icon: "/img/adventureIcons/scuba-diving.png",
     hero_image: { file: "thailand.jpg", alt: "Coastline from the air" },
     card_image: { file: "aerial-2.jpg", alt: "Sea and coastline from altitude" },
 
@@ -121,7 +120,7 @@ const adventures = [
     description:
       "Snowboarding rounds out the seasons. Group trips to the mountains with lessons built in, aimed at the same crowd that books our skydiving camps. Dates and destinations are being finalised.",
 
-    icon: "icon-ski",
+    icon: "/img/adventureIcons/snowboarding.png",
     hero_image: { file: "russia.jpg", alt: "Mountain landscape" },
     card_image: { file: "russia-trip.jpg", alt: "Group on a mountain trip" },
 
