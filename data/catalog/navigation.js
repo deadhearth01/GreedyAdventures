@@ -137,12 +137,17 @@ export const footerColumns = [
   {
     id: 3,
     title: "Experiences",
-    // Leave `links` empty and set `source` to fill a column from the catalog.
-    // This one lists every active experience and course automatically.
-    source: "experiences_and_courses",
+    // Setting `source` fills a column from the catalog. Switch this on in
+    // Phase D, once /experiences/… and /courses/… exist — until then it would
+    // generate links to pages that are not built yet.
+    //   source: "experiences_and_courses",
     links: [
-      { id: 1, label: "Become an Instructor", href: "/become-expert" },
-      { id: 2, label: "Gift a Jump", href: "/contact" },
+      { id: 1, label: "Tandem jumps", href: "/book" },
+      { id: 2, label: "AFF and licence courses", href: "/learn" },
+      { id: 3, label: "Group jumps", href: "/book" },
+      { id: 4, label: "Adventure trips", href: "/adventure-trips" },
+      { id: 5, label: "Gift a Jump", href: "/contact" },
+      { id: 6, label: "Become an Instructor", href: "/become-expert" },
     ],
   },
 ];

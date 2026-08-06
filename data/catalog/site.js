@@ -51,12 +51,14 @@ const site = {
    * Delete a row to remove that icon from the header and footer.
    * -------------------------------------------------------------------- */
   social: [
-    { id: 1, name: "Instagram", icon: "icon-instagram", url: "" },
-    { id: 2, name: "Facebook", icon: "icon-facebook", url: "" },
-    { id: 3, name: "LinkedIn", icon: "icon-linkedin", url: "" },
+    { id: 1, name: "Instagram", icon: "icon-instagram", url: "https://instagram.com/greedy_adventures" },
+    { id: 2, name: "Facebook", icon: "icon-facebook", url: "https://facebook.com/greedyadventures" },
+    { id: 3, name: "Twitter", icon: "icon-twitter", url: "https://twitter.com/greedyadventure" },
+    { id: 4, name: "LinkedIn", icon: "icon-linkedin", url: "https://www.linkedin.com/company/greedy-adventures" },
   ],
-  // TODO (client): the social links are empty. Send the real profile URLs, or
-  // say the word and the icons come off the header and footer entirely.
+  // TODO (client): these four URLs were already in the site and have not been
+  // checked. Confirm each one resolves to a real profile — a social icon that
+  // leads nowhere is worse than no icon. Delete a row to remove that icon.
 
   /* --- Booking behaviour -------------------------------------------------
    * There is no cart or payment gateway in this build, so every booking and

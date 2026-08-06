@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { hotelsData } from "../../../../data/hotels";
+import { hotelsData } from "@/data/hotels";
 
 const Properties = () => {
   return (

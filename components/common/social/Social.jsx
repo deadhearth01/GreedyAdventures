@@ -1,24 +1,26 @@
-const Social = () => {
-  const socialContent = [
-    { id: 1, icon: "icon-facebook", link: "https://facebook.com/greedyadventures" },
-    { id: 2, icon: "icon-twitter", link: "https://twitter.com/greedyadventure" },
-    { id: 3, icon: "icon-instagram", link: "https://instagram.com/greedy_adventures" },
-    { id: 4, icon: "icon-linkedin", link: "https://www.linkedin.com/company/greedy-adventures" },
-  ];
-  return (
-    <>
-      {socialContent.map((item) => (
+/* -----------------------------------------------------------------------------
+ * Social icons. The list lives in data/catalog/site.js — delete a row there to
+ * remove an icon from the header, the mobile drawer and the footer at once.
+ * -------------------------------------------------------------------------- */
+
+import { site } from "@/data/catalog";
+
+const Social = () => (
+  <>
+    {site.social
+      .filter((item) => item.url)
+      .map((item) => (
         <a
-          href={item.link}
+          key={item.id}
+          href={item.url}
           target="_blank"
           rel="noopener noreferrer"
-          key={item.id}
+          aria-label={item.name}
         >
           <i className={`${item.icon} text-14`} />
         </a>
       ))}
-    </>
-  );
-};
+  </>
+);
 
 export default Social;

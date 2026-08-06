@@ -1,49 +1,69 @@
+/* -----------------------------------------------------------------------------
+ * The closing call to action at the bottom of the homepage.
+ * Headings and both buttons come from data/catalog/homepage.js → closingCta.
+ * -------------------------------------------------------------------------- */
+
+import Link from "next/link";
+
+import { closingCta } from "@/data/catalog/homepage";
+import { resolveHref, isExternal } from "@/lib/whatsapp";
+
+const ActionButton = ({ cta, className }) => {
+  if (!cta?.label) return null;
+
+  const href = resolveHref(cta.href);
+  const content = (
+    <>
+      {cta.label}
+      <i className="icon-arrow-top-right ml-10" />
+    </>
+  );
+
+  return isExternal(href) ? (
+    <a href={href} target="_blank" rel="noopener" className={className}>
+      {content}
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      {content}
+    </Link>
+  );
+};
+
 const CallToActions = () => {
+  if (closingCta.enabled === false) return null;
+
   return (
     <section className="layout-pt-md layout-pb-lg">
       <div className="container">
         <div className="row y-gap-20 justify-between items-end">
           <div className="col-auto">
             <div className="sectionTitle -md">
-              <h2 className="sectionTitle__title">Ready for your first jump?</h2>
+              <h2 className="sectionTitle__title">{closingCta.title}</h2>
               <p className="text-dark-1 sectionTitle__text mt-5 sm:mt-0">
-                Tell us your dates on WhatsApp and we will hold your slot. No
-                advance payment needed.
+                {closingCta.subtitle}
               </p>
             </div>
           </div>
-          {/* End .col */}
 
           <div className="col-auto">
             <div className="row x-gap-20 y-gap-20">
               <div className="col-auto">
-                <a
-                  href="https://wa.me/919535768554"
-                  target="_blank"
-                  rel="noopener"
+                <ActionButton
+                  cta={closingCta.primary_cta}
                   className="button px-40 h-60 -white bg-blue-1 text-white"
-                >
-                  Book a Jump
-                  <i className="icon-arrow-top-right ml-10" />
-                </a>
+                />
               </div>
-              {/* End col */}
               <div className="col-auto">
-                <a
-                  href="/contact"
+                <ActionButton
+                  cta={closingCta.secondary_cta}
                   className="button px-40 h-60 -outline-blue-1 text-blue-1"
-                >
-                  Talk To Us
-                  <i className="icon-arrow-top-right ml-10" />
-                </a>
+                />
               </div>
             </div>
           </div>
-          {/* End .col */}
         </div>
-        {/* End .row */}
       </div>
-      {/* End .container */}
     </section>
   );
 };
