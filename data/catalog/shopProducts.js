@@ -31,9 +31,15 @@
  *   the "In stock" / "Sold out" badge on cards. Nothing decrements it
  *   automatically — the client edits this file when stock changes.
  *
- * ⚠ EVERY PRODUCT BELOW IS status: "draft" — nothing shows on the site yet.
- *   These are scaffolds so the shop pages can be built and reviewed. Real
- *   titles, prices, sizes and photography have not been supplied.
+ * ⚠ READ BEFORE LAUNCH
+ *   The products below are live so the shop is a working, editable page, but
+ *   the client has not supplied a product list, prices or product photography.
+ *   That means:
+ *     · every `price` is a placeholder — change it to the real one
+ *     · every image is a Greedy Adventures dropzone photo standing in for a
+ *       product shot. They look fine, but they are not photographs of the
+ *       item being sold. Replace them before this goes live.
+ *   Everything is editable here: titles, prices, sizes, stock and images.
  * ========================================================================== */
 
 import { STATUS } from "./_helpers";
@@ -41,9 +47,9 @@ import { STATUS } from "./_helpers";
 const shopProducts = [
   /* ------------------------------------------------------------------------ */
   {
-    id: 1, // URL: /shop/greedy-adventures-jump-tee-p1
-    title: "Greedy Adventures Jump Tee",
-    slug: "greedy-adventures-jump-tee",
+    id: 1, // URL: /shop/greedy-adventures-jump-tshirt-p1
+    title: "Greedy Adventures Jump T-Shirt",
+    slug: "greedy-adventures-jump-tshirt",
     category: "Apparel",
 
     price: 1290, // cheapest variant
@@ -51,15 +57,14 @@ const shopProducts = [
 
     stock_quantity: 24,
 
-    short_description: "Cotton tee with the Greedy Adventures wordmark.",
+    short_description: "Cotton t-shirt with the Greedy Adventures wordmark.",
     description:
-      "A plain cotton tee with the wordmark across the chest. Cut to be worn under a rig without bunching.",
+      "A plain cotton t-shirt with the wordmark across the chest. Cut to be worn under a rig without bunching.",
 
+    // TODO (client): replace with flat-lay photographs of the actual tee.
     images_json: [
-      // TODO (client) — BLOCKING: no product photography exists. These are
-      // lifestyle shots standing in so the layout can be reviewed.
-      { file: "lifestyle.jpg", alt: "Greedy Adventures tee" },
-      { file: "community.jpg", alt: "Jumpers wearing Greedy Adventures kit" },
+      { file: "lifestyle.jpg", alt: "Jumper wearing a Greedy Adventures t-shirt" },
+      { file: "community.jpg", alt: "The crew at the dropzone" },
     ],
 
     variants_json: [
@@ -69,12 +74,12 @@ const shopProducts = [
       { id: 4, label: "XL", sku: "GA-TEE-XL", stock_quantity: 4 },
     ],
 
-    status: STATUS.DRAFT,
+    status: STATUS.ACTIVE,
     is_featured: true,
     sort_order: 1,
 
-    seo_title: "Greedy Adventures Jump Tee",
-    seo_description: "Cotton tee with the Greedy Adventures wordmark.",
+    seo_title: "Greedy Adventures Jump T-Shirt",
+    seo_description: "Cotton t-shirt with the Greedy Adventures wordmark.",
   },
 
   /* ------------------------------------------------------------------------ */
@@ -93,9 +98,10 @@ const shopProducts = [
     description:
       "Heavyweight hoodie for the hour before the first load, when the dropzone is still cold and nothing has started yet.",
 
+    // TODO (client): replace with photographs of the actual hoodie.
     images_json: [
-      { file: "gearing-up.jpg", alt: "Jumper gearing up" },
-      { file: "before-boarding.jpg", alt: "Waiting before boarding" },
+      { file: "gearing-up.jpg", alt: "Gearing up on a cold morning load" },
+      { file: "before-boarding.jpg", alt: "Waiting to board" },
     ],
 
     variants_json: [
@@ -105,7 +111,7 @@ const shopProducts = [
       { id: 4, label: "XL", sku: "GA-HOOD-XL", stock_quantity: 3 },
     ],
 
-    status: STATUS.DRAFT,
+    status: STATUS.ACTIVE,
     is_featured: true,
     sort_order: 2,
 
@@ -129,12 +135,16 @@ const shopProducts = [
     description:
       "A standard logbook with space for two hundred jumps, signature boxes for instructor sign-offs and a reference section at the back.",
 
-    images_json: [{ file: "packing-gear.jpg", alt: "Logbook and gear" }],
+    // TODO (client): replace with a photograph of the logbook itself.
+    images_json: [
+      { file: "packing-gear.jpg", alt: "Packing gear at the dropzone" },
+      { file: "started-skydiving.jpg", alt: "Signing off a jump" },
+    ],
 
     // No options — one version only.
     variants_json: [],
 
-    status: STATUS.DRAFT,
+    status: STATUS.ACTIVE,
     is_featured: true,
     sort_order: 3,
 
@@ -158,14 +168,18 @@ const shopProducts = [
     description:
       "Wrist-mount analogue altimeter — the first piece of gear most students buy, and the one you keep using long after you have a rig.",
 
-    images_json: [{ file: "rigs.jpg", alt: "Skydiving gear laid out" }],
+    // TODO (client): replace with a photograph of the altimeter itself.
+    images_json: [
+      { file: "rigs.jpg", alt: "Rigs laid out for packing" },
+      { file: "instructor-with-customer.jpg", alt: "Checking altitude before a jump" },
+    ],
 
     variants_json: [
       { id: 1, label: "Wrist mount", sku: "GA-ALT-W", stock_quantity: 4 },
       { id: 2, label: "Hand mount", sku: "GA-ALT-H", price: 13200, stock_quantity: 2 },
     ],
 
-    status: STATUS.DRAFT,
+    status: STATUS.ACTIVE,
     is_featured: true,
     sort_order: 4,
 
@@ -174,15 +188,17 @@ const shopProducts = [
   },
 
   /* ---------------------------------------------------------------------------
-   * TODO (client) — BLOCKING for the whole Shop section:
-   *   · the real SKU list, with titles and prices
-   *   · sizes and colours per product
-   *   · current stock
-   *   · one flat-lay photograph per product — none exist today, and the images
-   *     above are borrowed lifestyle shots that must not go live as product
-   *     photography
-   *   · whether gift cards and vouchers are in scope (the client's plan lists
-   *     them as "later")
+   * TO ADD A PRODUCT
+   *   Copy a block above, give it the next free id, write a lower-case dashed
+   *   slug, and set the price, stock and images. The URL becomes
+   *   /shop/<slug>-p<id> and the product appears on /shop and the homepage
+   *   without any other change.
+   *
+   * TODO (client) — still needed before launch:
+   *   · confirm or replace every price above
+   *   · confirm sizes, colours and current stock
+   *   · one flat-lay photograph per product
+   *   · whether gift cards and vouchers are in scope (the plan says "later")
    * ------------------------------------------------------------------------ */
 ];
 

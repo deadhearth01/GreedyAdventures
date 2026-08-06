@@ -4,11 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
-import toursData from "../../data/tours";
+import defaultTours from "../../data/tours";
 import isTextMatched from "../../utils/isTextMatched";
 import { useRef } from "react";
 
-const Tours3 = () => {
+const Tours3 = ({ items }) => {
+  const toursData = items?.length ? items : defaultTours;
   const outerSwiperRef = useRef(null);
 
   return (
@@ -32,7 +33,7 @@ const Tours3 = () => {
           <SwiperSlide key={item.id}>
             <div data-aos="fade" data-aos-delay={item?.delayAnimation}>
               <Link
-                href={`/tour-single/${item.id}`}
+                href={item.href || `/tour-single/${item.id}`}
                 className="tourCard -type-1 rounded-4 hover-inside-slider"
               >
                 <div className="tourCard__image">

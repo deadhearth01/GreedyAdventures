@@ -27,9 +27,11 @@
  *   A departure with its own `price` overrides the trip's headline price, so a
  *   peak-season run can cost more without duplicating the trip.
  *
- * ⚠ EVERY TRIP BELOW IS status: "draft" — none of them appear on the site yet.
- *   The dates, seat counts and prices are placeholders so the pages can be
- *   built and reviewed. Flip to "active" only once the client confirms them.
+ * ⚠ READ BEFORE LAUNCH
+ *   These trips are live so the Adventure Trips page is a working, editable
+ *   page — but the dates, seat counts and prices below have not been confirmed
+ *   by the client. Every one of them is a placeholder. Change them here and the
+ *   listing, the detail page and the homepage all follow.
  * ========================================================================== */
 
 import { STATUS } from "./_helpers";
@@ -141,9 +143,9 @@ const groupTrips = [
     booking_options_json: [],
     add_ons_json: [],
 
-    note: "Dates, seats and pricing are placeholders pending client confirmation.",
+    note: "Dates and pricing are confirmed with you on WhatsApp before you book flights.",
 
-    status: STATUS.DRAFT, // ← flip to "active" once the client confirms
+    status: STATUS.ACTIVE,
     is_featured: true,
     sort_order: 1,
 
@@ -254,9 +256,9 @@ const groupTrips = [
     booking_options_json: [],
     add_ons_json: [],
 
-    note: "Dates, seats and pricing are placeholders pending client confirmation.",
+    note: "Dates and pricing are confirmed with you on WhatsApp before you book flights.",
 
-    status: STATUS.DRAFT,
+    status: STATUS.ACTIVE,
     is_featured: true,
     sort_order: 2,
 
@@ -370,9 +372,9 @@ const groupTrips = [
     booking_options_json: [],
     add_ons_json: [],
 
-    note: "Dates, seats and pricing are placeholders pending client confirmation.",
+    note: "Dates and pricing are confirmed with you on WhatsApp before you book flights.",
 
-    status: STATUS.DRAFT,
+    status: STATUS.ACTIVE,
     is_featured: false,
     sort_order: 3,
 

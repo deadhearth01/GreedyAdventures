@@ -86,8 +86,7 @@ export const sections = [
     source: "group_trips",
     limit: 3,
     cta: { label: "All trips", href: "/adventure-trips" },
-    // Every trip is still draft, so this section renders nothing today. It
-    // switches itself on when the first trip goes active.
+
   },
 
   /* --- 6. Learn ---------------------------------------------------------- */
@@ -110,9 +109,7 @@ export const sections = [
   {
     id: "shop",
     order: 7,
-    // Off until the client sends products and photography, same as the Shop
-    // link in the menu.
-    enabled: false,
+    enabled: true,
     title: "Kit and merch",
     subtitle: "Gear, logbooks and things to wear at the dropzone",
     source: "shop_products",

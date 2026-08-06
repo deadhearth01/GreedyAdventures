@@ -31,7 +31,7 @@ import { STATUS } from "./_helpers";
 const courses = [
   /* ------------------------------------------------------------------------ */
   {
-    id: 1, // URL: /courses/aff-course-accelerated-freefall-crs1
+    id: 1, // URL: /courses/aff-skydiving-course-thailand-crs1
     legacy_tour_id: 3,
 
     adventure_id: 1, // Skydiving
@@ -39,7 +39,7 @@ const courses = [
     partner_id: 1,
 
     title: "AFF Course — Accelerated Freefall Solo Training",
-    slug: "aff-course-accelerated-freefall",
+    slug: "aff-skydiving-course-thailand",
     subtitle: "Seven levels from ground school to solo freefall",
 
     course_type: "AFF",
@@ -181,7 +181,7 @@ const courses = [
 
   /* ------------------------------------------------------------------------ */
   {
-    id: 2, // URL: /courses/a-license-course-uspa-certification-crs2
+    id: 2, // URL: /courses/a-license-skydiving-course-thailand-crs2
     legacy_tour_id: 4,
 
     adventure_id: 1,
@@ -189,7 +189,7 @@ const courses = [
     partner_id: 1,
 
     title: "A License Course — Full USPA Certification",
-    slug: "a-license-course-uspa-certification",
+    slug: "a-license-skydiving-course-thailand",
     subtitle: "From never having jumped to cleared to jump solo, worldwide",
 
     course_type: "A-Licence",
