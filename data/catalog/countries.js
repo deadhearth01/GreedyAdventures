@@ -73,7 +73,7 @@ const countries = [
 
     is_bookable: true, // the client's plan puts "Skydiving in India" in the Book menu
     is_featured: true,
-    sort_order: 2,
+    sort_order: 3,
 
     seo_title: "Skydiving in India — Tandem Jumps & Licence Pathways",
     seo_description:
@@ -104,8 +104,8 @@ const countries = [
       "A short season and a small number of slots. Pokhara puts the Annapurna range on one side and Phewa Lake on the other — snow-capped peaks at eye level on the climb, then freefall over the valley.",
 
     is_bookable: false, // sold as a seasonal experience, not a Book-menu country
-    is_featured: false,
-    sort_order: 3,
+    is_featured: true,
+    sort_order: 4,
 
     seo_title: "Skydiving in Nepal — Pokhara, Himalayas | Greedy Adventures",
     seo_description:
@@ -130,8 +130,8 @@ const countries = [
       "The most photographed jump in the world. Exit at 13,000 feet directly above Palm Jumeirah, freefall along the fronds, then fly the canopy back with the Marina skyline in front of you.",
 
     is_bookable: false,
-    is_featured: false,
-    sort_order: 4,
+    is_featured: true,
+    sort_order: 5,
 
     seo_title: "Skydiving in Dubai — Palm Jumeirah Dropzone",
     seo_description:
@@ -154,8 +154,8 @@ const countries = [
       "Where our licensed jumpers go to put numbers in the logbook. Cheap jump tickets, big loads and long summer days — the reason our boogie trips run here.",
 
     is_bookable: false,
-    is_featured: false,
-    sort_order: 5,
+    is_featured: true,
+    sort_order: 2,
 
     seo_title: "Skydiving in Russia — Boogie Trips | Greedy Adventures",
     seo_description:

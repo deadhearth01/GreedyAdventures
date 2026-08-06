@@ -58,7 +58,7 @@ export const sections = [
     order: 3,
     enabled: true,
     title: "Where we fly",
-    subtitle: "Pick a country and see what runs there",
+    subtitle: "Every country we run in, with its jumps, courses and trips",
     source: "countries", // countries.js, anything with is_featured
     limit: 4,
     cta: { label: "All dropzones", href: "/destinations" },
@@ -69,8 +69,8 @@ export const sections = [
     id: "featured_experiences",
     order: 4,
     enabled: true,
-    title: "Most Popular Jumps",
-    subtitle: "Tandem jumps, courses and group adventures — booked in minutes",
+    title: "Featured experiences",
+    subtitle: "Best sellers and the packages first-timers pick",
     source: "experiences",
     limit: 8,
     cta: { label: "More", href: "/book/skydiving-in-thailand-a1-c1" },
@@ -81,8 +81,8 @@ export const sections = [
     id: "featured_trips",
     order: 5,
     enabled: true,
-    title: "Adventure Trips",
-    subtitle: "Multi-day camps and boogies, with dates",
+    title: "Featured adventure trips",
+    subtitle: "Skydiving camps and fixed-date trips",
     source: "group_trips",
     limit: 3,
     cta: { label: "All trips", href: "/adventure-trips" },
@@ -94,8 +94,8 @@ export const sections = [
     id: "learn",
     order: 6,
     enabled: true,
-    title: "Learn to jump on your own",
-    subtitle: "From your first tandem to a full USPA licence",
+    title: "Learn",
+    subtitle: "Courses and beginner guides, from first jump to licence",
     source: "courses",
     limit: 4,
     cta: { label: "All courses", href: "/learn" },
@@ -110,8 +110,8 @@ export const sections = [
     id: "shop",
     order: 7,
     enabled: true,
-    title: "Kit and merch",
-    subtitle: "Gear, logbooks and things to wear at the dropzone",
+    title: "Shop",
+    subtitle: "Adventure gear, logbooks and merchandise",
     source: "shop_products",
     limit: 4,
     cta: { label: "Visit the shop", href: "/shop" },
@@ -122,8 +122,8 @@ export const sections = [
     id: "blog",
     order: 8,
     enabled: true,
-    title: "Learn before you jump",
-    subtitle: "Guides, costs and dropzone breakdowns from our instructors",
+    title: "Guides and stories",
+    subtitle: "Destination guides, costs and planning, written by our instructors",
     source: "blog_posts",
     limit: 3,
     cta: { label: "All guides", href: "/blog" },
@@ -134,9 +134,9 @@ export const sections = [
     id: "trust",
     order: 9,
     enabled: true,
-    title: "Why jump with us",
-    subtitle: "Thrill you will remember, safety you can check",
-    source: "static", // the reasons list below
+    title: "Trust and support",
+    subtitle: "Who flies the jumps, and what happens if plans change",
+    source: "static", // the reasons and the support notes below
   },
 ];
 
@@ -167,6 +167,31 @@ export const whyChooseUs = {
     },
   ],
 };
+
+/* -----------------------------------------------------------------------------
+ * SAFETY AND CANCELLATION — the second half of the trust section.
+ * Plain answers to the two things people worry about before booking.
+ * -------------------------------------------------------------------------- */
+export const supportNotes = [
+  {
+    id: 1,
+    icon: "icon-shield",
+    title: "Who flies the jump",
+    text: "Every jump is run by a licensed dropzone with certified instructors. We book the slot, brief you and stay reachable the whole way through.",
+  },
+  {
+    id: 2,
+    icon: "icon-calendar",
+    title: "If the weather turns",
+    text: "Jumps only run in safe conditions. If a load is held you take the next window that day, or move to another date at no cost.",
+  },
+  {
+    id: 3,
+    icon: "icon-ticket",
+    title: "Paying and cancelling",
+    text: "No advance payment — you pay at the dropzone. Most packages can be moved or cancelled free up to 24 hours before your slot.",
+  },
+];
 
 /* -----------------------------------------------------------------------------
  * THE NUMBERS STRIP

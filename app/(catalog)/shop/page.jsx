@@ -15,7 +15,7 @@ import DefaultFooter from "@/components/footer/default";
 import { site } from "@/data/catalog";
 import { emptyStates } from "@/data/catalog/filters";
 import { img } from "@/data/catalog/_helpers";
-import { buildHref, displayPrice, getShopProducts } from "@/lib/catalog";
+import { buildHref, displayPrice, getShopProducts, hasPriceRange } from "@/lib/catalog";
 import { waLink } from "@/lib/whatsapp";
 
 export const metadata = {
@@ -74,6 +74,7 @@ const Shop = () => {
                     </div>
                     <h4 className="text-16 fw-500 mt-15">{product.title}</h4>
                     <div className="text-15 text-light-1 mt-5">
+                      {hasPriceRange(product) ? "From " : ""}
                       {displayPrice(product)}
                     </div>
                     <div className="text-14 mt-5">

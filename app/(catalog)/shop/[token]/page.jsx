@@ -13,7 +13,7 @@ import DefaultFooter from "@/components/footer/default";
 
 import { site } from "@/data/catalog";
 import { formatPrice, img } from "@/data/catalog/_helpers";
-import { allTokens, displayPrice, findByToken } from "@/lib/catalog";
+import { allTokens, displayPrice, findByToken, hasPriceRange } from "@/lib/catalog";
 import { waLink } from "@/lib/whatsapp";
 
 export function generateStaticParams() {
@@ -64,7 +64,10 @@ const ShopProduct = async (props) => {
             <div className="col-lg-6">
               <div className="text-14 text-light-1">{product.category}</div>
               <h1 className="text-30 fw-600 mt-5">{product.title}</h1>
-              <div className="text-24 fw-500 mt-15">{displayPrice(product)}</div>
+              <div className="text-24 fw-500 mt-15">
+                {hasPriceRange(product) ? "From " : ""}
+                {displayPrice(product)}
+              </div>
               <div className="text-14 text-light-1 mt-5">
                 {inStock ? "In stock" : "Sold out"}
               </div>

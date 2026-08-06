@@ -326,15 +326,586 @@ const courses = [
       "Complete A-Licence course at Pattaya Dropzone: AFF, 25 jumps, packing class, water training and exam.",
   },
 
+
+  /* ------------------------------------------------------------------------ */
+  {
+    id: 3, // URL: /courses/coach-jumps-skydiving-thailand-crs3
+    adventure_id: 1,
+    destination_id: 1,
+    partner_id: 1,
+
+    title: "Coach Jumps — One-to-One Freefall Coaching",
+    slug: "coach-jumps-skydiving-thailand",
+    subtitle: "For licensed jumpers who want to fly better",
+
+    course_type: "Coaching",
+    level: "A-Licence and above",
+    location_display: "Pattaya Dropzone, Thailand",
+
+    duration_label: "Per jump",
+    duration_days: 1,
+
+    price: 4200,
+    currency: "THB",
+
+    tag: "",
+    free_cancellation: true,
+    cancellation_policy: "Cancel or move a coached jump free of charge up to 24 hours before.",
+
+    languages_json: ["English", "Hindi"],
+
+    images_json: [
+      { file: "instructor-teaching.jpg", alt: "Coach briefing a jumper on the ground" },
+      { file: "student-freefall-instructors.jpg", alt: "Coached jump in freefall" },
+      { file: "jumper-portrait.jpg", alt: "Jumper after a coached jump" },
+    ],
+
+    short_description:
+      "One coach, one jumper, one thing to fix. Booked by the jump rather than as a block.",
+
+    overview:
+      "Freefall coaching for licensed jumpers. You pick what you want to work on — fall rate, turns, tracking, exits, docking — and a coach flies with you, films it and debriefs it afterwards. Booked one jump at a time, so you can take one or ten.",
+
+    snapshots_json: [
+      "Booked per jump",
+      "Video debrief every time",
+      "A-Licence and above",
+      "Free cancellation",
+    ],
+
+    highlights_json: [
+      "A coach flying with you, not just watching from the ground",
+      "Video of every jump, reviewed with you afterwards",
+      "Work on one specific thing at a time",
+      "No block booking — take as many or as few as you want",
+    ],
+
+    curriculum_json: [
+      { title: "Ground brief", text: "Agree what you are working on and rehearse it on the ground." },
+      { title: "The jump", text: "Your coach flies with you and films the whole dive." },
+      { title: "Debrief", text: "Watch the video back and pick the one thing to change next time." },
+    ],
+
+    requirements_json: [
+      "A valid A-Licence or higher",
+      "Logbook and current membership",
+      "Your own gear or a rental booked with us",
+    ],
+
+    included_json: [
+      "One coached jump with a rated coach",
+      "Ground brief and dive plan",
+      "In-air video",
+      "Video debrief afterwards",
+    ],
+
+    excluded_json: ["Jump ticket", "Gear rental", "Membership and insurance"],
+
+    faqs_json: [
+      {
+        question: "How many coach jumps do I need?",
+        answer:
+          "There is no set number. Most people book two or three around a specific problem, then go away and practise.",
+      },
+      {
+        question: "Is the jump ticket included?",
+        answer: "No — the coaching fee is separate from the jump ticket you pay the dropzone.",
+      },
+      {
+        question: "Can I book several in one trip?",
+        answer: "Yes. Tell us how many and roughly when, and we will schedule them across your days.",
+      },
+    ],
+
+    important_info_json: {
+      "Before you book": [
+        "Bring your logbook and licence.",
+        "Have an idea of what you want to work on — it makes the jump far more useful.",
+      ],
+      "Not suitable for": ["Students still on AFF, who fly with their AFF instructors instead"],
+    },
+
+    booking_options_json: [],
+    add_ons_json: [],
+
+    note: "Priced per jump. The dropzone's jump ticket is paid separately.",
+
+    status: STATUS.ACTIVE,
+    is_featured: true,
+    sort_order: 3,
+
+    seo_title: "Skydiving Coach Jumps in Thailand — One-to-One Freefall Coaching",
+    seo_description:
+      "Coached freefall jumps at Pattaya Dropzone for licensed jumpers, with video debriefs.",
+  },
+
+  /* ------------------------------------------------------------------------ */
+  {
+    id: 4, // URL: /courses/canopy-piloting-course-thailand-crs4
+    adventure_id: 1,
+    destination_id: 1,
+    partner_id: 1,
+
+    title: "Canopy Piloting — Flying and Landing Your Parachute",
+    slug: "canopy-piloting-course-thailand",
+    subtitle: "The half of skydiving most people never train",
+
+    course_type: "Canopy",
+    level: "A-Licence and above",
+    location_display: "Pattaya Dropzone, Thailand",
+
+    duration_label: "2 days",
+    duration_days: 2,
+
+    price: 7800,
+    currency: "THB",
+
+    tag: "",
+    free_cancellation: true,
+    cancellation_policy: "Free cancellation up to 48 hours before the course starts.",
+
+    languages_json: ["English", "Hindi"],
+
+    images_json: [
+      { file: "canopy-portrait.jpg", alt: "Jumper flying a canopy" },
+      { file: "canopy-tall.jpg", alt: "Canopy above the dropzone" },
+      { file: "student-landing.jpg", alt: "Landing on the dropzone" },
+    ],
+
+    short_description:
+      "Accuracy, flat turns and consistent landings — the skills that keep jumpers out of trouble.",
+
+    overview:
+      "Most skydiving injuries happen under a perfectly good parachute. This course covers what your canopy actually does: flat turns, flare timing, landing patterns, accuracy and how to handle a bad spot or a crowded landing area. Two days of jumps with a canopy coach watching every landing.",
+
+    snapshots_json: [
+      "Course length: 2 days",
+      "Ground school + coached jumps",
+      "Every landing filmed",
+      "A-Licence and above",
+    ],
+
+    highlights_json: [
+      "Flat turns and flare timing, drilled properly",
+      "Landing patterns and how to fly a crowded circuit",
+      "Accuracy work with immediate feedback",
+      "Every landing filmed and reviewed",
+    ],
+
+    curriculum_json: [
+      { title: "Canopy ground school", text: "What the canopy does, why it does it, and where people get hurt." },
+      { title: "Flat turns and flare", text: "Drills at altitude, then applied on landing." },
+      { title: "Patterns and accuracy", text: "Flying a predictable circuit and putting it down where you meant to." },
+      { title: "Debriefs", text: "Every landing filmed and reviewed the same day." },
+    ],
+
+    requirements_json: [
+      "A valid A-Licence or higher",
+      "Your own canopy or a rental booked with us",
+      "Logbook and current membership",
+    ],
+
+    included_json: [
+      "Canopy ground school",
+      "Coached jumps across two days",
+      "Video of every landing",
+      "Written notes to take away",
+    ],
+
+    excluded_json: ["Jump tickets", "Gear rental", "Membership and insurance"],
+
+    faqs_json: [
+      {
+        question: "Is this only for people who want to swoop?",
+        answer:
+          "No — the opposite. Most of it is about landing safely and predictably, which matters at every level.",
+      },
+      {
+        question: "How many jumps is it?",
+        answer: "It runs across two days of jumping. The exact number depends on weather and load availability.",
+      },
+      {
+        question: "Do I need my own canopy?",
+        answer: "It helps, because you are learning that specific wing, but we can arrange a rental.",
+      },
+    ],
+
+    important_info_json: {
+      "Before you book": [
+        "Bring your logbook and licence.",
+        "Tell us what canopy you fly so the coach can plan around it.",
+      ],
+      "Not suitable for": ["Students who have not yet been cleared to jump solo"],
+    },
+
+    booking_options_json: [],
+    add_ons_json: [],
+
+    note: "Jump tickets are paid separately at the dropzone.",
+
+    status: STATUS.ACTIVE,
+    is_featured: true,
+    sort_order: 4,
+
+    seo_title: "Canopy Piloting Course in Thailand — Parachute Flying and Landing",
+    seo_description:
+      "Two-day canopy course at Pattaya Dropzone: flat turns, flare timing, patterns and accuracy.",
+  },
+
+  /* ------------------------------------------------------------------------ */
+  {
+    id: 5, // URL: /courses/formation-skydiving-course-thailand-crs5
+    adventure_id: 1,
+    destination_id: 1,
+    partner_id: 1,
+
+    title: "Formation Flying — Jumping With Other People",
+    slug: "formation-skydiving-course-thailand",
+    subtitle: "Belly flying, docking and staying on level",
+
+    course_type: "Formation",
+    level: "A-Licence and above",
+    location_display: "Pattaya Dropzone, Thailand",
+
+    duration_label: "Per jump",
+    duration_days: 1,
+
+    price: 6500,
+    currency: "THB",
+
+    tag: "",
+    free_cancellation: true,
+    cancellation_policy: "Cancel or move free of charge up to 24 hours before.",
+
+    languages_json: ["English", "Hindi"],
+
+    images_json: [
+      { file: "belly-formation.jpg", alt: "Belly formation in freefall" },
+      { file: "formation-jump.jpg", alt: "Jumpers docking in freefall" },
+      { file: "belly-formation-2.jpg", alt: "Four-way formation" },
+    ],
+
+    short_description:
+      "How to fly relative to someone else — level, slot and dock, without funnelling it.",
+
+    overview:
+      "Jumping on your own gets old. Formation flying is how you jump with other people: holding level, moving where you intend to, taking a slot and docking without wrecking the formation. Coached one jump at a time, filmed from the outside so you can see what actually happened.",
+
+    snapshots_json: [
+      "Booked per jump",
+      "Filmed from outside",
+      "A-Licence and above",
+      "Free cancellation",
+    ],
+
+    highlights_json: [
+      "Fall rate, level and slot control",
+      "Docking without taking the formation out",
+      "Filmed from outside, not from your own head",
+      "Progressive — from two-way up to bigger groups",
+    ],
+
+    curriculum_json: [
+      { title: "Ground rehearsal", text: "Walk the dive on the ground until it is automatic." },
+      { title: "The jump", text: "Fly it with a coach, filmed from outside the formation." },
+      { title: "Debrief", text: "Watch it back and pick the one fix for the next jump." },
+    ],
+
+    requirements_json: [
+      "A valid A-Licence or higher",
+      "Stable freefall and reliable deployment",
+      "Logbook and current membership",
+    ],
+
+    included_json: [
+      "One coached formation jump",
+      "Ground rehearsal and dive plan",
+      "Outside video",
+      "Debrief afterwards",
+    ],
+
+    excluded_json: ["Jump ticket", "Gear rental", "Membership and insurance"],
+
+    faqs_json: [
+      {
+        question: "How many people do I jump with?",
+        answer: "Two-way to start. Once you are holding level and docking cleanly, we build up.",
+      },
+      {
+        question: "Do I need my own gear?",
+        answer: "Not necessarily — rental can be arranged, but your own rig makes fall rate more consistent.",
+      },
+      {
+        question: "Is this the same as coach jumps?",
+        answer:
+          "Related, but this is specifically about flying with other people rather than solo skills.",
+      },
+    ],
+
+    important_info_json: {
+      "Before you book": [
+        "Bring your logbook and licence.",
+        "Be current — if you have not jumped in months, do a solo first.",
+      ],
+      "Not suitable for": ["Students still on AFF"],
+    },
+
+    booking_options_json: [],
+    add_ons_json: [],
+
+    note: "Priced per jump. Jump tickets are paid separately at the dropzone.",
+
+    status: STATUS.ACTIVE,
+    is_featured: true,
+    sort_order: 5,
+
+    seo_title: "Formation Skydiving Course in Thailand — Belly Flying and Docking",
+    seo_description:
+      "Coached formation skydiving jumps at Pattaya Dropzone, filmed from outside and debriefed.",
+  },
+
+  /* ------------------------------------------------------------------------ */
+  {
+    id: 6, // URL: /courses/wingsuit-first-flight-course-thailand-crs6
+    adventure_id: 1,
+    destination_id: 1,
+    partner_id: 1,
+
+    title: "Wingsuit First Flight Course",
+    slug: "wingsuit-first-flight-course-thailand",
+    subtitle: "The step after you have the jumps behind you",
+
+    course_type: "Wingsuit",
+    level: "200+ jumps",
+    location_display: "Pattaya Dropzone, Thailand",
+
+    duration_label: "2 days",
+    duration_days: 2,
+
+    price: 32000,
+    currency: "THB",
+
+    tag: "",
+    free_cancellation: false,
+    cancellation_policy:
+      "Refundable up to 14 days before the course starts, minus the deposit.",
+
+    languages_json: ["English", "Hindi"],
+
+    images_json: [
+      { file: "wingsuit.jpg", alt: "Wingsuit pilot in flight" },
+      { file: "wingsuit-flight.jpg", alt: "Wingsuit flying over the coast" },
+      { file: "wingsuit-thumb.jpg", alt: "Wingsuit before the jump" },
+    ],
+
+    short_description:
+      "The recognised first flight course: ground school, suit fitting and coached flights.",
+
+    overview:
+      "A wingsuit changes everything about the exit, the freefall and the deployment, which is why there is a jump requirement and a formal course. Ground school covers the suit, the exit, flight and — most importantly — deployment and emergency procedures. Then you fly it with a wingsuit instructor.",
+
+    snapshots_json: [
+      "Course length: 2 days",
+      "200 jumps minimum",
+      "Suit provided for the course",
+      "Instructor on every flight",
+    ],
+
+    highlights_json: [
+      "Recognised first flight course structure",
+      "Suit fitting and handling on the ground first",
+      "Exit, flight and deployment drilled before you fly",
+      "A wingsuit instructor on every jump",
+    ],
+
+    curriculum_json: [
+      { title: "Ground school", text: "The suit, the exit, the flight, and what to do when it goes wrong." },
+      { title: "Suit handling", text: "Fitting, wing management and deployment practice on the ground." },
+      { title: "First flights", text: "Coached flights with a wingsuit instructor alongside." },
+      { title: "Debriefs", text: "Video review after each flight." },
+    ],
+
+    requirements_json: [
+      "At least 200 jumps, logged",
+      "Jumps within the last six months — currency matters here",
+      "A valid licence and your own rig with a suitable canopy",
+      "Logbook available for the instructor to check",
+    ],
+
+    included_json: [
+      "Wingsuit ground school",
+      "Suit hire for the course",
+      "Coached first flights with an instructor",
+      "Video debrief after each flight",
+    ],
+
+    excluded_json: ["Jump tickets", "Your own rig", "Membership and insurance"],
+
+    faqs_json: [
+      {
+        question: "Why 200 jumps?",
+        answer:
+          "It is the standard requirement. A wingsuit changes your deployment and your emergency procedures, and you need the jumps behind you before adding that.",
+      },
+      {
+        question: "Do I need to buy a suit first?",
+        answer: "No. A suit is provided for the course — buying one before you have flown is a mistake.",
+      },
+      {
+        question: "What if I do not have the jump numbers yet?",
+        answer:
+          "Come and build them. Our coach jumps and the Russia boogie exist partly for this.",
+      },
+    ],
+
+    important_info_json: {
+      "Before you book": [
+        "Bring your logbook — the instructor will check your numbers and currency.",
+        "Your rig needs a canopy suited to wingsuit deployments; ask us if unsure.",
+      ],
+      "Not suitable for": [
+        "Anyone under 200 jumps",
+        "Anyone out of currency",
+      ],
+    },
+
+    booking_options_json: [],
+    add_ons_json: [],
+
+    note: "Jump tickets are paid separately at the dropzone.",
+
+    status: STATUS.ACTIVE,
+    is_featured: true,
+    sort_order: 6,
+
+    seo_title: "Wingsuit First Flight Course in Thailand",
+    seo_description:
+      "Wingsuit first flight course at Pattaya Dropzone: ground school, suit hire and coached flights.",
+  },
+
+  /* ------------------------------------------------------------------------ */
+  {
+    id: 7, // URL: /courses/licence-renewal-currency-jumps-thailand-crs7
+    adventure_id: 1,
+    destination_id: 1,
+    partner_id: 1,
+
+    title: "Licence Renewal & Currency Jumps",
+    slug: "licence-renewal-currency-jumps-thailand",
+    subtitle: "Getting current again after time off",
+
+    course_type: "Renewal",
+    level: "Lapsed or out-of-currency jumpers",
+    location_display: "Pattaya Dropzone, Thailand",
+
+    duration_label: "1 day",
+    duration_days: 1,
+
+    price: 5400,
+    currency: "THB",
+
+    tag: "",
+    free_cancellation: true,
+    cancellation_policy: "Free cancellation up to 24 hours before your slot.",
+
+    languages_json: ["English", "Hindi"],
+
+    images_json: [
+      { file: "gearing-up.jpg", alt: "Jumper gearing up" },
+      { file: "packing-gear.jpg", alt: "Packing a rig" },
+      { file: "rigs.jpg", alt: "Rigs laid out" },
+    ],
+
+    short_description:
+      "A refresher, a check jump and the paperwork, for jumpers coming back after a break.",
+
+    overview:
+      "If you have been away from the sport for a while, most dropzones will want a refresher and a check jump before letting you loose. This covers the refresher brief, emergency procedure drills, a check jump with an instructor, and the paperwork to get your licence and membership current again.",
+
+    snapshots_json: [
+      "One day",
+      "Refresher + check jump",
+      "Paperwork handled",
+      "Free cancellation",
+    ],
+
+    highlights_json: [
+      "Refresher brief and emergency procedure drills",
+      "A check jump with an instructor",
+      "Gear check and a packing refresher if you want one",
+      "Licence and membership paperwork sorted",
+    ],
+
+    curriculum_json: [
+      { title: "Refresher brief", text: "Everything that fades when you have not jumped in a while." },
+      { title: "Emergency procedure drills", text: "In the harness, until the responses come back." },
+      { title: "Check jump", text: "A jump with an instructor watching, then a debrief." },
+      { title: "Paperwork", text: "Licence and membership brought up to date." },
+    ],
+
+    requirements_json: [
+      "A previously held licence, even if lapsed",
+      "Your logbook",
+      "Your own gear or a rental booked with us",
+    ],
+
+    included_json: [
+      "Refresher ground brief",
+      "Emergency procedure drills in the harness",
+      "Check jump with an instructor",
+      "Help with licence and membership paperwork",
+    ],
+
+    excluded_json: ["Jump ticket", "Membership fees", "Gear rental"],
+
+    faqs_json: [
+      {
+        question: "How long can a licence lapse before this is not enough?",
+        answer:
+          "It depends how long and how many jumps you had. Message us with both and we will tell you honestly whether this covers it or whether you need more.",
+      },
+      {
+        question: "Do I need this if I have only had a few months off?",
+        answer:
+          "Often yes — most dropzones set a currency window. It is a short day and it is the cheap way to find out you are rusty.",
+      },
+      {
+        question: "Can I do a packing refresher at the same time?",
+        answer: "Yes, ask when you book and we will build it into the day.",
+      },
+    ],
+
+    important_info_json: {
+      "Before you book": [
+        "Bring your logbook and your old licence.",
+        "Tell us how long you have been out and your total jumps.",
+      ],
+      "Not suitable for": ["Anyone who has never held a licence — you want the AFF course"],
+    },
+
+    booking_options_json: [],
+    add_ons_json: [],
+
+    note: "Jump tickets are paid separately at the dropzone.",
+
+    status: STATUS.ACTIVE,
+    is_featured: false,
+    sort_order: 7,
+
+    seo_title: "Skydiving Licence Renewal and Currency Jumps in Thailand",
+    seo_description:
+      "Refresher, check jump and paperwork for jumpers getting current again at Pattaya Dropzone.",
+  },
+
   /* ---------------------------------------------------------------------------
-   * TO ADD A THIRD COURSE (licence renewal, coaching, canopy piloting, or the
+   * TO ADD ANOTHER COURSE (licence renewal, coaching, canopy piloting, or the
    * paragliding courses the client's plan mentions), copy a block above, give
    * it the next free id and set adventure_id to the right adventure.
    *
-   * TODO (client): the homepage currently advertises "Licence Renewal",
-   * "Coach Jumps" and "Canopy Piloting" as categories, but there are no course
-   * pages behind them. Either send the details so they can be built, or those
-   * categories should come off the homepage.
+   * TODO (client): the seven courses above cover everything the site
+   * advertises. The prices for coach jumps, canopy, formation, wingsuit and
+   * renewal came from the category list already on the site and have not been
+   * confirmed — check each one before launch.
    * ------------------------------------------------------------------------ */
 ];
 

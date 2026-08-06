@@ -150,7 +150,7 @@ const Tours = () => {
                         From
                         <span className="text-16 fw-500 text-dark-1">
                           {" "}
-                          ฿{item.price}
+                          {item.priceLabel || `฿${item.price}`}
                         </span>
                       </div>
                     </div>

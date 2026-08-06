@@ -72,7 +72,7 @@ const TourProperties = () => {
                 <div className="row x-gap-10 items-center">
                   <div className="col-auto">
                     <p className="text-14 lh-14 mb-5">
-                      {item?.duration}+ hours
+                      {item?.duration}
                     </p>
                   </div>
                   {/* End col-auto */}
@@ -100,21 +100,33 @@ const TourProperties = () => {
               {/* End col-md */}
 
               <div className="col-md-auto text-right md:text-left">
-                <div className="d-flex x-gap-5 items-center justify-end md:justify-start">
-                  <i className="icon-star text-10 text-yellow-1"></i>
-                  <i className="icon-star text-10 text-yellow-1"></i>
-                  <i className="icon-star text-10 text-yellow-1"></i>
-                  <i className="icon-star text-10 text-yellow-1"></i>
-                  <i className="icon-star text-10 text-yellow-1"></i>
-                </div>
+                {/* Stars only when there are real reviews behind them. Five
+                    gold stars on a product with none is a claim we cannot back. */}
+                {item?.rating?.count > 0 && (
+                  <div className="d-flex x-gap-5 items-center justify-end md:justify-start">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <i
+                        key={n}
+                        className={`icon-star text-10 ${
+                          n <= Math.round(item.rating.average)
+                            ? "text-yellow-1"
+                            : "text-light-1"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
 
-                <div className="text-14 lh-14 text-light-1 mt-10">
-                  {item?.numberOfReviews} reviews
-                </div>
+                {item?.numberOfReviews > 0 && (
+                  <div className="text-14 lh-14 text-light-1 mt-10">
+                    {item.numberOfReviews}{" "}
+                    {item.numberOfReviews === 1 ? "review" : "reviews"}
+                  </div>
+                )}
 
                 <div className="text-14 text-light-1 mt-50 md:mt-20">From</div>
                 <div className="text-22 lh-12 fw-600 mt-5">
-                  ฿{item?.price}
+                  {item?.priceLabel || `฿${item?.price}`}
                 </div>
                 <div className="text-14 text-light-1 mt-5">per jumper</div>
 

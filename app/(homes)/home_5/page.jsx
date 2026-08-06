@@ -30,23 +30,31 @@ import Locations from "@/components/home/home-5/Locations";
 import CallToActions from "@/components/home/home-5/CallToActions";
 import DiscountsBanner from "@/components/home/home-5/DiscountsBanner";
 import Counter3 from "@/components/counter/Counter3";
-import WhyChooseUs from "@/components/home/home-5/WhyChooseUs";
+import BlockGuide from "@/components/block/BlockGuide";
 import Testimonial from "@/components/home/home-5/Testimonial";
 import Blog3 from "@/components/blog/Blog3";
 
 import { site } from "@/data/catalog";
-import { sections as homepageSections, stats } from "@/data/catalog/homepage";
+import {
+  sections as homepageSections,
+  stats,
+  supportNotes,
+  whyChooseUs,
+} from "@/data/catalog/homepage";
 import { img } from "@/data/catalog/_helpers";
 import {
   STATUS,
   buildHref,
+  getCountries,
   displayPrice,
   getAdventures,
   getBlogPosts,
   getCourses,
   getExperiences,
+  getProductsByCountry,
   getShopProducts,
   getTrips,
+  hasPriceRange,
   toTourView,
 } from "@/lib/catalog";
 
@@ -63,20 +71,29 @@ export const metadata = {
  * them next to the first card they actually move.
  */
 const CarouselNav = ({ prev, next, pag }) => (
+  // Each control is wrapped in col-auto, as the template does elsewhere.
+  // Without it the dots element grows to fill the row and shoves the right
+  // arrow to the far edge of the container.
   <div className="d-flex x-gap-15 items-center pt-20">
-    <button
-      className={`d-flex items-center text-24 arrow-left-hover ${prev}`}
-      aria-label="Previous"
-    >
-      <i className="icon icon-arrow-left" />
-    </button>
-    <div className={`pagination -dots text-border ${pag}`} />
-    <button
-      className={`d-flex items-center text-24 arrow-right-hover ${next}`}
-      aria-label="Next"
-    >
-      <i className="icon icon-arrow-right" />
-    </button>
+    <div className="col-auto">
+      <button
+        className={`d-flex items-center text-24 arrow-left-hover ${prev}`}
+        aria-label="Previous"
+      >
+        <i className="icon icon-arrow-left" />
+      </button>
+    </div>
+    <div className="col-auto">
+      <div className={`pagination -dots text-border ${pag}`} />
+    </div>
+    <div className="col-auto">
+      <button
+        className={`d-flex items-center text-24 arrow-right-hover ${next}`}
+        aria-label="Next"
+      >
+        <i className="icon icon-arrow-right" />
+      </button>
+    </div>
   </div>
 );
 
@@ -116,6 +133,24 @@ const Home = () => {
     comingSoon: a.status === STATUS.COMING_SOON,
   }));
 
+  const countries = getCountries()
+    .filter((c) => c.is_featured)
+    .map((c) => {
+      const { experiences, courses, trips } = getProductsByCountry(c.id);
+      const count = experiences.length + courses.length + trips.length;
+      return {
+        id: c.id,
+        name: c.name,
+        href: buildHref("country", c),
+        image: img(c.card_image?.file, "tall"),
+        imageAlt: c.card_image?.alt || c.name,
+        count:
+          count > 0
+            ? `${count} ${count === 1 ? "package" : "packages"}`
+            : "Opening soon",
+      };
+    });
+
   const featuredExperiences = getExperiences()
     .filter((e) => e.is_featured)
     .map((e) => toTourView(e, "experience"));
@@ -133,13 +168,18 @@ const Home = () => {
       href: buildHref("blog_post", p),
     }));
 
-  const posts = getBlogPosts().map((p) => ({
+  // The Learn section already shows the beginner guides, so the blog strip
+  // below it skips them rather than printing the same two cards twice.
+  const guideIds = new Set(guides.slice(0, 3).map((g) => g.id));
+  const posts = getBlogPosts()
+    .filter((p) => !guideIds.has(p.id))
+    .map((p) => ({
     id: p.id,
     title: p.title,
     img: img(p.cover_image?.file),
     date: p.display_date,
     href: buildHref("blog_post", p),
-  }));
+    }));
 
   const products = getShopProducts();
 
@@ -174,8 +214,13 @@ const Home = () => {
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
             <SectionHead section={sections.countries} />
-            <div className="row y-gap-30 pt-40 sm:pt-20">
-              <Locations limit={sections.countries.limit} />
+            <CarouselNav
+              prev="js-country-prev"
+              next="js-country-next"
+              pag="js-country-pag"
+            />
+            <div className="relative overflow-hidden pt-40 sm:pt-20">
+              <Locations countries={countries} />
             </div>
           </div>
         </section>
@@ -277,6 +322,7 @@ const Home = () => {
                     </div>
                     <h4 className="text-16 fw-500 mt-15">{product.title}</h4>
                     <div className="text-15 text-light-1 mt-5">
+                      {hasPriceRange(product) ? "From " : ""}
                       {displayPrice(product)}
                     </div>
                   </Link>
@@ -299,18 +345,35 @@ const Home = () => {
         </section>
       )}
 
-      {/* 9. Trust and support */}
+      {/* 9. Trust and support — who flies the jumps, what happens if plans
+          change, then the testimonials and the contact CTA below. */}
       {sections.trust && (
         <>
-          <section className="section-bg layout-pt-lg md:pt-0 md:pb-60 sm:pb-40 layout-pb-lg bg-blue-1-05">
-            <WhyChooseUs />
+          <section className="layout-pt-lg layout-pb-md bg-blue-1-05">
+            <div className="container">
+              <div className="row justify-center text-center">
+                <div className="col-auto">
+                  <div className="sectionTitle -md">
+                    <h2 className="sectionTitle__title">{sections.trust.title}</h2>
+                    <p className="sectionTitle__text mt-5 sm:mt-0">
+                      {sections.trust.subtitle}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="row y-gap-30 pt-50">
+                <BlockGuide items={whyChooseUs.reasons} />
+              </div>
+
+              <div className="row y-gap-30 pt-50 border-top-light mt-50">
+                <BlockGuide items={supportNotes} />
+              </div>
+            </div>
           </section>
 
-          <section className="section-bg layout-pt-lg">
-            <div className="section-bg__item col-12">
-              <img src="/img/backgrounds/testimonials/bg.png" alt="" />
-            </div>
-            <div data-aos="fade-up" data-aos-delay="100" className="container">
+          <section className="layout-pt-lg layout-pb-md">
+            <div className="container">
               <div className="row justify-center text-center">
                 <div className="col-auto">
                   <div className="sectionTitle -md">
@@ -321,8 +384,8 @@ const Home = () => {
                   </div>
                 </div>
               </div>
-              <div className="row justify-center pt-60 md:pt-30">
-                <div className="col-xl-5 col-lg-8 col-md-11">
+              <div className="row justify-center pt-50 md:pt-30">
+                <div className="col-xl-6 col-lg-8 col-md-11">
                   <div className="overflow-hidden">
                     <Testimonial />
                   </div>
