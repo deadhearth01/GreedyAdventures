@@ -53,7 +53,9 @@ const Hero5 = () => {
 
       <div className="container">
         <div className="row">
-          <div className="col-xl-9">
+          {/* Held to the left half so nothing runs under the photograph on the
+              right. The width itself is set in masthead.scss. */}
+          <div className="col-xl-7 col-lg-8 masthead__content">
             {hero.eyebrow && (
               <div
                 className="text-15 fw-500 text-blue-1 mb-15"

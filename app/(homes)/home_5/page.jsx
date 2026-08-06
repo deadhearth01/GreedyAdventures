@@ -55,6 +55,31 @@ export const metadata = {
   description: site.brand.description,
 };
 
+/**
+ * Carousel controls — arrows and dots.
+ *
+ * The template placed these hard right, which drifted them toward the artwork
+ * on wide screens. They sit under the heading on the left now, which also puts
+ * them next to the first card they actually move.
+ */
+const CarouselNav = ({ prev, next, pag }) => (
+  <div className="d-flex x-gap-15 items-center pt-20">
+    <button
+      className={`d-flex items-center text-24 arrow-left-hover ${prev}`}
+      aria-label="Previous"
+    >
+      <i className="icon icon-arrow-left" />
+    </button>
+    <div className={`pagination -dots text-border ${pag}`} />
+    <button
+      className={`d-flex items-center text-24 arrow-right-hover ${next}`}
+      aria-label="Next"
+    >
+      <i className="icon icon-arrow-right" />
+    </button>
+  </div>
+);
+
 /** Section heading plus its "more" link — the template's own markup. */
 const SectionHead = ({ section }) => (
   <div className="row y-gap-20 justify-between items-end">
@@ -130,6 +155,11 @@ const Home = () => {
         <section className="layout-pt-lg layout-pb-md">
           <div className="container">
             <SectionHead section={sections.featured_adventures} />
+            <CarouselNav
+              prev="js-tour-type-prev"
+              next="js-tour-type-next"
+              pag="js-tour-type-pag"
+            />
             <div className="relative overflow-hidden pt-40 sm:pt-20">
               <TourCategories
                 adventures={adventures.slice(0, sections.featured_adventures.limit)}
@@ -156,6 +186,11 @@ const Home = () => {
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
             <SectionHead section={sections.featured_experiences} />
+            <CarouselNav
+              prev="js-tour-prev_active"
+              next="js-tour-next_active"
+              pag="js-tour-pag_active"
+            />
             <div className="row y-gap-30 pt-40 sm:pt-20 item_gap-x30">
               <Tours2 items={featuredExperiences.slice(0, sections.featured_experiences.limit)} />
             </div>
@@ -168,6 +203,11 @@ const Home = () => {
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
             <SectionHead section={sections.featured_trips} />
+            <CarouselNav
+              prev="js-tour-discounts-prev"
+              next="js-tour-discounts-next"
+              pag="js-tour-discount-pagination"
+            />
             <div className="row y-gap-30 pt-40">
               <div className="col-xl-5">
                 <DiscountsBanner />
@@ -196,8 +236,18 @@ const Home = () => {
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
             <SectionHead section={sections.learn} />
+            <CarouselNav
+              prev="js-course-prev"
+              next="js-course-next"
+              pag="js-course-pag"
+            />
             <div className="row y-gap-30 pt-40 sm:pt-20 item_gap-x30">
-              <Tours2 items={courses.slice(0, sections.learn.limit)} />
+              <Tours2
+                items={courses.slice(0, sections.learn.limit)}
+                navPrev=".js-course-prev"
+                navNext=".js-course-next"
+                pagEl=".js-course-pag"
+              />
             </div>
 
             {sections.learn.show_beginner_guides && guides.length > 0 && (

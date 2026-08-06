@@ -8,7 +8,14 @@ import defaultTours from "../../data/tours";
 import isTextMatched from "../../utils/isTextMatched";
 import { useRef } from "react";
 
-const Tours2 = ({ items }) => {
+const Tours2 = ({
+  items,
+  // Two carousels use this component on the homepage, so the selectors have to
+  // be overridable or they would drive each other.
+  navPrev = ".js-tour-prev_active",
+  navNext = ".js-tour-next_active",
+  pagEl = ".js-tour-pag_active",
+}) => {
   const toursData = items?.length ? items : defaultTours;
   const outerSwiperRef = useRef(null);
 
@@ -16,12 +23,10 @@ const Tours2 = ({ items }) => {
     <>
       <Swiper
         spaceBetween={30}
-        modules={[Pagination]}
+        modules={[Pagination, Navigation]}
         onSwiper={(swiper) => (outerSwiperRef.current = swiper)}
-        pagination={{
-          el: ".js-tour-pag_active",
-          clickable: true,
-        }}
+        navigation={{ prevEl: navPrev, nextEl: navNext }}
+        pagination={{ el: pagEl, clickable: true }}
         breakpoints={{
           500: { slidesPerView: 2, spaceBetween: 20 },
           768: { slidesPerView: 2, spaceBetween: 22 },

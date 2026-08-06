@@ -16,7 +16,11 @@ const Tours3 = ({ items }) => {
     <>
       <Swiper
         spaceBetween={30}
-        modules={[Pagination]}
+        modules={[Pagination, Navigation]}
+        navigation={{
+          prevEl: ".js-tour-discounts-prev",
+          nextEl: ".js-tour-discounts-next",
+        }}
         onSwiper={(swiper) => (outerSwiperRef.current = swiper)}
         pagination={{
           el: ".js-tour-discount-pagination",

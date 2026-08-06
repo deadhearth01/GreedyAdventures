@@ -17,7 +17,7 @@ import MobileMenu from "../MobileMenu";
 const PrimaryAction = () => {
   const { label, href } = headerActions.primary;
   const url = resolveHref(href);
-  const className = "button px-30 fw-400 text-14 bg-white h-50 text-dark-1";
+  const className = "button px-30 fw-500 text-14 bg-white h-50 text-blue-1";
 
   return isExternal(url) ? (
     <a href={url} target="_blank" rel="noopener" className={className}>

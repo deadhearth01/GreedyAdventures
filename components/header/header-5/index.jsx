@@ -15,7 +15,7 @@ const PrimaryAction = () => {
   const { label, href } = headerActions.primary;
   const url = resolveHref(href);
   const className =
-    "button h-50 px-30 fw-400 text-14 -outline-white text-white ml-20 sm:ml-0";
+    "button h-50 px-30 fw-500 text-14 bg-white text-blue-1 ml-20 sm:ml-0";
 
   return isExternal(url) ? (
     <a href={url} target="_blank" rel="noopener" className={className}>

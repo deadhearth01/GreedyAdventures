@@ -369,6 +369,20 @@
     }
   }
 
+  // The photograph occupies the right 42% of the section, so the copy has to
+  // stop before it. Without this the headline ran underneath the image.
+  .masthead__content {
+    max-width: 620px;
+
+    @include media-below(xl) {
+      max-width: 520px;
+    }
+
+    @include media-below(lg) {
+      max-width: 100%;
+    }
+  }
+
   .-line {
     position: absolute;
     bottom: -40%;
