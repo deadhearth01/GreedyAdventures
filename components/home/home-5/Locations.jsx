@@ -1,39 +1,60 @@
-import Link from "next/link";
-import { destinations6 } from "../../../data/desinations";
+"use client";
 
-const Locations = () => {
-  return (
-    <>
-      {destinations6.map((item) => (
-        <div
-          className="col-xl-3 col-lg-4 col-md-6"
-          key={item.id}
-          data-aos="fade"
-          data-aos-delay={item.delayAnim}
-        >
-          <Link href="/tour-list-v3" className="destCard -type-1 d-block">
-            <div className="row x-gap-20 y-gap-20 items-center">
-              <div className="col-auto">
-                <div className="destCard__image rounded-4">
-                  <img
-                    className="size-100 rounded-4"
-                    src={item.img}
-                    alt="image"
-                  />
-                </div>
+/* -----------------------------------------------------------------------------
+ * Homepage section 3 — the country blocks from the client's plan.
+ *
+ * Big picture cards in a carousel, using the template's citiesCard. Each one
+ * links to that country's own page. The small thumbnail row it replaced was too
+ * quiet for a section that is meant to be one of the main ways in.
+ * -------------------------------------------------------------------------- */
+
+import Link from "next/link";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination } from "swiper/modules";
+
+const Locations = ({ countries = [] }) => (
+  <Swiper
+    spaceBetween={30}
+    modules={[Navigation, Pagination]}
+    navigation={{ prevEl: ".js-country-prev", nextEl: ".js-country-next" }}
+    pagination={{ el: ".js-country-pag", clickable: true }}
+    breakpoints={{
+      500: { slidesPerView: 2, spaceBetween: 20 },
+      768: { slidesPerView: 2, spaceBetween: 22 },
+      1024: { slidesPerView: 3 },
+      1200: { slidesPerView: 4 },
+    }}
+  >
+    {countries.map((country, i) => (
+      <SwiperSlide key={country.id}>
+        <div data-aos="fade" data-aos-delay={i * 100}>
+          <Link href={country.href} className="citiesCard -type-1 d-block rounded-4">
+            <div className="citiesCard__image ratio ratio-3:4">
+              <img
+                className="img-ratio js-lazy"
+                src={country.image}
+                alt={country.imageAlt}
+              />
+            </div>
+            <div className="citiesCard__content d-flex flex-column justify-between text-center pt-30 pb-20 px-20">
+              <div className="citiesCard__bg" />
+              <div className="citiesCard__top">
+                <div className="text-14 text-white">{country.count}</div>
               </div>
-              <div className="col-auto">
-                <div className="text-18 fw-500">{item.location}</div>
-                <div className="text-14 lh-14 text-light-1 mt-5">
-                  {item.properties} jump packages
-                </div>
+              <div className="citiesCard__bottom">
+                <h4 className="text-26 md:text-20 lh-13 text-white mb-20">
+                  {country.name}
+                </h4>
+                <span className="button col-12 h-60 -blue-1 bg-white text-dark-1">
+                  See what runs there
+                </span>
               </div>
             </div>
           </Link>
         </div>
-      ))}
-    </>
-  );
-};
+      </SwiperSlide>
+    ))}
+  </Swiper>
+);
 
 export default Locations;

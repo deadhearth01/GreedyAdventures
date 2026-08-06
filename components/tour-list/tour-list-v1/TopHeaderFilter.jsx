@@ -3,7 +3,12 @@
 import { SORTS, useTourFilters } from "./FilterContext";
 
 const TopHeaderFilter = () => {
-  const { results, sort, setSort } = useTourFilters();
+  // Counted from the results rather than the hardcoded 8 the template shipped.
+  const { tours, results, sort, setSort } = useTourFilters();
+
+  const dropzoneCount = new Set(
+    (results || []).map((t) => t.location).filter(Boolean)
+  ).size;
 
   return (
     <>
@@ -14,7 +19,8 @@ const TopHeaderFilter = () => {
               {results.length}{" "}
               {results.length === 1 ? "experience" : "experiences"}
             </span>{" "}
-            across 8 dropzones
+            across {dropzoneCount}{" "}
+            {dropzoneCount === 1 ? "dropzone" : "dropzones"}
           </div>
         </div>
         {/* End .col */}

@@ -1,300 +1,407 @@
-import Header5 from "@/components/header/header-5";
-import Hero5 from "@/components/hero/hero-5";
+/* =============================================================================
+ * THE HOMEPAGE
+ * =============================================================================
+ * The nine sections from the client's plan, in the plan's order:
+ *
+ *   1. Hero / intro            no search, "Book Skydiving" + "View Adventure Trips"
+ *   2. Featured adventures     skydiving, plus the three coming soon
+ *   3. Country-wise view       Thailand and India
+ *   4. Featured experiences    the bookable jumps
+ *   5. Featured adventure trips the camps, with dates
+ *   6. Learn                   courses, with beginner guides under them
+ *   7. Shop                    merchandise and gear
+ *   8. Blog / guides           the latest articles
+ *   9. Trust and support       why jump with us, and the contact CTA
+ *
+ * Every heading, sub-heading, button and card count comes from
+ * data/catalog/homepage.js. To reorder a section, change its `order` there; to
+ * hide one, set `enabled: false`. The markup below is the template's own.
+ * ========================================================================== */
+
 import Link from "next/link";
-import Footer4 from "@/components/footer/footer-4";
+
+import SiteHeader from "@/components/layout/SiteHeader";
+import Hero5 from "@/components/hero/hero-5";
+import SiteFooter from "@/components/layout/SiteFooter";
 import Tours2 from "@/components/tours/Tours2";
+import Tours3 from "@/components/tours/Tours3";
 import TourCategories from "@/components/home/home-5/TourCategories";
 import Locations from "@/components/home/home-5/Locations";
 import CallToActions from "@/components/home/home-5/CallToActions";
-import Blog from "@/components/blog/Blog3";
-import Tours3 from "@/components/tours/Tours3";
 import DiscountsBanner from "@/components/home/home-5/DiscountsBanner";
 import Counter3 from "@/components/counter/Counter3";
-import WhyChooseUs from "@/components/home/home-5/WhyChooseUs";
+import BlockGuide from "@/components/block/BlockGuide";
 import Testimonial from "@/components/home/home-5/Testimonial";
-import Brand2 from "@/components/brand/Brand2";
+import Blog3 from "@/components/blog/Blog3";
+
+import { site } from "@/data/catalog";
+import {
+  sections as homepageSections,
+  stats,
+  supportNotes,
+  whyChooseUs,
+} from "@/data/catalog/homepage";
+import { img } from "@/data/catalog/_helpers";
+import {
+  STATUS,
+  buildHref,
+  getCountries,
+  displayPrice,
+  getAdventures,
+  getBlogPosts,
+  getCourses,
+  getExperiences,
+  getProductsByCountry,
+  getShopProducts,
+  getTrips,
+  hasPriceRange,
+  toTourView,
+} from "@/lib/catalog";
 
 export const metadata = {
-  title: "Home-5 || Greedy Adventures - Skydiving Experiences",
-  description: "Greedy Adventures - Skydiving Experiences",
+  title: `${site.brand.name} — ${site.brand.tagline}`,
+  description: site.brand.description,
 };
 
-const home_5 = () => {
+/**
+ * Carousel controls — arrows and dots.
+ *
+ * The template placed these hard right, which drifted them toward the artwork
+ * on wide screens. They sit under the heading on the left now, which also puts
+ * them next to the first card they actually move.
+ */
+const CarouselNav = ({ prev, next, pag }) => (
+  // Each control is wrapped in col-auto, as the template does elsewhere.
+  // Without it the dots element grows to fill the row and shoves the right
+  // arrow to the far edge of the container.
+  <div className="d-flex x-gap-15 items-center pt-20">
+    <div className="col-auto">
+      <button
+        className={`d-flex items-center text-24 arrow-left-hover ${prev}`}
+        aria-label="Previous"
+      >
+        <i className="icon icon-arrow-left" />
+      </button>
+    </div>
+    <div className="col-auto">
+      <div className={`pagination -dots text-border ${pag}`} />
+    </div>
+    <div className="col-auto">
+      <button
+        className={`d-flex items-center text-24 arrow-right-hover ${next}`}
+        aria-label="Next"
+      >
+        <i className="icon icon-arrow-right" />
+      </button>
+    </div>
+  </div>
+);
+
+/** Section heading plus its "more" link — the template's own markup. */
+const SectionHead = ({ section }) => (
+  <div className="row y-gap-20 justify-between items-end">
+    <div className="col-auto">
+      <div className="sectionTitle -md">
+        <h2 className="sectionTitle__title">{section.title}</h2>
+        <p className="sectionTitle__text mt-5 sm:mt-0">{section.subtitle}</p>
+      </div>
+    </div>
+    {section.cta && (
+      <div className="col-auto">
+        <Link
+          href={section.cta.href}
+          className="button -md -blue-1 bg-blue-1-05 text-blue-1"
+        >
+          {section.cta.label} <div className="icon-arrow-top-right ml-15" />
+        </Link>
+      </div>
+    )}
+  </div>
+);
+
+const Home = () => {
+  const sections = Object.fromEntries(
+    homepageSections.filter((s) => s.enabled !== false).map((s) => [s.id, s])
+  );
+
+  const adventures = getAdventures().map((a) => ({
+    id: a.id,
+    name: a.name,
+    icon: a.icon,
+    summary: a.tagline,
+    href: buildHref("adventure", a),
+    comingSoon: a.status === STATUS.COMING_SOON,
+  }));
+
+  const countries = getCountries()
+    .filter((c) => c.is_featured)
+    .map((c) => {
+      const { experiences, courses, trips } = getProductsByCountry(c.id);
+      const count = experiences.length + courses.length + trips.length;
+      return {
+        id: c.id,
+        name: c.name,
+        href: buildHref("country", c),
+        image: img(c.card_image?.file, "tall"),
+        imageAlt: c.card_image?.alt || c.name,
+        count:
+          count > 0
+            ? `${count} ${count === 1 ? "package" : "packages"}`
+            : "Opening soon",
+      };
+    });
+
+  const featuredExperiences = getExperiences()
+    .filter((e) => e.is_featured)
+    .map((e) => toTourView(e, "experience"));
+
+  const trips = getTrips().map((t) => toTourView(t, "group_trip"));
+  const courses = getCourses().map((c) => toTourView(c, "course"));
+
+  const guides = getBlogPosts()
+    .filter((p) => p.is_beginner_guide)
+    .map((p) => ({
+      id: p.id,
+      title: p.title,
+      img: img(p.cover_image?.file),
+      date: p.display_date,
+      href: buildHref("blog_post", p),
+    }));
+
+  // Only filtered when the Learn section above is also showing guides, so the
+  // same card never appears twice on the page.
+  const guideIds = new Set(
+    sections.learn?.show_beginner_guides ? guides.slice(0, 3).map((g) => g.id) : []
+  );
+  const posts = getBlogPosts()
+    .filter((p) => !guideIds.has(p.id))
+    .map((p) => ({
+    id: p.id,
+    title: p.title,
+    img: img(p.cover_image?.file),
+    date: p.display_date,
+    href: buildHref("blog_post", p),
+    }));
+
+  const products = getShopProducts();
+
   return (
     <>
-      {/* End Page Title */}
+      <SiteHeader />
 
-      <Header5 />
-      {/* End Header 5 */}
-
+      {/* 1. Hero — no search box, per the plan. */}
       <Hero5 />
-      {/* End Hero 5 */}
 
-      <section className="layout-pt-lg layout-pb-md">
-        <div className="container">
-          <div className="row y-gap-20 justify-between items-end">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Most Popular Jumps</h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Tandem jumps, courses and group adventures — booked in minutes
-                </p>
+      {/* 2. Featured adventures */}
+      {sections.featured_adventures && adventures.length > 0 && (
+        <section className="layout-pt-lg layout-pb-md">
+          <div className="container">
+            <SectionHead section={sections.featured_adventures} />
+            <CarouselNav
+              prev="js-tour-type-prev"
+              next="js-tour-type-next"
+              pag="js-tour-type-pag"
+            />
+            <div className="relative overflow-hidden pt-40 sm:pt-20">
+              <TourCategories
+                adventures={adventures.slice(0, sections.featured_adventures.limit)}
+              />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 3. Country-wise view */}
+      {sections.countries && (
+        <section className="layout-pt-md layout-pb-md">
+          <div className="container">
+            <SectionHead section={sections.countries} />
+            <CarouselNav
+              prev="js-country-prev"
+              next="js-country-next"
+              pag="js-country-pag"
+            />
+            <div className="relative overflow-hidden pt-40 sm:pt-20">
+              <Locations countries={countries} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 4. Featured experiences */}
+      {sections.featured_experiences && featuredExperiences.length > 0 && (
+        <section className="layout-pt-md layout-pb-md">
+          <div className="container">
+            <SectionHead section={sections.featured_experiences} />
+            <CarouselNav
+              prev="js-tour-prev_active"
+              next="js-tour-next_active"
+              pag="js-tour-pag_active"
+            />
+            <div className="row y-gap-30 pt-40 sm:pt-20 item_gap-x30">
+              <Tours2 items={featuredExperiences.slice(0, sections.featured_experiences.limit)} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 5. Featured adventure trips */}
+      {sections.featured_trips && trips.length > 0 && (
+        <section className="layout-pt-md layout-pb-md">
+          <div className="container">
+            <SectionHead section={sections.featured_trips} />
+            <CarouselNav
+              prev="js-tour-discounts-prev"
+              next="js-tour-discounts-next"
+              pag="js-tour-discount-pagination"
+            />
+            <div className="row y-gap-30 pt-40">
+              <div className="col-xl-5">
+                <DiscountsBanner />
+              </div>
+              <div className="col-xl-7">
+                <Tours3 items={trips.slice(0, sections.featured_trips.limit)} />
               </div>
             </div>
-            {/* End .col */}
+          </div>
+        </section>
+      )}
 
-            <div className="col-auto">
-              <Link
-                href="/tour-list-v1"
-                className="button -md -blue-1 bg-blue-1-05 text-blue-1"
-              >
-                More <div className="icon-arrow-top-right ml-15" />
-              </Link>
+      {/* The numbers strip */}
+      {stats.enabled && (
+        <section className="layout-pt-md layout-pb-lg">
+          <div className="container">
+            <div className="row justify-center text-center">
+              <Counter3 />
             </div>
-            {/* End .col */}
           </div>
-          {/* End .row */}
+        </section>
+      )}
 
-          <div className="row y-gap-30 pt-40 sm:pt-20 item_gap-x30">
-            <Tours2 />
-          </div>
-          {/* End .row */}
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End Tours Sections */}
+      {/* 6. Learn — courses, then the beginner guides under them */}
+      {sections.learn && courses.length > 0 && (
+        <section className="layout-pt-md layout-pb-md">
+          <div className="container">
+            <SectionHead section={sections.learn} />
+            <CarouselNav
+              prev="js-course-prev"
+              next="js-course-next"
+              pag="js-course-pag"
+            />
+            <div className="row y-gap-30 pt-40 sm:pt-20 item_gap-x30">
+              <Tours2
+                items={courses.slice(0, sections.learn.limit)}
+                navPrev=".js-course-prev"
+                navNext=".js-course-next"
+                pagEl=".js-course-pag"
+              />
+            </div>
 
-      <section className="layout-pt-md layout-pb-md">
-        <div className="container">
-          <div className="row y-gap-20 justify-between items-end">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Choose Your Jump</h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  From your first tandem to a full USPA licence
-                </p>
+            {sections.learn.show_beginner_guides && guides.length > 0 && (
+              <div className="row y-gap-30 pt-40">
+                <Blog3 items={guides} limit={sections.learn.beginner_guides_limit} />
               </div>
-            </div>
-            {/* End .col */}
+            )}
+          </div>
+        </section>
+      )}
 
-            <div className="col-auto">
-              <div className="d-flex x-gap-15 items-center ">
-                <div className="col-auto">
-                  <button className="d-flex items-center text-24 arrow-left-hover js-tour-type-prev">
-                    <i className="icon icon-arrow-left" />
-                  </button>
+      {/* 7. Shop */}
+      {sections.shop && products.length > 0 && (
+        <section className="layout-pt-md layout-pb-md">
+          <div className="container">
+            <SectionHead section={sections.shop} />
+            <div className="row y-gap-30 pt-40">
+              {products.slice(0, sections.shop.limit).map((product) => (
+                <div className="col-lg-3 col-sm-6" key={product.id}>
+                  <Link href={buildHref("shop_product", product)} className="d-block">
+                    <div className="ratio ratio-1:1 rounded-4 overflow-hidden">
+                      <img
+                        className="img-ratio"
+                        src={img(product.images_json?.[0]?.file, "square")}
+                        alt={product.images_json?.[0]?.alt || product.title}
+                      />
+                    </div>
+                    <h4 className="text-16 fw-500 mt-15">{product.title}</h4>
+                    <div className="text-15 text-light-1 mt-5">
+                      {hasPriceRange(product) ? "From " : ""}
+                      {displayPrice(product)}
+                    </div>
+                  </Link>
                 </div>
-                {/* End prev */}
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
+      {/* 8. Blog / guides */}
+      {sections.blog && posts.length > 0 && (
+        <section className="layout-pt-md layout-pb-md">
+          <div className="container">
+            <SectionHead section={sections.blog} />
+            <div className="row y-gap-30 pt-40">
+              <Blog3 items={posts} limit={sections.blog.limit} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 9. Trust and support — who flies the jumps, what happens if plans
+          change, then the testimonials and the contact CTA below. */}
+      {sections.trust && (
+        <>
+          <section className="layout-pt-lg layout-pb-md bg-blue-1-05">
+            <div className="container">
+              <div className="row justify-center text-center">
                 <div className="col-auto">
-                  <div className="pagination -dots text-border js-tour-type-pag" />
+                  <div className="sectionTitle -md">
+                    <h2 className="sectionTitle__title">{sections.trust.title}</h2>
+                    <p className="sectionTitle__text mt-5 sm:mt-0">
+                      {sections.trust.subtitle}
+                    </p>
+                  </div>
                 </div>
-                {/* End pagination */}
+              </div>
 
+              <div className="row y-gap-30 pt-50">
+                <BlockGuide items={whyChooseUs.reasons} />
+              </div>
+
+              <div className="row y-gap-30 pt-50 border-top-light mt-50">
+                <BlockGuide items={supportNotes} />
+              </div>
+            </div>
+          </section>
+
+          <section className="layout-pt-lg layout-pb-md">
+            <div className="container">
+              <div className="row justify-center text-center">
                 <div className="col-auto">
-                  <button className="d-flex items-center text-24 arrow-right-hover js-tour-type-next">
-                    <i className="icon icon-arrow-right" />
-                  </button>
+                  <div className="sectionTitle -md">
+                    <h2 className="sectionTitle__title">What our jumpers say</h2>
+                    <p className="sectionTitle__text mt-5 sm:mt-0">
+                      First-timers and students, after they landed
+                    </p>
+                  </div>
                 </div>
-                {/* End next */}
               </div>
-            </div>
-            {/* End .col */}
-          </div>
-          {/* End .row */}
-
-          <div className="relative overflow-hidden pt-40 sm:pt-20">
-            <TourCategories />
-          </div>
-        </div>
-      </section>
-      {/* End Tours Categories */}
-
-      <section className="layout-pt-md layout-pb-md">
-        <div className="container">
-          <div className="row y-gap-20 justify-between items-end">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Explore Our Dropzones</h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Sea, desert and mountain views from 13,000 ft
-                </p>
-              </div>
-            </div>
-            {/* End .col */}
-
-            <div className="col-auto">
-              <Link
-                href="/destinations"
-                className="button -md -blue-1 bg-blue-1-05 text-blue-1"
-              >
-                More <div className="icon-arrow-top-right ml-15" />
-              </Link>
-            </div>
-            {/* End .col */}
-          </div>
-          {/* End .row */}
-
-          <div className="row y-gap-30 pt-40 sm:pt-20">
-            <Locations />
-          </div>
-          {/* End .row */}
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End Explore Hot Locations */}
-
-      <section className="layout-pt-md layout-pb-md">
-        <div className="container">
-          <div className="row y-gap-20 justify-between items-end">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Deals &amp; Discounts</h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Season slots at our best prices
-                </p>
-              </div>
-            </div>
-            {/* End .col */}
-
-            <div className="col-auto">
-              <div className="d-flex x-gap-15 items-center ">
-                <div className="col-auto">
-                  <button className="d-flex items-center text-24 arrow-left-hover js-tour-discounts-prev">
-                    <i className="icon icon-arrow-left" />
-                  </button>
+              <div className="row justify-center pt-50 md:pt-30">
+                <div className="col-xl-6 col-lg-8 col-md-11">
+                  <div className="overflow-hidden">
+                    <Testimonial />
+                  </div>
                 </div>
-                {/* End prev navigation */}
-                <div className="col-auto">
-                  <div className="pagination -dots text-border js-tour-discount-pagination" />
-                </div>
-                {/* End pagination */}
-                <div className="col-auto">
-                  <button className="d-flex items-center text-24 arrow-right-hover js-tour-discounts-next">
-                    <i className="icon icon-arrow-right" />
-                  </button>
-                </div>
-                {/* End .next navigation */}
               </div>
             </div>
-            {/* End .col for swiper navigation and pagination */}
-          </div>
-          {/* End .col */}
-
-          <div className="row y-gap-30 pt-40">
-            <div className="col-xl-5">
-              <DiscountsBanner />
-            </div>
-            {/* End col-xl-5 */}
-
-            <div className="col-xl-7">
-              <Tours3 />
-            </div>
-            {/* End col-xl-7 */}
-          </div>
-          {/* End .row */}
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End Deals & Discounts */}
-
-      <section className="layout-pt-md layout-pb-lg">
-        <div className="container">
-          <div className="row justify-center text-center">
-            <Counter3 />
-          </div>
-        </div>
-      </section>
-      {/* End counter up Section */}
-
-      <section className="section-bg layout-pt-lg md:pt-0 md:pb-60 sm:pb-40 layout-pb-lg bg-blue-1-05">
-        <WhyChooseUs />
-      </section>
-      {/* End whycosse Section */}
-
-      <section className="section-bg layout-pt-lg">
-        <div className="section-bg__item col-12">
-          <img src="/img/backgrounds/testimonials/bg.png" alt="image" />
-        </div>
-        {/* End bg image */}
-
-        <div data-aos="fade-up" data-aos-delay="100" className="container">
-          <div className="row justify-center text-center">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Customer Reviews</h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  What first-timers and students say after landing
-                </p>
-              </div>
-            </div>
-            {/* End .col-auto */}
-          </div>
-          {/* End .row */}
-
-          <div className="row justify-center pt-60 md:pt-30">
-            <div className="col-xl-5 col-lg-8 col-md-11">
-              <div className="overflow-hidden">
-                <Testimonial />
-              </div>
-            </div>
-            {/* End .col */}
-          </div>
-          {/* End .row */}
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End Customer review Section */}
-
-      <section className="layout-pt-lg layout-pb-md">
-        <div className="container">
-          <div className="row justify-center text-center">
-            <div className="col-auto">
-              <div className="text-15 lh-1">Trusted by jumpers and dropzones worldwide</div>
-            </div>
-          </div>
-          {/* End .row */}
-
-          <div className="row y-gap-40 justify-between items-center pt-60 lg:pt-40 sm:pt-20">
-            <Brand2 />
-          </div>
-          {/* End .row */}
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End brand partner Section */}
-
-      <section className="layout-pt-md layout-pb-md">
-        <div className="container">
-          <div className="row justify-center text-center">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">
-                  Learn before you jump
-                </h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Guides, costs and dropzone breakdowns from our instructors
-                </p>
-              </div>
-            </div>
-          </div>
-          {/* End .row  */}
-          <div className="row y-gap-30 pt-40">
-            <Blog />
-          </div>
-          {/* End .row */}
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End blog Section */}
+          </section>
+        </>
+      )}
 
       <CallToActions />
-      {/* End CallToActions */}
-
-      <Footer4 />
-      {/* End Footer Section */}
+      <SiteFooter />
     </>
   );
 };
 
-export default home_5;
+export default Home;

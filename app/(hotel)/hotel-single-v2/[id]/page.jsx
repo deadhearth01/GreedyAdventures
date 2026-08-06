@@ -1,6 +1,6 @@
 import "photoswipe/dist/photoswipe.css";
 import { hotelsData } from "@/data/hotels";
-import DefaultHeader from "@/components/header/default-header";
+import SiteHeader from "@/components/layout/SiteHeader";
 import RatingTag from "@/components/hotel-single/RatingTag";
 import TopBreadCrumb from "@/components/hotel-single/TopBreadCrumb";
 import AvailableRooms2 from "@/components/hotel-single/AvailableRooms2";
@@ -15,7 +15,7 @@ import HelpfulFacts from "@/components/hotel-single/HelpfulFacts";
 import Faq from "@/components/faq/Faq";
 import Hotels2 from "@/components/hotels/Hotels2";
 import CallToActions from "@/components/common/CallToActions";
-import DefaultFooter from "@/components/footer/default";
+import SiteFooter from "@/components/layout/SiteFooter";
 import FilterBox2 from "@/components/hotel-single/filter-box-2";
 import StickyHeader2 from "@/components/hotel-single/StickyHeader2";
 import GalleryTwo from "@/components/hotel-single/GalleryTwo";
@@ -37,7 +37,7 @@ const HotelSingleV2Dynamic = async (props) => {
       <div className="header-margin"></div>
       {/* header top margin */}
 
-      <DefaultHeader />
+      <SiteHeader />
       {/* End DefaultHeader */}
 
       <div className="py-10 bg-dark-2">
@@ -297,7 +297,7 @@ const HotelSingleV2Dynamic = async (props) => {
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
     </>
   );
 };

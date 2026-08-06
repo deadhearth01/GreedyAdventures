@@ -1,6 +1,6 @@
 import "photoswipe/dist/photoswipe.css";
 import cruiseData from "@/data/cruise";
-import Header11 from "@/components/header/header-11";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Overview from "@/components/cruise-single/Overview";
 import TopBreadCrumb from "@/components/cruise-single/TopBreadCrumb";
 import SidebarRight from "@/components/cruise-single/SidebarRight";
@@ -10,7 +10,7 @@ import ReplyForm from "@/components/cruise-single/ReplyForm";
 import ReplyFormReview from "@/components/cruise-single/ReplyFormReview";
 import Facilities from "@/components/cruise-single/Facilities";
 import CallToActions from "@/components/common/CallToActions";
-import DefaultFooter from "@/components/footer/default";
+import SiteFooter from "@/components/layout/SiteFooter";
 import MapPropertyFinder from "@/components/cruise-single/MapPropertyFinder";
 import GalleryCruiseSlider from "@/components/cruise-single/GalleryCruiseSlider";
 
@@ -31,7 +31,7 @@ const CruiseSingleV1Dynamic = async ({ params }) => {
       <div className="header-margin"></div>
       {/* header top margin */}
 
-      <Header11 />
+      <SiteHeader />
       {/* End Header 1 */}
 
       <TopBreadCrumb />
@@ -195,7 +195,7 @@ const CruiseSingleV1Dynamic = async ({ params }) => {
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
     </>
   );
 };

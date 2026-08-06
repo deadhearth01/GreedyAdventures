@@ -1,0 +1,34 @@
+import ListingPage from "../_ListingPage";
+import { site } from "@/data/catalog";
+import { pageHeadings } from "@/data/catalog/navigation";
+import { getCourses, getExperiences, getTrips, toTourView } from "@/lib/catalog";
+
+const heading = pageHeadings.book;
+
+export const metadata = {
+  title: `${heading.title} | ${site.brand.title_suffix}`,
+  description:
+    "Every bookable jump with Greedy Adventures — tandem, group and coaching, across all our dropzones.",
+};
+
+const BookIndex = () => {
+  // Everything bookable, in one place: jumps, courses and trips. The filter
+  // sidebar is what makes a mixed list workable — the "Type" group separates
+  // them, and the type is on every card.
+  const items = [
+    ...getExperiences().map((e) => toTourView(e, "experience")),
+    ...getCourses().map((c) => toTourView(c, "course")),
+    ...getTrips().map((t) => toTourView(t, "group_trip")),
+  ];
+
+  return (
+    <ListingPage
+      title={heading.title}
+      subtitle={heading.subtitle}
+      items={items}
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: heading.title }]}
+    />
+  );
+};
+
+export default BookIndex;

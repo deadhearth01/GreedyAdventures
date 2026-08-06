@@ -9,7 +9,10 @@ import "aos/dist/aos.css";
 import "../styles/index.scss";
 import "rc-slider/assets/index.css";
 
+// Set so Open Graph image URLs resolve to absolute paths instead of localhost.
+// TODO (client): change this to the live domain when it is registered.
 export const metadata = {
+  metadataBase: new URL("https://greedyadventures.com"),
   title: "Greedy Adventures - Skydiving Experiences",
   description:
     "Tandem skydives, AFF courses and solo progression with Greedy Adventures — sea-view jumps from 13,000 ft.",

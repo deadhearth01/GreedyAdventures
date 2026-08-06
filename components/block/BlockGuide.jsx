@@ -1,49 +1,36 @@
-const BlockGuide = () => {
-  const blockContent = [
-    {
-      id: 1,
-      icon: "/img/featureIcons/1/1.svg",
-      title: "USPA-Certified Instructors",
-      text: `Every jump is led by a licensed instructor with thousands of jumps logged.`,
-      delayAnim: "100",
-    },
-    {
-      id: 2,
-      icon: "/img/featureIcons/1/2.svg",
-      title: "Book On WhatsApp In Minutes",
-      text: `Message us, pick your date, pay at the dropzone. No advance payment needed.`,
-      delayAnim: "200",
-    },
-    {
-      id: 3,
-      icon: "/img/featureIcons/1/3.svg",
-      title: "First-Timers Welcome",
-      text: `No experience required. We handle the training, the gear and the exit.`,
-      delayAnim: "300",
-    },
-  ];
-  return (
-    <>
-      {blockContent.map((item) => (
-        <div
-          className="col-lg-3 col-sm-6"
-          data-aos="fade"
-          data-aos-delay={item.delayAnim}
-          key={item.id}
-        >
-          <div className="featureIcon -type-1 ">
-            <div className="d-flex justify-center">
-              <img src={item.icon} alt="image" className="js-lazy" />
-            </div>
-            <div className="text-center mt-30">
-              <h4 className="text-18 fw-500">{item.title}</h4>
-              <p className="text-15 mt-10">{item.text}</p>
-            </div>
-          </div>
+/* -----------------------------------------------------------------------------
+ * Three icon blocks across. Used by the homepage trust section.
+ *
+ * It held its own copy of the same three reasons as WhyChooseUs, so the two
+ * printed identical text. It takes them as a prop now, and the copy lives in
+ * data/catalog/homepage.js.
+ * -------------------------------------------------------------------------- */
+
+import Image from "next/image";
+
+import { whyChooseUs } from "@/data/catalog/homepage";
+
+const BlockGuide = ({ items = whyChooseUs.reasons }) => (
+  <>
+    {items.map((item, i) => (
+      <div
+        className="col-lg-4 col-sm-6"
+        key={item.id}
+        data-aos="fade"
+        data-aos-delay={(i + 1) * 100}
+      >
+        <div className="text-center">
+          {item.icon?.startsWith("/") ? (
+            <Image width={60} height={60} src={item.icon} alt="" />
+          ) : (
+            <i className={`${item.icon} text-40 text-blue-1`} />
+          )}
+          <h4 className="text-18 fw-500 mt-30">{item.title}</h4>
+          <p className="text-15 text-light-1 mt-10">{item.text}</p>
         </div>
-      ))}
-    </>
-  );
-};
+      </div>
+    ))}
+  </>
+);
 
 export default BlockGuide;

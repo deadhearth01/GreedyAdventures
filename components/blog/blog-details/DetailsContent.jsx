@@ -30,7 +30,7 @@ const DetailsContent = ({ blog }) => {
             {post.tags?.map((tag) => (
               <div key={tag} className="col-auto">
                 <Link
-                  href="/blog-list-v1"
+                  href="/blog"
                   className="button -blue-1 py-5 px-20 bg-blue-1-05 rounded-100 text-15 fw-500 text-blue-1 text-capitalize"
                 >
                   {tag.replace(/-/g, " ")}

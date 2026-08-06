@@ -1,0 +1,62 @@
+/* /destinations/pattaya-d1 — everything that runs at one dropzone. */
+
+import { notFound } from "next/navigation";
+
+import ListingPage from "../../_ListingPage";
+import { site } from "@/data/catalog";
+import { emptyStates } from "@/data/catalog/filters";
+import {
+  allTokens,
+  buildHref,
+  findByToken,
+  getCountry,
+  getProductsByDestination,
+  toTourView,
+} from "@/lib/catalog";
+
+export function generateStaticParams() {
+  return allTokens("destination").map((token) => ({ token }));
+}
+
+export async function generateMetadata(props) {
+  const { token } = await props.params;
+  const destination = findByToken(token, "destination");
+  if (!destination) return {};
+  return {
+    title: `${destination.seo_title || destination.name} | ${site.brand.title_suffix}`,
+    description: destination.seo_description,
+  };
+}
+
+const DestinationPage = async (props) => {
+  const { token } = await props.params;
+  const destination = findByToken(token, "destination");
+  if (!destination) notFound();
+
+  const country = getCountry(destination.country_id);
+  const { experiences, courses, trips } = getProductsByDestination(destination.id);
+  const items = [
+    ...experiences.map((e) => toTourView(e, "experience")),
+    ...courses.map((c) => toTourView(c, "course")),
+    ...trips.map((t) => toTourView(t, "group_trip")),
+  ];
+
+  return (
+    <ListingPage
+      title={destination.name}
+      subtitle={destination.description}
+      items={items}
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Dropzones", href: "/destinations" },
+        ...(country
+          ? [{ label: country.name, href: buildHref("country", country) }]
+          : []),
+        { label: destination.name },
+      ]}
+      emptyState={emptyStates.country_no_products}
+    />
+  );
+};
+
+export default DestinationPage;

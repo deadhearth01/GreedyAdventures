@@ -35,3 +35,4 @@ yarn-error.log*
 # Unreferenced client drop-ins (wire in intentionally when needed)
 /public/images.zip
 /public/russia-brochure.pdf
+.claude/

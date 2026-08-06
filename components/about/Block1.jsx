@@ -23,11 +23,13 @@ const Block1 = () => {
       {/* End .col */}
 
       <div className="col-lg-6">
+        {/* Generated for this slot — subject in the right two thirds so the
+            text beside it has room. See docs/image-prompts.md. */}
         <Image
-          width={400}
-          height={400}
-          src="/img/client/instructor-portrait.jpg"
-          alt="image"
+          width={675}
+          height={525}
+          src="/img/client/about-hero.jpg"
+          alt="An instructor checking a harness before boarding"
           className="rounded-4 w-100"
         />
       </div>

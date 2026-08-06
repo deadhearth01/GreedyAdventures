@@ -1,34 +1,81 @@
+/* -----------------------------------------------------------------------------
+ * The homepage hero.
+ *
+ * Every word, both buttons and the photograph come from data/catalog/homepage.js
+ * under `hero`.
+ *
+ * The client's plan asks for no search box here and for the two buttons to be
+ * "Book Skydiving" and "View Adventure Trips". `hero.show_search` is the switch
+ * for the first; the button labels and links are the `primary_cta` and
+ * `secondary_cta` fields.
+ * -------------------------------------------------------------------------- */
+
 import Link from "next/link";
 
-const Index = () => {
+import { hero } from "@/data/catalog/homepage";
+import { img } from "@/data/catalog/_helpers";
+import { resolveHref, isExternal } from "@/lib/whatsapp";
+
+/** One hero button. Opens WhatsApp or goes to a page, depending on the href. */
+const HeroButton = ({ cta, className }) => {
+  if (!cta?.label) return null;
+
+  const href = resolveHref(cta.href);
+  const content = (
+    <>
+      {cta.label}
+      <i className="icon-arrow-top-right ml-10" />
+    </>
+  );
+
+  return isExternal(href) ? (
+    <a href={href} target="_blank" rel="noopener" className={className}>
+      {content}
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      {content}
+    </Link>
+  );
+};
+
+const Hero5 = () => {
+  if (hero.enabled === false) return null;
+
+  const image = hero.background_image;
+
   return (
     <section className="masthead -type-5">
       <div className="masthead__bg">
-        <img alt="image" src="/img/masthead/5/bg.svg" className="js-lazy" />
+        <img alt="" src="/img/masthead/5/bg.svg" className="js-lazy" />
       </div>
-      {/* End bg image */}
+      {/* End decorative background */}
 
       <div className="container">
         <div className="row">
-          <div className="col-xl-9">
+          {/* Held to the left half so nothing runs under the photograph on the
+              right. The width itself is set in masthead.scss. */}
+          <div className="col-xl-7 col-lg-8 masthead__content">
+            {hero.eyebrow && (
+              <div
+                className="text-15 fw-500 text-blue-1 mb-15"
+                data-aos="fade-up"
+                data-aos-delay="300"
+              >
+                {hero.eyebrow}
+              </div>
+            )}
+
             <h1
               className="text-60 lg:text-40 md:text-30"
               data-aos="fade-up"
               data-aos-delay="400"
             >
-              Your First{" "}
-              <span className="text-blue-1 relative">
-                Skydive{" "}
-                <span className="-line">
-                  <img src="/img/general/line.png" alt="image" />
-                </span>
-              </span>
+              {hero.title}
             </h1>
+
             <p className="mt-20" data-aos="fade-up" data-aos-delay="500">
-              Tandem jumps from 13,000 ft, AFF courses and group adventures.
-              Book on WhatsApp,
-              <br className="lg:d-none" /> pay at the dropzone — no experience
-              needed.
+              {hero.subtitle}
             </p>
 
             <div
@@ -37,38 +84,28 @@ const Index = () => {
               data-aos-delay="600"
             >
               <div className="col-auto">
-                <a
-                  href="https://wa.me/919535768554"
-                  target="_blank"
-                  rel="noopener"
+                <HeroButton
+                  cta={hero.primary_cta}
                   className="button px-40 h-60 -dark-1 bg-blue-1 text-white"
-                >
-                  Book a Jump
-                  <i className="icon-arrow-top-right ml-10" />
-                </a>
+                />
               </div>
               <div className="col-auto">
-                <Link
-                  href="/tour-list-v1"
+                <HeroButton
+                  cta={hero.secondary_cta}
                   className="button px-40 h-60 -outline-blue-1 text-blue-1"
-                >
-                  See Packages
-                  <i className="icon-arrow-top-right ml-10" />
-                </Link>
+                />
               </div>
             </div>
-            {/* End hero CTAs */}
           </div>
         </div>
       </div>
       {/* End .container */}
 
       <div className="masthead__image" data-aos="fade">
-        <img src="/img/client/hero.jpg" alt="image" />
+        <img src={img(image?.file)} alt={image?.alt || ""} />
       </div>
-      {/* End .masthead__image */}
     </section>
   );
 };
 
-export default Index;
+export default Hero5;

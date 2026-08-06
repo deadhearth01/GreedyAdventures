@@ -1,6 +1,6 @@
 import CallToActions from "@/components/common/CallToActions";
-import Header11 from "@/components/header/header-11";
-import DefaultFooter from "@/components/footer/default";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
 import TopHeaderFilter from "@/components/rental-list/rental-list-v2/TopHeaderFilter";
 import RentalProperties from "@/components/rental-list/rental-list-v2/RentalProperties";
 import Pagination from "@/components/rental-list/common/Pagination";
@@ -19,7 +19,7 @@ const index = () => {
       <div className="header-margin"></div>
       {/* header top margin */}
 
-      <Header11 />
+      <SiteHeader />
       {/* End Header 1 */}
 
       <section className="layout-pt-md layout-pb-lg">
@@ -81,7 +81,7 @@ const index = () => {
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
     </>
   );
 };

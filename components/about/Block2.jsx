@@ -1,11 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import ModalVideo from "../common/ModalVideo";
 
 const Block2 = () => {
-  const [isOpen, setOpen] = useState(false);
 
   const expertContent = [
     {
@@ -30,34 +27,23 @@ const Block2 = () => {
 
   return (
     <>
-      <ModalVideo isOpen={isOpen} videoId="rDYdeq3JW_E" setIsOpen={setOpen} />
-
+      {/* The template put a "Watch Video" overlay here that opened an unrelated
+          YouTube clip over a stock background. There is no Greedy Adventures
+          video, so this is a photograph instead. ModalVideo is still in the
+          project if a real one arrives. See docs/image-prompts.md. */}
       <div className="section-bg__item -right -image col-5 md:mb-60 sm:mb-40 d-flex z-2">
         <Image
           width={450}
           height={350}
-          src="/img/backgrounds/10.png"
-          alt="image"
+          src="/img/client/instructor-teaching.jpg"
+          alt="An instructor briefing a student"
         />
-        <div className="absolute col-12 h-full flex-center z-1">
-          <div
-            onClick={() => setOpen(true)}
-            className="d-flex items-center js-gallery"
-            role="button"
-          >
-            <span className="button -outline-white text-white size-50 rounded-full flex-center">
-              <i className="icon-play text-16" />
-            </span>
-            <span className="fw-500 text-white ml-15">Watch Video</span>
-          </div>
-        </div>
       </div>
-      {/* End right video popup icon with image */}
 
       <div className="container">
         <div className="row">
           <div className="col-xl-4 col-md-7">
-            <h2 className="text-30 fw-600">Why be a Local Expert</h2>
+            <h2 className="text-30 fw-600">Why fly with us</h2>
             <p className="mt-5">
               Thrill you will remember, safety you can check
             </p>

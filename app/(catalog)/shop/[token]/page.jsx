@@ -1,0 +1,141 @@
+/* -----------------------------------------------------------------------------
+ * /shop/greedy-adventures-jump-tshirt-p1
+ *
+ * There is no cart or payment gateway in this build, so ordering is a WhatsApp
+ * message with the product, the chosen size and the price already filled in.
+ * -------------------------------------------------------------------------- */
+
+import { notFound } from "next/navigation";
+
+import CallToActions from "@/components/common/CallToActions";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
+
+import { site } from "@/data/catalog";
+import { formatPrice, img } from "@/data/catalog/_helpers";
+import { allTokens, displayPrice, findByToken, hasPriceRange } from "@/lib/catalog";
+import { waLink } from "@/lib/whatsapp";
+
+export function generateStaticParams() {
+  return allTokens("shop_product").map((token) => ({ token }));
+}
+
+export async function generateMetadata(props) {
+  const { token } = await props.params;
+  const product = findByToken(token, "shop_product");
+  if (!product) return {};
+  return {
+    title: `${product.seo_title || product.title} | ${site.brand.title_suffix}`,
+    description: product.seo_description,
+  };
+}
+
+const ShopProduct = async (props) => {
+  const { token } = await props.params;
+  const product = findByToken(token, "shop_product");
+  if (!product) notFound();
+
+  const inStock = product.stock_quantity > 0;
+
+  return (
+    <>
+      <div className="header-margin" />
+      <SiteHeader />
+
+      <section className="layout-pt-md layout-pb-lg">
+        <div className="container">
+          <div className="row y-gap-30">
+            <div className="col-lg-6">
+              <div className="row y-gap-20">
+                {(product.images_json || []).map((image) => (
+                  <div className="col-12" key={image.file}>
+                    <div className="ratio ratio-1:1 rounded-4 overflow-hidden">
+                      <img
+                        className="img-ratio"
+                        src={img(image.file, "square")}
+                        alt={image.alt || product.title}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="col-lg-6">
+              <div className="text-14 text-light-1">{product.category}</div>
+              <h1 className="text-30 fw-600 mt-5">{product.title}</h1>
+              <div className="text-24 fw-500 mt-15">
+                {hasPriceRange(product) ? "From " : ""}
+                {displayPrice(product)}
+              </div>
+              <div className="text-14 text-light-1 mt-5">
+                {inStock ? "In stock" : "Sold out"}
+              </div>
+
+              <p className="text-15 mt-20">{product.description}</p>
+
+              {product.variants_json?.length > 0 && (
+                <div className="mt-30">
+                  <h5 className="text-16 fw-500 mb-10">Choose a size</h5>
+                  <div className="row x-gap-10 y-gap-10">
+                    {product.variants_json.map((variant) => {
+                      const available = variant.stock_quantity > 0;
+                      return (
+                        <div className="col-auto" key={variant.id}>
+                          {/* Sold-out sizes are shown but not orderable, so
+                              nobody sends a message we cannot fulfil. */}
+                          {available ? (
+                            <a
+                              href={waLink({
+                                product: `${product.title} (${variant.label})`,
+                                price: formatPrice(
+                                  variant.price || product.price,
+                                  product.currency
+                                ),
+                                kind: "shop_product",
+                              })}
+                              target="_blank"
+                              rel="noopener"
+                              className="button px-20 h-40 -outline-blue-1 text-blue-1"
+                            >
+                              {variant.label}
+                            </a>
+                          ) : (
+                            <span className="button px-20 h-40 -outline-light text-light-1">
+                              {variant.label} · sold out
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {inStock && (
+                <a
+                  href={waLink({
+                    product: product.title,
+                    price: displayPrice(product),
+                    kind: "shop_product",
+                  })}
+                  target="_blank"
+                  rel="noopener"
+                  className="button px-40 h-60 -dark-1 bg-blue-1 text-white mt-30"
+                >
+                  {site.booking.shop_cta_label}
+                  <i className="icon-arrow-top-right ml-10" />
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CallToActions />
+      <SiteFooter />
+    </>
+  );
+};
+
+export default ShopProduct;

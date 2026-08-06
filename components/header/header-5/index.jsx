@@ -3,8 +3,30 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+
+import { site } from "@/data/catalog";
+import { headerActions } from "@/data/catalog/navigation";
+import { resolveHref, isExternal } from "@/lib/whatsapp";
 import MainMenu from "../MainMenu";
 import MobileMenu from "../MobileMenu";
+
+/** The solid button on the right. Opens WhatsApp or a page, per the config. */
+const PrimaryAction = () => {
+  const { label, href } = headerActions.primary;
+  const url = resolveHref(href);
+  const className =
+    "button h-50 px-30 fw-500 text-14 bg-white text-blue-1 ml-20 sm:ml-0";
+
+  return isExternal(url) ? (
+    <a href={url} target="_blank" rel="noopener" className={className}>
+      {label}
+    </a>
+  ) : (
+    <Link href={url} className={className}>
+      {label}
+    </Link>
+  );
+};
 
 const Header1 = () => {
   const [navbar, setNavbar] = useState(false);
@@ -32,14 +54,6 @@ const Header1 = () => {
             <div className="col-auto mobile-col">
               <div className="d-flex items-center">
                 <div className="mr-20 d-flex items-center">
-                  <div className="mr-15 d-none md:d-flex">
-                    <Link
-                      href="/login"
-                      className="icon-user text-inherit text-22 "
-                    />
-                  </div>
-                  {/* End mobile menu icon */}
-
                   <button
                     className="d-flex items-center icon-menu text-dark-1 text-20"
                     data-bs-toggle="offcanvas"
@@ -61,8 +75,8 @@ const Header1 = () => {
                 {/* humberger menu */}
 
                 <Link href="/" className="header-logo mr-20">
-                  <img src="/img/general/logo-dark.svg" alt="logo icon" />
-                  <img src="/img/general/logo-dark.svg" alt="logo icon" />
+                  <img src={site.brand.logo_dark} alt={site.brand.name} />
+                  <img src={site.brand.logo_dark} alt="" aria-hidden />
                 </Link>
                 {/* End logo */}
 
@@ -81,18 +95,12 @@ const Header1 = () => {
               <div className="d-flex items-center ml-20 is-menu-opened-hide md:d-none">
                 {/* Start btn-group */}
                 <div className="header__buttons d-flex items-center is-menu-opened-hide">
-                  <Link
-                    href="/login"
-                    className="button h-50 px-30 fw-400 text-14 -blue-1 bg-white text-dark-1 sm:d-none"
-                  >
-                    Become an Instructor
-                  </Link>
-                  <Link
-                    href="/signup"
-                    className="button h-50 px-30 fw-400 text-14 -outline-white text-white ml-20 sm:ml-0"
-                  >
-                    Sign In / Register
-                  </Link>
+                  {/* This build has no accounts, so the template's Sign In and
+                      Register buttons are replaced by the one action that
+                      matters. Label and link come from data/catalog. */}
+                  {headerActions.primary.enabled && (
+                    <PrimaryAction />
+                  )}
                 </div>
                 {/* End btn-group */}
               </div>

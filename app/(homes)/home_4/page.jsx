@@ -1,4 +1,4 @@
-import DefaultFooter from "@/components/footer/default";
+import SiteFooter from "@/components/layout/SiteFooter";
 import Header4 from "@/components/header/header-4";
 import Hero4 from "@/components/hero/hero-4";
 import BlockGuide from "@/components/block/BlockGuide";
@@ -209,7 +209,7 @@ const home_4 = () => {
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
       {/* End Footer Section */}
     </>
   );

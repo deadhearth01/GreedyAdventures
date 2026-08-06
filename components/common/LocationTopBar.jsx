@@ -28,7 +28,7 @@ const LocationTopBar = () => {
             </div>
           </div>
           <div className="col-auto">
-            <Link href="/tour-list-v1" className="text-14 text-light-1">
+            <Link href="/book" className="text-14 text-light-1">
               Sea View Dropzone: jumps from 13,000 ft
             </Link>
           </div>

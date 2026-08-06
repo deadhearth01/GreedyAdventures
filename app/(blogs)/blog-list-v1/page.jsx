@@ -1,8 +1,8 @@
 import React from "react";
 import CallToActions from "@/components/common/CallToActions";
-import DefaultHeader from "@/components/header/default-header";
+import SiteHeader from "@/components/layout/SiteHeader";
 import LocationTopBar from "@/components/common/LocationTopBar";
-import DefaultFooter from "@/components/footer/default";
+import SiteFooter from "@/components/layout/SiteFooter";
 import Blog1 from "@/components/blog/Blog1";
 
 export const metadata = {
@@ -16,7 +16,7 @@ const BlogListV1 = () => {
       <div className="header-margin"></div>
       {/* header top margin */}
 
-      <DefaultHeader />
+      <SiteHeader />
       {/* End Header 1 */}
 
       <LocationTopBar />
@@ -41,7 +41,7 @@ const BlogListV1 = () => {
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
       {/* End Call To Actions Section */}
     </>
   );

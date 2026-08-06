@@ -1,7 +1,7 @@
 import React from "react";
 import CallToActions from "@/components/common/CallToActions";
-import DefaultHeader from "@/components/header/default-header";
-import DefaultFooter from "@/components/footer/default";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
 import LocationTopBar from "@/components/common/LocationTopBar";
 import Blog2 from "@/components/blog/Blog2";
 import BlogSidebar from "@/components/blog/blog-sidebar";
@@ -17,7 +17,7 @@ const BlogListV2 = () => {
       <div className="header-margin"></div>
       {/* header top margin */}
 
-      <DefaultHeader />
+      <SiteHeader />
       {/* End Header 1 */}
 
       <LocationTopBar />
@@ -63,7 +63,7 @@ const BlogListV2 = () => {
       <CallToActions />
       {/* End Call To Actions Section */}
 
-      <DefaultFooter />
+      <SiteFooter />
       {/* End Call To Actions Section */}
     </>
   );

@@ -56,7 +56,7 @@ const Blog1 = () => {
                 className="blogCard -type-1 d-block "
               >
                 <div className="blogCard__image">
-                  <div className="rounded-8">
+                  <div className="rounded-4 overflow-hidden">
                     <Image
                       width={400}
                       height={300}

@@ -12,9 +12,12 @@ const ImportantInfo = ({ tour }) => {
 
       <div className="col-lg-4 col-md-6">
         <div className="fw-500 mb-10">Reporting details</div>
+        {/* The dropzone comes from the product — this used to say Pattaya on
+            the Dubai and Nepal pages too. */}
         <div className="text-15">
-          Report at the Sea View Dropzone, Pattaya. Loads run from 7.30 am until
-          sunset — we confirm your slot time on WhatsApp the day before.
+          {tour?.location
+            ? `Report at ${tour.location}. We confirm your slot time on WhatsApp the day before.`
+            : "We confirm your reporting time on WhatsApp the day before."}
         </div>
       </div>
 

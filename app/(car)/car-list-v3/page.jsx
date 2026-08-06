@@ -1,4 +1,4 @@
-import Header11 from "@/components/header/header-11";
+import SiteHeader from "@/components/layout/SiteHeader";
 import MainFilterSearchBox from "@/components/car-list/car-list-v3/MainFilterSearchBox";
 import TopHeaderFilter from "@/components/car-list/car-list-v3/TopHeaderFilter";
 import CarPropertes from "@/components/car-list/car-list-v3/CarPropertes";
@@ -19,7 +19,7 @@ const index = () => {
       <div className="header-margin"></div>
       {/* header top margin */}
 
-      <Header11 />
+      <SiteHeader />
       {/* End Header 1 */}
 
       <section className="halfMap">

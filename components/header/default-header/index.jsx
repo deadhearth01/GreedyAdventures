@@ -9,6 +9,28 @@ import LanguageMegaMenu from "../LanguageMegaMenu";
 
 import MobileMenu from "../MobileMenu";
 
+import { site } from "@/data/catalog";
+import { headerActions } from "@/data/catalog/navigation";
+import { resolveHref, isExternal } from "@/lib/whatsapp";
+
+/** The solid button on the right. Opens WhatsApp or a page, per the config. */
+const PrimaryAction = () => {
+  const { label, href } = headerActions.primary;
+  const url = resolveHref(href);
+  const className =
+    "button px-30 fw-400 text-14 -blue-1 bg-blue-1 h-50 text-white";
+
+  return isExternal(url) ? (
+    <a href={url} target="_blank" rel="noopener" className={className}>
+      {label}
+    </a>
+  ) : (
+    <Link href={url} className={className}>
+      {label}
+    </Link>
+  );
+};
+
 const Header1 = () => {
   const [navbar, setNavbar] = useState(false);
 
@@ -35,8 +57,8 @@ const Header1 = () => {
             <div className="col-auto">
               <div className="d-flex items-center">
                 <Link href="/" className="header-logo mr-20">
-                  <img src="/img/general/logo-dark.svg" alt="logo icon" />
-                  <img src="/img/general/logo-dark.svg" alt="logo icon" />
+                  <img src={site.brand.logo_dark} alt={site.brand.name} />
+                  <img src={site.brand.logo_dark} alt="" aria-hidden />
                 </Link>
                 {/* End logo */}
 
@@ -53,46 +75,37 @@ const Header1 = () => {
 
             <div className="col-auto">
               <div className="d-flex items-center">
-                <div className="row x-gap-20 items-center xxl:d-none">
-                  <CurrenctyMegaMenu textClass="text-dark-1" />
-                  {/* End Megamenu for Currencty */}
-
-                  {/* Start vertical devider*/}
-                  <div className="col-auto">
-                    <div className="w-1 h-20 bg-white-20" />
+                {/* The template's currency and language pickers. There is no
+                    conversion or translation in this build, so both are off by
+                    default — see headerActions in data/catalog/navigation.js. */}
+                {(headerActions.show_currency_picker ||
+                  headerActions.show_language_picker) && (
+                  <div className="row x-gap-20 items-center xxl:d-none">
+                    {headerActions.show_currency_picker && (
+                      <CurrenctyMegaMenu textClass="text-dark-1" />
+                    )}
+                    {headerActions.show_currency_picker &&
+                      headerActions.show_language_picker && (
+                        <div className="col-auto">
+                          <div className="w-1 h-20 bg-white-20" />
+                        </div>
+                      )}
+                    {headerActions.show_language_picker && (
+                      <LanguageMegaMenu textClass="text-dark-1" />
+                    )}
                   </div>
-                  {/* End vertical devider*/}
-
-                  <LanguageMegaMenu textClass="text-dark-1" />
-                  {/* End Megamenu for Language */}
-                </div>
-                {/* End language and currency selector */}
+                )}
 
                 {/* Start btn-group */}
                 <div className="d-flex items-center ml-20 is-menu-opened-hide md:d-none">
-                  <Link
-                    href="/login"
-                    className="button px-30 fw-400 text-14 -blue-1 bg-blue-1 h-50 text-white"
-                  >
-                    Become an Instructor
-                  </Link>
-                  <Link
-                    href="/signup"
-                    className="button px-30 fw-400 text-14 -outline-blue-1 h-50 text-blue-1 ml-20"
-                  >
-                    Sign In / Register
-                  </Link>
+                  {/* No accounts in this build, so Sign In / Register is
+                      replaced by the booking action. */}
+                  {headerActions.primary.enabled && <PrimaryAction />}
                 </div>
                 {/* End btn-group */}
 
                 {/* Start mobile menu icon */}
                 <div className="d-none xl:d-flex x-gap-20 items-center pl-30 text-dark-1">
-                  <div>
-                    <Link
-                      href="/login"
-                      className="d-flex items-center icon-user text-inherit text-22"
-                    />
-                  </div>
                   <div>
                     <button
                       className="d-flex items-center icon-menu text-inherit text-20"

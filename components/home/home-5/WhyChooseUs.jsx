@@ -1,26 +1,15 @@
+/* -----------------------------------------------------------------------------
+ * Homepage section 9 — "Trust and support" from the client's plan.
+ * The three reasons and the photograph come from data/catalog/homepage.js.
+ * -------------------------------------------------------------------------- */
+
 import Image from "next/image";
 
+import { whyChooseUs, sections } from "@/data/catalog/homepage";
+import { img } from "@/data/catalog/_helpers";
+
 const WhyChooseUs = () => {
-  const expertContent = [
-    {
-      id: 1,
-      icon: "/img/featureIcons/1/1.svg",
-      title: "USPA-Certified Instructors",
-      text: `Every jump is led by a licensed instructor with thousands of jumps logged.`,
-    },
-    {
-      id: 2,
-      icon: "/img/featureIcons/1/2.svg",
-      title: "Book On WhatsApp In Minutes",
-      text: `Message us, pick your date, pay at the dropzone. No advance payment needed.`,
-    },
-    {
-      id: 3,
-      icon: "/img/featureIcons/1/3.svg",
-      title: "First-Timers Welcome",
-      text: `No experience required. We handle the training, the gear and the exit.`,
-    },
-  ];
+  const section = sections.find((s) => s.id === "trust");
 
   return (
     <>
@@ -28,33 +17,31 @@ const WhyChooseUs = () => {
         <Image
           width={450}
           height={350}
-          src="/img/client/belly-formation.jpg"
-          alt="image"
+          src={img(whyChooseUs.image?.file)}
+          alt={whyChooseUs.image?.alt || ""}
         />
       </div>
-      {/* End right video popup icon with image */}
 
       <div className="container">
         <div className="row">
           <div className="col-xl-4 col-md-7">
-            <h2 className="text-30 fw-600">Why jump with us</h2>
-            <p className="mt-5">
-              Thrill you will remember, safety you can check
-            </p>
+            <h2 className="text-30 fw-600">{section?.title}</h2>
+            <p className="mt-5">{section?.subtitle}</p>
+
             <div className="row y-gap-30 pt-60 md:pt-40">
-              {expertContent.map((item) => (
-                <div className="col-12" key={item.id}>
+              {whyChooseUs.reasons.map((reason) => (
+                <div className="col-12" key={reason.id}>
                   <div className="d-flex pr-30">
                     <Image
                       width={50}
                       height={50}
                       className="size-50"
-                      src={item.icon}
-                      alt="image"
+                      src={reason.icon}
+                      alt=""
                     />
                     <div className="ml-15">
-                      <h4 className="text-18 fw-500">{item.title}</h4>
-                      <p className="text-15 mt-10">{item.text}</p>
+                      <h4 className="text-18 fw-500">{reason.title}</h4>
+                      <p className="text-15 mt-10">{reason.text}</p>
                     </div>
                   </div>
                 </div>
@@ -63,7 +50,6 @@ const WhyChooseUs = () => {
           </div>
         </div>
       </div>
-      {/* End left local expert content */}
     </>
   );
 };
