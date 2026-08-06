@@ -98,12 +98,6 @@ const Header1 = () => {
                   {/* This build has no accounts, so the template's Sign In and
                       Register buttons are replaced by the one action that
                       matters. Label and link come from data/catalog. */}
-                  <Link
-                    href="/become-expert"
-                    className="button h-50 px-30 fw-400 text-14 -blue-1 bg-white text-dark-1 sm:d-none"
-                  >
-                    Become an Instructor
-                  </Link>
                   {headerActions.primary.enabled && (
                     <PrimaryAction />
                   )}

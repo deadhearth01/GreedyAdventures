@@ -101,12 +101,6 @@ const Header1 = () => {
                   {/* No accounts in this build, so Sign In / Register is
                       replaced by the booking action. */}
                   {headerActions.primary.enabled && <PrimaryAction />}
-                  <Link
-                    href="/become-expert"
-                    className="button px-30 fw-400 text-14 -outline-blue-1 h-50 text-blue-1 ml-20"
-                  >
-                    Become an Instructor
-                  </Link>
                 </div>
                 {/* End btn-group */}
 

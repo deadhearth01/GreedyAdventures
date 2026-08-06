@@ -118,8 +118,10 @@ const TourProperties = () => {
                 </div>
                 <div className="text-14 text-light-1 mt-5">per jumper</div>
 
+                {/* Catalog items carry their own href; the template's own tour
+                    data falls back to the old route. */}
                 <Link
-                  href={`/tour-single/${item.id}`}
+                  href={item.href || `/tour-single/${item.id}`}
                   className="button -md -dark-1 bg-blue-1 text-white mt-24"
                 >
                   View Detail <div className="icon-arrow-top-right ml-15"></div>

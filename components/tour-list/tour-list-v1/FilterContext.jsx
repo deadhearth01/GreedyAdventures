@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useMemo, useState } from "react";
-import toursData from "../../../data/tours";
+import defaultTours from "../../../data/tours";
 
 /**
  * Shared filter state for the tour list: the sidebar writes to it, the results
@@ -26,15 +26,21 @@ export const SORTS = [
   { label: "Duration: shortest", fn: (a, b) => Number(a.duration) - Number(b.duration) },
 ];
 
-const PRICE_MAX = Math.max(...toursData.map(priceOf));
-const PRICE_MIN = Math.min(...toursData.map(priceOf));
-
-export const FilterProvider = ({ children }) => {
+/**
+ * `items` lets a page supply its own list — the /book, /learn and
+ * /adventure-trips pages each pass a filtered slice of the catalog. With no
+ * items given it falls back to the template's tour data, so the original
+ * tour-list pages keep working unchanged.
+ */
+export const FilterProvider = ({ children, items }) => {
+  const tours = items?.length ? items : defaultTours;
+  const PRICE_MIN = Math.min(...tours.map(priceOf));
+  const PRICE_MAX = Math.max(...tours.map(priceOf));
   const [categories, setCategories] = useState([]);
   const [durations, setDurations] = useState([]);
   const [languages, setLanguages] = useState([]);
   const [freeCancellation, setFreeCancellation] = useState(false);
-  const [price, setPrice] = useState([PRICE_MIN, PRICE_MAX]);
+  const [price, setPrice] = useState(null); // null = the full range for this list
   const [sort, setSort] = useState(SORTS[0].label);
   const [page, setPage] = useState(1);
 
@@ -45,18 +51,19 @@ export const FilterProvider = ({ children }) => {
   };
 
   const results = useMemo(() => {
-    const out = toursData.filter((t) => {
+    const out = tours.filter((t) => {
       if (categories.length && !categories.includes(t.tourType)) return false;
       if (durations.length && !DURATIONS.some((d) => durations.includes(d.label) && d.test(t)))
         return false;
       if (languages.length && !languages.some((l) => t.languages?.includes(l))) return false;
       if (freeCancellation && !t.freeCancellation) return false;
       const p = priceOf(t);
+      if (!price) return true;
       return p >= price[0] && p <= price[1];
     });
     const active = SORTS.find((s) => s.label === sort);
     return active?.fn ? [...out].sort(active.fn) : out;
-  }, [categories, durations, languages, freeCancellation, price, sort]);
+  }, [tours, categories, durations, languages, freeCancellation, price, sort]);
 
   const perPage = 5;
   const pageCount = Math.max(1, Math.ceil(results.length / perPage));
@@ -75,7 +82,7 @@ export const FilterProvider = ({ children }) => {
       setPage(1);
       setFreeCancellation(v);
     },
-    price,
+    price: price || [PRICE_MIN, PRICE_MAX],
     setPrice: (v) => {
       setPage(1);
       setPrice(v);
@@ -86,6 +93,7 @@ export const FilterProvider = ({ children }) => {
       setPage(1);
       setSort(v);
     },
+    tours, // the list this page is filtering, for the sidebar's option counts
     results,
     pageResults,
     page: current,

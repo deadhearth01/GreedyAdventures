@@ -7,7 +7,28 @@ import MainMenu from "../MainMenu";
 import CurrenctyMegaMenu from "../CurrenctyMegaMenu";
 import LanguageMegaMenu from "../LanguageMegaMenu";
 
+import { site } from "@/data/catalog";
+import { headerActions } from "@/data/catalog/navigation";
+import { resolveHref, isExternal } from "@/lib/whatsapp";
+
 import MobileMenu from "../MobileMenu";
+
+/** The solid button on the right. Opens WhatsApp or a page, per the config. */
+const PrimaryAction = () => {
+  const { label, href } = headerActions.primary;
+  const url = resolveHref(href);
+  const className = "button px-30 fw-400 text-14 bg-white h-50 text-dark-1";
+
+  return isExternal(url) ? (
+    <a href={url} target="_blank" rel="noopener" className={className}>
+      {label}
+    </a>
+  ) : (
+    <Link href={url} className={className}>
+      {label}
+    </Link>
+  );
+};
 
 const Header1 = () => {
   const [navbar, setNavbar] = useState(false);
@@ -36,7 +57,7 @@ const Header1 = () => {
               <div className="d-flex items-center">
                 <Link href="/" className="header-logo mr-20">
                   <img src="/img/general/logo-light.svg" alt="logo icon" />
-                  <img src="/img/general/logo-dark.svg" alt="logo icon" />
+                  <img src={site.brand.logo_dark} alt={site.brand.name} />
                 </Link>
                 {/* End logo */}
 
@@ -54,7 +75,9 @@ const Header1 = () => {
             <div className="col-auto">
               <div className="d-flex items-center">
                 <div className="row x-gap-20 items-center xxl:d-none">
-                  <CurrenctyMegaMenu textClass="text-white" />
+                  {headerActions.show_currency_picker && (
+                    <CurrenctyMegaMenu textClass="text-white" />
+                  )}
                   {/* End Megamenu for Currencty */}
 
                   {/* Start vertical devider*/}
@@ -63,36 +86,21 @@ const Header1 = () => {
                   </div>
                   {/* End vertical devider*/}
 
-                  <LanguageMegaMenu textClass="text-white" />
+                  {headerActions.show_language_picker && (
+                    <LanguageMegaMenu textClass="text-white" />
+                  )}
                   {/* End Megamenu for Language */}
                 </div>
                 {/* End language and currency selector */}
 
                 {/* Start btn-group */}
                 <div className="d-flex items-center ml-20 is-menu-opened-hide md:d-none">
-                  <Link
-                    href="/login"
-                    className="button px-30 fw-400 text-14 -white bg-white h-50 text-dark-1"
-                  >
-                    Become an Instructor
-                  </Link>
-                  <Link
-                    href="/signup"
-                    className="button px-30 fw-400 text-14 border-white -outline-white h-50 text-white ml-20"
-                  >
-                    Sign In / Register
-                  </Link>
+                  {headerActions.primary.enabled && <PrimaryAction />}
                 </div>
                 {/* End btn-group */}
 
                 {/* Start mobile menu icon */}
                 <div className="d-none xl:d-flex x-gap-20 items-center pl-30 text-white">
-                  <div>
-                    <Link
-                      href="/login"
-                      className="d-flex items-center icon-user text-inherit text-22"
-                    />
-                  </div>
                   <div>
                     <button
                       className="d-flex items-center icon-menu text-inherit text-20"

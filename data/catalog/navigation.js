@@ -66,9 +66,10 @@ export const mainMenu = [
     id: 5,
     label: "Shop",
     href: "/shop",
-    // Off until the client sends products and photography. The Shop pages are
-    // built and working — this is the only switch keeping them out of the menu.
-    enabled: false,
+    // The shop pages are live. Every product is still draft while the client
+    // sends prices and photography, so the page shows an "opening soon" state
+    // until the first product is switched to "active".
+    enabled: true,
   },
   {
     id: 6,

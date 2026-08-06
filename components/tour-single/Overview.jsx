@@ -10,15 +10,21 @@ const Overview = ({ tour }) => {
 
         <div className="col-md-6">
           <h5 className="text-16 fw-500">Briefing languages</h5>
-          <div className="text-15 mt-10">English, Hindi, Thai, Russian</div>
+          {/* Per product now — an English-and-Thai jump no longer claims Russian. */}
+          <div className="text-15 mt-10">
+            {tour?.languages?.length
+              ? tour.languages.join(", ")
+              : "English"}
+          </div>
         </div>
 
         <div className="col-md-6">
           <h5 className="text-16 fw-500">Cancellation policy</h5>
+          {/* Courses and seasonal trips have different terms from a tandem, so
+              this comes from the product rather than being one fixed line. */}
           <div className="text-15 mt-10">
-            No advance payment. Cancel or move your date free of charge up to
-            24 hours before your slot, and weather holds are always rescheduled
-            at no cost.
+            {tour?.cancellationPolicy ||
+              "No advance payment. Weather holds are always rescheduled at no cost."}
           </div>
         </div>
 

@@ -1,0 +1,87 @@
+/* /adventures — every adventure, live and coming soon. */
+
+import Link from "next/link";
+
+import CallToActions from "@/components/common/CallToActions";
+import Header11 from "@/components/header/header-11";
+import DefaultFooter from "@/components/footer/default";
+
+import { site } from "@/data/catalog";
+import { img } from "@/data/catalog/_helpers";
+import { STATUS, buildHref, getAdventures } from "@/lib/catalog";
+
+export const metadata = {
+  title: `Adventures | ${site.brand.title_suffix}`,
+  description:
+    "Skydiving today, with paragliding, scuba and snowboarding on the way.",
+};
+
+const AdventuresIndex = () => {
+  const adventures = getAdventures();
+
+  return (
+    <>
+      <div className="header-margin" />
+      <Header11 />
+
+      <section className="pt-40 pb-40 bg-light-2">
+        <div className="container">
+          <div className="text-center">
+            <h1 className="text-30 fw-600">Choose your adventure</h1>
+            <p className="text-15 text-light-1 mt-10">
+              Skydiving today, and more on the way
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="layout-pt-md layout-pb-lg">
+        <div className="container">
+          <div className="row y-gap-30">
+            {adventures.map((adventure) => (
+              <div className="col-lg-3 col-sm-6" key={adventure.id}>
+                <Link
+                  href={buildHref("adventure", adventure)}
+                  className="citiesCard -type-1 d-block rounded-4"
+                >
+                  <div className="citiesCard__image ratio ratio-3:4">
+                    <img
+                      className="img-ratio js-lazy"
+                      src={img(adventure.card_image?.file, "tall")}
+                      alt={adventure.card_image?.alt || adventure.name}
+                    />
+                  </div>
+                  <div className="citiesCard__content d-flex flex-column justify-between text-center pt-30 pb-20 px-20">
+                    <div className="citiesCard__bg" />
+                    <div className="citiesCard__top">
+                      <div className="text-14 text-white">
+                        {adventure.status === STATUS.COMING_SOON
+                          ? "Launching soon"
+                          : adventure.tagline}
+                      </div>
+                    </div>
+                    <div className="citiesCard__bottom">
+                      <h4 className="text-26 md:text-20 lh-13 text-white mb-20">
+                        {adventure.name}
+                      </h4>
+                      <span className="button col-12 h-60 -blue-1 bg-white text-dark-1">
+                        {adventure.status === STATUS.COMING_SOON
+                          ? "Find out more"
+                          : "See packages"}
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CallToActions />
+      <DefaultFooter />
+    </>
+  );
+};
+
+export default AdventuresIndex;
