@@ -13,12 +13,13 @@ import CallToActions from "@/components/common/CallToActions";
 import Header11 from "@/components/header/header-11";
 import DefaultFooter from "@/components/footer/default";
 import Blog3 from "@/components/blog/Blog3";
+import PackageCard from "@/components/catalog/PackageCard";
 
 import { site } from "@/data/catalog";
+import { pageHeadings } from "@/data/catalog/navigation";
 import { img } from "@/data/catalog/_helpers";
 import {
   buildHref,
-  displayPrice,
   getAdventures,
   getBlogPosts,
   getCourses,
@@ -28,45 +29,12 @@ import {
 import { waLink } from "@/lib/whatsapp";
 
 export const metadata = {
-  title: `Learn to skydive | ${site.brand.title_suffix}`,
+  title: `${pageHeadings.learn.title} | ${site.brand.title_suffix}`,
   description:
     "AFF and A-Licence courses, coaching, canopy, formation and wingsuit training with Greedy Adventures.",
 };
 
-/** One course card — the template's tourTypeCard, sized for a grid. */
-const CourseCard = ({ course }) => (
-  <div className="col-lg-4 col-md-6">
-    <Link
-      href={buildHref("course", course)}
-      className="d-block rounded-4 border-light h-full"
-    >
-      <div className="ratio ratio-3:2 rounded-top-4 overflow-hidden">
-        <img
-          className="img-ratio"
-          src={img(course.images_json?.[0]?.file)}
-          alt={course.images_json?.[0]?.alt || course.title}
-        />
-      </div>
-
-      <div className="px-20 py-20">
-        <div className="text-14 text-light-1">{course.level}</div>
-        <h4 className="text-18 fw-500 mt-5">{course.title}</h4>
-        <p className="text-15 text-light-1 mt-10">{course.short_description}</p>
-
-        <div className="row justify-between items-center pt-15 border-top-light mt-15">
-          <div className="col-auto">
-            <div className="text-14 text-light-1">{course.duration_label}</div>
-          </div>
-          <div className="col-auto">
-            <div className="text-14 text-light-1">
-              From <span className="text-16 fw-500 text-dark-1">{displayPrice(course)}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </Link>
-  </div>
-);
+const heading = pageHeadings.learn;
 
 const Learn = () => {
   const courses = getCourses();
@@ -112,17 +80,18 @@ const Learn = () => {
           </div>
 
           <div className="text-center">
-            <h1 className="text-30 fw-600">Learn to jump on your own</h1>
-            <p className="text-15 text-light-1 mt-10">
-              {courses.length} courses, from your first solo freefall to flying a
-              wingsuit
-            </p>
+            <h1 className="text-30 fw-600">{heading.title}</h1>
+            <p className="text-15 text-light-1 mt-10">{heading.subtitle}</p>
           </div>
         </div>
       </section>
 
       {groups.map((group) => (
-        <section className="layout-pt-md layout-pb-md" key={group.adventure.id}>
+        <section
+          className="layout-pt-md layout-pb-md"
+          key={group.adventure.id}
+          id={`${group.adventure.slug}-a${group.adventure.id}`}
+        >
           <div className="container">
             <div className="row y-gap-20 justify-between items-end">
               <div className="col-auto">
@@ -151,7 +120,13 @@ const Learn = () => {
 
             <div className="row y-gap-30 pt-40">
               {group.courses.map((course) => (
-                <CourseCard course={course} key={course.id} />
+                <PackageCard
+                  key={course.id}
+                  item={course}
+                  href={buildHref("course", course)}
+                  badge={course.course_type}
+                  meta={course.duration_label}
+                />
               ))}
             </div>
           </div>
@@ -160,7 +135,10 @@ const Learn = () => {
 
       {/* Adventures whose courses have not launched yet. */}
       {comingSoon.length > 0 && (
-        <section className="layout-pt-md layout-pb-md bg-light-2">
+        <section
+          className="layout-pt-md layout-pb-md bg-light-2"
+          id="courses-coming-soon"
+        >
           <div className="container">
             <div className="row justify-center text-center">
               <div className="col-lg-8">

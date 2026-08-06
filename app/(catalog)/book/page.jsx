@@ -1,9 +1,12 @@
 import ListingPage from "../_ListingPage";
 import { site } from "@/data/catalog";
+import { pageHeadings } from "@/data/catalog/navigation";
 import { getExperiences, toTourView } from "@/lib/catalog";
 
+const heading = pageHeadings.book;
+
 export const metadata = {
-  title: `Book a jump | ${site.brand.title_suffix}`,
+  title: `${heading.title} | ${site.brand.title_suffix}`,
   description:
     "Every bookable jump with Greedy Adventures — tandem, group and coaching, across all our dropzones.",
 };
@@ -13,10 +16,10 @@ const BookIndex = () => {
 
   return (
     <ListingPage
-      title="Book a jump"
-      subtitle="Every experience we run, across all our dropzones"
+      title={heading.title}
+      subtitle={heading.subtitle}
       items={items}
-      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Book" }]}
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: heading.title }]}
     />
   );
 };

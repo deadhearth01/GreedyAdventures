@@ -6,9 +6,12 @@ import DefaultFooter from "@/components/footer/default";
 import Blog1 from "@/components/blog/Blog1";
 
 import { site } from "@/data/catalog";
+import { pageHeadings } from "@/data/catalog/navigation";
+
+const heading = pageHeadings.blog;
 
 export const metadata = {
-  title: `Guides and blog | ${site.brand.title_suffix}`,
+  title: `${heading.title} | ${site.brand.title_suffix}`,
   description:
     "Guides, costs and dropzone breakdowns from the Greedy Adventures instructors.",
 };
@@ -23,10 +26,8 @@ const BlogIndex = () => (
         <div className="row justify-center text-center">
           <div className="col-auto">
             <div className="sectionTitle -md">
-              <h1 className="sectionTitle__title">Learn before you jump</h1>
-              <p className="sectionTitle__text mt-5 sm:mt-0">
-                Guides, costs and dropzone breakdowns from our instructors
-              </p>
+              <h1 className="sectionTitle__title">{heading.title}</h1>
+              <p className="sectionTitle__text mt-5 sm:mt-0">{heading.subtitle}</p>
             </div>
           </div>
         </div>

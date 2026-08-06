@@ -168,6 +168,47 @@ export const footerBlocks = {
 };
 
 /* -----------------------------------------------------------------------------
+ * PAGE HEADINGS
+ *
+ * The heading at the top of each section page, kept here so it cannot drift
+ * from the menu label. They had: the menu said "Shop" while the page said
+ * "Kit and merch", and the menu said "Blog" while the page said "Learn before
+ * you jump" — which read as a second Learn section.
+ *
+ * `title` should match its menu label. `subtitle` is the line underneath.
+ * -------------------------------------------------------------------------- */
+export const pageHeadings = {
+  adventures: {
+    title: "Adventures",
+    subtitle: "Skydiving today, with more on the way",
+  },
+  book: {
+    title: "Book a jump",
+    subtitle: "Every experience we run, across all our dropzones",
+  },
+  learn: {
+    title: "Learn",
+    subtitle: "Courses and beginner guides, from first jump to licence",
+  },
+  "adventure-trips": {
+    title: "Adventure Trips",
+    subtitle: "Multi-day camps and fixed-date trips",
+  },
+  shop: {
+    title: "Shop",
+    subtitle: "Adventure gear, logbooks and merchandise",
+  },
+  blog: {
+    title: "Guides and stories",
+    subtitle: "Destination guides, costs and planning, written by our instructors",
+  },
+  destinations: {
+    title: "Dropzones",
+    subtitle: "Where we fly, and what runs at each one",
+  },
+};
+
+/* -----------------------------------------------------------------------------
  * BREADCRUMB LABELS — how each section is named in the trail at the top of a
  * page, e.g. Home › Experiences › Sea View VIP Package.
  * -------------------------------------------------------------------------- */
@@ -185,6 +226,7 @@ export const breadcrumbLabels = {
 
 export default {
   mainMenu,
+  pageHeadings,
   headerActions,
   footerColumns,
   footerBlocks,

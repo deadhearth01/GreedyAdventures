@@ -7,11 +7,14 @@ import Header11 from "@/components/header/header-11";
 import DefaultFooter from "@/components/footer/default";
 
 import { site } from "@/data/catalog";
+import { pageHeadings } from "@/data/catalog/navigation";
 import { img } from "@/data/catalog/_helpers";
 import { STATUS, buildHref, getAdventures } from "@/lib/catalog";
 
+const heading = pageHeadings.adventures;
+
 export const metadata = {
-  title: `Adventures | ${site.brand.title_suffix}`,
+  title: `${heading.title} | ${site.brand.title_suffix}`,
   description:
     "Skydiving today, with paragliding, scuba and snowboarding on the way.",
 };
@@ -27,10 +30,8 @@ const AdventuresIndex = () => {
       <section className="pt-40 pb-40 bg-light-2">
         <div className="container">
           <div className="text-center">
-            <h1 className="text-30 fw-600">Choose your adventure</h1>
-            <p className="text-15 text-light-1 mt-10">
-              Skydiving today, and more on the way
-            </p>
+            <h1 className="text-30 fw-600">{heading.title}</h1>
+            <p className="text-15 text-light-1 mt-10">{heading.subtitle}</p>
           </div>
         </div>
       </section>

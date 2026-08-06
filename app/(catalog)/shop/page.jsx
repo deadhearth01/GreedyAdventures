@@ -13,13 +13,16 @@ import Header11 from "@/components/header/header-11";
 import DefaultFooter from "@/components/footer/default";
 
 import { site } from "@/data/catalog";
+import { pageHeadings } from "@/data/catalog/navigation";
 import { emptyStates } from "@/data/catalog/filters";
 import { img } from "@/data/catalog/_helpers";
 import { buildHref, displayPrice, getShopProducts, hasPriceRange } from "@/lib/catalog";
 import { waLink } from "@/lib/whatsapp";
 
+const heading = pageHeadings.shop;
+
 export const metadata = {
-  title: `Shop | ${site.brand.title_suffix}`,
+  title: `${heading.title} | ${site.brand.title_suffix}`,
   description: "Gear, logbooks and Greedy Adventures merchandise.",
 };
 
@@ -34,10 +37,8 @@ const Shop = () => {
       <section className="pt-40 pb-40 bg-light-2">
         <div className="container">
           <div className="text-center">
-            <h1 className="text-30 fw-600">Kit and merch</h1>
-            <p className="text-15 text-light-1 mt-10">
-              Gear, logbooks and things to wear at the dropzone
-            </p>
+            <h1 className="text-30 fw-600">{heading.title}</h1>
+            <p className="text-15 text-light-1 mt-10">{heading.subtitle}</p>
           </div>
         </div>
       </section>
