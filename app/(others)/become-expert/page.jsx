@@ -43,7 +43,7 @@ const BecomeExpert = () => {
               </div>
               <div className="d-inline-block">
                 <Link
-                  href="/signup"
+                  href="/contact"
                   className="button -md -blue-1 w-180 bg-white text-dark-1 mt-30 md:mt-20"
                 >
                   Register

@@ -34,6 +34,9 @@ const blogs = blogPosts
     tag: post.category,
     tags: post.tags,
     slug: post.slug,
+    // The clean URL from the client's plan, so the template's own blog
+    // components link to /blog/<slug>-b<id> rather than /blog-details/<id>.
+    href: `/blog/${post.slug}-b${post.id}`,
     content: post.content,
   }));
 

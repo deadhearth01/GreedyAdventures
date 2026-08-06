@@ -115,29 +115,13 @@ const DetailPage = ({ tour, breadcrumbs = [], relatedTitle, related = null }) =>
               </div>
             </div>
 
-            <div className="col-auto">
-              <div className="text-14 text-light-1">From</div>
-              <div className="text-30 fw-600 lh-14">{tour.displayPrice}</div>
-              <a
-                href={waLink({
-                  product: tour.title,
-                  price: tour.displayPrice,
-                  kind: bookingMessageKind,
-                })}
-                target="_blank"
-                rel="noopener"
-                className="button px-40 h-50 -dark-1 bg-blue-1 text-white mt-10"
-              >
-                {site.booking.primary_cta_label}
-                <i className="icon-arrow-top-right ml-10" />
-              </a>
-              <div className="text-13 text-light-1 mt-10">
-                {site.booking.reassurance}
-              </div>
-            </div>
           </div>
         </div>
       </section>
+
+      {/* The price and the booking button live in the panel beside the gallery
+          (SidebarRight). They used to be here as well, so every product page
+          showed the price twice and offered two booking buttons. */}
 
       <TourGallery tour={tour} />
 

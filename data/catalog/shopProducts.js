@@ -16,6 +16,11 @@
  *   the price already filled in. The client confirms stock and takes payment
  *   in the conversation.
  *
+ * IMAGES
+ *   One studio shot per product. Dropzone photographs do not belong in a
+ *   product gallery — on the page they read as "this is what you are buying".
+ *   Add a second entry only when it is another angle of the same item.
+ *
  * VARIANTS — SIZES, COLOURS, ANYTHING WITH OPTIONS
  *   `variants_json` is the list of things a buyer picks between. Each variant
  *   carries its own stock so a sold-out size greys out instead of taking an
@@ -64,7 +69,6 @@ const shopProducts = [
 
     images_json: [
       { file: "shop-greedy-adventures-jump-tshirt.jpg", alt: "Navy cotton t-shirt, laid flat" },
-      { file: "community.jpg", alt: "The crew at the dropzone" },
     ],
 
     variants_json: [
@@ -100,8 +104,6 @@ const shopProducts = [
 
     images_json: [
       { file: "shop-greedy-adventures-hoodie.jpg", alt: "Navy heavyweight hoodie, laid flat" },
-      { file: "gearing-up.jpg", alt: "Gearing up on a cold morning load" },
-      { file: "before-boarding.jpg", alt: "Waiting to board" },
     ],
 
     variants_json: [
@@ -137,7 +139,6 @@ const shopProducts = [
 
     images_json: [
       { file: "shop-logbook.jpg", alt: "Skydiving logbook, closed" },
-      { file: "started-skydiving.jpg", alt: "Signing off a jump" },
     ],
 
     // No options — one version only.
@@ -169,7 +170,6 @@ const shopProducts = [
 
     images_json: [
       { file: "shop-altimeter.jpg", alt: "Wrist-mount altimeter on a webbing strap" },
-      { file: "instructor-with-customer.jpg", alt: "Checking altitude before a jump" },
     ],
 
     variants_json: [

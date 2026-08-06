@@ -43,7 +43,7 @@ const Block2 = () => {
       <div className="container">
         <div className="row">
           <div className="col-xl-4 col-md-7">
-            <h2 className="text-30 fw-600">Why be a Local Expert</h2>
+            <h2 className="text-30 fw-600">Why fly with us</h2>
             <p className="mt-5">
               Thrill you will remember, safety you can check
             </p>

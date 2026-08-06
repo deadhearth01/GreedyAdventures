@@ -16,6 +16,8 @@ import Weather from "@/components/destinations/components/Weather";
 import GeneralInfo from "@/components/destinations/components/GeneralInfo";
 import Tours from "@/components/tours/Tours";
 
+import { getExperiences, toTourView } from "@/lib/catalog";
+
 export const metadata = {
   title: "Destinations || Greedy Adventures - Skydiving Experiences",
   description: "Greedy Adventures - Skydiving Experiences",
@@ -112,7 +114,7 @@ const Destinations = () => {
           {/* End .row */}
 
           <div className="row y-gap-30 pt-40 sm:pt-20 item_gap-x30">
-            <Tours />
+            <Tours items={getExperiences().map((e) => toTourView(e, "experience"))} />
           </div>
           {/* End .row */}
         </div>

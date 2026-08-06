@@ -14,7 +14,7 @@ const TopBreadCrumb = ({ tour }) => {
               <div className="col-auto">&gt;</div>
               {/* End .col-auto */}
               <div className="col-auto">
-                <Link href="/tour-list-v1">Skydiving experiences</Link>
+                <Link href="/book">Skydiving experiences</Link>
               </div>
               {/* End .col-auto */}
               <div className="col-auto">&gt;</div>
@@ -31,7 +31,7 @@ const TopBreadCrumb = ({ tour }) => {
           {/* End .col-auto */}
 
           <div className="col-auto">
-            <Link href="/tour-list-v1" className="text-14 text-blue-1 underline">
+            <Link href="/book" className="text-14 text-blue-1 underline">
               All jumps at this dropzone
             </Link>
           </div>
