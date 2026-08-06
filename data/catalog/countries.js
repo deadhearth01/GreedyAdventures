@@ -41,7 +41,7 @@ const countries = [
     currency: "THB",
 
     hero_image: { file: "thailand.jpg", alt: "The Gulf of Thailand from altitude" },
-    card_image: { file: "thailand.jpg", alt: "Coastline near Pattaya" },
+    card_image: { file: "russia-trip.jpg", alt: "Dropzone banner in Thailand" },
 
     // One paragraph. Top of the country page and the homepage country block.
     intro:
@@ -148,7 +148,7 @@ const countries = [
     currency: "THB", // TODO (client): confirm the currency for Russia trips
 
     hero_image: { file: "russia.jpg", alt: "Dropzone in Russia" },
-    card_image: { file: "russia-trip.jpg", alt: "Group trip in Russia" },
+    card_image: { file: "thailand.jpg", alt: "Aircraft on the runway in Russia" },
 
     intro:
       "Where our licensed jumpers go to put numbers in the logbook. Cheap jump tickets, big loads and long summer days — the reason our boogie trips run here.",

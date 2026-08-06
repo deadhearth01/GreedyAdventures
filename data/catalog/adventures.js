@@ -42,7 +42,10 @@ const adventures = [
     description:
       "Everything Greedy Adventures was built around. First tandem jumps over the Gulf of Thailand, full AFF and A-Licence training, group loads for squads and stags, and the coaching that comes after your licence. We run in Thailand year round and travel for seasonal camps.",
 
-    // Icon class from the theme's icon font. Used on the homepage cards.
+    // Either a path to an SVG (e.g. "/img/adventureIcons/skydiving.svg") or a
+    // class from the theme's icon font. The font has no parachute, wing or dive
+    // glyph, so these are stand-ins — see docs/image-prompts.md for the
+    // artwork that replaces them.
     icon: "icon-airplane",
 
     // Big banner on the adventure page. Wide crop.

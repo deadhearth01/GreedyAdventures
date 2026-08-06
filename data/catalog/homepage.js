@@ -170,24 +170,28 @@ export const whyChooseUs = {
 
 /* -----------------------------------------------------------------------------
  * SAFETY AND CANCELLATION — the second half of the trust section.
- * Plain answers to the two things people worry about before booking.
+ * Plain answers to the things people worry about before booking.
+ *
+ * Icons come from public/img/featureIcons/, the same set the reasons above use,
+ * so both rows share one style. They were icon-font glyphs, which sat beside
+ * the SVGs looking like a different design.
  * -------------------------------------------------------------------------- */
 export const supportNotes = [
   {
     id: 1,
-    icon: "icon-shield",
+    icon: "/img/featureIcons/2/1.svg",
     title: "Who flies the jump",
     text: "Every jump is run by a licensed dropzone with certified instructors. We book the slot, brief you and stay reachable the whole way through.",
   },
   {
     id: 2,
-    icon: "icon-calendar",
+    icon: "/img/featureIcons/2/2.svg",
     title: "If the weather turns",
     text: "Jumps only run in safe conditions. If a load is held you take the next window that day, or move to another date at no cost.",
   },
   {
     id: 3,
-    icon: "icon-ticket",
+    icon: "/img/featureIcons/2/3.svg",
     title: "Paying and cancelling",
     text: "No advance payment — you pay at the dropzone. Most packages can be moved or cancelled free up to 24 hours before your slot.",
   },

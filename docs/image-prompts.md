@@ -1,188 +1,279 @@
-# Intro loader — image prompt sheet
-
-2D flat vector asset sheet for image generation, then vectorisation to SVG.
-
----
-
-## 0. What this art is for
-
-A full-screen intro that plays while the site loads. The shot is a locked side-on camera.
-
-| Beat | What happens |
-| --- | --- |
-| **Flight** | The aircraft enters slowly from the **right** edge and eases to screen centre. A jumper is visible in the open side door, seated, geared up. Clouds stream past behind. |
-| **Ready** | The jumper stands up in the doorway, hands on the frame, looking out. Brief beat. |
-| **Jump** | The jumper leaves the aircraft — the exit pose, still tucked, body clearing the door sill. The aircraft continues on and leaves frame **left** (so it is needed once more with an empty door). |
-| **Freefall** | The jumper is centred, belly-to-earth, stable arch. The clouds now rush upward past them for the rest of the load. |
-| **Reveal** | Canopy opens, the jumper is lifted out of the top of frame, the sky panel slides away and the page is underneath. |
-
-So the human is needed in **three poses** — on the plane, jumping, in the air — plus a fourth optional pose under canopy for the ending.
-
-Every asset is a separate image with a transparent background. Nothing is composited into a scene; the code positions and animates each piece.
-
----
-
-## 1. Global style block
-
-Paste this verbatim at the end of **each** asset prompt in section 3. Consistency between assets matters more than any single asset looking good — they cut between each other in the same frame.
-
-> **STYLE:** flat 2D vector illustration, clean minimal geometric style, crisp hard edges, solid flat fills only. Strictly limited palette: deep navy `#051036`, royal blue `#3554d1`, pale sky blue `#C8D5F5`, white `#FFFFFF`. No gradients, no shading, no ambient occlusion, no drop shadows, no glow, no texture, no grain, no halftone, no line-art sketch strokes, no gloss or highlights. No 3D, no isometric, no perspective depth, no photorealism, no rendering. Pure orthographic side view, front-facing flat like an icon or a pictogram. Uniform stroke weight where strokes are used, rounded caps and joins. Fully transparent background — alpha, not white. Subject centred, complete, nothing cropped by the frame edge. Vector-ready: large flat closed colour areas with clean boundaries, suitable for tracing to SVG.
-
-> **NEGATIVE:** 3D render, perspective, isometric, gradient, shadow, glow, bloom, texture, noise, grain, watercolour, sketch, hand-drawn, painterly, outline sketch, photorealistic, photograph, background scenery, ground, horizon, sky background, white background, text, letters, numbers, watermark, logo, signature, cropped limbs, motion blur, speed lines, multiple views, character sheet grid, drop shadow under subject.
-
-### Palette
-
-| Swatch | Hex | Used for |
-| --- | --- | --- |
-| Deep navy | `#051036` | Outlines, helmet, rig, wing and tail, open doorway |
-| Royal blue | `#3554d1` | Jumpsuit, fuselage stripe, harness webbing |
-| Pale sky blue | `#C8D5F5` | Visor, goggle band, windows, altimeter, far clouds |
-| White | `#FFFFFF` | Fuselage, near clouds |
-
----
-
-## 2. Rules that keep the animation from breaking
-
-Non-negotiable — the code depends on them.
-
-1. **Transparent background** on every asset. A white background will show as a white box over the sky.
-2. **One subject per image.** Do not let the model produce a character sheet, a grid of poses, or two views side by side.
-3. **Facing.** The aircraft and the jumper face **left** (the aircraft flies right-to-left across the screen). Generate everything facing left. If the model insists on facing right that is fine — just say so and I will mirror it in code.
-4. **Same character** in all four human poses: same helmet colour, same jumpsuit colour, same rig colour, same body proportions. Generate the freefall pose **first**, then feed that image back as a reference for the other three ("same character, same outfit, same colours, new pose").
-5. **Same scale relationship.** The jumper should be roughly 1/9 the length of the aircraft.
-6. **No ground, no horizon, no sky, no clouds** baked into the aircraft or jumper images. Clouds are a separate asset, animated independently for parallax.
-7. **Square canvas, 2048×2048**, except the aircraft (see 3A).
-8. **Nothing touches the canvas edge** — leave at least 6% padding on all sides, or limbs get clipped when the art is rotated.
-
----
-
-## 3. The asset prompts
-
-Generate in the order listed. File names are what I will look for.
-
-### 3A. `aircraft-with-jumper.png` — canvas 2048×1024 (2:1)
-
-A small skydiving jump plane in pure flat side view, facing left, drawn as a clean minimal vector icon. High-wing single-propeller turboprop of the Cessna Caravan type: long straight fuselage, a straight wing running along the top of the fuselage, fixed tricycle landing gear tucked up small, an upright tail fin and a horizontal tailplane at the back, and a three-blade propeller on the nose at the left end.
-
-The fuselage is white `#FFFFFF` with a deep navy `#051036` outline of even weight. A single royal blue `#3554d1` stripe runs horizontally along the length of the fuselage. The wing, tail fin and tailplane are deep navy `#051036`. The propeller and its spinner are deep navy `#051036`.
-
-A large square roll-up jump door is **open** on the near side of the fuselage, positioned behind the wing, toward the rear third. The open doorway is a clean dark rectangle — deep navy `#051036` — with softly rounded corners, reading as the shadowed interior of the cabin.
-
-Seated in that open doorway, in the near edge of the frame, is a skydiver in full kit, side view, facing left toward the direction of flight: knees bent up, feet resting on the door sill, one hand on the door frame. He wears a royal blue `#3554d1` jumpsuit, a deep navy `#051036` full-face helmet with a pale sky blue `#C8D5F5` visor, and a deep navy `#051036` parachute container on his back with royal blue harness straps over the shoulders. He is about one ninth of the aircraft's length.
-
-Three small round porthole windows, pale sky blue `#C8D5F5`, along the fuselage ahead of the jump door.
-
-*[paste the global style block]*
-
----
-
-### 3B. `aircraft-empty.png` — canvas 2048×1024 (2:1)
-
-Identical aircraft to 3A in every detail — same shape, proportions, colours, and open jump door in the same position — but with **no person** in the doorway. The open doorway is an empty dark navy rectangle. This is the aircraft after the jumper has gone, and it must line up pixel-for-pixel with 3A.
-
-Generate by feeding 3A back in as a reference image with the instruction:
-
-> the exact same aircraft illustration, identical in shape, size, position and colour, but with the person removed from the open doorway — leave the doorway empty
-
-*[paste the global style block]*
-
----
-
-### 3C. `jumper-in-door.png` — canvas 2048×2048
-
-The jumper alone, so the code can animate him standing up independently of the aircraft. Same character as 3A.
-
-A single skydiver in full kit, pure flat side view, facing left, standing in a jump-ready crouch: knees slightly bent, torso pitched forward, both hands gripping an unseen door frame above and beside him, head up and looking out and forward. Body coiled, about to launch.
-
-He wears a royal blue `#3554d1` one-piece jumpsuit, a deep navy `#051036` full-face helmet with a pale sky blue `#C8D5F5` visor, deep navy `#051036` gloves and boots, and a deep navy `#051036` parachute container on his back with royal blue `#3554d1` harness webbing over both shoulders and around the thighs. A small pale sky blue altimeter on the left wrist.
-
-Whole body in frame, nothing cropped. No door, no aircraft, no floor, no shadow beneath him.
-
-*[paste the global style block]*
-
----
-
-### 3D. `jumper-exit.png` — canvas 2048×2048
-
-The moment of the jump. Same character as 3C.
-
-The same skydiver, same outfit and colours, in the instant of leaving the aircraft: pure flat side view, facing left, body pitched forward and slightly head-down, legs still tucked from the push-off with knees drawn up and trailing behind, arms swept back and out from the shoulders, chin up. Diagonal, coiled, clearly launched into open air rather than standing.
-
-Same royal blue `#3554d1` jumpsuit, deep navy `#051036` helmet with pale sky blue `#C8D5F5` visor, deep navy parachute container with royal blue harness. Whole body in frame, no aircraft, no ground, no shadow.
-
-*[paste the global style block]*
-
----
-
-### 3E. `jumper-freefall.png` — canvas 2048×2048
-
-**The hero asset.** Generate this one first and use it as the character reference for 3A, 3C and 3D. It is on screen the longest.
-
-A single skydiver in a stable belly-to-earth freefall arch, seen from **directly above** — a flat top-down view looking down at his back, as if the camera is falling with him. Symmetrical and wide.
-
-**Pose:** hips pushed forward into an arch, chest and knees back. Upper arms straight out to the sides at shoulder height, elbows bent about ninety degrees so the forearms point forward past the head — the classic box-man position. Legs spread wide and symmetric, knees bent about forty-five degrees, shins angled back, toes pointed. The whole figure is wider than it is tall.
-
-He wears a royal blue `#3554d1` one-piece jumpsuit, deep navy `#051036` gloves and boots. On his back, facing the camera, a deep navy `#051036` parachute container with softly rounded corners, held on by royal blue `#3554d1` harness webbing running over both shoulders and down around the thighs. Head at the top: a deep navy `#051036` full-face helmet seen from above with a pale sky blue `#C8D5F5` goggle strap band running across it. A small pale sky blue `#C8D5F5` altimeter on the left wrist.
-
-No face is visible — this is the back of the head. Whole figure in frame with padding on every side, no ground, no clouds, no shadow.
-
-*[paste the global style block]*
-
----
-
-### 3F. `jumper-under-canopy.png` — canvas 2048×2048 *(optional)*
-
-For the ending, if we want the canopy reveal rather than a plain fade.
-
-A skydiver hanging beneath a fully open rectangular ram-air parachute, pure flat front view, facing the viewer. The canopy is a wide rectangular wing at the top of the frame, gently arched, divided into seven vertical cells by thin lines — cells alternating royal blue `#3554d1` and white `#FFFFFF` with a deep navy `#051036` outline. Straight thin deep navy suspension lines fan down from the canopy to the jumper.
-
-The jumper hangs below in the harness, legs relaxed and together, hands up holding the two control toggles. Same character and colours as the other poses: royal blue `#3554d1` jumpsuit, deep navy `#051036` helmet with pale sky blue `#C8D5F5` visor, deep navy harness.
-
-Canopy and jumper both fully in frame, no ground, no shadow.
-
-*[paste the global style block]*
-
----
-
-### 3G. `clouds.png` — canvas 2048×2048 *(optional)*
-
-Only if you want illustrated clouds instead of the ones already drawn in code. If you skip this, the code keeps its own.
-
-A set of **six separate** simple cumulus clouds arranged with clear empty space between them so each can be cut out individually. Each cloud is a single flat closed shape: a flat base with three or four rounded swells on top. Three of the clouds are solid pale sky blue `#C8D5F5` with no outline; three are white `#FFFFFF` with an even pale sky blue `#C8D5F5` outline and no fill. Varied widths. No overlap between clouds, no background, no sky, no sun, no birds.
-
-*[paste the global style block]*
-
----
-
-## 4. Turning the images into SVG
-
-Whatever tool you use to vectorise — Illustrator Image Trace, Figma, vectorizer.ai, potrace:
-
-- Trace in **colour**, not greyscale, with the palette limited to the four colours above. If the tracer offers a posterise / limited-palette setting, cap it at 4–6 colours.
-- Turn **off** any "preserve background" option; the background must come through as nothing at all, not as a white rectangle.
-- Turn **off** stroke generation if the tracer offers "fills and strokes" — fills-only traces far more cleanly and animates without stroke-scaling artefacts.
-- **Simplify aggressively.** A few hundred path nodes per asset is plenty. These render at maybe 400px on screen; a 40,000-node trace will make the animation stutter.
-- Crop the SVG viewBox tightly to the artwork and note the resulting viewBox in the file. I need the real bounds to position things.
-
-Drop the finished files in `docs/image-prompts-svg/`:
+# Image prompts
+
+Prompts for the artwork the site still needs. Each one says where the image
+goes, what size and shape it has to be, and what file to save it as — so it
+drops straight in with no code change.
+
+**Read this first.** Every prompt below shares one house style, and getting that
+consistent matters more than any single image. The site already uses a small set
+of flat vector icons (`public/img/featureIcons/`) drawn in one navy-and-blue
+palette. New artwork that ignores that will look bought-in, however good it is
+on its own.
+
+## The house style — paste this into every prompt
 
 ```
-aircraft-with-jumper.svg
-aircraft-empty.svg
-jumper-in-door.svg
-jumper-exit.svg
-jumper-freefall.svg
-jumper-under-canopy.svg   (optional)
-clouds.svg                (optional)
+Flat vector illustration, clean geometric shapes, no gradients except a single
+soft one where depth is essential, no drop shadows, no outlines heavier than
+2px. Limited palette only: deep navy #051036, primary blue #3554D1, pale blue
+#E5F0FD, light grey #F5F5F5, white #FFFFFF. Generous negative space. No text,
+no lettering, no numbers, no logos, no watermarks. Centred composition on a
+transparent background. Modern travel-brand aesthetic, confident and calm —
+not playful, not cartoonish, not corporate clip-art.
+```
+
+## Colour reference
+
+| Name | Hex | Used for |
+|---|---|---|
+| Navy | `#051036` | Outlines, primary shapes |
+| Blue | `#3554D1` | Accents, highlights, the one "hero" element |
+| Pale blue | `#E5F0FD` | Fills, sky, water |
+| Light grey | `#F5F5F5` | Backgrounds, ground |
+| White | `#FFFFFF` | Highlights, snow, cloud |
+
+---
+
+# 1. Adventure icons
+
+**Where:** homepage, "Choose your adventure" — the four carousel cards.
+**Also:** the Learn menu and every adventure page.
+
+Right now these use the theme's icon font, which has no parachute, no wing and
+no dive gear — so Skydiving currently shows an aeroplane and Scuba shows a beach
+umbrella. Wrong in a way people notice.
+
+**Format:** SVG, 70 × 70 px viewBox, transparent background, single weight.
+Save as:
+
+```
+public/img/adventureIcons/skydiving.svg
+public/img/adventureIcons/paragliding.svg
+public/img/adventureIcons/scuba-diving.svg
+public/img/adventureIcons/snowboarding.svg
+```
+
+Then set `icon:` in `data/catalog/adventures.js` to that path — the components
+already accept a file path as well as an icon-font class.
+
+> **All four must be drawn as a set**, same line weight, same optical size,
+> same amount of detail. Generate them in one session and compare them side by
+> side before accepting any of them. An icon that is right on its own but
+> heavier than its neighbours will look broken in a row of four.
+
+### Skydiving
+
+```
+A single skydiver in a stable belly-to-earth freefall position seen from
+directly above — arms bent at the elbows, legs bent at the knees, symmetrical.
+Simplified to essential geometry: helmet, torso, four limbs, a suggestion of a
+rig on the back. The figure in deep navy, the helmet in primary blue as the one
+accent. Perfectly centred, filling about 70% of a 70×70 square.
+[house style]
+```
+
+### Paragliding
+
+```
+A paraglider seen from the side: a wide elliptical canopy arcing across the top
+third, thin straight lines down to a small simplified pilot figure seated in a
+harness below. The canopy in pale blue with one primary-blue cell to break it
+up; the lines and pilot in deep navy. The whole shape reads as a wing above a
+person. Centred in a 70×70 square with room above the canopy.
+[house style]
+```
+
+### Scuba diving
+
+```
+A diving mask and snorkel seen straight on, or a single diver silhouette
+finning horizontally with a tank on the back — whichever reads more clearly at
+small size. Two or three simple bubble circles rising, in decreasing sizes.
+Mask lens in pale blue, frame and figure in deep navy, bubbles in primary blue.
+Centred in a 70×70 square.
+[house style]
+```
+
+### Snowboarding
+
+```
+A snowboarder mid-turn seen from the side, knees bent, board angled, one arm
+out for balance — the pose simplified to a few confident geometric shapes. A
+short curved line beneath suggests the slope. Figure in deep navy, board in
+primary blue, slope line in pale blue. Centred in a 70×70 square.
+[house style]
 ```
 
 ---
 
-## 5. What I need back with the files
+# 2. Empty-state illustrations
 
-Two things, and only two, so I can rig them without guessing:
+**Where:** `/learn/paragliding-a2`, `/learn/scuba-diving-a3`,
+`/learn/snowboarding-a4` — shown when an adventure has no courses yet.
 
-1. **Which way the aircraft ends up facing** — left or right. If it faces right I will mirror it, I just need to know.
-2. **Roughly where the jump door sits** in `aircraft-with-jumper.svg`, as a fraction across and down the artwork. Eyeballing it is fine — "about 70% across, 55% down" is enough. That point is the pivot the jumper is launched from, and it is the one measurement I cannot recover reliably from the file itself.
+Placeholders are in place so nothing is broken; these replace them.
 
-Everything else — scale, timing, the cloud parallax, the altimeter readout, the wind buffet on the body, the exit arc, the reveal — is already built and driven from code. The art drops straight in.
+**Format:** SVG, 320 × 240 viewBox (4:3), transparent background.
+Save as `public/img/empty-states/<slug>.svg`, overwriting the placeholder:
+
+```
+public/img/empty-states/paragliding.svg
+public/img/empty-states/scuba-diving.svg
+public/img/empty-states/snowboarding.svg
+public/img/empty-states/skydiving.svg      (fallback, rarely seen)
+```
+
+These are bigger and calmer than the icons — a small scene, not a symbol. They
+should feel like "not yet", not like "error".
+
+### Paragliding
+
+```
+A wide, calm scene: a paraglider wing high in an open sky, small in the frame,
+with a soft hillside along the bottom edge. Plenty of empty sky — the emptiness
+is the point, it should feel like a place waiting to be used rather than
+something broken. Wing in primary blue and pale blue, hill in light grey, sky
+left as transparent. 320×240, composition weighted to the lower left with the
+wing upper right.
+[house style]
+```
+
+### Scuba diving
+
+```
+A calm underwater scene: a gentle wave line across the upper third, a few
+bubbles rising, and the suggestion of a reef or seabed along the bottom edge in
+simple rounded shapes. No figure. Water in pale blue, reef in primary blue,
+seabed in light grey. Wide open middle. 320×240.
+[house style]
+```
+
+### Snowboarding
+
+```
+A quiet mountain scene: two or three overlapping peaks with white snow caps
+along the bottom half, an empty sky above, and a single track line curving down
+one slope. No figure. Peaks in pale blue and light grey, snow in white, track in
+primary blue. 320×240, most of the frame empty sky.
+[house style]
+```
+
+### Skydiving (fallback)
+
+```
+An open sky with a single small canopy descending, seen from a distance, and a
+soft horizon line low in the frame. Almost entirely empty. Canopy in primary
+blue, horizon in pale blue. 320×240.
+[house style]
+```
+
+---
+
+# 3. Shop product photography
+
+**Where:** `/shop`, each `/shop/<slug>-p<id>`, and the homepage Shop section.
+
+⚠ **These are the highest priority and they are not really a prompt problem.**
+The shop currently shows dropzone photographs standing in for products — a
+picture of the crew where a t-shirt should be. That is fine while the pages are
+being reviewed and **not fine on a live site**, because it misrepresents what is
+being sold.
+
+The right fix is a real photograph of each item. Generated product images of
+merchandise that then arrives looking different is a returns problem, not a
+design problem. Only use the prompt below if the client explicitly accepts that.
+
+**Format:** JPG, square 1:1, minimum 1200 × 1200.
+Save as `public/img/client/sq/shop-<slug>.jpg`, then update `images_json` in
+`data/catalog/shopProducts.js`.
+
+### If real photography is coming — brief for the photographer
+
+```
+Flat-lay on a plain light grey (#F5F5F5) background, shot from directly above,
+soft even daylight, no harsh shadow. Product fills roughly 70% of a square
+frame, centred. One product per shot. Second shot of each item on a person or
+in use at the dropzone for the gallery.
+```
+
+### If generated images are accepted instead
+
+```
+Product photograph of a [plain navy cotton t-shirt / heavyweight navy hoodie /
+skydiving logbook / analogue wrist-mounted altimeter], flat-lay from directly
+above on a plain light grey background, soft even daylight, no harsh shadows,
+no text or logos on the product, centred, square 1:1 crop, photorealistic,
+neutral colour, e-commerce catalogue style.
+```
+
+> No logo, no wordmark, no lettering. A generated garment with invented Greedy
+> Adventures branding on it is worse than a plain one.
+
+---
+
+# 4. About page — the main image
+
+**Where:** `/about`, the large image beside "Why be a Local Expert".
+
+The template had a "Watch Video" overlay here that opened an unrelated YouTube
+clip over a stock background. There is no Greedy Adventures video, so it now
+shows a real instructor photograph. This prompt is for a purpose-made
+replacement if one is wanted.
+
+**Format:** JPG, 450 × 350 (roughly 9:7 landscape), minimum 1350 × 1050.
+Save as `public/img/client/about-hero.jpg`, then update the `src` in
+`components/about/Block2.jsx`.
+
+> The frame is not very tall, and on desktop it sits **hard against the right
+> edge of the viewport with its left third overlapped by text**. So: keep the
+> subject in the right two-thirds, and leave the left side quiet.
+
+```
+Photograph of a skydiving instructor and a first-time jumper at a dropzone,
+just before boarding — the instructor checking the student's harness, both in
+jump gear, warm late-afternoon light. Shot slightly wide so the aircraft and
+open airfield are visible behind them, softly out of focus. The two figures
+positioned in the right two-thirds of the frame with open sky and empty ground
+on the left third. Natural documentary style, not posed, not stock-photo
+smiling-at-camera. Warm neutral colour grade, no heavy filter. 9:7 landscape.
+```
+
+**Alternative, if a wider scene works better:**
+
+```
+Photograph looking out of an open aircraft door at altitude, coastline and sea
+far below, a jumper's shoulder and helmet just visible in the right of the
+frame. Bright natural daylight, deep blue sea, no lens flare. The left of the
+frame is open sky. Documentary, not dramatic. 9:7 landscape.
+```
+
+---
+
+# 5. Other places that need attention
+
+Found while auditing, listed so nothing is lost. Some are content problems, not
+image problems.
+
+| Where | Problem | What it needs |
+|---|---|---|
+| About — instructor cards | Names sit beside photographs that are not of those people; three cards showed no person at all | A real headshot per person, **or** drop the names and run it as an unnamed crew gallery. See the warning at the top of `data/teamData.js` |
+| Homepage — partner strip | Currently switched off; the template shipped it with Amazon, AMD and Cisco logos | Real partner logos, plus written permission to name them. Switch on via `partnerStrip.enabled` in `data/catalog/homepage.js` |
+| Trip cards | Camps use general freefall and formation photos | One photograph per trip that shows that specific place |
+| Country cards | Thailand and Russia had each other's photograph — now swapped | Fine as is. Worth a second look once more photos exist |
+| Blog covers | Reused across posts | One cover per article eventually; low priority |
+
+---
+
+# How to use these
+
+1. Generate all four adventure icons **in one batch**, compare side by side,
+   regenerate any that sit heavier or lighter than the rest.
+2. Same for the empty states — they appear one at a time, so they need to match
+   each other less strictly, but they must match the icons in palette.
+3. Save each file at the exact path listed, then:
+   - adventure icons → set `icon:` in `data/catalog/adventures.js`
+   - empty states → no code change, they load by slug
+   - shop photos → set `images_json` in `data/catalog/shopProducts.js`
+   - about image → set the `src` in `components/about/Block2.jsx`
+4. Check every one against a light *and* a dark card background before
+   accepting it. Several existing icons only work on pale blue.
