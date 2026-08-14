@@ -6,8 +6,7 @@
  * data/catalog/homepage.js.
  * -------------------------------------------------------------------------- */
 
-import Image from "next/image";
-
+import HandIcon from "@/components/icons/HandIcon";
 import { whyChooseUs } from "@/data/catalog/homepage";
 
 const BlockGuide = ({ items = whyChooseUs.reasons }) => (
@@ -20,11 +19,11 @@ const BlockGuide = ({ items = whyChooseUs.reasons }) => (
         data-aos-delay={(i + 1) * 100}
       >
         <div className="text-center">
-          {item.icon?.startsWith("/") ? (
-            <Image width={60} height={60} src={item.icon} alt="" />
-          ) : (
-            <i className={`${item.icon} text-40 text-blue-1`} />
-          )}
+          <HandIcon
+            name={item.icon}
+            size={52}
+            className="text-blue-1 mx-auto"
+          />
           <h4 className="text-18 fw-500 mt-30">{item.title}</h4>
           <p className="text-15 text-light-1 mt-10">{item.text}</p>
         </div>

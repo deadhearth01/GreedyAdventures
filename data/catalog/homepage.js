@@ -57,19 +57,19 @@ const content = {
     reasons: [
       {
         id: 1,
-        icon: "/img/featureIcons/1/1.svg",
+        icon: "shield",
         title: "USPA-Certified Instructors",
         text: "Every jump is led by a licensed instructor with thousands of jumps logged."
       },
       {
         id: 2,
-        icon: "/img/featureIcons/1/2.svg",
+        icon: "message",
         title: "Book On WhatsApp In Minutes",
         text: "Message us, pick your date, pay at the dropzone. No advance payment needed."
       },
       {
         id: 3,
-        icon: "/img/featureIcons/1/3.svg",
+        icon: "licence",
         title: "First-Timers Welcome",
         text: "No experience required. We handle the training, the gear and the exit."
       }
@@ -277,19 +277,19 @@ export const whyChooseUs = content.whyChooseUs;
 export const supportNotes = [
   {
     id: 1,
-    icon: "/img/featureIcons/2/1.svg",
+    icon: "coach",
     title: "Who flies the jump",
     text: "Every jump is run by a licensed dropzone with certified instructors. We book the slot, brief you and stay reachable the whole way through."
   },
   {
     id: 2,
-    icon: "/img/featureIcons/2/2.svg",
+    icon: "cloudy",
     title: "If the weather turns",
     text: "Jumps only run in safe conditions. If a load is held you take the next window that day, or move to another date at no cost."
   },
   {
     id: 3,
-    icon: "/img/featureIcons/2/3.svg",
+    icon: "refund",
     title: "Paying and cancelling",
     text: "No advance payment — you pay at the dropzone. Most packages can be moved or cancelled free up to 24 hours before your slot."
   }

@@ -400,3 +400,11 @@
 .swiper-slide.h-auto {
   height: auto;
 }
+
+/* The hand-drawn adventure icon. Centred, and coloured from here rather than
+   from the artwork, which is the whole reason these are inline SVG. */
+.tourTypeCard__icon {
+  display: block;
+  margin: 0 auto;
+  color: var(--color-blue-1);
+}

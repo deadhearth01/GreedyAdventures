@@ -45,7 +45,7 @@ const rows = [
     status: "active",
     tagline: "Tandem jumps, licence courses and everything after",
     description: "Everything Greedy Adventures was built around. First tandem jumps over the Gulf of Thailand, full AFF and A-Licence training, group loads for squads and stags, and the coaching that comes after your licence. We run in Thailand year round and travel for seasonal camps.",
-    icon: "/img/adventureIcons/skydiving.png",
+    icon: "parachute",
     hero_image: {
       file: "hero.jpg",
       alt: "Tandem skydiver in freefall over the coastline"
@@ -66,7 +66,7 @@ const rows = [
     status: "active",
     tagline: "Tandem flights in Nepal and India, and the pilot course after",
     description: "Paragliding is the cheapest way into free flight and the easiest to try — a tandem needs nothing from you but a short run off a hill. We fly the two best sites in the region: Sarangkot above Phewa Lake in Pokhara, and Billing in Himachal Pradesh, the highest commercial launch in India. If you want to fly your own wing, the P1 pilot course in Bir takes ten to fourteen days.",
-    icon: "/img/adventureIcons/paragliding.png",
+    icon: "paraglider",
     hero_image: {
       file: "canopy-tall.jpg",
       alt: "Canopy flying above the coast"
@@ -87,7 +87,7 @@ const rows = [
     status: "active",
     tagline: "First dives and full certification on Koh Tao",
     description: "Koh Tao certifies more divers than almost anywhere in the world, because the training bays are shallow and sheltered, the water is 28 degrees and the boats are ten minutes out. Try it for a day with a Discover Scuba, or take the PADI Open Water course and walk away in three to four days with a licence that works anywhere and never expires.",
-    icon: "/img/adventureIcons/scuba-diving.png",
+    icon: "regulator",
     hero_image: {
       file: "thailand.jpg",
       alt: "Coastline from the air"
@@ -108,7 +108,7 @@ const rows = [
     status: "active",
     tagline: "Riding Gulmarg and the Olympic mountains above Sochi",
     description: "Two mountains, both under-rated. Gulmarg in Kashmir runs a gondola to just under 4,000 metres over mostly ungroomed terrain, with gentle, quiet beginner slopes at the base that its reputation hides. Krasnaya Polyana above Sochi hosted the 2014 Olympics and has the lifts to prove it. Beginner days, three-day courses and week-long trips, December through March.",
-    icon: "/img/adventureIcons/snowboarding.png",
+    icon: "snowboarding",
     hero_image: {
       file: "russia.jpg",
       alt: "Mountain landscape"

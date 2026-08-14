@@ -8,8 +8,9 @@
  * brand from day one — which is what the plan asks for.
  * -------------------------------------------------------------------------- */
 
-import Image from "next/image";
 import Link from "next/link";
+
+import HandIcon from "@/components/icons/HandIcon";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 
@@ -36,20 +37,13 @@ const TourCategories = ({ adventures = [] }) => (
             className="tourTypeCard -type-1 d-block rounded-4 bg-blue-1-05 h-full"
           >
             <div className="tourTypeCard__content text-center pt-60 pb-24 px-30 h-full d-flex flex-column">
-              {/* Accepts either a file path or one of the theme's icon-font
-                  classes, so the artwork in docs/image-prompts.md drops in by
-                  changing `icon` in data/catalog/adventures.js. */}
-              {adventure.icon?.startsWith("/") ? (
-                <Image
-                  width={70}
-                  height={70}
-                  src={adventure.icon}
-                  alt=""
-                  className="mx-auto"
-                />
-              ) : (
-                <i className={`${adventure.icon} text-60 sm:text-40 text-blue-1`} />
-              )}
+              {/* Inline SVG, so the icon takes the card's colour rather than
+                  baking one in the way the old PNGs did. */}
+              <HandIcon
+                name={adventure.icon}
+                size={64}
+                className="tourTypeCard__icon"
+              />
               <h4 className="text-dark-1 text-18 fw-500 mt-auto pt-30">
                 {adventure.name}
               </h4>
