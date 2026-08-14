@@ -16,6 +16,14 @@ Edit these in `content/greedy.sqlite` (`experiences` and `courses` tables, `pric
 | Gulmarg Snowboard Day | INR | 6,500 | Indicative — instructor, gear and gondola pass |
 | Snowboard Beginner Course (3 days) — Gulmarg | INR | 17,000 | Indicative |
 
+## Reviews — placeholders, and they matter
+
+The homepage reviews band shows **14 reviews. Ten of them are placeholders** written to be plausible and specific to the product they sit against. Nobody said them.
+
+Real customer reviews must replace these before the site is public. Published testimonials that were never given are the kind of thing that costs a business its reputation when someone notices, and they are trivially checkable against Google and TripAdvisor.
+
+They live in the `reviews` table in `content/greedy.sqlite` — ids 5 to 14 are the invented ones. Ids 1 to 4 were already in the build before this round and should be checked too.
+
 ## Operators
 
 Every new product has **no partner set**. The `partners` table lists the real dropzones for skydiving; the equivalent paragliding schools, dive centres and snowboard schools are not known here. Send the operator names and we will attach them, which also fills in the "operated by" line on each page.

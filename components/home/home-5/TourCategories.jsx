@@ -27,13 +27,15 @@ const TourCategories = ({ adventures = [] }) => (
     }}
   >
     {adventures.map((adventure, i) => (
-      <SwiperSlide key={adventure.id}>
-        <div data-aos="fade" data-aos-delay={i * 100}>
+      <SwiperSlide key={adventure.id} className="h-auto">
+        {/* h-full down this chain is what makes every card in the row end at the
+            same height — a swiper slide sizes to its own content otherwise. */}
+        <div data-aos="fade" data-aos-delay={i * 100} className="h-full">
           <Link
             href={adventure.href}
-            className="tourTypeCard -type-1 d-block rounded-4 bg-blue-1-05"
+            className="tourTypeCard -type-1 d-block rounded-4 bg-blue-1-05 h-full"
           >
-            <div className="tourTypeCard__content text-center pt-60 pb-24 px-30">
+            <div className="tourTypeCard__content text-center pt-60 pb-24 px-30 h-full d-flex flex-column">
               {/* Accepts either a file path or one of the theme's icon-font
                   classes, so the artwork in docs/image-prompts.md drops in by
                   changing `icon` in data/catalog/adventures.js. */}
@@ -48,7 +50,7 @@ const TourCategories = ({ adventures = [] }) => (
               ) : (
                 <i className={`${adventure.icon} text-60 sm:text-40 text-blue-1`} />
               )}
-              <h4 className="text-dark-1 text-18 fw-500 mt-50 md:mt-30">
+              <h4 className="text-dark-1 text-18 fw-500 mt-auto pt-30">
                 {adventure.name}
               </h4>
               <p className="text-light-1 lh-14 text-14 mt-5">

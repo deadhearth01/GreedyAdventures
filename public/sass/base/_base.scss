@@ -34,7 +34,13 @@ textarea {
 }
 
 main {
-  overflow: hidden;
+  /* Was `overflow: hidden`, which is there to stop wide hero art causing a
+     horizontal scrollbar. The side effect is that it makes <main> a scroll
+     container, and `position: sticky` inside a scroll container sticks to that
+     container rather than the viewport — which is why the filter sidebar
+     scrolled away however it was styled.
+     `overflow-x: clip` clips just as well without creating one. */
+  overflow-x: clip;
 }
 
 img {

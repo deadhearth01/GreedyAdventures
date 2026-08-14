@@ -142,6 +142,9 @@
 .activityCard.-type-1 {
   .tourCard__image,
   .activityCard__image {
+    /* The chips inside are absolutely positioned. Without this they resolve
+       against some ancestor further up and land on top of the price. */
+    position: relative;
     border-radius: var(--r-md);
   }
 
@@ -177,35 +180,21 @@
  * the first two or three results, so changing one means scrolling back to the
  * top. Sticking it under the header keeps them reachable the whole way down.
  *
- * The header is 90px, so the offset clears it with a little air. The panel gets
- * its own scroll for the cases where the filter list is taller than the window.
+ * The header is 90px, so the offset clears it with a little air — and nothing
+ * else. No inner scrollbar: see the note below.
  * -------------------------------------------------------------------------- */
 
 .sidebar--sticky {
   position: sticky;
   top: 110px;
-  max-height: calc(100vh - 130px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  /* Room for the scrollbar so the controls do not sit under it. */
-  padding-right: 4px;
-
-  /* A quiet scrollbar — a full-height default one down the middle of the page
-     is more noticeable than the filters themselves. */
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
-
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
-  &::-webkit-scrollbar-thumb {
-    background: var(--color-border);
-    border-radius: var(--r-full);
-  }
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
 }
+
+/* No max-height and no overflow here on purpose. A scrollbar inside a panel
+   that is itself inside a scrolling page gives you two scrollbars fighting
+   for the same gesture, and the wheel does different things depending on
+   which pixel the pointer happens to be over. It sticks, and that is all.
+   The panel is kept short enough to fit instead — see the collapsed filter
+   groups in the sidebar. */
 
 /* Below xl the sidebar is a drawer rather than a column, and sticky would fight
    the offcanvas. */
@@ -218,16 +207,63 @@
 }
 
 /* -----------------------------------------------------------------------------
- * Review cards
+ * The reviews band
  *
- * Replaces the single centred quote that used to page through one review at a
- * time. Same border, radius and spacing language as the product cards, so the
- * section belongs to the rest of the page.
+ * A slow horizontal drift rather than a grid or an arrow carousel. The track
+ * holds the list twice over and travels exactly half its own width, so the
+ * restart lands on an identical frame and the seam cannot be seen.
+ *
+ * It pauses when you point at it and when a card is open — a card sliding out
+ * from under someone mid-sentence is worse than no animation at all.
  * -------------------------------------------------------------------------- */
+
+.reviewBand {
+  position: relative;
+  overflow: hidden;
+
+  /* Fades the band into the page at both ends instead of cutting cards off at
+     a hard edge, which is what makes it read as continuous. */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 80px,
+    #000 calc(100% - 80px),
+    transparent
+  );
+
+  &__track {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    animation: reviewBandDrift 90s linear infinite;
+  }
+
+  &:hover &__track,
+  &:focus-within &__track {
+    animation-play-state: paused;
+  }
+
+  &.is-paused &__track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes reviewBandDrift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    /* Half, because the track is the list twice. Plus half the gap, which
+       belongs to the copy being wrapped around. */
+    transform: translateX(calc(-50% - 12px));
+  }
+}
 
 .reviewCard {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
   gap: 12px;
   margin: 0;
   padding: 24px;
@@ -237,9 +273,24 @@
   transition: box-shadow var(--dur-base) var(--ease-out),
     transform var(--dur-base) var(--ease-out);
 
+  &--interactive {
+    width: 340px;
+    flex: 0 0 340px;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+
   &:hover {
     box-shadow: 0 8px 24px rgba(5, 16, 54, 0.08);
-    transform: translateY(-2px);
+  }
+
+  /* Lifts and opens out. The movement is what tells you the click did
+     something, before you have read a word of the extra text. */
+  &.is-open {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(5, 16, 54, 0.12);
+    border-color: var(--color-blue-1);
   }
 
   &__person {
@@ -247,6 +298,7 @@
     align-items: center;
     gap: 12px;
     min-width: 0;
+    width: 100%;
   }
 
   &__avatar {
@@ -280,29 +332,71 @@
     text-overflow: ellipsis;
   }
 
-  &__product {
-    align-self: flex-start;
-    padding: 3px 10px;
-    border-radius: var(--r-full);
-    background: var(--color-blue-2);
-    color: var(--color-blue-1);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.5;
+  &__stars {
+    display: flex;
+    gap: 3px;
   }
 
-  /* The quote carries its own punctuation in the data, so no pseudo-element
-     quote marks here — they would double up. */
+  /* Three lines closed, all of it open. Clamping rather than truncating with
+     an ellipsis means the card is the same height whatever the review says. */
   &__quote {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
     margin: 0;
     font-size: 15px;
     line-height: 1.6;
     color: var(--color-dark-1);
   }
+
+  &.is-open &__quote {
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+
+  &__more {
+    margin-top: auto;
+    color: var(--color-blue-1);
+    font-size: 14px;
+    font-weight: 500;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reviewCard:hover {
+  .reviewBand__track {
+    animation: none;
+  }
+  .reviewCard.is-open {
     transform: none;
   }
+}
+
+
+/* The "Show all 24 categories" link that keeps the filter panel short enough to
+   fit the window without needing a scrollbar of its own. */
+.sidebar__showAll {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-blue-1);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Swiper sizes each slide to its own content, so a row of cards with different
+   amounts of text ends at different heights. This makes the slides stretch to
+   the tallest in the row and lets `h-full` inside them do its job. */
+.swiper-slide.h-auto {
+  height: auto;
 }

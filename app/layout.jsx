@@ -25,7 +25,11 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="icon" href="./favicon.ico" />
       </head>
-      <body>
+      {/* Browser extensions inject attributes onto <body> before React loads —
+          ColorZilla adds cz-shortcut-listen, Grammarly adds its own — and each
+          one trips a hydration mismatch warning that has nothing to do with our
+          markup. This scopes the tolerance to that one element. */}
+      <body suppressHydrationWarning>
         <main>
           <ClientProviders>
             {children}
