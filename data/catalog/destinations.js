@@ -194,6 +194,114 @@ const rows = [
     sort_order: 5,
     seo_title: "Skydiving in India — Greedy Adventures",
     seo_description: "Tandem skydiving in India with Greedy Adventures."
+  },
+  {
+    id: 6,
+    country_id: 2,
+    name: "Bir Billing",
+    slug: "bir-billing",
+    city: "Bir, Himachal Pradesh",
+    status: "active",
+    description: "Billing sits at 2,400 m and is the launch site that made Bir the centre of Indian paragliding. You take off above the tree line, fly the ridge over the Kangra valley and land on the meadow at Bir, fourteen kilometres away. Flying runs October to June; the monsoon closes it from July to September.",
+    images_json: [
+      {
+        file: "pokhara-2.jpg",
+        alt: "Mountain valley from the air"
+      }
+    ],
+    exit_altitude_ft: null,
+    best_season: "October to December and March to June",
+    facts: [
+      "Launch at 2,400 m",
+      "Landing at Bir, 14 km out",
+      "Closed July–September for monsoon",
+      "No experience needed for tandem"
+    ],
+    is_featured: false,
+    sort_order: 6,
+    seo_title: "Paragliding in Bir Billing, Himachal Pradesh",
+    seo_description: "Tandem paragliding from Billing at 2,400 m over the Kangra valley — season, prices and what to expect."
+  },
+  {
+    id: 7,
+    country_id: 1,
+    name: "Koh Tao",
+    slug: "koh-tao",
+    city: "Koh Tao, Surat Thani",
+    status: "active",
+    description: "Koh Tao certifies more divers than almost anywhere on earth, and for good reason: shallow, warm, sheltered bays, year-round visibility and short boat rides to the sites. It is the cheapest place in the world to qualify as a diver without cutting corners on the training.",
+    images_json: [
+      {
+        file: "thailand.jpg",
+        alt: "Thai coastline and clear water"
+      }
+    ],
+    exit_altitude_ft: null,
+    best_season: "Year round; best visibility March to September",
+    facts: [
+      "Warm water, 28–30°C",
+      "Sheltered training bays",
+      "Short boat rides to the sites",
+      "Year-round diving"
+    ],
+    is_featured: false,
+    sort_order: 7,
+    seo_title: "Diving on Koh Tao, Thailand",
+    seo_description: "Discover dives and PADI certification on Koh Tao — warm, sheltered water and the best-value training in the world."
+  },
+  {
+    id: 8,
+    country_id: 2,
+    name: "Gulmarg",
+    slug: "gulmarg",
+    city: "Gulmarg, Kashmir",
+    status: "active",
+    description: "Gulmarg is the serious end of riding in India. The gondola climbs to just under 4,000 m on Apharwat Peak and opens long, mostly ungroomed descents — this is powder and off-piste terrain rather than a manicured resort. The season runs November to late March, with the most reliable snow in January and February.",
+    images_json: [
+      {
+        file: "russia.jpg",
+        alt: "Snow-covered mountain terrain"
+      }
+    ],
+    exit_altitude_ft: null,
+    best_season: "December to March, best snow in January and February",
+    facts: [
+      "Gondola to just under 4,000 m",
+      "Mostly ungroomed, off-piste terrain",
+      "Season November to late March",
+      "Beginner slopes at the base"
+    ],
+    is_featured: false,
+    sort_order: 8,
+    seo_title: "Snowboarding in Gulmarg, Kashmir",
+    seo_description: "Riding Apharwat Peak in Gulmarg — season, terrain, lessons and what a week actually looks like."
+  },
+  {
+    id: 9,
+    country_id: 5,
+    name: "Krasnaya Polyana",
+    slug: "krasnaya-polyana",
+    city: "Sochi",
+    status: "active",
+    description: "The mountains above Sochi that hosted the 2014 Winter Olympics. Modern lifts, a long season from December into May, and enough groomed and off-piste terrain to keep a mixed-ability group busy for a week. February and March are the pick: deep snow, better weather and thinner crowds than January.",
+    images_json: [
+      {
+        file: "russia-trip.jpg",
+        alt: "Group on a mountain trip"
+      }
+    ],
+    exit_altitude_ft: null,
+    best_season: "December to April, best in February and March",
+    facts: [
+      "2014 Winter Olympics venue",
+      "Season December into May",
+      "Groomed and off-piste terrain",
+      "Quietest in February and March"
+    ],
+    is_featured: false,
+    sort_order: 9,
+    seo_title: "Snowboarding in Krasnaya Polyana, Sochi",
+    seo_description: "Riding the Olympic mountains above Sochi — season, terrain and how a Greedy Adventures camp runs."
   }
 ];
 
