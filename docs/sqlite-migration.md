@@ -1,94 +1,108 @@
-# SQLite content migration
+# The content database
 
-The client wants all content in a `.sqlite` file they can open and edit, rather than in `data/catalog/*.js`. This is the plan.
-
----
-
-## The important point: this needs no server
-
-A database usually implies a backend. It doesn't here, because **the database is read at build time, not at request time**.
-
-```
-content/greedy.sqlite  →  npm run build reads it  →  static HTML for every page
-```
-
-Every catalog page is already a Server Component with `generateStaticParams`. Swapping the data source from a JS module to a SQLite file changes what `lib/catalog.js` reads from and nothing else. The deployed output stays fully static: no database on the server, no API routes, no hosting cost change, same speed.
-
-If the client later wants edits to appear without a rebuild, that's when a server becomes necessary. Worth saying to them explicitly so the expectation is set now.
+All site content lives in **`content/greedy.sqlite`**. Open it, edit it, rebuild.
 
 ---
 
-## Layout
+## How it works
+
+```
+content/greedy.sqlite  ──(npm run db:generate)──►  data/catalog/*.js  ──(next build)──►  static pages
+```
+
+`db:generate` runs automatically before every `dev` and every `build`, so editing the database is the only step.
+
+### Why it goes through generated files
+
+Parts of the site are client components — the header menu, the mobile drawer, the FAQ accordion. Those get bundled for the browser, and a browser bundle cannot open a database. Generating plain JavaScript keeps the database as the single place content is edited while leaving all 53 files that read the catalog completely untouched.
+
+It also fixes the other problem with committing a database. A `.sqlite` is binary, so `git diff` on it shows nothing useful. The generated files are committed next to it, so every content change still has a readable diff and history.
+
+### No server is involved
+
+The database is read at **build** time, not request time. The deployed site is still fully static: no database on the server, no API routes, no change to hosting.
+
+The trade-off to be clear about with the client: **an edit does not appear on the live site until it is rebuilt and redeployed.** Live editing is the thing that would need a server.
+
+---
+
+## Editing the content
+
+Open `content/greedy.sqlite` in **DB Browser for SQLite** (free, macOS and Windows) or TablePlus. Edit cells like a spreadsheet, write the changes, then `npm run build`.
+
+Two things to know:
+
+1. **Columns ending in `_json` hold a list or an object** — `["English", "Hindi"]`, not `English, Hindi`. Invalid JSON fails the build rather than corrupting anything, but it will stop the build.
+2. **The `settings` table holds every one-off value** — headings, button labels, contact details — one row each, keyed by where it belongs: `site.brand.name`, `homepage.hero.title`, `navigation.footerBlocks.newsletter_heading`. Booleans are written `true` / `false`.
+
+---
+
+## What is in there
+
+**32 tables, 133 rows, 153 settings.** Table names say what they are:
+
+| Group | Tables |
+|---|---|
+| Products | `experiences` (7), `courses` (7), `group_trips` (3), `shop_products` (4) |
+| Structure | `adventures` (4), `countries` (5), `destinations` (5), `partners` (4) |
+| Editorial | `blog_posts` (7), `blog_posts_blog_categories` (5), `reviews` (4) |
+| Homepage | `homepage_sections` (8), `homepage_stats_items` (4), `homepage_why_choose_us_reasons` (3), `homepage_support_notes` (3) |
+| Navigation | `navigation_main_menu` (8), `navigation_footer_columns` (3) |
+| Listings | `filters_product_filters` (5), `filters_sort_options` (5), `filters_blog_filters`, `filters_blog_sort_options`, `filters_shop_filters` |
+| Help | `faqs_general_faqs` (5), `faqs_help_center_topics` (5) |
+| Pages | `pages_about_blocks` (4), `pages_contact_blocks` (3), `pages_help_center_blocks` (2), `pages_become_instructor_blocks` (2), `pages_terms_blocks` (1), `pages_team` (4) |
+| Site chrome | `site_social` (4), `site_legal_links` (3), `settings` (153) |
+
+Plus three `_meta_*` tables that record how to write the files back out. Leave those alone.
+
+`content/schema.sql` is a readable dump of the layout, regenerated with the database.
+
+**The rule that decided what became a table:** anything that is a list of similar things gets a table with real columns; anything that is a single value goes in `settings`. That is why there is a `homepage_sections` table rather than a blob of homepage JSON.
+
+---
+
+## Scripts
+
+| Command | Direction | When |
+|---|---|---|
+| `npm run db:generate` | database → files | Automatic before `dev` and `build` |
+| `npm run db:build` | files → database | One-off. Rebuilds the database from `data/catalog/*.js` |
+| `npm run db:verify` | both | Proves the round trip loses nothing, export by export |
+
+`db:build` is the escape hatch: if the database is ever lost or corrupted, it can be rebuilt from the generated files that are in git.
+
+---
+
+## Verification
+
+Two checks were run on the migration, both passing:
+
+1. **`npm run db:verify`** — generates the files from the database into a scratch folder and compares every export, value by value, against the originals. *Round trip is exact — every export matches.*
+2. **Rendered output** — the site was built from the original hand-written files, then again from the database-generated ones, and the visible text of all 109 prerendered pages compared. *Identical, page for page.* (Raw HTML hashes differ between any two builds because the build ID and chunk hashes change, so the comparison strips markup and scripts and compares what a reader actually sees.)
+
+---
+
+## Files
 
 ```
 content/
-  greedy.sqlite          # the source of truth — client opens and edits this
-  schema.sql             # table definitions, from the client's sample_schema.sql
-  dump/*.json            # auto-generated on build, one file per table (see "git" below)
+  greedy.sqlite            the content — this is what you edit
+  schema.sql               readable table layout, regenerated with the database
 scripts/
-  db-build.mjs           # data/catalog/*.js  →  greedy.sqlite   (one-time migration)
-  db-dump.mjs            # greedy.sqlite      →  content/dump/*.json
-lib/
-  db.js                  # opens the file read-only, build-time only
-  catalog.js             # unchanged public API, now backed by db.js
+  _catalog-schema.mjs      one description of the mapping, shared by all three scripts
+  db-build.mjs             files -> database
+  db-generate.mjs          database -> files
+  db-verify.mjs            proves the round trip
+  _register.mjs            Node loader hook, so the scripts can import the catalog
+data/catalog/
+  *.js                     GENERATED — do not edit, the next build overwrites it
+  _helpers.js              hand-written, functions not content, never generated
 ```
 
-`better-sqlite3` goes in **devDependencies** — it's only ever used during the build, never shipped.
+`better-sqlite3` is a devDependency: used by the build, never shipped to the browser.
 
 ---
 
-## Schema
+## Still to raise with the client
 
-Straight from `anubhav_suggestions/sample_schema.sql`, adjusted for SQLite:
-
-- `BIGSERIAL PRIMARY KEY` → `INTEGER PRIMARY KEY AUTOINCREMENT`
-- `JSONB` → `TEXT`, with a `CHECK (json_valid(col))` constraint, parsed by the loader
-- `TIMESTAMP DEFAULT now()` → `TEXT DEFAULT (datetime('now'))`
-- `NUMERIC(12,2)` → `REAL`
-- Foreign keys kept, `PRAGMA foreign_keys = ON`
-
-Tables: `adventures`, `countries`, `destinations`, `partners`, `experiences`, `courses`, `group_trips`, `shop_products`, `blog_posts`, `reviews`, `enquiries`, plus the ones we added while building — `faqs`, `filters`, `navigation`, `pages`, `site`, `homepage`. The client's file didn't anticipate those; they need to exist or the site can't render its own copy.
-
-Three columns we added that aren't in the client's schema and should be flagged to them so a future real database matches: `is_featured`, `sort_order`, `seo_title` / `seo_description`.
-
----
-
-## Migration, once
-
-`scripts/db-build.mjs` imports every module in `data/catalog/`, creates the schema, and inserts the rows inside a single transaction. Arrays and objects are `JSON.stringify`'d into their TEXT columns. It runs once to produce the file, and stays in the repo so the whole database can be rebuilt from scratch if it's ever corrupted.
-
-`lib/db.js` opens the file `readonly`, memoises the connection, and is marked `server-only` so it can never be pulled into a client bundle. It exposes the same function names `lib/catalog.js` already uses, parsing the JSON columns on the way out. **No page component changes.**
-
----
-
-## How the client edits it
-
-**DB Browser for SQLite** — free, open source, macOS and Windows. Open `content/greedy.sqlite`, edit cells in a spreadsheet-style grid, save. TablePlus works too if they prefer it.
-
-Two things they need to be told:
-
-1. The JSON columns (`highlights_json`, `included_json`, `itinerary_json`, …) are lists. They must stay valid JSON — `["a", "b"]`, not `a, b`. DB Browser will accept anything, and a broken value fails the build rather than corrupting silently, but it's a real trip hazard.
-2. Nothing appears on the live site until it's rebuilt and redeployed.
-
----
-
-## Git
-
-A `.sqlite` file is binary, so `git diff` shows nothing useful and two people editing it produces an unmergeable conflict. Mitigation:
-
-- `npm run db:dump` writes one JSON file per table to `content/dump/`, and runs automatically as part of `prebuild`. Those files are committed, so every content change has a readable diff in the history.
-- The `.sqlite` remains the source of truth. `content/dump/` is a mirror for humans and git, never read by the app.
-
----
-
-## Steps
-
-1. `content/schema.sql` — translate the client's SQL, add the six tables we invented while building.
-2. `scripts/db-build.mjs` — migrate `data/catalog/*.js` into `greedy.sqlite`.
-3. `lib/db.js` — read-only loader with JSON parsing.
-4. Repoint `lib/catalog.js` at `db.js`, keeping every exported function signature identical.
-5. `npm run build` — confirm identical output, route for route.
-6. `scripts/db-dump.mjs` + `prebuild` hook.
-7. Delete `data/catalog/*.js` **only after** the client has successfully opened and edited the file once. Until then it's a free backup.
-
-Step 5 is the real test: if the rendered HTML is byte-identical before and after, the migration is correct.
+Three columns exist that their `sample_schema.sql` did not anticipate, and a real database should match: **`is_featured`**, **`sort_order`**, and **`seo_title` / `seo_description`**. Six tables also had to be invented for things the site needs and the original schema had no home for — homepage sections, navigation, filters, FAQs, page blocks and settings.

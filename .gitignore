@@ -32,6 +32,11 @@ yarn-error.log*
 !.vscode/extensions.json
 .idea
 
+# sqlite working files — the database itself (content/greedy.sqlite) IS committed
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+
 # Unreferenced client drop-ins (wire in intentionally when needed)
 /public/images.zip
 /public/russia-brochure.pdf
