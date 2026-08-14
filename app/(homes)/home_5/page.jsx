@@ -386,12 +386,10 @@ const Home = () => {
                   </div>
                 </div>
               </div>
-              <div className="row justify-center pt-50 md:pt-30">
-                <div className="col-xl-6 col-lg-8 col-md-11">
-                  <div className="overflow-hidden">
-                    <Testimonial />
-                  </div>
-                </div>
+              {/* Full width now — the reviews are a row of cards rather than
+                  one centred quote paged through with arrows. */}
+              <div className="pt-50 md:pt-30">
+                <Testimonial />
               </div>
             </div>
           </section>
