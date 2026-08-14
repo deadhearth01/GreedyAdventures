@@ -51,7 +51,7 @@ const Tours2 = ({
             >
               <Link
                 href={item.href || `/tour-single/${item.id}`}
-                className="tourCard -type-1 rounded-4 hover-inside-slider"
+                className="tourCard -type-1 productCard rounded-4 hover-inside-slider"
               >
                 <div className="tourCard__image">
                   <div className="cardImage ratio ratio-1:1">
@@ -149,7 +149,7 @@ const Tours2 = ({
                 </div>
 
                 {/* content */}
-                <div className="tourCard__content mt-10">
+                <div className="tourCard__content productCard__body mt-10">
                   <div className="d-flex items-center lh-14 mb-5">
                     <div className="text-14 text-light-1">
                       {item?.duration}
@@ -158,7 +158,7 @@ const Tours2 = ({
                     <div className="text-14 text-light-1">{item?.tourType}</div>
                   </div>
 
-                  <h4 className="tourCard__title text-dark-1 text-18 lh-16 fw-500">
+                  <h4 className="tourCard__title productCard__title text-dark-1 text-18 lh-16 fw-500">
                     <span>{item?.title}</span>
                   </h4>
 
@@ -166,15 +166,19 @@ const Tours2 = ({
                     {item?.location}
                   </p>
 
-                  <div className="row justify-between items-center pt-15">
-                    <div className="col-auto">
+                  {/* One row, pinned to the bottom of the card and never
+                      wrapping — see productCard.scss. As a Bootstrap `row` this
+                      pushed the price onto a second line on any card that had a
+                      rating, so prices never lined up across a grid. */}
+                  <div className="productCard__footer">
+                    <div className="productCard__rating">
                       {/* Stars only when there are reviews behind them. Five
                           gold stars above "0 reviews" contradicts itself. */}
                       {item?.numberOfReviews > 0 && (
-                        <div className="d-flex items-center">
-                          <div className="d-flex items-center x-gap-5">
+                        <>
+                          <span className="d-flex items-center x-gap-5">
                             {[1, 2, 3, 4, 5].map((n) => (
-                              <div
+                              <span
                                 key={n}
                                 className={`icon-star text-10 ${
                                   n <= Math.round(item?.rating?.average ?? 5)
@@ -183,22 +187,20 @@ const Tours2 = ({
                                 }`}
                               />
                             ))}
-                          </div>
-                          <div className="text-14 text-light-1 ml-10">
+                          </span>
+                          <span className="text-14 text-light-1 ml-10">
                             {item.numberOfReviews}{" "}
                             {item.numberOfReviews === 1 ? "review" : "reviews"}
-                          </div>
-                        </div>
+                          </span>
+                        </>
                       )}
                     </div>
 
-                    <div className="col-auto">
-                      <div className="text-14 text-light-1">
-                        From{" "}
-                        <span className="text-16 fw-500 text-dark-1">
-                          {item.priceLabel || `฿${item.price}`}
-                        </span>
-                      </div>
+                    <div className="productCard__price text-14 text-light-1">
+                      From{" "}
+                      <span className="text-16 fw-500 text-dark-1">
+                        {item.priceLabel || `฿${item.price}`}
+                      </span>
                     </div>
                   </div>
                 </div>

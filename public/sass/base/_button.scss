@@ -21,9 +21,31 @@ button {
   font-weight: 500;
   font-size: 15px;
   line-height: 1.2;
-  border-radius: 4px;
+  border-radius: var(--r-sm);
   border: 1px solid transparent;
-  transition: all 0.3s $easeOutQuart;
+  /* Only the properties that actually change. `all` meant a button animated its
+     own width and padding on hover, which is what made them feel loose. */
+  transition: background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+
+  /* Press feedback, and a focus ring that stays visible for keyboard use. */
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-blue-1);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active {
+    transform: none;
+  }
 }
 
 .button {

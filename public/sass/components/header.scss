@@ -260,14 +260,18 @@
         position: absolute;
         top: 100%;
         background-color: white;
-        border-radius: 4px;
+        border-radius: var(--r-md);
+        border: 1px solid var(--color-border);
         color: var(--color-dark-1) !important;
         min-width: 240px;
-        padding: 20px;
-        box-shadow: 0px 10px 60px 0px #0510360d;
+        /* Was 20px all round, which left the hover highlight floating in the
+           middle of the panel instead of filling a row of it. */
+        padding: 8px;
+        box-shadow: 0 16px 40px rgba(5, 16, 54, 0.1);
         opacity: 0;
         pointer-events: none;
-        transition: all 0.2s $easeOutQuart;
+        transition: opacity var(--dur-fast) var(--ease-out),
+          transform var(--dur-fast) var(--ease-out);
 
         &__backBtn {
           display: none;
@@ -280,13 +284,30 @@
 
         > li {
           > a {
-            padding: 5px 15px;
-            border-radius: 4px;
+            /* The row fills the panel, so hovering highlights a whole band
+               rather than a sliver around the words. 5% blue was too faint to
+               register as a highlight at all. */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 12px;
+            border-radius: var(--r-sm);
+            transition: background-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
 
-            &:hover {
+            &:hover,
+            &:focus-visible {
               color: var(--color-blue-1);
-              background-color: color-opac(blue-1, 0.05);
+              background-color: color-opac(blue-1, 0.09);
             }
+          }
+
+          /* The page you are already on stays marked while you hover elsewhere. */
+          &.current > a {
+            color: var(--color-blue-1);
+            background-color: color-opac(blue-1, 0.06);
+            font-weight: 500;
           }
         }
       }
