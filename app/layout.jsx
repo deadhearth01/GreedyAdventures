@@ -1,5 +1,6 @@
 import SrollTop from "../components/common/ScrollTop";
 import ClientProviders from "../components/common/ClientProviders";
+import { fontVariables } from "./fonts";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
@@ -20,21 +21,15 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={fontVariables}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="true"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
         <link rel="icon" href="./favicon.ico" />
       </head>
-      <body>
+      {/* Browser extensions inject attributes onto <body> before React loads —
+          ColorZilla adds cz-shortcut-listen, Grammarly adds its own — and each
+          one trips a hydration mismatch warning that has nothing to do with our
+          markup. This scopes the tolerance to that one element. */}
+      <body suppressHydrationWarning>
         <main>
           <ClientProviders>
             {children}

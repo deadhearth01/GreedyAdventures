@@ -151,25 +151,32 @@ $gap-sizes: 0, 5, 10, 15, 20, 30, 40, 50, 60, 80;
   }
 }
 
+/* Section rhythm.
+ *
+ * Sections pair these unevenly — most are `layout-pt-md` over `layout-pb-lg`,
+ * so the old 60/120 split put twice as much air below a section as above it.
+ * Read down the page that reads as drift rather than rhythm. Bringing the two
+ * closer together (64/88) keeps the generous feel and makes the boundaries
+ * regular. Mobile tightens further so a phone isn't mostly whitespace. */
 $layout-sizes: (
-  "sm": 30,
-  "md": 60,
-  "lg": 120,
-  "xl": 140,
+  "sm": 32,
+  "md": 64,
+  "lg": 88,
+  "xl": 112,
 );
 
 $layout-sizes-md: (
-  "sm": 30,
-  "md": 60,
-  "lg": 100,
-  "xl": 120,
+  "sm": 28,
+  "md": 52,
+  "lg": 72,
+  "xl": 88,
 );
 
 $layout-sizes-sm: (
-  "sm": 30,
-  "md": 30,
-  "lg": 60,
-  "xl": 60,
+  "sm": 24,
+  "md": 40,
+  "lg": 56,
+  "xl": 64,
 );
 
 @each $media, $size in $layout-sizes {

@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+
+import CardFooter from "@/components/catalog/CardFooter";
+import CardMediaChips from "@/components/catalog/CardMediaChips";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import defaultTours from "../../data/tours";
@@ -51,7 +54,7 @@ const Tours2 = ({
             >
               <Link
                 href={item.href || `/tour-single/${item.id}`}
-                className="tourCard -type-1 rounded-4 hover-inside-slider"
+                className="tourCard -type-1 productCard rounded-4 hover-inside-slider"
               >
                 <div className="tourCard__image">
                   <div className="cardImage ratio ratio-1:1">
@@ -146,61 +149,26 @@ const Tours2 = ({
                       {item.tag}
                     </div>
                   </div>
+
+                  {/* Duration and rating sit on the photograph, so the text
+                      block below is only title, place and price. */}
+                  <CardMediaChips
+                    fact={item?.duration}
+                    rating={item?.rating}
+                    reviewCount={item?.numberOfReviews ?? 0}
+                  />
                 </div>
 
                 {/* content */}
-                <div className="tourCard__content mt-10">
-                  <div className="d-flex items-center lh-14 mb-5">
-                    <div className="text-14 text-light-1">
-                      {item?.duration}
-                    </div>
-                    <div className="size-3 bg-light-1 rounded-full ml-10 mr-10" />
-                    <div className="text-14 text-light-1">{item?.tourType}</div>
-                  </div>
+                <div className="tourCard__content productCard__body mt-10">
 
-                  <h4 className="tourCard__title text-dark-1 text-18 lh-16 fw-500">
+                  <h4 className="tourCard__title productCard__title text-dark-1 text-18 lh-16 fw-500">
                     <span>{item?.title}</span>
                   </h4>
 
-                  <p className="text-light-1 lh-14 text-14 mt-5">
-                    {item?.location}
-                  </p>
+                  <p className="productCard__meta">{item?.location}</p>
 
-                  <div className="row justify-between items-center pt-15">
-                    <div className="col-auto">
-                      {/* Stars only when there are reviews behind them. Five
-                          gold stars above "0 reviews" contradicts itself. */}
-                      {item?.numberOfReviews > 0 && (
-                        <div className="d-flex items-center">
-                          <div className="d-flex items-center x-gap-5">
-                            {[1, 2, 3, 4, 5].map((n) => (
-                              <div
-                                key={n}
-                                className={`icon-star text-10 ${
-                                  n <= Math.round(item?.rating?.average ?? 5)
-                                    ? "text-yellow-1"
-                                    : "text-light-1"
-                                }`}
-                              />
-                            ))}
-                          </div>
-                          <div className="text-14 text-light-1 ml-10">
-                            {item.numberOfReviews}{" "}
-                            {item.numberOfReviews === 1 ? "review" : "reviews"}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="col-auto">
-                      <div className="text-14 text-light-1">
-                        From{" "}
-                        <span className="text-16 fw-500 text-dark-1">
-                          {item.priceLabel || `฿${item.price}`}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
+                  <CardFooter price={item.priceLabel || `฿${item.price}`} />
                 </div>
               </Link>
             </div>

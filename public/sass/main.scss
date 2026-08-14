@@ -34,6 +34,8 @@
 @import "./components/niceSelect.scss";
 @import "./components/mapFilter.scss";
 @import "./components/hotelsCard.scss";
+// After hotelsCard, so the shared card rules win where the two overlap.
+@import "./components/productCard.scss";
 
 @import "./components/preloader.scss";
 

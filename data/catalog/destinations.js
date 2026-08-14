@@ -1,3 +1,14 @@
+/* -----------------------------------------------------------------------------
+ * GENERATED FILE — DO NOT EDIT.
+ *
+ * The content lives in content/greedy.sqlite. Open that file in DB Browser for
+ * SQLite (free) or TablePlus, edit it, and run `npm run build`; this file is
+ * rewritten from it every time.
+ *
+ * Editing this file directly will work until the next build, and then the
+ * change will vanish.
+ * -------------------------------------------------------------------------- */
+
 /* =============================================================================
  * DESTINATIONS  —  the actual dropzones
  * =============================================================================
@@ -25,172 +36,273 @@
  *   unrelated and is being left alone.
  * ========================================================================== */
 
-import { STATUS } from "./_helpers";
-
-const destinations = [
+const rows = [
   {
-    id: 1, // URL token: d1
-    country_id: 1, // Thailand
+    id: 1,
+    country_id: 1,
     name: "Pattaya Dropzone",
     slug: "pattaya",
     city: "Pattaya",
-    status: STATUS.ACTIVE,
-
-    description:
-      "The busiest dropzone in the region and where most of our jumpers start. Loads run every day of the year, the exit is straight out over the Gulf of Thailand, and the landing area is a two-minute walk from the packing shed.",
-
-    // Gallery. First image is used as the card cover. See _helpers.js on crops.
+    status: "active",
+    description: "The busiest dropzone in the region and where most of our jumpers start. Loads run every day of the year, the exit is straight out over the Gulf of Thailand, and the landing area is a two-minute walk from the packing shed.",
     images_json: [
-      { file: "dropzone.jpg", alt: "The Pattaya dropzone landing area" },
-      { file: "dropzone-plane.jpg", alt: "Aircraft loading before a jump" },
-      { file: "thailand.jpg", alt: "The Gulf of Thailand from altitude" },
+      {
+        file: "dropzone.jpg",
+        alt: "The Pattaya dropzone landing area"
+      },
+      {
+        file: "dropzone-plane.jpg",
+        alt: "Aircraft loading before a jump"
+      },
+      {
+        file: "thailand.jpg",
+        alt: "The Gulf of Thailand from altitude"
+      }
     ],
-
-    // Small facts shown as chips on the destination page.
     exit_altitude_ft: 13000,
     best_season: "Year round",
     facts: [
       "Loads every day of the year",
       "Exit over the Gulf of Thailand",
-      "English, Hindi and Thai instructors",
+      "English, Hindi and Thai instructors"
     ],
-
     is_featured: true,
     sort_order: 1,
-
     seo_title: "Pattaya Dropzone, Thailand — Skydiving with Greedy Adventures",
-    seo_description:
-      "Tandem jumps and AFF training at Pattaya Dropzone. Sea-view exits from 13,000 ft, loads every day.",
+    seo_description: "Tandem jumps and AFF training at Pattaya Dropzone. Sea-view exits from 13,000 ft, loads every day."
   },
-
   {
-    id: 2, // URL token: d2
-    country_id: 4, // UAE
+    id: 2,
+    country_id: 4,
     name: "Palm Dropzone",
     slug: "palm-dubai",
     city: "Dubai",
-    status: STATUS.ACTIVE,
-
-    description:
-      "Exit directly above Palm Jumeirah with the Marina skyline on the horizon. Slots are limited and book out weeks ahead in season, so we confirm yours before you book flights.",
-
+    status: "active",
+    description: "Exit directly above Palm Jumeirah with the Marina skyline on the horizon. Slots are limited and book out weeks ahead in season, so we confirm yours before you book flights.",
     images_json: [
-      { file: "dubai-palm.jpg", alt: "Palm Jumeirah seen from the aircraft" },
-      { file: "dubai-palm-2.jpg", alt: "Skydiver above the Palm" },
+      {
+        file: "dubai-palm.jpg",
+        alt: "Palm Jumeirah seen from the aircraft"
+      },
+      {
+        file: "dubai-palm-2.jpg",
+        alt: "Skydiver above the Palm"
+      }
     ],
-
     exit_altitude_ft: 13000,
     best_season: "October to April",
     facts: [
       "Exit directly over Palm Jumeirah",
       "Marina skyline under canopy",
-      "Slots confirmed before you fly out",
+      "Slots confirmed before you fly out"
     ],
-
     is_featured: true,
     sort_order: 2,
-
     seo_title: "Palm Dropzone, Dubai — Skydiving Over Palm Jumeirah",
-    seo_description:
-      "Tandem skydiving over Palm Jumeirah from 13,000 ft. Slots arranged by Greedy Adventures.",
+    seo_description: "Tandem skydiving over Palm Jumeirah from 13,000 ft. Slots arranged by Greedy Adventures."
   },
-
   {
-    id: 3, // URL token: d3
-    country_id: 3, // Nepal
+    id: 3,
+    country_id: 3,
     name: "Pokhara Dropzone",
     slug: "pokhara",
     city: "Pokhara",
-    status: STATUS.ACTIVE,
-
-    description:
-      "Annapurna and Machhapuchhre at eye level on the climb, freefall over the valley, and a landing beside Phewa Lake. Runs in fixed seasonal windows with a small number of slots.",
-
+    status: "active",
+    description: "Annapurna and Machhapuchhre at eye level on the climb, freefall over the valley, and a landing beside Phewa Lake. Runs in fixed seasonal windows with a small number of slots.",
     images_json: [
-      { file: "pokhara.jpg", alt: "The Annapurna range above Pokhara" },
-      { file: "pokhara-3.jpg", alt: "Phewa Lake from the air" },
-      { file: "pokhara-2.jpg", alt: "Mountains on the climb to altitude" },
+      {
+        file: "pokhara.jpg",
+        alt: "The Annapurna range above Pokhara"
+      },
+      {
+        file: "pokhara-3.jpg",
+        alt: "Phewa Lake from the air"
+      },
+      {
+        file: "pokhara-2.jpg",
+        alt: "Mountains on the climb to altitude"
+      }
     ],
-
     exit_altitude_ft: 12000,
     best_season: "Seasonal windows — ask before booking flights",
     facts: [
       "Himalayan peaks at eye level",
       "Landing beside Phewa Lake",
-      "Oxygen on the climb to altitude",
+      "Oxygen on the climb to altitude"
     ],
-
     is_featured: true,
     sort_order: 3,
-
     seo_title: "Pokhara Dropzone, Nepal — Himalayan Skydiving",
-    seo_description:
-      "Tandem skydiving over Pokhara with the Annapurna range at eye level. Seasonal, limited slots.",
+    seo_description: "Tandem skydiving over Pokhara with the Annapurna range at eye level. Seasonal, limited slots."
   },
-
   {
-    id: 4, // URL token: d4
-    country_id: 5, // Russia
+    id: 4,
+    country_id: 5,
     name: "Kolomna Dropzone",
     slug: "kolomna",
     city: "Kolomna",
-    status: STATUS.ACTIVE,
-
-    description:
-      "Where our licensed jumpers go to build numbers. Cheap jump tickets, big loads and long summer days — the reason our boogie trips run here rather than anywhere else.",
-
+    status: "active",
+    description: "Where our licensed jumpers go to build numbers. Cheap jump tickets, big loads and long summer days — the reason our boogie trips run here rather than anywhere else.",
     images_json: [
-      { file: "russia.jpg", alt: "Dropzone in Russia" },
-      { file: "russia-trip.jpg", alt: "Group boogie trip" },
-      { file: "formation-jump.jpg", alt: "Formation jump" },
+      {
+        file: "russia.jpg",
+        alt: "Dropzone in Russia"
+      },
+      {
+        file: "russia-trip.jpg",
+        alt: "Group boogie trip"
+      },
+      {
+        file: "formation-jump.jpg",
+        alt: "Formation jump"
+      }
     ],
-
     exit_altitude_ft: 13000,
     best_season: "June to September",
     facts: [
       "Low-cost jump tickets",
       "Big loads and long days",
-      "For licensed jumpers only",
+      "For licensed jumpers only"
     ],
-
     is_featured: false,
     sort_order: 4,
-
     seo_title: "Kolomna Dropzone, Russia — Boogie Trips",
-    seo_description:
-      "Group boogie trips to Kolomna for licensed jumpers, organised by Greedy Adventures.",
+    seo_description: "Group boogie trips to Kolomna for licensed jumpers, organised by Greedy Adventures."
   },
-
   {
-    id: 5, // URL token: d5
-    country_id: 2, // India
+    id: 5,
+    country_id: 2,
     name: "India Dropzone",
     slug: "india-dropzone",
     city: "To be confirmed",
-    status: STATUS.DRAFT, // ← hidden from the site until the client confirms
-
-    description:
-      "Tandem jumps in India. Dropzone, operator and dates are being confirmed.",
-
+    status: "draft",
+    description: "Tandem jumps in India. Dropzone, operator and dates are being confirmed.",
     images_json: [
-      { file: "tandem-india.jpg", alt: "Tandem jump in India" },
-      { file: "collab-skydive-india.jpg", alt: "Jumpers in India" },
+      {
+        file: "tandem-india.jpg",
+        alt: "Tandem jump in India"
+      },
+      {
+        file: "collab-skydive-india.jpg",
+        alt: "Jumpers in India"
+      }
     ],
-
     exit_altitude_ft: null,
     best_season: "",
     facts: [],
-
     is_featured: false,
     sort_order: 5,
-
     seo_title: "Skydiving in India — Greedy Adventures",
-    seo_description: "Tandem skydiving in India with Greedy Adventures.",
-
-    // TODO (client) — BLOCKING. Which dropzone, which city, which operator,
-    // what altitude, what it costs and when it runs. Status stays "draft" and
-    // this row stays off the site until we have those answers.
+    seo_description: "Tandem skydiving in India with Greedy Adventures."
   },
+  {
+    id: 6,
+    country_id: 2,
+    name: "Bir Billing",
+    slug: "bir-billing",
+    city: "Bir, Himachal Pradesh",
+    status: "active",
+    description: "Billing sits at 2,400 m and is the launch site that made Bir the centre of Indian paragliding. You take off above the tree line, fly the ridge over the Kangra valley and land on the meadow at Bir, fourteen kilometres away. Flying runs October to June; the monsoon closes it from July to September.",
+    images_json: [
+      {
+        file: "pokhara-2.jpg",
+        alt: "Mountain valley from the air"
+      }
+    ],
+    exit_altitude_ft: null,
+    best_season: "October to December and March to June",
+    facts: [
+      "Launch at 2,400 m",
+      "Landing at Bir, 14 km out",
+      "Closed July–September for monsoon",
+      "No experience needed for tandem"
+    ],
+    is_featured: false,
+    sort_order: 6,
+    seo_title: "Paragliding in Bir Billing, Himachal Pradesh",
+    seo_description: "Tandem paragliding from Billing at 2,400 m over the Kangra valley — season, prices and what to expect."
+  },
+  {
+    id: 7,
+    country_id: 1,
+    name: "Koh Tao",
+    slug: "koh-tao",
+    city: "Koh Tao, Surat Thani",
+    status: "active",
+    description: "Koh Tao certifies more divers than almost anywhere on earth, and for good reason: shallow, warm, sheltered bays, year-round visibility and short boat rides to the sites. It is the cheapest place in the world to qualify as a diver without cutting corners on the training.",
+    images_json: [
+      {
+        file: "thailand.jpg",
+        alt: "Thai coastline and clear water"
+      }
+    ],
+    exit_altitude_ft: null,
+    best_season: "Year round; best visibility March to September",
+    facts: [
+      "Warm water, 28–30°C",
+      "Sheltered training bays",
+      "Short boat rides to the sites",
+      "Year-round diving"
+    ],
+    is_featured: false,
+    sort_order: 7,
+    seo_title: "Diving on Koh Tao, Thailand",
+    seo_description: "Discover dives and PADI certification on Koh Tao — warm, sheltered water and the best-value training in the world."
+  },
+  {
+    id: 8,
+    country_id: 2,
+    name: "Gulmarg",
+    slug: "gulmarg",
+    city: "Gulmarg, Kashmir",
+    status: "active",
+    description: "Gulmarg is the serious end of riding in India. The gondola climbs to just under 4,000 m on Apharwat Peak and opens long, mostly ungroomed descents — this is powder and off-piste terrain rather than a manicured resort. The season runs November to late March, with the most reliable snow in January and February.",
+    images_json: [
+      {
+        file: "russia.jpg",
+        alt: "Snow-covered mountain terrain"
+      }
+    ],
+    exit_altitude_ft: null,
+    best_season: "December to March, best snow in January and February",
+    facts: [
+      "Gondola to just under 4,000 m",
+      "Mostly ungroomed, off-piste terrain",
+      "Season November to late March",
+      "Beginner slopes at the base"
+    ],
+    is_featured: false,
+    sort_order: 8,
+    seo_title: "Snowboarding in Gulmarg, Kashmir",
+    seo_description: "Riding Apharwat Peak in Gulmarg — season, terrain, lessons and what a week actually looks like."
+  },
+  {
+    id: 9,
+    country_id: 5,
+    name: "Krasnaya Polyana",
+    slug: "krasnaya-polyana",
+    city: "Sochi",
+    status: "active",
+    description: "The mountains above Sochi that hosted the 2014 Winter Olympics. Modern lifts, a long season from December into May, and enough groomed and off-piste terrain to keep a mixed-ability group busy for a week. February and March are the pick: deep snow, better weather and thinner crowds than January.",
+    images_json: [
+      {
+        file: "russia-trip.jpg",
+        alt: "Group on a mountain trip"
+      }
+    ],
+    exit_altitude_ft: null,
+    best_season: "December to April, best in February and March",
+    facts: [
+      "2014 Winter Olympics venue",
+      "Season December into May",
+      "Groomed and off-piste terrain",
+      "Quietest in February and March"
+    ],
+    is_featured: false,
+    sort_order: 9,
+    seo_title: "Snowboarding in Krasnaya Polyana, Sochi",
+    seo_description: "Riding the Olympic mountains above Sochi — season, terrain and how a Greedy Adventures camp runs."
+  }
 ];
 
-export default destinations;
+export default rows;

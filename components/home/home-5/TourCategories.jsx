@@ -8,8 +8,9 @@
  * brand from day one — which is what the plan asks for.
  * -------------------------------------------------------------------------- */
 
-import Image from "next/image";
 import Link from "next/link";
+
+import HandIcon from "@/components/icons/HandIcon";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 
@@ -27,28 +28,23 @@ const TourCategories = ({ adventures = [] }) => (
     }}
   >
     {adventures.map((adventure, i) => (
-      <SwiperSlide key={adventure.id}>
-        <div data-aos="fade" data-aos-delay={i * 100}>
+      <SwiperSlide key={adventure.id} className="h-auto">
+        {/* h-full down this chain is what makes every card in the row end at the
+            same height — a swiper slide sizes to its own content otherwise. */}
+        <div data-aos="fade" data-aos-delay={i * 100} className="h-full">
           <Link
             href={adventure.href}
-            className="tourTypeCard -type-1 d-block rounded-4 bg-blue-1-05"
+            className="tourTypeCard -type-1 d-block rounded-4 bg-blue-1-05 h-full"
           >
-            <div className="tourTypeCard__content text-center pt-60 pb-24 px-30">
-              {/* Accepts either a file path or one of the theme's icon-font
-                  classes, so the artwork in docs/image-prompts.md drops in by
-                  changing `icon` in data/catalog/adventures.js. */}
-              {adventure.icon?.startsWith("/") ? (
-                <Image
-                  width={70}
-                  height={70}
-                  src={adventure.icon}
-                  alt=""
-                  className="mx-auto"
-                />
-              ) : (
-                <i className={`${adventure.icon} text-60 sm:text-40 text-blue-1`} />
-              )}
-              <h4 className="text-dark-1 text-18 fw-500 mt-50 md:mt-30">
+            <div className="tourTypeCard__content text-center pt-60 pb-24 px-30 h-full d-flex flex-column">
+              {/* Inline SVG, so the icon takes the card's colour rather than
+                  baking one in the way the old PNGs did. */}
+              <HandIcon
+                name={adventure.icon}
+                size={64}
+                className="tourTypeCard__icon"
+              />
+              <h4 className="text-dark-1 text-18 fw-500 mt-auto pt-30">
                 {adventure.name}
               </h4>
               <p className="text-light-1 lh-14 text-14 mt-5">

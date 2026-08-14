@@ -309,3 +309,45 @@ people next to photographs that are not of them. See the note at the top of
 hoodie, logbook and altimeter. They show the right kind of thing, not the exact
 item that will ship. Fine for review; swap for photographs of real stock before
 taking orders.
+
+---
+
+## New adventures — Paragliding, Scuba Diving, Snowboarding
+
+These three are now live pages rather than "coming soon" states, and they are
+running on skydiving photographs as placeholders. Plausible, but not the
+activity. Each needs a wide hero and two or three supporting shots; export the
+usual three crops (wide 3:2, square 1:1, tall 3:4) into
+`public/img/client/{,sq/,pt/}`.
+
+Paths the pages already expect are listed against each prompt.
+
+### Paragliding
+
+| File | Prompt |
+|---|---|
+| `paragliding-sarangkot.jpg` | A tandem paraglider in flight high above a large lake at golden hour, snow-capped Himalayan peaks filling the horizon behind, forested ridge below, pilot and passenger seated in the harness, canopy fully inflated overhead, photographed from another wing in flight, natural light, documentary travel photography, no text |
+| `paragliding-launch.jpg` | A paraglider pilot and passenger running off a grassy mountain launch slope as the canopy lifts, seen from the side, valley dropping away behind them, morning light, motion in the fabric, documentary sports photography |
+| `paragliding-bir-billing.jpg` | A paraglider soaring along a Himalayan ridge line above a wide green valley, terraced fields far below, hazy blue mountain ranges layered into the distance, shot from above and behind the wing, late afternoon light |
+| `paragliding-portrait.jpg` | Close portrait of a paragliding pilot in helmet and flight suit checking lines before launch, mountain background thrown out of focus, warm natural light, shallow depth of field |
+
+### Scuba diving
+
+| File | Prompt |
+|---|---|
+| `scuba-koh-tao.jpg` | Two scuba divers swimming above a shallow tropical coral reef in clear turquoise water, sunlight rays coming down from the surface, small reef fish around them, natural underwater light, no colour cast, documentary underwater photography |
+| `scuba-first-dive.jpg` | A diving instructor and a first-time student facing each other underwater in a shallow sandy bay, instructor giving the OK hand signal, student wide-eyed behind the mask, bright shallow water, natural light |
+| `scuba-boat.jpg` | Divers in wetsuits sitting on the side of a small wooden Thai dive boat, tanks on their backs, tropical island coastline behind, bright midday sun, documentary travel photography |
+| `scuba-gear.jpg` | Flat overhead shot of scuba equipment laid out on a wooden boat deck — mask, fins, regulator, BCD and tank — clean composition, natural daylight |
+
+### Snowboarding
+
+| File | Prompt |
+|---|---|
+| `snowboard-gulmarg.jpg` | A snowboarder carving through deep untracked powder on an open mountain face, spray of snow behind them, Himalayan peaks and pine trees in the background, bright winter daylight, documentary action photography |
+| `snowboard-lesson.jpg` | A snowboard instructor beside a beginner on a gentle nursery slope, both strapped in, instructor demonstrating a heel-edge turn, wide open snowfield behind, overcast bright light |
+| `snowboard-gondola.jpg` | A mountain gondola cabin climbing above a snow-covered ridge, riders visible inside with boards, dramatic snowy peaks behind, cold blue winter light |
+| `snowboard-group.jpg` | A group of five snowboarders standing at the top of a run looking out over a snow-covered mountain range, boards underarm, backs to camera, late afternoon light |
+
+Shoot or generate these in landscape at 2000px on the long edge or larger, so
+the tall 3:4 crop still has resolution to work with.

@@ -1,3 +1,14 @@
+/* -----------------------------------------------------------------------------
+ * GENERATED FILE — DO NOT EDIT.
+ *
+ * The content lives in content/greedy.sqlite. Open that file in DB Browser for
+ * SQLite (free) or TablePlus, edit it, and run `npm run build`; this file is
+ * rewritten from it every time.
+ *
+ * Editing this file directly will work until the next build, and then the
+ * change will vanish.
+ * -------------------------------------------------------------------------- */
+
 /* =============================================================================
  * PARTNERS  —  the operators who actually fly the jumps
  * =============================================================================
@@ -23,75 +34,59 @@
  *   (The template's Amazon / AMD / Cisco logos must come off either way.)
  * ========================================================================== */
 
-import { STATUS } from "./_helpers";
-
-const partners = [
+const rows = [
   {
     id: 1,
     name: "Pattaya Dropzone",
     slug: "pattaya-dropzone",
     destination_id: 1,
-    status: STATUS.ACTIVE,
-
-    website: "", // TODO (client)
+    status: "active",
+    website: "",
     phone: "",
     email: "",
     address: "Pattaya, Chonburi, Thailand",
-
-    // Logo for the homepage partner strip. null = show the name as text.
     logo: null,
-
-    // One line shown next to "Operated by" on product pages.
-    blurb: "Daily loads over the Gulf of Thailand, USPA-certified instructors.",
+    blurb: "Daily loads over the Gulf of Thailand, USPA-certified instructors."
   },
-
   {
     id: 2,
     name: "Palm Dropzone",
     slug: "palm-dropzone",
     destination_id: 2,
-    status: STATUS.ACTIVE,
-
+    status: "active",
     website: "",
     phone: "",
     email: "",
     address: "Palm Jumeirah, Dubai, United Arab Emirates",
-
     logo: null,
-    blurb: "Tandem operation over Palm Jumeirah, limited seasonal slots.",
+    blurb: "Tandem operation over Palm Jumeirah, limited seasonal slots."
   },
-
   {
     id: 3,
     name: "Pokhara Dropzone",
     slug: "pokhara-dropzone",
     destination_id: 3,
-    status: STATUS.ACTIVE,
-
+    status: "active",
     website: "",
     phone: "",
     email: "",
     address: "Pokhara, Gandaki, Nepal",
-
     logo: null,
-    blurb: "Seasonal Himalayan operation with oxygen on the climb.",
+    blurb: "Seasonal Himalayan operation with oxygen on the climb."
   },
-
   {
     id: 4,
     name: "Kolomna Dropzone",
     slug: "kolomna-dropzone",
     destination_id: 4,
-    status: STATUS.ACTIVE,
-
+    status: "active",
     website: "",
     phone: "",
     email: "",
     address: "Kolomna, Moscow Oblast, Russia",
-
     logo: null,
-    blurb: "High-volume summer operation for licensed jumpers.",
-  },
+    blurb: "High-volume summer operation for licensed jumpers."
+  }
 ];
 
-export default partners;
+export default rows;

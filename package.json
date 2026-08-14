@@ -3,10 +3,14 @@
   "version": "2.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "npm run db:generate && next dev",
+    "prebuild": "npm run db:generate",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "db:generate": "node scripts/db-generate.mjs",
+    "db:build": "node --import ./scripts/_register.mjs scripts/db-build.mjs",
+    "db:verify": "node --import ./scripts/_register.mjs scripts/db-verify.mjs"
   },
   "dependencies": {
     "@faker-js/faker": "^9.8.0",
@@ -32,5 +36,8 @@
     "react-tabs": "^6.1.0",
     "sass": "^1.89.0",
     "swiper": "^12.1.3"
+  },
+  "devDependencies": {
+    "better-sqlite3": "^13.0.3"
   }
 }

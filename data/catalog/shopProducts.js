@@ -1,3 +1,14 @@
+/* -----------------------------------------------------------------------------
+ * GENERATED FILE — DO NOT EDIT.
+ *
+ * The content lives in content/greedy.sqlite. Open that file in DB Browser for
+ * SQLite (free) or TablePlus, edit it, and run `npm run build`; this file is
+ * rewritten from it every time.
+ *
+ * Editing this file directly will work until the next build, and then the
+ * change will vanish.
+ * -------------------------------------------------------------------------- */
+
 /* =============================================================================
  * SHOP PRODUCTS  —  merchandise and gear
  * =============================================================================
@@ -48,156 +59,163 @@
  *   Everything is editable here: titles, prices, sizes, stock and images.
  * ========================================================================== */
 
-import { STATUS } from "./_helpers";
-
-const shopProducts = [
-  /* ------------------------------------------------------------------------ */
+const rows = [
   {
-    id: 1, // URL: /shop/greedy-adventures-jump-tshirt-p1
+    id: 1,
     title: "Greedy Adventures Jump T-Shirt",
     slug: "greedy-adventures-jump-tshirt",
     category: "Apparel",
-
-    price: 1290, // cheapest variant
+    price: 1290,
     currency: "INR",
-
     stock_quantity: 24,
-
     short_description: "Cotton t-shirt with the Greedy Adventures wordmark.",
-    description:
-      "A plain cotton t-shirt with the wordmark across the chest. Cut to be worn under a rig without bunching.",
-
+    description: "A plain cotton t-shirt with the wordmark across the chest. Cut to be worn under a rig without bunching.",
     images_json: [
-      { file: "shop-greedy-adventures-jump-tshirt.jpg", alt: "Navy cotton t-shirt, laid flat" },
+      {
+        file: "shop-greedy-adventures-jump-tshirt.jpg",
+        alt: "Navy cotton t-shirt, laid flat"
+      }
     ],
-
     variants_json: [
-      { id: 1, label: "S", sku: "GA-TEE-S", stock_quantity: 4 },
-      { id: 2, label: "M", sku: "GA-TEE-M", stock_quantity: 8 },
-      { id: 3, label: "L", sku: "GA-TEE-L", stock_quantity: 8 },
-      { id: 4, label: "XL", sku: "GA-TEE-XL", stock_quantity: 4 },
+      {
+        id: 1,
+        label: "S",
+        sku: "GA-TEE-S",
+        stock_quantity: 4
+      },
+      {
+        id: 2,
+        label: "M",
+        sku: "GA-TEE-M",
+        stock_quantity: 8
+      },
+      {
+        id: 3,
+        label: "L",
+        sku: "GA-TEE-L",
+        stock_quantity: 8
+      },
+      {
+        id: 4,
+        label: "XL",
+        sku: "GA-TEE-XL",
+        stock_quantity: 4
+      }
     ],
-
-    status: STATUS.ACTIVE,
+    status: "active",
     is_featured: true,
     sort_order: 1,
-
     seo_title: "Greedy Adventures Jump T-Shirt",
-    seo_description: "Cotton t-shirt with the Greedy Adventures wordmark.",
+    seo_description: "Cotton t-shirt with the Greedy Adventures wordmark."
   },
-
-  /* ------------------------------------------------------------------------ */
   {
     id: 2,
     title: "Greedy Adventures Hoodie",
     slug: "greedy-adventures-hoodie",
     category: "Apparel",
-
     price: 2790,
     currency: "INR",
-
     stock_quantity: 16,
-
     short_description: "Heavyweight hoodie for early morning loads.",
-    description:
-      "Heavyweight hoodie for the hour before the first load, when the dropzone is still cold and nothing has started yet.",
-
+    description: "Heavyweight hoodie for the hour before the first load, when the dropzone is still cold and nothing has started yet.",
     images_json: [
-      { file: "shop-greedy-adventures-hoodie.jpg", alt: "Navy heavyweight hoodie, laid flat" },
+      {
+        file: "shop-greedy-adventures-hoodie.jpg",
+        alt: "Navy heavyweight hoodie, laid flat"
+      }
     ],
-
     variants_json: [
-      { id: 1, label: "S", sku: "GA-HOOD-S", stock_quantity: 3 },
-      { id: 2, label: "M", sku: "GA-HOOD-M", stock_quantity: 5 },
-      { id: 3, label: "L", sku: "GA-HOOD-L", stock_quantity: 5 },
-      { id: 4, label: "XL", sku: "GA-HOOD-XL", stock_quantity: 3 },
+      {
+        id: 1,
+        label: "S",
+        sku: "GA-HOOD-S",
+        stock_quantity: 3
+      },
+      {
+        id: 2,
+        label: "M",
+        sku: "GA-HOOD-M",
+        stock_quantity: 5
+      },
+      {
+        id: 3,
+        label: "L",
+        sku: "GA-HOOD-L",
+        stock_quantity: 5
+      },
+      {
+        id: 4,
+        label: "XL",
+        sku: "GA-HOOD-XL",
+        stock_quantity: 3
+      }
     ],
-
-    status: STATUS.ACTIVE,
+    status: "active",
     is_featured: true,
     sort_order: 2,
-
     seo_title: "Greedy Adventures Hoodie",
-    seo_description: "Heavyweight hoodie for early morning loads.",
+    seo_description: "Heavyweight hoodie for early morning loads."
   },
-
-  /* ------------------------------------------------------------------------ */
   {
     id: 3,
     title: "Logbook",
     slug: "logbook",
     category: "Gear",
-
     price: 890,
     currency: "INR",
-
     stock_quantity: 40,
-
     short_description: "Standard skydiving logbook, room for 200 jumps.",
-    description:
-      "A standard logbook with space for two hundred jumps, signature boxes for instructor sign-offs and a reference section at the back.",
-
+    description: "A standard logbook with space for two hundred jumps, signature boxes for instructor sign-offs and a reference section at the back.",
     images_json: [
-      { file: "shop-logbook.jpg", alt: "Skydiving logbook, closed" },
+      {
+        file: "shop-logbook.jpg",
+        alt: "Skydiving logbook, closed"
+      }
     ],
-
-    // No options — one version only.
     variants_json: [],
-
-    status: STATUS.ACTIVE,
+    status: "active",
     is_featured: true,
     sort_order: 3,
-
     seo_title: "Skydiving Logbook — Greedy Adventures",
-    seo_description: "Standard skydiving logbook with room for 200 jumps.",
+    seo_description: "Standard skydiving logbook with room for 200 jumps."
   },
-
-  /* ------------------------------------------------------------------------ */
   {
     id: 4,
     title: "Altimeter",
     slug: "altimeter",
     category: "Gear",
-
     price: 12500,
     currency: "INR",
-
     stock_quantity: 6,
-
     short_description: "Wrist-mount analogue altimeter.",
-    description:
-      "Wrist-mount analogue altimeter — the first piece of gear most students buy, and the one you keep using long after you have a rig.",
-
+    description: "Wrist-mount analogue altimeter — the first piece of gear most students buy, and the one you keep using long after you have a rig.",
     images_json: [
-      { file: "shop-altimeter.jpg", alt: "Wrist-mount altimeter on a webbing strap" },
+      {
+        file: "shop-altimeter.jpg",
+        alt: "Wrist-mount altimeter on a webbing strap"
+      }
     ],
-
     variants_json: [
-      { id: 1, label: "Wrist mount", sku: "GA-ALT-W", stock_quantity: 4 },
-      { id: 2, label: "Hand mount", sku: "GA-ALT-H", price: 13200, stock_quantity: 2 },
+      {
+        id: 1,
+        label: "Wrist mount",
+        sku: "GA-ALT-W",
+        stock_quantity: 4
+      },
+      {
+        id: 2,
+        label: "Hand mount",
+        sku: "GA-ALT-H",
+        price: 13200,
+        stock_quantity: 2
+      }
     ],
-
-    status: STATUS.ACTIVE,
+    status: "active",
     is_featured: true,
     sort_order: 4,
-
     seo_title: "Skydiving Altimeter — Greedy Adventures",
-    seo_description: "Wrist-mount analogue altimeter for students and licensed jumpers.",
-  },
-
-  /* ---------------------------------------------------------------------------
-   * TO ADD A PRODUCT
-   *   Copy a block above, give it the next free id, write a lower-case dashed
-   *   slug, and set the price, stock and images. The URL becomes
-   *   /shop/<slug>-p<id> and the product appears on /shop and the homepage
-   *   without any other change.
-   *
-   * TODO (client) — still needed before launch:
-   *   · confirm or replace every price above
-   *   · confirm sizes, colours and current stock
-   *   · one flat-lay photograph per product
-   *   · whether gift cards and vouchers are in scope (the plan says "later")
-   * ------------------------------------------------------------------------ */
+    seo_description: "Wrist-mount analogue altimeter for students and licensed jumpers."
+  }
 ];
 
-export default shopProducts;
+export default rows;

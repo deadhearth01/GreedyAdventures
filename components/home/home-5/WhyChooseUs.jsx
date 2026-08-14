@@ -5,6 +5,7 @@
 
 import Image from "next/image";
 
+import HandIcon from "@/components/icons/HandIcon";
 import { whyChooseUs, sections } from "@/data/catalog/homepage";
 import { img } from "@/data/catalog/_helpers";
 
@@ -32,12 +33,10 @@ const WhyChooseUs = () => {
               {whyChooseUs.reasons.map((reason) => (
                 <div className="col-12" key={reason.id}>
                   <div className="d-flex pr-30">
-                    <Image
-                      width={50}
-                      height={50}
-                      className="size-50"
-                      src={reason.icon}
-                      alt=""
+                    <HandIcon
+                      name={reason.icon}
+                      size={44}
+                      className="text-blue-1 flex-shrink-0"
                     />
                     <div className="ml-15">
                       <h4 className="text-18 fw-500">{reason.title}</h4>

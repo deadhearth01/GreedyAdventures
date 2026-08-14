@@ -1,0 +1,410 @@
+/* -----------------------------------------------------------------------------
+ * ONE CARD TEMPLATE
+ *
+ * Product cards appear in four components (Tours, Tours2, Tours3, PackageCard)
+ * and in three layouts. They had drifted apart, and two faults showed up
+ * wherever they sat next to each other:
+ *
+ *   1. The footer was a Bootstrap `row`. A card with a rating needed more width
+ *      than one without, so the price wrapped onto a second line on some cards
+ *      and stayed inline on others.
+ *   2. Titles run to one or two lines. With nothing holding the card together,
+ *      everything below the title sat at a different height in every card, so
+ *      the prices never lined up across a row.
+ *
+ * The fix is structural rather than per-component: the card is a full-height
+ * flex column, the title is clamped to a fixed two lines, and the footer is
+ * pushed to the bottom on one line that cannot wrap. Every card in a row then
+ * ends at the same place regardless of how long its title is.
+ * -------------------------------------------------------------------------- */
+
+.productCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  /* The media is the one fixed point. Everything else flexes around it. */
+  &__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    flex-shrink: 0;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* Two lines, always. A one-line title reserves the second line rather than
+     pulling the rest of the card up past its neighbours. */
+  &__title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: var(--tracking-heading);
+    min-height: calc(2em * 1.3);
+    margin-top: 12px;
+  }
+
+  /* The place. One line, and it truncates rather than pushing the price down. */
+  &__meta {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-light-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* margin-top: auto pins the price to the bottom whatever sits above it, so a
+     row of cards with titles of different lengths still lines its prices up. */
+  &__footer {
+    display: flex;
+    align-items: baseline;
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  /* Left-aligned, under the title rather than pushed to the opposite corner —
+     a right-aligned price left a hole in the middle of every card. */
+  &__price {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  &__priceLabel {
+    font-size: 14px;
+    color: var(--color-light-1);
+  }
+
+  &__priceValue {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--color-dark-1);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Overlay chips, from the reference sites: a factual chip bottom-left and a
+ * rating chip bottom-right, sitting on the photograph rather than taking a row
+ * of their own underneath it.
+ * -------------------------------------------------------------------------- */
+
+.mediaChips {
+  position: absolute;
+  inset: auto 10px 10px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mediaChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  color: var(--color-dark-1);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* -----------------------------------------------------------------------------
+ * Card edges.
+ *
+ * Border weights were checked across the whole stylesheet and are already
+ * consistent at 1px on var(--color-border) — the only 2px rules are scoped to
+ * active dropdowns and slider handles, where they belong. Nothing to unify
+ * there. What was inconsistent is the radius, which is handled through the
+ * tokens below.
+ * -------------------------------------------------------------------------- */
+
+.tourCard.-type-1,
+.activityCard.-type-1 {
+  .tourCard__image,
+  .activityCard__image {
+    /* The chips inside are absolutely positioned. Without this they resolve
+       against some ancestor further up and land on top of the price. */
+    position: relative;
+    border-radius: var(--r-md);
+  }
+
+  /* 1.15 was a lurch on hover — the image visibly jumped past the frame.
+     A smaller push reads as intent rather than an accident. */
+  &:hover {
+    .tourCard__image,
+    .activityCard__image {
+      .cardImage__content > img,
+      .swiper-slide {
+        transform: scale(1.04);
+      }
+    }
+  }
+}
+
+/* Button radius, press feedback and focus ring live in base/_button.scss, at
+   the source rather than as an override here. */
+
+@media (prefers-reduced-motion: reduce) {
+  .tourCard.-type-1:hover .tourCard__image .cardImage__content > img,
+  .tourCard.-type-1:hover .tourCard__image .swiper-slide,
+  .activityCard.-type-1:hover .activityCard__image .cardImage__content > img,
+  .activityCard.-type-1:hover .activityCard__image .swiper-slide {
+    transform: none;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Sticky filter sidebar
+ *
+ * The results column is long. Left in normal flow the filters scroll away after
+ * the first two or three results, so changing one means scrolling back to the
+ * top. Sticking it under the header keeps them reachable the whole way down.
+ *
+ * The header is 90px, so the offset clears it with a little air — and nothing
+ * else. No inner scrollbar: see the note below.
+ * -------------------------------------------------------------------------- */
+
+.sidebar--sticky {
+  position: sticky;
+  top: 110px;
+}
+
+/* No max-height and no overflow here on purpose. A scrollbar inside a panel
+   that is itself inside a scrolling page gives you two scrollbars fighting
+   for the same gesture, and the wheel does different things depending on
+   which pixel the pointer happens to be over. It sticks, and that is all.
+   The panel is kept short enough to fit instead — see the collapsed filter
+   groups in the sidebar. */
+
+/* Below xl the sidebar is a drawer rather than a column, and sticky would fight
+   the offcanvas. */
+@media (max-width: 1199px) {
+  .sidebar--sticky {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * The reviews band
+ *
+ * A slow horizontal drift rather than a grid or an arrow carousel. The track
+ * holds the list twice over and travels exactly half its own width, so the
+ * restart lands on an identical frame and the seam cannot be seen.
+ *
+ * It pauses when you point at it and when a card is open — a card sliding out
+ * from under someone mid-sentence is worse than no animation at all.
+ * -------------------------------------------------------------------------- */
+
+.reviewBand {
+  position: relative;
+  overflow: hidden;
+
+  /* Fades the band into the page at both ends instead of cutting cards off at
+     a hard edge, which is what makes it read as continuous. */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 80px,
+    #000 calc(100% - 80px),
+    transparent
+  );
+
+  &__track {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    animation: reviewBandDrift 90s linear infinite;
+  }
+
+  &:hover &__track,
+  &:focus-within &__track {
+    animation-play-state: paused;
+  }
+
+  &.is-paused &__track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes reviewBandDrift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    /* Half, because the track is the list twice. Plus half the gap, which
+       belongs to the copy being wrapped around. */
+    transform: translateX(calc(-50% - 12px));
+  }
+}
+
+.reviewCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 12px;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-lg);
+  background: var(--color-white);
+  transition: box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+
+  &--interactive {
+    width: 340px;
+    flex: 0 0 340px;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+
+  &:hover {
+    box-shadow: 0 8px 24px rgba(5, 16, 54, 0.08);
+  }
+
+  /* Lifts and opens out. The movement is what tells you the click did
+     something, before you have read a word of the extra text. */
+  &.is-open {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(5, 16, 54, 0.12);
+    border-color: var(--color-blue-1);
+  }
+
+  &__person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  &__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-full);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  &__identity {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.3;
+    color: var(--color-dark-1);
+  }
+
+  &__context {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--color-light-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__stars {
+    display: flex;
+    gap: 3px;
+  }
+
+  /* Three lines closed, all of it open. Clamping rather than truncating with
+     an ellipsis means the card is the same height whatever the review says. */
+  &__quote {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-dark-1);
+  }
+
+  &.is-open &__quote {
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+
+  &__more {
+    margin-top: auto;
+    color: var(--color-blue-1);
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviewBand__track {
+    animation: none;
+  }
+  .reviewCard.is-open {
+    transform: none;
+  }
+}
+
+
+/* The "Show all 24 categories" link that keeps the filter panel short enough to
+   fit the window without needing a scrollbar of its own. */
+.sidebar__showAll {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-blue-1);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Swiper sizes each slide to its own content, so a row of cards with different
+   amounts of text ends at different heights. This makes the slides stretch to
+   the tallest in the row and lets `h-full` inside them do its job. */
+.swiper-slide.h-auto {
+  height: auto;
+}
+
+/* The hand-drawn adventure icon. Centred, and coloured from here rather than
+   from the artwork, which is the whole reason these are inline SVG. */
+.tourTypeCard__icon {
+  display: block;
+  margin: 0 auto;
+  color: var(--color-blue-1);
+}
