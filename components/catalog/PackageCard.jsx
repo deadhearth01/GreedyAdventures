@@ -11,50 +11,59 @@
 
 import Link from "next/link";
 
+import CardFooter from "@/components/catalog/CardFooter";
+import CardMediaChips from "@/components/catalog/CardMediaChips";
 import { img } from "@/data/catalog/_helpers";
-import { displayPrice, hasPriceRange } from "@/lib/catalog";
+import { displayPrice, hasPriceRange, getRatingFor } from "@/lib/catalog";
 
-const PackageCard = ({ item, href, meta, badge }) => (
-  <div className="col-lg-4 col-md-6">
-    {/* overflow-hidden on the card itself, so the photograph is clipped by the
-        card's own corners and runs all the way to the border. */}
-    <Link
-      href={href}
-      className="d-block rounded-4 border-light h-full overflow-hidden"
-    >
-      <div className="ratio ratio-3:2">
-        <img
-          className="img-ratio"
-          src={img(item.images_json?.[0]?.file)}
-          alt={item.images_json?.[0]?.alt || item.title}
-        />
-      </div>
+/**
+ * @param {object} props.item   an experience, course or group trip
+ * @param {string} props.meta   the factual chip: a course shows its length, a
+ *                              trip its next departure and seats left
+ * @param {string} props.type   product type, for looking up the real rating
+ */
+const PackageCard = ({ item, href, meta, badge, type = "course" }) => {
+  const rating = getRatingFor(type, item.id);
 
-      <div className="px-20 py-20">
-        {badge && (
-          <div className="text-13 fw-500 text-blue-1 mb-5">{badge}</div>
-        )}
-
-        <div className="text-14 text-light-1">{item.level}</div>
-        <h4 className="text-18 fw-500 mt-5">{item.title}</h4>
-        <p className="text-15 text-light-1 mt-10">{item.short_description}</p>
-
-        <div className="row justify-between items-center pt-15 border-top-light mt-15">
-          <div className="col-auto">
-            <div className="text-14 text-light-1">{meta}</div>
-          </div>
-          <div className="col-auto">
-            <div className="text-14 text-light-1">
-              {hasPriceRange(item) ? "From " : ""}
-              <span className="text-16 fw-500 text-dark-1">
-                {displayPrice(item)}
-              </span>
-            </div>
-          </div>
+  return (
+    <div className="col-lg-4 col-md-6">
+      {/* overflow-hidden on the card itself, so the photograph is clipped by the
+          card's own corners and runs all the way to the border. */}
+      <Link
+        href={href}
+        className="productCard d-block rounded-4 border-light h-full overflow-hidden"
+      >
+        <div className="productCard__media ratio ratio-3:2">
+          <img
+            className="img-ratio"
+            src={img(item.images_json?.[0]?.file)}
+            alt={item.images_json?.[0]?.alt || item.title}
+          />
+          {/* The length and the rating go on the photograph, so the block below
+              is title, place and price — three lines that read as one unit. */}
+          <CardMediaChips
+            fact={meta}
+            rating={rating}
+            reviewCount={rating?.count ?? 0}
+          />
         </div>
-      </div>
-    </Link>
-  </div>
-);
+
+        <div className="productCard__body px-20 py-20">
+          {badge && (
+            <div className="text-13 fw-500 text-blue-1">{badge}</div>
+          )}
+
+          <h4 className="productCard__title">{item.title}</h4>
+          <p className="productCard__meta">{item.location_display}</p>
+
+          <CardFooter
+            prefix={hasPriceRange(item) ? "From" : ""}
+            price={displayPrice(item)}
+          />
+        </div>
+      </Link>
+    </div>
+  );
+};
 
 export default PackageCard;

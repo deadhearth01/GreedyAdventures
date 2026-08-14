@@ -294,12 +294,17 @@
             padding: 9px 12px;
             border-radius: var(--r-sm);
             transition: background-color var(--dur-fast) var(--ease-out),
-              color var(--dur-fast) var(--ease-out);
+              color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
 
             &:hover,
             &:focus-visible {
               color: var(--color-blue-1);
               background-color: color-opac(blue-1, 0.09);
+              /* A few pixels of movement towards the direction of travel. It
+                 reads as the row responding to you, which is what makes a
+                 block of plain text feel like something you can click. */
+              transform: translateX(3px);
             }
           }
 
@@ -563,4 +568,50 @@
 .header .header-menu .menu-item-has-children .subnav a,
 .header .header-menu .menu-item-has-children .mega a {
   font-weight: 400;
+}
+
+/* -----------------------------------------------------------------------------
+ * Top-level menu items
+ *
+ * Plain text in a row gives no sign it can be clicked until the cursor is on
+ * it. An underline that grows from the left on hover, and stays put on the
+ * current page, tells you both things — this responds, and this is where you
+ * are — without adding any chrome to the resting state.
+ * -------------------------------------------------------------------------- */
+
+.header .header-menu .menu__nav > li > a {
+  position: relative;
+  transition: color var(--dur-fast) var(--ease-out);
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 2px;
+    width: 100%;
+    background-color: currentColor;
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+.header .header-menu .menu__nav > li.current > a::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .header-menu .menu__nav > li > a::after {
+    transition: none;
+  }
+  .header .header-menu .menu-item-has-children .subnav > li > a:hover {
+    transform: none;
+  }
 }

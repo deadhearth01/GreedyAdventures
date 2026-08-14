@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+
+import CardFooter from "@/components/catalog/CardFooter";
+import CardMediaChips from "@/components/catalog/CardMediaChips";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import defaultTours from "../../data/tours";
@@ -146,63 +149,26 @@ const Tours2 = ({
                       {item.tag}
                     </div>
                   </div>
+
+                  {/* Duration and rating sit on the photograph, so the text
+                      block below is only title, place and price. */}
+                  <CardMediaChips
+                    fact={item?.duration}
+                    rating={item?.rating}
+                    reviewCount={item?.numberOfReviews ?? 0}
+                  />
                 </div>
 
                 {/* content */}
                 <div className="tourCard__content productCard__body mt-10">
-                  <div className="d-flex items-center lh-14 mb-5">
-                    <div className="text-14 text-light-1">
-                      {item?.duration}
-                    </div>
-                    <div className="size-3 bg-light-1 rounded-full ml-10 mr-10" />
-                    <div className="text-14 text-light-1">{item?.tourType}</div>
-                  </div>
 
                   <h4 className="tourCard__title productCard__title text-dark-1 text-18 lh-16 fw-500">
                     <span>{item?.title}</span>
                   </h4>
 
-                  <p className="text-light-1 lh-14 text-14 mt-5">
-                    {item?.location}
-                  </p>
+                  <p className="productCard__meta">{item?.location}</p>
 
-                  {/* One row, pinned to the bottom of the card and never
-                      wrapping — see productCard.scss. As a Bootstrap `row` this
-                      pushed the price onto a second line on any card that had a
-                      rating, so prices never lined up across a grid. */}
-                  <div className="productCard__footer">
-                    <div className="productCard__rating">
-                      {/* Stars only when there are reviews behind them. Five
-                          gold stars above "0 reviews" contradicts itself. */}
-                      {item?.numberOfReviews > 0 && (
-                        <>
-                          <span className="d-flex items-center x-gap-5">
-                            {[1, 2, 3, 4, 5].map((n) => (
-                              <span
-                                key={n}
-                                className={`icon-star text-10 ${
-                                  n <= Math.round(item?.rating?.average ?? 5)
-                                    ? "text-yellow-1"
-                                    : "text-light-1"
-                                }`}
-                              />
-                            ))}
-                          </span>
-                          <span className="text-14 text-light-1 ml-10">
-                            {item.numberOfReviews}{" "}
-                            {item.numberOfReviews === 1 ? "review" : "reviews"}
-                          </span>
-                        </>
-                      )}
-                    </div>
-
-                    <div className="productCard__price text-14 text-light-1">
-                      From{" "}
-                      <span className="text-16 fw-500 text-dark-1">
-                        {item.priceLabel || `฿${item.price}`}
-                      </span>
-                    </div>
-                  </div>
+                  <CardFooter price={item.priceLabel || `฿${item.price}`} />
                 </div>
               </Link>
             </div>

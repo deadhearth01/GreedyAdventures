@@ -45,37 +45,54 @@
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: var(--tracking-heading);
     min-height: calc(2em * 1.3);
+    margin-top: 12px;
   }
 
-  /* margin-top: auto is what pins the price to the bottom of the card no matter
-     how much sits above it. */
-  &__footer {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    flex-wrap: nowrap;
-    gap: 12px;
-    margin-top: auto;
-    padding-top: 15px;
-    min-height: 34px;
-  }
-
-  /* Present even when there is no rating, so the price stays in the same place
-     on every card in the row rather than sliding left. */
-  &__rating {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-    flex: 1 1 auto;
+  /* The place. One line, and it truncates rather than pushing the price down. */
+  &__meta {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-light-1);
     white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
   }
 
+  /* margin-top: auto pins the price to the bottom whatever sits above it, so a
+     row of cards with titles of different lengths still lines its prices up. */
+  &__footer {
+    display: flex;
+    align-items: baseline;
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  /* Left-aligned, under the title rather than pushed to the opposite corner —
+     a right-aligned price left a hole in the middle of every card. */
   &__price {
-    flex: 0 0 auto;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
     white-space: nowrap;
-    text-align: right;
+  }
+
+  &__priceLabel {
+    font-size: 14px;
+    color: var(--color-light-1);
+  }
+
+  &__priceValue {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--color-dark-1);
   }
 }
 
@@ -150,5 +167,52 @@
   .activityCard.-type-1:hover .activityCard__image .cardImage__content > img,
   .activityCard.-type-1:hover .activityCard__image .swiper-slide {
     transform: none;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Sticky filter sidebar
+ *
+ * The results column is long. Left in normal flow the filters scroll away after
+ * the first two or three results, so changing one means scrolling back to the
+ * top. Sticking it under the header keeps them reachable the whole way down.
+ *
+ * The header is 90px, so the offset clears it with a little air. The panel gets
+ * its own scroll for the cases where the filter list is taller than the window.
+ * -------------------------------------------------------------------------- */
+
+.sidebar--sticky {
+  position: sticky;
+  top: 110px;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Room for the scrollbar so the controls do not sit under it. */
+  padding-right: 4px;
+
+  /* A quiet scrollbar — a full-height default one down the middle of the page
+     is more noticeable than the filters themselves. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--r-full);
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* Below xl the sidebar is a drawer rather than a column, and sticky would fight
+   the offcanvas. */
+@media (max-width: 1199px) {
+  .sidebar--sticky {
+    position: static;
+    max-height: none;
+    overflow: visible;
   }
 }

@@ -106,6 +106,7 @@ const AdventureTrips = () => {
                     href={buildHref("group_trip", trip)}
                     badge={trip.trip_type}
                     meta={departureMeta(trip)}
+                    type="group_trip"
                   />
                 ))}
               </div>

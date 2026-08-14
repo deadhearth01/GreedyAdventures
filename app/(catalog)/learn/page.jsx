@@ -126,6 +126,7 @@ const Learn = () => {
                   href={buildHref("course", course)}
                   badge={course.course_type}
                   meta={course.duration_label}
+                  type="course"
                 />
               ))}
             </div>

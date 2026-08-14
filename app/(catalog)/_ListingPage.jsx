@@ -90,7 +90,10 @@ const ListingPage = ({
           <div className="container">
             <div className="row y-gap-30">
               <div className="col-xl-3">
-                <aside className="sidebar y-gap-40 xl:d-none">
+                {/* Sticks under the header while the results scroll past —
+                    a long list of results otherwise leaves the filters far
+                    above the fold, and changing one means scrolling back up. */}
+                <aside className="sidebar sidebar--sticky y-gap-40 xl:d-none">
                   <Sidebar />
                 </aside>
 

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import CardFooter from "@/components/catalog/CardFooter";
+import CardMediaChips from "@/components/catalog/CardMediaChips";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import defaultTours from "../../data/tours";
@@ -114,27 +115,24 @@ const Tours = ({ items }) => {
                       </div>
                     </div>
                   </div>
+
+                  {/* Duration and rating sit on the photograph, so the text
+                      block below is only title, place and price. */}
+                  <CardMediaChips
+                    fact={item?.duration}
+                    rating={item?.rating}
+                    reviewCount={item?.numberOfReviews ?? 0}
+                  />
                 </div>
                 {/* End .tourCard__image */}
 
                 <div className="tourCard__content productCard__body mt-10">
-                  <div className="d-flex items-center lh-14 mb-5">
-                    <div className="text-14 text-light-1">
-                      {item?.duration}
-                    </div>
-                    <div className="size-3 bg-light-1 rounded-full ml-10 mr-10" />
-                    <div className="text-14 text-light-1">{item?.tourType}</div>
-                  </div>
                   <h4 className="tourCard__title productCard__title text-dark-1 text-18 lh-16 fw-500">
                     <span>{item?.title}</span>
                   </h4>
-                  <p className="text-light-1 lh-14 text-14 mt-5">
-                    {item?.location}
-                  </p>
+                  <p className="productCard__meta">{item?.location}</p>
 
                   <CardFooter
-                    rating={item?.rating}
-                    reviewCount={item?.numberOfReviews ?? 0}
                     price={item.priceLabel || `฿${item.price}`}
                   />
                 </div>
