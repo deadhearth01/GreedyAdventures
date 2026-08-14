@@ -1,5 +1,50 @@
+/* -----------------------------------------------------------------------------
+ * DESIGN TOKENS
+ *
+ * The values below decide how the whole site feels. Change them here rather
+ * than in a component — every card, button and section reads from these.
+ * See docs/design-system.md for why each number is what it is.
+ * -------------------------------------------------------------------------- */
+
 :root {
-  --font-primary: "Jost", sans-serif;
+  /* --font-display, --font-body and --font-serif are set by next/font on <html>
+     (see app/fonts.js); it also generates a metric-matched fallback for each, so
+     nothing shifts before the web font arrives. Only aliases belong here.
+     --font-primary is the name the template's own rules already use. */
+  --font-primary: var(--font-body, "Helvetica Neue", Arial, sans-serif);
+  --font-heading: var(--font-display, var(--font-primary));
+
+  /* Type scale. Fluid, so it holds between a 390px phone and a 1440px desktop
+     without a breakpoint for every step. */
+  --t-display: clamp(40px, 5vw, 64px);
+  --t-h1: clamp(34px, 4vw, 52px);
+  --t-h2: clamp(28px, 3vw, 40px);
+  --t-h3: clamp(20px, 2vw, 26px);
+
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.01em;
+
+  /* Corner radius. Two rules matter more than the numbers: nested radii shrink
+     inward (a 16px image inside a 20px card with 8px padding wants 12px), and
+     full-bleed section bands never get one. */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-full: 999px;
+
+  /* Vertical rhythm between sections. The template mixed several values, which
+     is why section boundaries used to blur together. */
+  --section-gap: 96px;
+  --section-gap-sm: 56px;
+
+  /* Motion. One easing and three durations, so nothing on the site animates
+     with a curve nobody chose. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 200ms;
+  --dur-base: 300ms;
+  --dur-slow: 500ms;
 }
 
 $breakpoints: (

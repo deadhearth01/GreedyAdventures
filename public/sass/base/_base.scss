@@ -15,7 +15,8 @@ body {
   background-color: white;
   color: var(--color-dark-1);
   font-size: $font-size;
-  line-height: 1.875;
+  /* Was 1.875 — loose enough that paragraphs read as disconnected lines. */
+  line-height: 1.6;
 }
 .cursor-pointer {
   cursor: pointer;

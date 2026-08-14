@@ -140,32 +140,45 @@ $_displays: none, inline-block, block, flex;
   text-transform: none;
 }
 
+/* The template's radius classes are named after the pixel value they used to
+   be, and rounded-4 alone is on 634 elements. Rather than edit every call site,
+   each name now points at a token — so the whole site's corners retune from
+   _variables.scss. The names keep their old meaning of "small / medium / large",
+   they are just no longer stuck at the flat 4px that read as cheap. */
 .rounded {
   &-0 {
     border-radius: 0;
   }
   &-4 {
-    border-radius: 4px !important;
+    border-radius: var(--r-sm) !important;
   }
   &-8 {
-    border-radius: 8px;
+    border-radius: var(--r-md);
   }
   &-16 {
-    border-radius: 16px;
+    border-radius: var(--r-lg);
   }
   &-22 {
-    border-radius: 22px;
+    border-radius: var(--r-xl);
   }
   &-100 {
-    border-radius: 100px;
+    border-radius: var(--r-full);
   }
   &-full {
     border-radius: 100%;
   }
 
   &-right-4 {
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
   }
+
+  /* Named steps, for anything built from here on. */
+  &-xs { border-radius: var(--r-xs); }
+  &-sm { border-radius: var(--r-sm); }
+  &-md { border-radius: var(--r-md); }
+  &-lg { border-radius: var(--r-lg); }
+  &-xl { border-radius: var(--r-xl); }
+  &-pill { border-radius: var(--r-full); }
 }
 
 @include media-below(lg) {
