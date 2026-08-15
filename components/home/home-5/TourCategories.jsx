@@ -16,6 +16,9 @@ import { Navigation, Pagination } from "swiper/modules";
 
 const TourCategories = ({ adventures = [] }) => (
   <Swiper
+    /* The class is what gives the hover lift somewhere to go — Swiper clips
+       its own box, see .tourTypeSlider in productCard.scss. */
+    className="tourTypeSlider"
     spaceBetween={30}
     modules={[Navigation, Pagination]}
     navigation={{ nextEl: ".js-tour-type-next", prevEl: ".js-tour-type-prev" }}

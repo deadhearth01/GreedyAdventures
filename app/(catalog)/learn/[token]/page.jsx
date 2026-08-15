@@ -82,7 +82,7 @@ const LearnAdventure = async (props) => {
           </div>
 
           <div className="text-center">
-            <h1 className="text-30 fw-600">Learn {adventure.name}</h1>
+            <h1 className="pageTitle">Learn {adventure.name}</h1>
             <p className="text-15 text-light-1 mt-10">
               {courses.length > 0
                 ? `${courses.length} ${courses.length === 1 ? "course" : "courses"} at ${adventure.name === "Skydiving" ? "Pattaya Dropzone" : adventure.name}`
@@ -118,7 +118,7 @@ const LearnAdventure = async (props) => {
                   className="mb-30 rounded-4"
                   style={{ maxWidth: "420px", width: "100%" }}
                 />
-                <h3 className="text-22 fw-500">
+                <h3 className="detailSection__title mb-0">
                   {adventure.name} courses are not open yet
                 </h3>
                 <p className="text-15 text-light-1 mt-10">

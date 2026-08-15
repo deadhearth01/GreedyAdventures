@@ -6,9 +6,13 @@
  * there is no cart, no availability feed and no payment gateway — so the button
  * led to a template page that has nothing to do with this site.
  *
- * It is now the same WhatsApp booking the rest of the page uses, plus the
- * details someone actually wants at the point of deciding: what is included in
- * the price, and the cancellation terms for this particular product.
+ * It is now the same WhatsApp booking the rest of the page uses.
+ *
+ * It used to list the first four inclusions and repeat the cancellation policy.
+ * Both now appear in full further down — the inclusions in their own section,
+ * the policy in the fact row — so this shows the count and links to them
+ * instead. The panel keeps the reassurance that earns the click without
+ * printing six lines the reader meets again two screens later.
  * -------------------------------------------------------------------------- */
 
 import { site } from "@/data/catalog";
@@ -57,24 +61,15 @@ const SidebarRight = ({ tour }) => {
 
           {tour?.included?.length > 0 && (
             <div className="border-top-light mt-20 pt-20">
-              <div className="text-15 fw-500 mb-10">What&apos;s included</div>
-              {tour.included.slice(0, 4).map((item) => (
-                <div className="text-14 text-light-1 mt-5" key={item}>
-                  <i className="icon-check text-10 text-green-2 mr-10" />
-                  {item}
-                </div>
-              ))}
+              <a href="#included" className="d-flex items-center text-14">
+                <i className="icon-check text-10 text-green-2 mr-10" />
+                <span className="text-dark-1">
+                  {tour.included.length} things included in the price
+                </span>
+              </a>
             </div>
           )}
         </div>
-
-        {tour?.cancellationPolicy && (
-          <div className="px-30">
-            <div className="text-14 text-light-1 mt-30">
-              {tour.cancellationPolicy}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

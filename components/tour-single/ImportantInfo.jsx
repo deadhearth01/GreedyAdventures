@@ -1,66 +1,71 @@
-const ImportantInfo = ({ tour }) => {
+import HandIcon from "@/components/icons/HandIcon";
+
+/* -----------------------------------------------------------------------------
+ * Know before you go.
+ *
+ * This block used to print the inclusions and exclusions a second time, repeat
+ * the snapshot facts a second time, and then close with a hardcoded list of
+ * skydiving advice — "you cannot jump", "on the aircraft", "leave 24 hours
+ * after diving" — which showed on the scuba and snowboard pages too.
+ *
+ * Meanwhile every product already carries its own `important_info_json`, with
+ * real per-product headings, and none of it was ever rendered. So this now
+ * renders that and nothing else. The content was always there; the component
+ * was talking over it.
+ *
+ * Headings vary by product ("Not suitable for", "Before you book",
+ * "Requirements"), so the icon and the tone are derived from the heading
+ * rather than fixed per position.
+ * -------------------------------------------------------------------------- */
+
+/* Eligibility and exclusion headings get the caution mark and a warm panel.
+   Everything else is neutral: most of this is preparation advice, and styling
+   ordinary advice as a warning teaches people to ignore the real ones. */
+const isCaution = (heading) =>
+  /not suitable|cannot|restrictions|do not|avoid|warning/i.test(heading);
+
+const iconFor = (heading) => {
+  if (isCaution(heading)) return "caution";
+  if (/requirement|need|bring|before you book/i.test(heading)) return "clipboard";
+  if (/health|medical|fitness|age|weight/i.test(heading)) return "health";
+  if (/weather|season|when/i.test(heading)) return "season";
+  return "note";
+};
+
+const ImportantInfo = ({ tour, sectionTitle }) => {
+  const sections = Object.entries(tour?.importantInfo || {}).filter(
+    ([, items]) => Array.isArray(items) && items.length > 0
+  );
+
+  if (!sections.length) return null;
+
   return (
-    <div className="row x-gap-40 y-gap-40 justify-between pt-20">
-      <div className="col-lg-4 col-md-6">
-        <div className="fw-500 mb-10">Inclusions</div>
-        <ul className="list-disc">
-          {tour?.included?.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="col-lg-4 col-md-6">
-        <div className="fw-500 mb-10">Reporting details</div>
-        {/* The dropzone comes from the product — this used to say Pattaya on
-            the Dubai and Nepal pages too. */}
-        <div className="text-15">
-          {tour?.location
-            ? `Report at ${tour.location}. We confirm your slot time on WhatsApp the day before.`
-            : "We confirm your reporting time on WhatsApp the day before."}
+    <div className="row y-gap-30">
+      {sections.map(([heading, items]) => (
+        <div className="col-lg-6" key={heading}>
+          <div className={`infoPanel ${isCaution(heading) ? "infoPanel--caution" : ""}`}>
+            <div className="infoPanel__head">
+              <HandIcon name={iconFor(heading)} size={22} className="infoPanel__icon" />
+              {/* A panel whose heading repeats the section title above it just
+                  says the same words twice, so it borrows the icon and drops
+                  the text. */}
+              <h4 className="text-16 fw-500">
+                {heading.toLowerCase() === sectionTitle?.toLowerCase()
+                  ? "The essentials"
+                  : heading}
+              </h4>
+            </div>
+            <ul className="factList mt-15">
+              {items.map((item) => (
+                <li className="factList__row" key={item}>
+                  <span className="factList__dot" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
-
-      <div className="col-lg-3 col-md-6">
-        <div className="fw-500 mb-10">Know before you go</div>
-        <ul className="list-disc">
-          {tour?.snapshot?.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-          <li>Minimum age 18, photo ID required</li>
-          <li>Maximum weight 100 kg</li>
-        </ul>
-      </div>
-
-      <div className="col-lg-4 col-md-6">
-        <div className="fw-500 mb-10">Exclusions</div>
-        <ul className="list-disc">
-          {tour?.excluded?.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="col-12">
-        <div className="fw-500 mb-10">Additional information</div>
-        <ul className="list-disc">
-          <li>Confirmation is sent on WhatsApp once your date is held</li>
-          <li>
-            Wear comfortable clothes and trainers — no sandals, slip-ons or
-            loose jewellery on the aircraft
-          </li>
-          <li>
-            Jumps run on wind and cloud conditions. If a load is held you wait
-            for the next window that day, or move to another date free of charge
-          </li>
-          <li>
-            Tell us in advance about any heart condition, recent surgery,
-            pregnancy or shoulder/back injury so we can advise you properly
-          </li>
-          <li>Alcohol in the last 12 hours means you cannot jump</li>
-          {tour?.note && <li>{tour.note}</li>}
-        </ul>
-      </div>
+      ))}
     </div>
   );
 };
