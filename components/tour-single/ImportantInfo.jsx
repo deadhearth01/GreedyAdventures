@@ -45,7 +45,7 @@ const ImportantInfo = ({ tour, sectionTitle }) => {
         <div className="col-lg-6" key={heading}>
           <div className={`infoPanel ${isCaution(heading) ? "infoPanel--caution" : ""}`}>
             <div className="infoPanel__head">
-              <HandIcon name={iconFor(heading)} size={22} className="infoPanel__icon" />
+              <HandIcon name={iconFor(heading)} size={26} className="infoPanel__icon" />
               {/* A panel whose heading repeats the section title above it just
                   says the same words twice, so it borrows the icon and drops
                   the text. */}

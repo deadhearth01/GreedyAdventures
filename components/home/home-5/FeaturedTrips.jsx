@@ -82,7 +82,7 @@ const TripCard = ({ trip }) => (
           glance rather than by reading. */}
       <div className="cardImage__leftBadge">
         <div className="tripCard__tag">
-          <HandIcon name={ADVENTURE_ICON[trip.adventureSlug] || "compass"} size={14} />
+          <HandIcon name={ADVENTURE_ICON[trip.adventureSlug] || "compass"} size={18} />
           {trip.adventureName}
         </div>
       </div>

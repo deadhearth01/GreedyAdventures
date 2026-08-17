@@ -321,3 +321,72 @@
     opacity: 0.75;
   }
 }
+
+/* -----------------------------------------------------------------------------
+ * The adventure hand-off
+ *
+ * Covers the page between picking an adventure and arriving at it. Fixed and
+ * above everything, because for its second it is the only thing there is.
+ * -------------------------------------------------------------------------- */
+
+.advTransition {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--color-blue-1);
+  color: var(--color-white);
+  animation: advFadeIn 260ms var(--ease-out) both;
+
+  &__mark {
+    /* Rises and settles rather than appearing — the same movement the cards
+       make on hover, so the page feels continuous through the change. */
+    animation: advMarkIn 620ms var(--ease-out) both;
+  }
+
+  &__label {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(22px, 3vw, 30px);
+    letter-spacing: var(--tracking-display);
+    animation: advMarkIn 620ms 90ms var(--ease-out) both;
+  }
+
+  /* Runs for the length of the hold, so the wait has a visible end. */
+  &__bar {
+    width: min(220px, 50vw);
+    height: 3px;
+    border-radius: var(--r-full);
+    background: rgba(255, 255, 255, 0.28);
+    overflow: hidden;
+  }
+
+  &__barFill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--color-white);
+    transform-origin: left;
+    animation: advBar 1100ms linear both;
+  }
+}
+
+@keyframes advFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes advMarkIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes advBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

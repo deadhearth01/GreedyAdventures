@@ -12,12 +12,17 @@
  *   3. What I get — inclusions against exclusions, side by side
  *   4. How it runs — the itinerary, once they have decided they are interested
  *   5. Eligibility — know before you go, not suitable for
- *   6. Proof      — reviews
- *   7. Leftovers  — FAQs
+ *   6. Leftovers  — FAQs
  *
  * Facts before prose is the important one. The old page opened with a snapshot
  * strip and then asked for three paragraphs of reading before answering "am I
  * even allowed to do this".
+ *
+ * The reviews section was removed at the client's request — there were four
+ * real reviews across twenty-two products, so most pages showed nothing and the
+ * few that did showed one. A proof section that is usually empty is worse than
+ * no proof section. The star rating in the header stays, because it is only
+ * rendered when there are real reviews behind it.
  *
  * WHAT WAS REMOVED
  *
@@ -44,8 +49,6 @@ import ImportantInfo from "@/components/tour-single/ImportantInfo";
 import Itinerary from "@/components/tour-single/itinerary";
 import HandIcon from "@/components/icons/HandIcon";
 import Faq from "@/components/faq/Faq";
-import ReviewProgress2 from "@/components/tour-single/guest-reviews/ReviewProgress2";
-import DetailsReview2 from "@/components/tour-single/guest-reviews/DetailsReview2";
 
 import { generalFaqs } from "@/data/catalog/faqs";
 import { site } from "@/data/catalog";
@@ -92,7 +95,6 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
       label: isCourse ? "Course structure" : "How the day runs",
     },
     hasInfo && { id: "know", label: "Know before you go" },
-    tour.reviews?.length > 0 && { id: "reviews", label: "Reviews" },
     { id: "faqs", label: "FAQs" },
   ].filter(Boolean);
 
@@ -143,7 +145,7 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
             {tour.location && (
               <div className="col-auto">
                 <div className="d-flex x-gap-5 items-center">
-                  <HandIcon name="pin" size={15} className="text-light-1" />
+                  <HandIcon name="pin" size={18} className="text-light-1" />
                   <div className="text-15 text-light-1">{tour.location}</div>
                 </div>
               </div>
@@ -230,7 +232,7 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
         <Section id="requirements" title="Before you start">
           <div className="infoPanel">
             <div className="infoPanel__head">
-              <HandIcon name="clipboard" size={22} className="infoPanel__icon" />
+              <HandIcon name="clipboard" size={26} className="infoPanel__icon" />
               <h4 className="text-16 fw-500">You will need</h4>
             </div>
             <ul className="factList mt-15">
@@ -248,19 +250,6 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
       {hasInfo && (
         <Section id="know" title="Know before you go">
           <ImportantInfo tour={tour} sectionTitle="Know before you go" />
-        </Section>
-      )}
-
-      {tour.reviews?.length > 0 && (
-        <Section id="reviews" title="What people said">
-          <div className="row y-gap-40 justify-between">
-            <div className="col-xl-3">
-              <ReviewProgress2 rating={tour.rating} />
-            </div>
-            <div className="col-xl-8">
-              <DetailsReview2 reviews={tour.reviews} />
-            </div>
-          </div>
         </Section>
       )}
 

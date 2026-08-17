@@ -320,17 +320,27 @@
 
 .masthead.-type-5 {
   position: relative;
-  padding-top: 260px;
-  padding-bottom: 200px;
+
+  /* Fills the screen it is opened on.
+     The section used to be sized by its own padding, so on a tall monitor the
+     film stopped partway down and the next section's white showed underneath —
+     a hero that does not reach the fold reads as a banner. svh rather than vh
+     so a mobile browser's collapsing address bar does not make it overflow. */
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+
+  padding-top: 160px;
+  padding-bottom: 120px;
 
   @include media-below(lg) {
-    padding-top: 220px;
-    padding-bottom: 160px;
+    padding-top: 140px;
+    padding-bottom: 100px;
   }
 
   @include media-below(md) {
-    padding-top: 100px;
-    padding-bottom: 60px;
+    padding-top: 120px;
+    padding-bottom: 72px;
   }
 
   .masthead {
@@ -1031,19 +1041,25 @@
  * -------------------------------------------------------------------------- */
 
 @media (max-width: 1199px) {
-  .masthead.-type-5 {
-    min-height: 78svh;
-    display: flex;
-    align-items: center;
-    /* The bar is over the film rather than above it, so the copy has to clear
-       the bar's height on its own. */
-    padding-top: 120px;
-    padding-bottom: 72px;
-  }
-
   /* The slot is absolutely positioned against the section, so it grows with it
-     and the video keeps covering. */
+     and the video keeps covering. The section's own min-height is set on the
+     base rule above and applies here too. */
   .masthead.-type-5 .masthead__image {
     height: 100%;
   }
+}
+
+
+/* -----------------------------------------------------------------------------
+ * The pattern on the left
+ *
+ * It is a flat SVG behind the copy. While the film is full-screen it is not
+ * visible at all, so the moment the film pulls away is the first time anyone
+ * sees it — and it appearing fully-formed makes the two halves look like they
+ * were never related. Drifting it in over the same beat ties them together.
+ * Driven from JS alongside the Flip; see hero-5/HeroReel.
+ * -------------------------------------------------------------------------- */
+
+.masthead.-type-5 .masthead__bg {
+  will-change: transform, opacity;
 }

@@ -53,7 +53,7 @@ const IncludedList = ({ included = [], excluded = [], note }) => {
           with the money, not buried at the bottom of the page. */}
       {note && (
         <div className="calloutNote mt-30">
-          <HandIcon name="note" size={20} className="calloutNote__icon" />
+          <HandIcon name="note" size={24} className="calloutNote__icon" />
           <span>{note}</span>
         </div>
       )}

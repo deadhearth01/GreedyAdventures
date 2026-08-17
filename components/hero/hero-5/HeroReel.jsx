@@ -40,9 +40,70 @@ gsap.registerPlugin(Flip);
  * move, and on mobile the element simply never gets the fullscreen class.
  * -------------------------------------------------------------------------- */
 
-/* Long enough to register as a piece of film rather than a flash, short enough
-   that nobody waits for the page. */
-const HOLD_MS = 2400;
+/* The intro waits for the hero's own assets, not for a stopwatch — see
+   waitForHeroAssets. These two bound that wait at both ends.
+
+   MIN: below about a second an intro that appears and leaves reads as a glitch,
+   so a fast connection still gets a beat rather than a flicker.
+   MAX: a ceiling, so a stalled video or a dead CDN can never hold the page
+   hostage. Past this the intro leaves regardless and the film catches up. */
+const MIN_MS = 1400;
+const MAX_MS = 6000;
+
+/* -----------------------------------------------------------------------------
+ * What the loading screen is actually waiting for.
+ *
+ * Everything the hero needs to paint correctly the moment the intro lifts: the
+ * film itself, its poster, and the pattern behind the copy. If any of them are
+ * still arriving when the curtain goes up, the reader watches the hero assemble
+ * itself — which is precisely what the intro is there to avoid.
+ *
+ * Each wait resolves rather than rejects on failure. A missing pattern should
+ * cost the hero its pattern, not leave the loading screen up forever.
+ * -------------------------------------------------------------------------- */
+function waitForHeroAssets(root) {
+  const waits = [];
+
+  const video = root.querySelector("video");
+  if (video) {
+    waits.push(
+      new Promise((resolve) => {
+        // readyState 3 is HAVE_FUTURE_DATA: enough decoded to start playing
+        // without stalling on the next frame. Waiting for the whole file would
+        // mean waiting for two megabytes nobody needs yet.
+        if (video.readyState >= 3) return resolve();
+        const done = () => {
+          video.removeEventListener("canplay", done);
+          video.removeEventListener("error", done);
+          resolve();
+        };
+        video.addEventListener("canplay", done);
+        video.addEventListener("error", done);
+        video.load?.();
+      })
+    );
+  }
+
+  /* Images anywhere in the hero, plus the background pattern, which is a CSS-
+     less <img> in its own layer. `decode()` resolves once the bitmap is ready
+     to paint, which is later — and more useful — than `load`. */
+  const section = root.closest(".masthead") || document;
+  section.querySelectorAll("img").forEach((image) => {
+    waits.push(
+      image.complete && image.naturalWidth > 0
+        ? image.decode?.().catch(() => {}) ?? Promise.resolve()
+        : new Promise((resolve) => {
+            image.addEventListener("load", resolve, { once: true });
+            image.addEventListener("error", resolve, { once: true });
+          })
+    );
+  });
+
+  // Web fonts, so the headline does not re-flow out from under the intro.
+  if (document.fonts?.ready) waits.push(document.fonts.ready);
+
+  return Promise.all(waits);
+}
 
 const HeroReel = ({ poster }) => {
   const wrapper = useRef(null);
@@ -76,7 +137,10 @@ const HeroReel = ({ poster }) => {
     slot?.classList.add("is-intro-host");
 
     let flip;
-    const timer = setTimeout(() => {
+    let cancelled = false;
+
+    const settle = () => {
+      if (cancelled) return;
       // Measure the fullscreen state, drop to the settled one, animate back.
       const state = Flip.getState(node);
       node.classList.remove("is-intro");
@@ -93,10 +157,40 @@ const HeroReel = ({ poster }) => {
           setIntroDone(true);
         },
       });
-    }, HOLD_MS);
+
+      /* The pattern behind the copy drifts in as the film pulls away.
+         It is hidden underneath the full-screen film, so this is the first
+         moment anyone sees it — arriving fully formed makes the left and right
+         halves look unrelated, as though two things loaded at different times.
+         Moving it on the same beat, in the opposite direction, reads as one
+         piece opening out. Slightly slower than the film so it settles last. */
+      const pattern = document.querySelector(".masthead.-type-5 .masthead__bg");
+      if (pattern) {
+        gsap.fromTo(
+          pattern,
+          { opacity: 0, xPercent: -6, scale: 1.06 },
+          {
+            opacity: 1,
+            xPercent: 0,
+            scale: 1,
+            duration: 1.5,
+            ease: "power3.out",
+          }
+        );
+      }
+    };
+
+    /* Whichever finishes last: the assets, or the minimum beat. And a hard
+       ceiling over both, so nothing can strand the page behind the curtain. */
+    const ready = Promise.all([
+      waitForHeroAssets(node),
+      new Promise((resolve) => setTimeout(resolve, MIN_MS)),
+    ]);
+    const ceiling = new Promise((resolve) => setTimeout(resolve, MAX_MS));
+    Promise.race([ready, ceiling]).then(settle);
 
     return () => {
-      clearTimeout(timer);
+      cancelled = true;
       flip?.kill();
       document.body.style.overflow = previousOverflow;
       node.classList.remove("is-intro");

@@ -126,7 +126,7 @@ export default function ScrollToTop() {
       {atEnd ? (
         <i className="icon-arrow-top-right scrollTop__arrow" aria-hidden="true" />
       ) : (
-        <HandIcon name="parachute" size={19} className="scrollTop__canopy" />
+        <HandIcon name="parachute" size={22} className="scrollTop__canopy" />
       )}
     </button>
   );

@@ -249,11 +249,18 @@ const HandIcon = ({ name, size = 40, className = "", title }) => {
   const [, , vbWidth, vbHeight] = icon.viewBox.split(/\s+/).map(Number);
   const width = Math.round((size * vbWidth) / vbHeight);
 
+  /* These are hand-drawn line art with detail finer than a stroke width. Under
+     about 20px that detail falls below one device pixel and anti-aliases into
+     grey mush — which looks like a blurred bitmap even though nothing here is
+     a bitmap. Rather than let a caller ask for a size the artwork cannot
+     survive, the floor is enforced here, once. */
+  const height = Math.max(size, 18);
+
   return (
     <svg
       viewBox={icon.viewBox}
-      width={width}
-      height={size}
+      width={Math.round((height * vbWidth) / vbHeight)}
+      height={height}
       fill="currentColor"
       className={className}
       role={title ? "img" : undefined}

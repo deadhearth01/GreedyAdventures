@@ -8,7 +8,7 @@
  * brand from day one — which is what the plan asks for.
  * -------------------------------------------------------------------------- */
 
-import Link from "next/link";
+import AdventureTransition from "@/components/common/AdventureTransition";
 
 import HandIcon from "@/components/icons/HandIcon";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -35,8 +35,13 @@ const TourCategories = ({ adventures = [] }) => (
         {/* h-full down this chain is what makes every card in the row end at the
             same height — a swiper slide sizes to its own content otherwise. */}
         <div data-aos="fade" data-aos-delay={i * 100} className="h-full">
-          <Link
+          {/* The click gets a beat of its own — the adventure's mark comes
+              forward while the next page loads underneath. See
+              components/common/AdventureTransition. */}
+          <AdventureTransition
             href={adventure.href}
+            icon={adventure.icon}
+            name={adventure.name}
             className="tourTypeCard -type-1 d-block rounded-4 bg-blue-1-05 h-full"
           >
             <div className="tourTypeCard__content text-center pt-60 pb-24 px-30 h-full d-flex flex-column">
@@ -54,7 +59,7 @@ const TourCategories = ({ adventures = [] }) => (
                 {adventure.comingSoon ? "Launching soon" : adventure.summary}
               </p>
             </div>
-          </Link>
+          </AdventureTransition>
         </div>
       </SwiperSlide>
     ))}
