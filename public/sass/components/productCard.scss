@@ -461,3 +461,38 @@
   padding-bottom: 16px;
   margin-bottom: -16px;
 }
+
+/* -----------------------------------------------------------------------------
+ * Choose your adventure, on a phone
+ *
+ * One card per screen at 375px wide and only its content tall gives a 1.5:1
+ * letterbox — an icon marooned in a wide, shallow band. These are the four
+ * adventures, and a card per adventure should read as a tile, not a strip.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .tourTypeCard.-type-1 {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tourTypeCard.-type-1 .tourTypeCard__content {
+    /* The desktop padding (pt-60) was reserving room the square no longer has
+       to spare. */
+    padding: 24px 22px !important;
+    justify-content: center;
+  }
+
+  /* margin-top: auto pushed the heading to the bottom of a tall box; centred is
+     what a square wants. */
+  .tourTypeCard.-type-1 .tourTypeCard__content h4 {
+    margin-top: 18px !important;
+    padding-top: 0 !important;
+  }
+
+  .tourTypeCard__icon {
+    height: 52px;
+  }
+}

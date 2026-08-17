@@ -541,19 +541,15 @@
   }
 }
 
+/* This column used to hold the logo AND the hamburger, so it was given the full
+   width and told to push them to opposite ends. The hamburger now lives in the
+   right-hand column with the primary action, so a full-width left column has
+   nothing to justify apart — it just pushed the right column, and the menu
+   button with it, off the side of the screen.
+   It sizes to the logo now, which is all it contains. */
 .mobile-col {
   @media (max-width: 767px) {
-    width: 100%;
-    .d-flex.items-center {
-      justify-content: space-between;
-    }
-    .mr-20 {
-      order: 2;
-      margin-right: 0 !important;
-    }
-    .header-logo {
-      order: 1;
-    }
+    width: auto;
   }
 }
 
@@ -583,17 +579,23 @@
   position: relative;
   transition: color var(--dur-fast) var(--ease-out);
 
+  /* A short mark centred under the word, not a rule the full width of it.
+     Full-width underlines on a row of menu items read as tabs — they make each
+     item look like a block with an edge, and the longest word gets the longest
+     line, so the row looks uneven when nothing is hovered. A fixed 14px mark
+     is the same in every item and says "this one" without drawing a box. */
   &::after {
     content: "";
     position: absolute;
-    left: 0;
-    bottom: -4px;
+    left: 50%;
+    bottom: -6px;
     height: 2px;
-    width: 100%;
+    width: 14px;
+    margin-left: -7px;
     background-color: currentColor;
     border-radius: 2px;
     transform: scaleX(0);
-    transform-origin: left;
+    transform-origin: center;
     transition: transform var(--dur-base) var(--ease-out);
   }
 
@@ -613,5 +615,137 @@
   }
   .header .header-menu .menu-item-has-children .subnav > li > a:hover {
     transform: none;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Room in the bar
+ *
+ * The header was 90px with the menu packed against the logo and the button
+ * packed against the menu, so the three groups read as one dense block. These
+ * give each group its own air without moving anything — the bar is taller, the
+ * items are further apart, and the logo has space to be a logo.
+ * -------------------------------------------------------------------------- */
+
+.header.-type-5 {
+  /* The bar keeps the page container's width and gutters. Widening it pushed
+     the logo and the button out to the screen edges, so the row read as
+     stretched rather than spacious — the two ends stopped lining up with the
+     content of every section below them, which is what actually makes a header
+     look settled. */
+
+  .header-logo {
+    margin-right: clamp(20px, 2.2vw, 36px) !important;
+  }
+
+  .header-menu .menu__nav > li {
+    /* Enough that the hover marks of neighbouring items are clearly separate,
+       not so much that the row drifts apart. */
+    margin-right: clamp(12px, 1.3vw, 20px);
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+
+  /* The gap between the menu and the button, which was doing no work before —
+     the two groups ran into each other at narrow desktop widths. */
+  .header__buttons {
+    margin-left: clamp(16px, 2vw, 32px);
+  }
+}
+
+/* The menu button — tablet and phone only; on desktop it is not rendered at
+   all. Sits on the right, where a thumb reaches. */
+.header__menuToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: 14px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--color-dark-1);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    background: var(--color-light-2);
+    border-color: var(--color-light-1);
+  }
+
+  /* Belt and braces with the mount check in the component: if JS has not run
+     yet, CSS still keeps it off desktop, so it can never flash in. */
+  @media (min-width: 1200px) {
+    display: none;
+  }
+}
+
+/* Below xl the inline menu is gone and the button replaces it, so the bar needs
+   a little more height for a 44px touch target to sit comfortably. */
+@media (max-width: 1199px) {
+  .header,
+  .header.-type-5 {
+    height: 84px;
+  }
+  .header-margin {
+    margin-top: 84px;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * The bar below xl
+ *
+ * The inline menu was still being laid out here. It is not visible, but it was
+ * 414px wide inside a 414px viewport, which pushed the right-hand column — and
+ * the menu button with it — clean off the right edge of the screen. That is why
+ * there appeared to be no way to open the menu on a phone: the button existed,
+ * at x=594 on a 414px screen.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .header .header-menu {
+    display: none;
+  }
+
+  /* Nothing can push the row wider than the bar. */
+  .header .header__container > .row {
+    flex-wrap: nowrap;
+
+    > .col-auto {
+      min-width: 0;
+    }
+  }
+
+  /* The hero opens on film, and the bar sits over it — a dark logo on dark
+     footage is unreadable. A translucent white ground keeps the existing dark
+     marks legible over anything the video happens to be showing, without
+     needing a second set of light-coloured assets. */
+  .header.-type-5 {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* The primary action keeps its place but gives up its padding — at 414px the
+     full-width label and a 44px button do not both fit. */
+  .header__buttons .button {
+    padding-left: 18px;
+    padding-right: 18px;
+    height: 44px;
+    font-size: 13px;
+  }
+}
+
+/* Under 400px even that is too much: the button goes, and the menu it is also
+   listed inside takes over. */
+@media (max-width: 400px) {
+  .header__buttons {
+    display: none;
   }
 }

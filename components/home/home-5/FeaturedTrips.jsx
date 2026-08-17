@@ -187,6 +187,10 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
     const el = rail.current;
     if (!el) return;
 
+    /* Far enough that it cannot be the wobble of a click, close enough that a
+       deliberate push starts moving immediately. */
+    const DRAG_THRESHOLD = 6;
+
     let down = false;
     let startX = 0;
     let startScroll = 0;
@@ -200,7 +204,11 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
       moved = 0;
       startX = event.clientX;
       startScroll = el.scrollLeft;
-      el.setPointerCapture(event.pointerId);
+      /* No pointer capture here, deliberately. Capturing on pointerdown routes
+         every later event to the rail, so the pointerup never lands on the card
+         and the browser never generates a click — which made the cards look
+         draggable and completely unclickable. Capture is taken below, only once
+         the pointer has actually moved far enough to be a drag. */
       el.classList.add("is-dragging");
     };
 
@@ -208,6 +216,13 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
       if (!down) return;
       const dx = event.clientX - startX;
       moved = Math.abs(dx);
+
+      // Below the threshold this is still a click in progress; leave it alone.
+      if (moved <= DRAG_THRESHOLD) return;
+
+      if (!el.hasPointerCapture(event.pointerId)) {
+        el.setPointerCapture(event.pointerId);
+      }
       el.scrollLeft = startScroll - dx;
     };
 
@@ -220,10 +235,10 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
       } catch {}
     };
 
-    /* A drag that ends over a card would otherwise follow its link. Anything
-       past a few pixels is a drag, not a click. */
+    /* A drag that ends over a card would otherwise follow its link. Past the
+       threshold it was a drag; below it, the click is left to do its job. */
     const onClickCapture = (event) => {
-      if (moved > 6) {
+      if (moved > DRAG_THRESHOLD) {
         event.preventDefault();
         event.stopPropagation();
       }

@@ -857,3 +857,193 @@
     }
   }
 }
+
+/* -----------------------------------------------------------------------------
+ * THE HERO FILM
+ *
+ * Lives in the slot the photograph used to occupy, and arrives by covering the
+ * screen first — see components/hero/hero-5/HeroReel for the sequencing.
+ * -------------------------------------------------------------------------- */
+
+.heroReel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-dark-1);
+
+  &__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Only earns its keep while the film is over the copy. Once it has settled
+     into its own panel there is nothing behind it to protect. */
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      rgba(5, 16, 54, 0.78) 0%,
+      rgba(5, 16, 54, 0.45) 45%,
+      rgba(5, 16, 54, 0.12) 100%
+    );
+    opacity: 1;
+    transition: opacity 700ms var(--ease-out);
+  }
+
+  &.is-settled &__scrim {
+    opacity: 0;
+  }
+
+  /* The opening state: the whole viewport. Flip measures this, then animates
+     from it to wherever the slot actually is. */
+  &.is-intro {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 1200;
+    border-radius: 0;
+  }
+}
+
+/* The slot is at z-index -2 so the headline reads over it; a fixed child cannot
+   escape that stacking context, so it is lifted for the length of the intro. */
+.masthead.-type-5 .masthead__image.is-intro-host {
+  z-index: 1200;
+}
+
+/* -----------------------------------------------------------------------------
+ * The hero below xl
+ *
+ * There is no right-hand panel to settle into, so the film is simply the
+ * section's background for the whole visit. The copy sits over it, which is why
+ * the scrim stays put here rather than fading out.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .masthead.-type-5 {
+    .masthead__image {
+      width: 100%;
+      /* Behind the copy, but in front of the decorative pattern the desktop
+         layout puts on the left. */
+      z-index: -2;
+    }
+
+    /* The pattern is the left half of a two-column idea that no longer applies
+       once the film is full width. */
+    .masthead__bg {
+      display: none;
+    }
+
+    .masthead__content {
+      max-width: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Over film rather than over white, so the copy has to invert. */
+    h1,
+    p,
+    .text-blue-1 {
+      color: #fff !important;
+    }
+  }
+
+  .heroReel.is-settled .heroReel__scrim {
+    opacity: 1;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * The line over the opening film
+ *
+ * Only while the film is full-screen. It is inside .heroReel so it travels and
+ * fades with it rather than being a separate element that has to be kept in
+ * step — which is also why it is hidden by default and shown by .is-intro,
+ * rather than the other way round: if the intro never runs, this never appears.
+ * -------------------------------------------------------------------------- */
+
+.heroReel {
+  &__intro {
+    position: absolute;
+    inset: auto 0 clamp(48px, 9vh, 96px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  &.is-intro &__intro {
+    display: flex;
+    animation: heroIntroIn 700ms var(--ease-out) both;
+  }
+
+  &__introIcon {
+    animation: heroIntroSpin 1.4s linear infinite;
+    opacity: 0.9;
+  }
+
+  &__introText {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 12px rgba(5, 16, 54, 0.5);
+  }
+}
+
+@keyframes heroIntroIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes heroIntroSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroReel__introIcon {
+    animation: none;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * The hero on a phone
+ *
+ * The section was sized by its copy, which left the film about 560px tall — too
+ * short to read as film, and it cropped the subject out of most of the clips.
+ * A viewport-relative floor gives it something to fill.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .masthead.-type-5 {
+    min-height: 78svh;
+    display: flex;
+    align-items: center;
+    /* The bar is over the film rather than above it, so the copy has to clear
+       the bar's height on its own. */
+    padding-top: 120px;
+    padding-bottom: 72px;
+  }
+
+  /* The slot is absolutely positioned against the section, so it grows with it
+     and the video keeps covering. */
+  .masthead.-type-5 .masthead__image {
+    height: 100%;
+  }
+}
