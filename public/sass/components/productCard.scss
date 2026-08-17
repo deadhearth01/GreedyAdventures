@@ -23,11 +23,16 @@
   flex-direction: column;
   height: 100%;
 
-  /* The media is the one fixed point. Everything else flexes around it. */
+  /* The media is the one fixed point. Everything else flexes around it.
+
+     No radius of its own. The card already clips at its own corner, and giving
+     the image a second, equal radius inside that draws a smaller arc inset from
+     the border — which is the sliver of background you could see between the
+     photograph and the frame at the top two corners. Nested radii have to
+     shrink inward or not exist; two equal ones never line up. */
   &__media {
     position: relative;
     overflow: hidden;
-    border-radius: var(--r-md);
     flex-shrink: 0;
   }
 
@@ -111,6 +116,14 @@
   gap: 8px;
   pointer-events: none;
   z-index: 2;
+  /* `width: auto` is required, not redundant. Something upstream in the
+     template gives children of a `.ratio` box a full width, and an absolutely
+     positioned box with left, right AND a width is over-constrained — the
+     browser resolves it by discarding `right`, which pushed the rating chip
+     out past the corner it was meant to sit inside. Restoring auto lets the
+     two insets define the width, which is what makes both chips land inside
+     the photograph. */
+  width: auto;
 }
 
 .mediaChip {
@@ -126,6 +139,21 @@
   line-height: 1.4;
   font-weight: 500;
   white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  /* The fact chip is the one that varies — "Per jump" against "About 3 hours
+     at the dropzone". It shrinks and truncates; the rating never does, because
+     a clipped number would be a wrong number rather than a shortened phrase. */
+  &:first-child {
+    flex: 0 1 auto;
+    display: block;
+  }
+
+  &:last-child {
+    flex: 0 0 auto;
+  }
 }
 
 /* -----------------------------------------------------------------------------
@@ -145,7 +173,10 @@
     /* The chips inside are absolutely positioned. Without this they resolve
        against some ancestor further up and land on top of the price. */
     position: relative;
-    border-radius: var(--r-md);
+    /* Was var(--r-md), which put a 16px corner inside a 12px card — an inner
+       radius wider than the box holding it, which reads as a misalignment even
+       when you cannot say why. Matches the card now. */
+    border-radius: var(--r-sm);
   }
 
   /* 1.15 was a lurch on hover — the image visibly jumped past the frame.
@@ -407,4 +438,61 @@
   display: block;
   margin: 0 auto;
   color: var(--color-blue-1);
+}
+
+/* -----------------------------------------------------------------------------
+ * Room for the hover lift
+ *
+ * The adventure cards rise 10px on hover, but they live inside a Swiper, and
+ * Swiper clips its own box with `overflow: hidden` so slides cannot spill
+ * sideways. The card therefore rose straight into that ceiling and had its top
+ * edge sliced off mid-hover.
+ *
+ * Padding gives the lift somewhere to go; the matching negative margin means
+ * the row still sits where it did, so nothing else on the page moves. This is
+ * preferred over `overflow: visible`, which would fix the clipping and break
+ * the carousel by letting off-screen slides show.
+ * -------------------------------------------------------------------------- */
+
+.swiper.tourTypeSlider {
+  padding-top: 16px;
+  margin-top: -16px;
+  /* The shadow and lift also need a little room underneath. */
+  padding-bottom: 16px;
+  margin-bottom: -16px;
+}
+
+/* -----------------------------------------------------------------------------
+ * Choose your adventure, on a phone
+ *
+ * One card per screen at 375px wide and only its content tall gives a 1.5:1
+ * letterbox — an icon marooned in a wide, shallow band. These are the four
+ * adventures, and a card per adventure should read as a tile, not a strip.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .tourTypeCard.-type-1 {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tourTypeCard.-type-1 .tourTypeCard__content {
+    /* The desktop padding (pt-60) was reserving room the square no longer has
+       to spare. */
+    padding: 24px 22px !important;
+    justify-content: center;
+  }
+
+  /* margin-top: auto pushed the heading to the bottom of a tall box; centred is
+     what a square wants. */
+  .tourTypeCard.-type-1 .tourTypeCard__content h4 {
+    margin-top: 18px !important;
+    padding-top: 0 !important;
+  }
+
+  .tourTypeCard__icon {
+    height: 52px;
+  }
 }

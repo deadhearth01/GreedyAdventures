@@ -1,0 +1,499 @@
+/* -----------------------------------------------------------------------------
+ * PRODUCT DETAIL PAGES
+ *
+ * One set of rules behind /experiences, /courses, /adventure-trips and /book,
+ * so a reader moving between a jump, a course and a trip meets the same shapes
+ * in the same places and does not have to relearn the page.
+ * -------------------------------------------------------------------------- */
+
+/* Every section on the page is spaced and titled by these two rules, rather
+   than each one carrying its own padding utilities. That is what stops the
+   rhythm drifting as sections get added. */
+.detailSection {
+  /* No rule between sections. The headings and the space around them already
+     say where one block ends and the next starts; a line as well is the same
+     boundary drawn twice, and on a page with seven sections it turns into
+     stripes. Spacing does the separating.
+
+     The gap scales with the viewport: 64px between sections is right on a
+     desktop and absurd on a phone, where it pushes every heading a full thumb
+     apart. */
+  padding-top: clamp(36px, 5vw, 64px);
+
+  &__title {
+    font-family: var(--font-heading);
+    font-size: clamp(20px, 2.2vw, 24px);
+    font-weight: 700;
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-dark-1);
+    margin-bottom: 24px;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * The seam where the page ends
+ *
+ * `.detailSection` spaces itself with padding-top only, which is right between
+ * sections but leaves the last one with nothing underneath. Whatever follows —
+ * the newsletter band, a related-products strip — butted straight up against
+ * the final FAQ card with no gap at all.
+ *
+ * The rule is scoped to that seam rather than added to every section: giving
+ * each one a matching padding-bottom would double the rhythm everywhere else
+ * (64 top + 64 bottom between neighbours), and putting a blanket margin on the
+ * newsletter band would double-space the listing pages, whose own
+ * `layout-pb-lg` already leaves 88px there.
+ * -------------------------------------------------------------------------- */
+
+.detailSection + section {
+  margin-top: clamp(36px, 5vw, 64px);
+}
+
+/* -----------------------------------------------------------------------------
+ * The fact tiles under the gallery
+ *
+ * auto-fit rather than a fixed column count: products carry between three and
+ * seven facts, and a fixed grid leaves a ragged hole on the ones with four.
+ * -------------------------------------------------------------------------- */
+
+.factGrid {
+  display: grid;
+  /* 230px is the width at which the longest real value — a three-language
+     briefing list — stops wrapping mid-phrase. Below that the tiles technically
+     fit and read badly. */
+  /* min() is load-bearing. A bare minmax(230px, 1fr) cannot go below 230px, so
+     on a 320px phone with padding the track overflows its own container and
+     the text is clipped with no scrollbar to reveal it. min(230px, 100%) lets
+     the track collapse to the space that actually exists. */
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 4px clamp(16px, 2.5vw, 28px);
+  padding: clamp(14px, 2vw, 20px) clamp(16px, 2vw, 24px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-lg);
+  background: var(--color-light-3);
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 10px 0;
+  }
+
+  /* Centred in a fixed-width column so every label starts on the same x
+     regardless of how wide its own icon is — these are hand-drawn and range
+     from tall-and-narrow to short-and-wide, which is exactly the thing that
+     makes a row of them look misaligned. */
+  &__icon {
+    color: var(--color-blue-1);
+    flex: 0 0 34px;
+    display: flex;
+    justify-content: center;
+
+    /* The icon column narrows on a phone, where 34px of it is a real share of
+       the line. */
+    @media (max-width: 575px) {
+      flex-basis: 28px;
+    }
+  }
+
+  &__text {
+    min-width: 0;
+  }
+
+  /* The label is the quiet half. The value is what someone is scanning for, so
+     it carries the weight even though it sits second. */
+  &__label {
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-light-1);
+  }
+
+  &__value {
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--color-dark-1);
+    margin-top: 2px;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Fact lists — inclusions, exclusions, advice
+ *
+ * Replaces `list-disc`, whose markers sat too far from the text and wrapped
+ * under it on a second line.
+ * -------------------------------------------------------------------------- */
+
+.factList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  &__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 5px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-dark-1);
+  }
+
+  &__tick {
+    color: var(--color-green-2);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  /* Muted, not red. These are things to plan for, not things going wrong. */
+  &__cross {
+    color: var(--color-light-1);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  &__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: var(--r-full);
+    background: var(--color-blue-1);
+    flex-shrink: 0;
+    margin-top: 9px;
+  }
+
+  &--muted &__row {
+    color: var(--color-light-1);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Know-before-you-go panels
+ * -------------------------------------------------------------------------- */
+
+.infoPanel {
+  height: 100%;
+  padding: clamp(16px, 2vw, 22px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-lg);
+  background: var(--color-white);
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__icon {
+    color: var(--color-blue-1);
+    flex: 0 0 24px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Eligibility limits get a warm ground so they read differently from
+     ordinary preparation advice. Reserved for the headings that actually rule
+     someone out — styling everything as a warning teaches people to skip
+     them all. */
+  &--caution {
+    background: var(--color-warning-1);
+    border-color: transparent;
+
+    .infoPanel__icon {
+      color: var(--color-warning-2);
+    }
+
+    .factList__dot {
+      background: var(--color-warning-2);
+    }
+  }
+}
+
+/* The price note. Sits with the money rather than at the foot of the page. */
+.calloutNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--color-blue-2);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-dark-1);
+
+  &__icon {
+    color: var(--color-blue-1);
+    flex: 0 0 22px;
+    display: flex;
+    justify-content: center;
+    margin-top: 1px;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * The sticky section nav
+ *
+ * Sits under the 90px header. Horizontally scrollable on narrow screens rather
+ * than wrapping to two rows, which would push the page content down every time
+ * it stuck.
+ * -------------------------------------------------------------------------- */
+
+.sectionNav {
+  position: sticky;
+  top: 90px;
+
+  /* The header collapses to a shorter bar below lg, so the nav has to follow
+     it up or it leaves a gap you can see straight through. */
+  @media (max-width: 991px) {
+    top: 70px;
+  }
+  z-index: 20;
+  margin-top: 40px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+
+  &__list {
+    display: flex;
+    gap: clamp(18px, 2.5vw, 28px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: 14px 0;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--color-light-1);
+    border-bottom: 2px solid transparent;
+    transition: color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      color: var(--color-dark-1);
+    }
+
+    /* Marks where the reader is, not what they last clicked. */
+    &.is-active {
+      color: var(--color-blue-1);
+      border-bottom-color: var(--color-blue-1);
+    }
+  }
+}
+
+/* Anchor targets must clear both the header and the nav, or clicking a link
+   drops the heading behind them. */
+[id="overview"],
+[id="included"],
+[id="itinerary"],
+[id="requirements"],
+[id="know"],
+[id="reviews"],
+[id="faqs"],
+[id="departures"] {
+  scroll-margin-top: 150px;
+}
+
+/* -----------------------------------------------------------------------------
+ * Page and section headings, everywhere in the catalogue
+ *
+ * The catalogue had three heading treatments in play — `text-30 fw-600` for
+ * page titles, `text-22 fw-500` for sections, and the template's
+ * `.sectionTitle__title` for the rest. Someone moving from a listing to a
+ * course to a jump met a different type hierarchy on each, which reads as three
+ * different sites.
+ *
+ * These two classes are the whole scale. A page has one `.pageTitle`; every
+ * block under it uses `.detailSection__title`.
+ * -------------------------------------------------------------------------- */
+
+.pageTitle {
+  font-family: var(--font-heading);
+  font-size: var(--t-h2);
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-dark-1);
+}
+
+/* The template's own section title, pulled onto the same scale rather than
+   left as a fourth variant. */
+.sectionTitle__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: var(--tracking-heading);
+}
+
+
+/* The booking panel was a fixed 360px. Between the xl breakpoint and about
+   1400px its column is narrower than that, so it pushed past its own edge —
+   invisibly, because `main` clips rather than scrolls. Fluid up to 360 instead
+   of fixed at it. */
+.w-360 {
+  width: 100%;
+  max-width: 360px;
+}
+
+/* Anchor offset has to track the sticky header and nav, both of which shrink
+   on small screens. */
+@media (max-width: 991px) {
+  [id="overview"],
+  [id="included"],
+  [id="itinerary"],
+  [id="requirements"],
+  [id="know"],
+  [id="reviews"],
+  [id="faqs"],
+  [id="departures"] {
+    scroll-margin-top: 120px;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Gutters on very narrow screens
+ *
+ * The template's `x-gap-40` works by pulling the row out with negative margins
+ * and pushing each column back in with padding. Below about 576px the columns
+ * are full width and stacked, so the horizontal gutter buys nothing — but the
+ * negative margin still applies, and at 320px it pushes the row past the
+ * viewport. Because `main` clips rather than scrolls, that overflow is invisible
+ * and the text is simply cut off.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 575px) {
+  /* Every row, not only the x-gap ones — Bootstrap's base `.row` carries its
+     own negative margin too, and below this width the columns are stacked, so
+     no horizontal gutter is doing any work. */
+  .detailSection .row {
+    margin-left: 0;
+    margin-right: 0;
+
+    > * {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * The header CTA on very narrow screens
+ *
+ * `px-30` plus `ml-20` on a 50px-tall button is wider than the space left
+ * beside the logo at 320px, so "Book a Jump" hangs off the right edge —
+ * silently, since main clips. It keeps its full size everywhere it fits and
+ * tightens only where it does not.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 359px) {
+  .header__buttons .button {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-left: 8px;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * The run sheet
+ *
+ * A line down the page with a marker per step. The line is drawn on the list
+ * rather than per item so it is continuous, and stops short of the last marker
+ * so it reads as ending rather than trailing off.
+ * -------------------------------------------------------------------------- */
+
+.runSheet {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 780px;
+
+  /* The spine. Inset to the centre of the markers, and stopped at the last one
+     by the ::after on the final step below. */
+  &::before {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: 22px;
+    bottom: 22px;
+    width: 2px;
+    background: var(--color-border);
+  }
+
+  &__step {
+    position: relative;
+    display: flex;
+    gap: 18px;
+    padding-bottom: 26px;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  /* Sits on the spine and hides it behind an opaque ground, so the line runs
+     between markers rather than through them. */
+  &__marker {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--r-full);
+    background: var(--color-blue-2);
+    color: var(--color-blue-1);
+  }
+
+  &__body {
+    min-width: 0;
+    padding-top: 9px;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.3;
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-dark-1);
+  }
+
+  &__text {
+    margin: 6px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-light-1);
+  }
+
+  @media (max-width: 575px) {
+    &::before {
+      left: 17px;
+    }
+
+    &__step {
+      gap: 14px;
+    }
+
+    &__marker {
+      flex-basis: 36px;
+      height: 36px;
+    }
+
+    &__body {
+      padding-top: 5px;
+    }
+  }
+}

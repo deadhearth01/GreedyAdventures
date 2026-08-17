@@ -94,6 +94,56 @@ export const CURRENCY_SYMBOLS = {
   NPR: "NPR ",
 };
 
+/* -----------------------------------------------------------------------------
+ * One currency on the page
+ *
+ * The catalogue prices each product in the currency its operator quotes: the
+ * Thai and Nepali products in baht, the Indian ones in rupees. That is right in
+ * the database and wrong on screen — a listing showed ₹6,500 next to ฿38,000
+ * with a single price filter across both, so the slider was comparing rupees to
+ * baht as if they were the same unit, and the range it printed carried a baht
+ * symbol over rupee figures.
+ *
+ * Everything is converted to one display currency here, at the point of
+ * reading, so the stored figures stay in the currency they were quoted in and
+ * only the presentation changes.
+ *
+ * THE RATE IS A PLACEHOLDER. It is one number in one place on purpose — when
+ * the client gives us the rate they actually bill at, this is the only line
+ * that changes. It is listed in docs/content-to-confirm.md.
+ * -------------------------------------------------------------------------- */
+
+export const DISPLAY_CURRENCY = "THB";
+
+/** How much one unit of each currency is worth in DISPLAY_CURRENCY. */
+export const EXCHANGE_RATES = {
+  THB: 1,
+  INR: 0.42,
+  USD: 36,
+  AED: 9.8,
+  NPR: 0.26,
+};
+
+/**
+ * An amount in its own currency, as an amount in the display currency.
+ * Unknown currencies pass through untouched rather than being silently
+ * multiplied by a guess — a wrong number is worse than an unconverted one.
+ */
+export function toDisplayAmount(amount, currency = DISPLAY_CURRENCY) {
+  const value = Number(amount);
+  if (!Number.isFinite(value)) return amount;
+
+  const rate = EXCHANGE_RATES[currency];
+  if (!rate) return value;
+
+  const converted = value * rate;
+  // Rounded to something a price tag would actually say. Converted prices land
+  // on figures like ฿2,731, which reads as a conversion rather than a price.
+  return converted >= 1000
+    ? Math.round(converted / 100) * 100
+    : Math.round(converted / 10) * 10;
+}
+
 /** formatPrice(14000, "THB") -> "฿14,000" */
 export function formatPrice(amount, currency = "THB") {
   if (amount === null || amount === undefined || amount === "") return "";

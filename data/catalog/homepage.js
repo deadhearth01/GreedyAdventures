@@ -33,19 +33,19 @@ const content = {
   hero: {
     enabled: true,
     show_search: false,
-    eyebrow: "Skydiving · Courses · Adventure trips",
-    title: "Your first jump is closer than you think",
-    subtitle: "Tandem jumps over the Gulf of Thailand, full licence training, and adventure trips for people who would rather be in the air.",
+    eyebrow: "Skydiving · Paragliding · Diving · Snowboarding",
+    title: "Your next adventure is closer than you think",
+    subtitle: "Jump over the Gulf of Thailand, fly the Himalaya, dive Koh Tao or ride Gulmarg. First-timers welcome on all of it — we handle the training, the gear and the paperwork.",
     background_image: {
       file: "hero.jpg",
-      alt: "Tandem skydiver in freefall above the coastline"
+      alt: "A tandem skydiver in freefall above the coastline"
     },
     primary_cta: {
-      label: "Book Skydiving",
-      href: "/book/skydiving-in-thailand-a1-c1"
+      label: "Find your adventure",
+      href: "/book"
     },
     secondary_cta: {
-      label: "View Adventure Trips",
+      label: "See adventure trips",
       href: "/adventure-trips"
     }
   },
@@ -58,20 +58,20 @@ const content = {
       {
         id: 1,
         icon: "shield",
-        title: "USPA-Certified Instructors",
-        text: "Every jump is led by a licensed instructor with thousands of jumps logged."
+        title: "Qualified instructors, every time",
+        text: "USPA riggers, licensed paragliding pilots, PADI instructors and mountain guides — whichever adventure you pick, the person running it is certified for it."
       },
       {
         id: 2,
         icon: "message",
-        title: "Book On WhatsApp In Minutes",
-        text: "Message us, pick your date, pay at the dropzone. No advance payment needed."
+        title: "Booked on WhatsApp in minutes",
+        text: "Message us, pick your date, pay on the day. No advance payment and no booking form to fill in."
       },
       {
         id: 3,
         icon: "licence",
-        title: "First-Timers Welcome",
-        text: "No experience required. We handle the training, the gear and the exit."
+        title: "First-timers welcome",
+        text: "No experience needed for a tandem jump, a tandem flight or a first dive. We handle the training, the gear and the nerves."
       }
     ]
   },
@@ -80,34 +80,38 @@ const content = {
     items: [
       {
         id: 1,
-        number: "8",
+        number: "4",
         unit: "",
-        label: "Dropzones"
+        label: "Adventures",
+        icon: "compass"
       },
       {
         id: 2,
-        number: "13,000",
+        number: "5",
         unit: "",
-        label: "Exit altitude (ft)"
+        label: "Countries",
+        icon: "pin"
       },
       {
         id: 3,
         number: "25",
         unit: "K+",
-        label: "Jumps logged"
+        label: "Adventures logged",
+        icon: "summit"
       },
       {
         id: 4,
-        number: "100%",
-        unit: "",
-        label: "Safety record"
+        number: "100",
+        unit: "%",
+        label: "Safety record",
+        icon: "shield"
       }
     ]
   },
   promoBanner: {
     enabled: true,
     eyebrow: "Limited season slots",
-    title: "Reserve your jump early",
+    title: "Four adventures, one crew",
     cta: {
       label: "Book Now",
       href: "whatsapp"
@@ -119,10 +123,10 @@ const content = {
   },
   closingCta: {
     enabled: true,
-    title: "Ready for your first jump?",
-    subtitle: "Tell us your dates on WhatsApp and we will hold your slot. No advance payment needed.",
+    title: "Ready when you are",
+    subtitle: "Tell us what you fancy and your dates on WhatsApp, and we will hold your place. No advance payment needed.",
     primary_cta: {
-      label: "Book a Jump",
+      label: "Message us",
       href: "whatsapp"
     },
     secondary_cta: {
@@ -132,7 +136,7 @@ const content = {
   },
   partnerStrip: {
     enabled: false,
-    title: "Trusted by jumpers and dropzones worldwide",
+    title: "Working with dropzones, flying schools, dive centres and mountain guides",
     source: "partners"
   },
   sections: [
@@ -141,7 +145,7 @@ const content = {
       order: 2,
       enabled: true,
       title: "Choose your adventure",
-      subtitle: "Skydiving today, and more on the way",
+      subtitle: "Four of them, running now",
       source: "adventures",
       limit: 8,
       cta: {
@@ -156,8 +160,8 @@ const content = {
       id: "countries",
       order: 3,
       enabled: true,
-      title: "Where we fly",
-      subtitle: "Every country we run in, with its jumps, courses and trips",
+      title: "Where we go",
+      subtitle: "Five countries — jumps, flights, dives and rides in each one",
       source: "countries",
       limit: 4,
       cta: {
@@ -173,7 +177,7 @@ const content = {
       order: 4,
       enabled: true,
       title: "Featured experiences",
-      subtitle: "Best sellers and the packages first-timers pick",
+      subtitle: "Best sellers and the ones first-timers pick",
       source: "experiences",
       limit: 8,
       cta: {
@@ -189,7 +193,7 @@ const content = {
       order: 5,
       enabled: true,
       title: "Featured adventure trips",
-      subtitle: "Skydiving camps and fixed-date trips",
+      subtitle: "Multi-day camps across all four adventures",
       source: "group_trips",
       limit: 3,
       cta: {
@@ -205,7 +209,7 @@ const content = {
       order: 6,
       enabled: true,
       title: "Learn",
-      subtitle: "Courses and beginner guides, from first jump to licence",
+      subtitle: "Courses and beginner guides, from your first time to qualified",
       source: "courses",
       limit: 4,
       cta: {
@@ -253,7 +257,7 @@ const content = {
       order: 9,
       enabled: true,
       title: "Trust and support",
-      subtitle: "Who flies the jumps, and what happens if plans change",
+      subtitle: "Who runs your day, and what happens if plans change",
       source: "static",
       limit: null,
       cta: null,
@@ -278,19 +282,19 @@ export const supportNotes = [
   {
     id: 1,
     icon: "coach",
-    title: "Who flies the jump",
-    text: "Every jump is run by a licensed dropzone with certified instructors. We book the slot, brief you and stay reachable the whole way through."
+    title: "Who runs your day",
+    text: "Every booking goes to a licensed operator — a dropzone, a flying school, a dive centre or a mountain guide. We book the slot, brief you and stay reachable throughout."
   },
   {
     id: 2,
     icon: "cloudy",
     title: "If the weather turns",
-    text: "Jumps only run in safe conditions. If a load is held you take the next window that day, or move to another date at no cost."
+    text: "Nothing runs in unsafe conditions — not a load, not a launch, not a boat. If your slot is held you take the next window that day, or move to another date at no cost."
   },
   {
     id: 3,
     icon: "refund",
     title: "Paying and cancelling",
-    text: "No advance payment — you pay at the dropzone. Most packages can be moved or cancelled free up to 24 hours before your slot."
+    text: "No advance payment — you pay on the day. Most bookings can be moved or cancelled free up to 24 hours before your slot."
   }
 ];

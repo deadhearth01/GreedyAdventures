@@ -3,8 +3,6 @@
 import Image from "next/image";
 import React, { useState } from "react";
 import SidebarRight from "@/components/tour-single/SidebarRight";
-import Overview from "@/components/tour-single/Overview";
-import TourSnapShot from "@/components/tour-single/TourSnapShot";
 import { Gallery, Item } from "react-photoswipe-gallery";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
@@ -84,13 +82,10 @@ export default function TourGallery({ tour }) {
 
               {/* slider gallery */}
 
-              <h3 className="text-22 fw-500 mt-40">Tour snapshot</h3>
-              <TourSnapShot tour={tour} />
-              {/* End toursnapshot */}
-              <div className="border-top-light mt-40 mb-40"></div>
-
-              <Overview tour={tour} />
-              {/* End  Overview */}
+              {/* The snapshot and the overview used to render here as well as
+                  in the page below, so every product page printed its facts,
+                  its description and its highlights twice. This is the gallery
+                  and the booking panel now; the page owns the sections. */}
             </div>
             {/* End .col-xl-8 */}
 

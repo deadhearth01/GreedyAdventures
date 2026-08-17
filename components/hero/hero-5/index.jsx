@@ -12,6 +12,7 @@
 
 import Link from "next/link";
 
+import HeroReel from "./HeroReel";
 import { hero } from "@/data/catalog/homepage";
 import { img } from "@/data/catalog/_helpers";
 import { resolveHref, isExternal } from "@/lib/whatsapp";
@@ -101,8 +102,11 @@ const Hero5 = () => {
       </div>
       {/* End .container */}
 
-      <div className="masthead__image" data-aos="fade">
-        <img src={img(image?.file)} alt={image?.alt || ""} />
+      {/* Was a still photograph. It is the same slot — the film settles into
+          exactly this box — and the poster frame is what shows before the
+          video has decoded, so the layout never waits on it. */}
+      <div className="masthead__image">
+        <HeroReel poster="/video/hero-reel-poster.jpg" />
       </div>
     </section>
   );

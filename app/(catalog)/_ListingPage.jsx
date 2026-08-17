@@ -24,7 +24,7 @@ import { waLink } from "@/lib/whatsapp";
 /** Shown when a listing has nothing in it — a country with no packages yet. */
 const EmptyState = ({ state }) => (
   <div className="text-center py-60">
-    <h3 className="text-22 fw-500">{state.title}</h3>
+    <h3 className="detailSection__title mb-0">{state.title}</h3>
     <p className="text-15 text-light-1 mt-10">{state.text}</p>
     {state.cta && (
       <a
@@ -70,7 +70,7 @@ const ListingPage = ({
             )}
 
             <div className="text-center">
-              <h1 className="text-30 fw-600">{title}</h1>
+              <h1 className="pageTitle">{title}</h1>
               {subtitle && <p className="text-15 text-light-1 mt-10">{subtitle}</p>}
             </div>
           </div>

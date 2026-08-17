@@ -126,33 +126,137 @@
     }
 }
 
-// scroll top
-.scroll-to-top {
+// scroll top — see components/common/ScrollTop
+.scrollTop {
     position: fixed;
-    right: 20px;
+    right: 24px;
     bottom: 28px;
     z-index: 9;
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-    line-height: 40px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
     border-radius: 50%;
-    text-align: center;
-    cursor: pointer;
-    background-color: #f6f6f6;
+    background-color: var(--color-white);
     color: var(--color-blue-1);
-    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(5, 16, 54, 0.14);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
 
-    .icon {
-        transform: rotate(-45deg);
-        display: inline-block;
-        font-size: 14px;
+    // Fades and lifts into place rather than appearing, and is inert until it
+    // does — a button that is invisible but clickable is a trap.
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity var(--dur-base) var(--ease-out),
+        transform var(--dur-base) var(--ease-out),
+        visibility var(--dur-base);
+
+    &.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
     }
+
     &:hover {
         background: var(--color-blue-1);
         color: #fff;
     }
+
+    // The ring and the canopy share one grid cell, which is what centres the
+    // canopy inside the ring without either being positioned absolutely.
+    // (This said `__arrow` while the element was called `__canopy`, so the
+    // canopy had no cell and grid gave it a second row underneath — which is
+    // how it ended up hanging outside the circle.)
+    &__ring,
+    &__canopy,
+    &__arrow {
+        grid-area: 1 / 1;
+        place-self: center;
+    }
+
+    &__ring {
+        width: 100%;
+        height: 100%;
+        // SVG draws its arcs from 3 o'clock; this starts the dial at the top.
+        transform: rotate(-90deg);
+        fill: none;
+        stroke-width: 2;
+        overflow: visible;
+    }
+
+    &__track {
+        stroke: var(--color-border);
+    }
+
+    // pathLength="1" on the circle makes the whole circumference 1, so the dash
+    // offset is just 1 - progress and never depends on the radius.
+    &__progress {
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset 120ms linear;
+    }
+
+    // The canopy sways as it descends, and only while the page is moving —
+    // see the is-scrolling class in components/common/ScrollTop.
+    &__canopy {
+        // The crown, where a real canopy pivots. Kept inside the ring by the
+        // shared grid cell above; the rotation is small enough not to reach
+        // the stroke.
+        transform-origin: 50% 20%;
+        will-change: transform;
+        display: block;
+    }
+
+    &.is-scrolling &__canopy {
+        animation: canopySway 1.1s ease-in-out infinite;
+    }
+
+    // The arrow that replaces the canopy once the ring is full.
+    &__arrow {
+        font-size: 13px;
+        transform: rotate(-45deg);   // the icon points up-right; this points it up
+    }
+
+    // Ring complete: fill it in, so "you are at the bottom" is legible from the
+    // colour alone without reading the dial.
+    &.is-complete {
+        background: var(--color-blue-1);
+        color: #fff;
+
+        .scrollTop__track {
+            stroke: rgba(255, 255, 255, 0.35);
+        }
+    }
 }
+
+@keyframes canopySway {
+    0%,
+    100% {
+        transform: rotate(-5deg) translateY(0);
+    }
+    25% {
+        transform: rotate(1deg) translateY(0.6px);
+    }
+    50% {
+        transform: rotate(5deg) translateY(0);
+    }
+    75% {
+        transform: rotate(-1deg) translateY(0.6px);
+    }
+}
+
+// A canopy swinging in the corner is exactly the kind of thing this setting is
+// asking us not to do. The ring still fills; only the sway stops.
+@media (prefers-reduced-motion: reduce) {
+    .scrollTop.is-scrolling .scrollTop__canopy {
+        animation: none;
+    }
+}
+
 // custom dropdown
 .dropdown-menu {
     border: none;

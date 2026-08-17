@@ -191,11 +191,24 @@
 
 .single-field {
   input {
-    border-radius: 4px;
+    /* Was a hardcoded 4px, which left the field a different shape from the
+       Subscribe button sitting against it and from every other rounded thing
+       on the page. Same token as the button now, so the pair reads as one
+       control. It also had no border at all, so on a white background the
+       field had no edge to speak of. */
+    border-radius: var(--r-sm);
+    border: 1px solid var(--color-border);
     padding: 17px 20px;
     font-size: 15px;
     letter-spacing: 0.02em;
-    transition: all 0.3s $easeOutQuart;
+    transition: border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+
+    &:focus {
+      border-color: var(--color-blue-1);
+      box-shadow: 0 0 0 3px rgba(53, 84, 209, 0.15);
+      outline: none;
+    }
   }
 
   &.-w-410 {

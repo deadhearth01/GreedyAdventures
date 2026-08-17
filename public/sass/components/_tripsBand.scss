@@ -1,0 +1,409 @@
+/* -----------------------------------------------------------------------------
+ * FEATURED ADVENTURE TRIPS
+ *
+ * The whole section is driven by one number: `--collapse`, which GSAP scrubs
+ * from 0 to 1 as the band scrolls through the viewport. Everything below reads
+ * that number and nothing else animates on its own.
+ *
+ * Keeping the state in a single custom property is what makes this reversible
+ * and interruptible for free. There is no "opening" or "closing" class to get
+ * stuck in, no transition to finish — at any moment the layout is a pure
+ * function of scroll position, so scrolling back up runs it backwards exactly.
+ * -------------------------------------------------------------------------- */
+
+.tripsBand {
+  --collapse: 0;
+
+  /* The reel's share of the row. Full width at rest, and 42% once collapsed —
+     wide enough that the footage still reads as film rather than a thumbnail. */
+  --reel-w: calc(100% - (var(--collapse) * 58%));
+
+  /* One card height, used by both columns. Set from JS by measuring a real
+     card — see FeaturedTrips — because the card is the shared product card and
+     sizes itself to a 1:1 photograph plus its title, place and price. The value
+     here is only a sensible first paint before that measurement lands. */
+  --card-h: 420px;
+
+  /* The reel is 180px taller than a card while it is the subject, and exactly
+     a card tall once it has stepped aside. Driving its height rather than its
+     aspect ratio is what guarantees the two columns end level — an aspect ratio
+     resolves against whatever width the column happens to have, which is never
+     the same number as the card height. */
+  --reel-h: calc(var(--card-h) + ((1 - var(--collapse)) * 180px));
+
+  padding-top: var(--section-gap-sm);
+  padding-bottom: var(--section-gap-sm);
+  overflow: hidden;
+
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-heading);
+    font-size: var(--t-h2);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-dark-1);
+    margin: 0;
+  }
+
+  &__titleIcon {
+    color: var(--color-blue-1);
+    flex-shrink: 0;
+  }
+
+  &__subtitle {
+    margin: 6px 0 0;
+    font-size: 15px;
+    color: var(--color-light-1);
+  }
+
+  /* Same radius token as every other button — base/_button.scss sets
+     var(--r-sm). It was a pill, which made it the only button on the page
+     with a different shape. */
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 22px;
+    border-radius: var(--r-sm);
+    background: var(--color-blue-2);
+    color: var(--color-blue-1);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      background: var(--color-blue-1);
+      color: var(--color-white);
+    }
+  }
+
+  /* --- the two columns ---------------------------------------------------
+   * `minmax(0, 1fr)` on the rail, not `1fr`. A plain 1fr has an automatic
+   * minimum of its content, so a row of cards would refuse to shrink below
+   * their combined width and push the grid wider than the page. minmax(0,…)
+   * lets it collapse to nothing while the reel is still full width. */
+  &__grid {
+    display: grid;
+    grid-template-columns: var(--reel-w) minmax(0, 1fr);
+    gap: calc(var(--collapse) * 24px);
+    align-items: start;
+  }
+
+  /* --- the reel ----------------------------------------------------------
+   * Aspect ratio travels with the collapse: a wide cinematic band while it is
+   * the subject, squarer once it is sitting beside the trips. Animating the
+   * ratio rather than a fixed height means the video is never letterboxed and
+   * never jumps. */
+  &__reel {
+    position: relative;
+    height: var(--reel-h);
+    align-self: start;
+    /* var(--r-sm), same as the cards beside it and every other card on the
+       page. A large panel can carry a larger radius in the abstract, but not
+       when it sits in the same row as things that do not. */
+    border-radius: var(--r-sm);
+    overflow: hidden;
+    background: var(--color-dark-1);
+    min-width: 0;
+  }
+
+  &__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Keeps the caption legible over footage that runs from bright snow to dark
+     water within one loop. */
+  &__reelOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(5, 16, 54, 0.72) 0%,
+      rgba(5, 16, 54, 0.25) 38%,
+      rgba(5, 16, 54, 0) 68%
+    );
+  }
+
+  &__reelCopy {
+    position: absolute;
+    left: clamp(20px, 3vw, 40px);
+    bottom: clamp(20px, 3vw, 36px);
+    right: clamp(20px, 3vw, 40px);
+    color: var(--color-white);
+  }
+
+
+  /* Shrinks as the panel does, so the caption keeps its proportion to the
+     frame instead of swelling to fill the smaller card. */
+  &__reelTitle {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: calc(38px - (var(--collapse) * 14px));
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
+  }
+
+  /* --- the rail ----------------------------------------------------------
+   * Fades and slides in as the reel gives up the space. The translate is small
+   * on purpose: this is the cards arriving, not sweeping across the screen. */
+  /* `overflow-x: auto` cannot clip one axis on its own — the browser makes the
+     block a scroll container in both directions, so a card lifting on hover had
+     its top sliced off and its shadow cut into a hard line along the bottom
+     edge. That cut is what read as a border under the card.
+     The padding gives the lift and the shadow somewhere to live; the matching
+     negative margin keeps the row sitting exactly where it did. */
+  &__rail {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-top: 14px;
+    margin-top: -14px;
+    padding-bottom: 30px;
+    margin-bottom: -30px;
+    opacity: var(--collapse);
+    transform: translateX(calc((1 - var(--collapse)) * 28px));
+    /* Nothing to click until it has arrived. */
+    pointer-events: auto;
+
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    cursor: grab;
+    &.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      /* Text selection while dragging turns the whole rail blue. */
+      user-select: none;
+    }
+  }
+
+  &__hint {
+    margin: 18px 0 0;
+    font-size: 13px;
+    color: var(--color-light-1);
+    text-align: right;
+    opacity: var(--collapse);
+  }
+
+  /* --- stacked, below xl -------------------------------------------------
+   * One column, no collapse — the JS sets --collapse to 1 and leaves it there,
+   * so the cards are simply present. */
+  @media (max-width: 1199px) {
+    --collapse: 1 !important;
+
+    &__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    &__reel {
+      /* Stacked, so there is no second column to match — a 16:9 band reads
+         better than a card-height one at full width. */
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    &__rail {
+      transform: none;
+      /* Lets the row run to the screen edge, which is what signals there is
+         more to the right on a phone. */
+      margin-inline: calc(var(--bs-gutter-x, 20px) * -0.5);
+      padding-inline: calc(var(--bs-gutter-x, 20px) * 0.5);
+    }
+
+    &__hint {
+      text-align: left;
+    }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * The trip cards
+ *
+ * These are `.productCard` — the same class, the same markup and the same
+ * styles as the Featured experiences cards further up the page. Nothing below
+ * restyles the card itself; it only gives it a width inside the rail and styles
+ * the one part an experience card has no equivalent for, the adventure tag.
+ * -------------------------------------------------------------------------- */
+
+.tripCard {
+  flex: 0 0 clamp(228px, 19vw, 262px);
+  scroll-snap-align: start;
+  /* The rail is a flex row, and a flex item's default `min-width: auto` refuses
+     to shrink below its content — which would push the row wider than its
+     column. */
+  min-width: 0;
+}
+
+/* Sits in the corner the experience cards use for "Best seller", but reads as a
+   label rather than a shout: white, not a colour block, because it is saying
+   what this is rather than urging anything. */
+.tripCard__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  color: var(--color-dark-1);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+
+  svg {
+    flex-shrink: 0;
+    color: var(--color-blue-1);
+  }
+}
+
+/* The template pins the badge hard into the corner; these cards have rounded
+   media, so it needs insetting to sit on the photograph rather than over its
+   corner. */
+.tripCard .cardImage__leftBadge {
+  top: 10px;
+  left: 10px;
+}
+
+/* The stat tiles under the band. */
+.statTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  &__icon {
+    color: var(--color-blue-1);
+    opacity: 0.85;
+    margin-bottom: 2px;
+  }
+
+  /* Tabular figures. Without them the digits are different widths, so a
+     counting number visibly jitters as it climbs through 1s and 7s. */
+  &__value {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-blue-1);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  &__label {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-blue-1);
+    opacity: 0.75;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * The adventure hand-off
+ *
+ * Covers the page between picking an adventure and arriving at it. Fixed and
+ * above everything, because for its second it is the only thing there is.
+ * -------------------------------------------------------------------------- */
+
+.advTransition {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--color-blue-1);
+  color: var(--color-white);
+  animation: advFadeIn 260ms var(--ease-out) both;
+
+  /* The mark is inverted: a white disc with the adventure drawn in the page's
+     blue. Drawn directly on the blue it was a thin white outline on a strong
+     colour, which is the lowest-contrast way to render line art — the strokes
+     are a pixel wide and the ground is doing all the shouting. Reversing it
+     gives the drawing a quiet ground of its own. */
+  &__mark {
+    display: grid;
+    place-items: center;
+    width: 132px;
+    height: 132px;
+    border-radius: var(--r-full);
+    background: var(--color-white);
+    color: var(--color-blue-1);
+    box-shadow: 0 18px 50px rgba(5, 16, 54, 0.28);
+    /* Rises and settles rather than appearing — the same movement the cards
+       make on hover, so the page feels continuous through the change. */
+    animation: advMarkIn 620ms var(--ease-out) both;
+  }
+
+  /* Explicitly white. It was inheriting a muted blue from the page's heading
+     colour, which on a blue ground left the one word that matters almost
+     unreadable. */
+  &__label {
+    margin: 0;
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(22px, 3vw, 30px);
+    letter-spacing: var(--tracking-display);
+    animation: advMarkIn 620ms 90ms var(--ease-out) both;
+  }
+
+  /* Runs for the length of the hold, so the wait has a visible end. */
+  &__bar {
+    width: min(220px, 50vw);
+    height: 3px;
+    border-radius: var(--r-full);
+    background: rgba(255, 255, 255, 0.28);
+    overflow: hidden;
+  }
+
+  &__barFill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--color-white);
+    transform-origin: left;
+    animation: advBar 1100ms linear both;
+  }
+}
+
+@keyframes advFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes advMarkIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes advBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

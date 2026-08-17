@@ -28,7 +28,7 @@ import Tours3 from "@/components/tours/Tours3";
 import TourCategories from "@/components/home/home-5/TourCategories";
 import Locations from "@/components/home/home-5/Locations";
 import CallToActions from "@/components/home/home-5/CallToActions";
-import DiscountsBanner from "@/components/home/home-5/DiscountsBanner";
+import FeaturedTrips from "@/components/home/home-5/FeaturedTrips";
 import Counter3 from "@/components/counter/Counter3";
 import BlockGuide from "@/components/block/BlockGuide";
 import Testimonial from "@/components/home/home-5/Testimonial";
@@ -245,26 +245,29 @@ const Home = () => {
         </section>
       )}
 
-      {/* 5. Featured adventure trips */}
+      {/* 5. Featured adventure trips.
+          Its own component now rather than a promo tile beside a carousel —
+          it opens as a full-width reel of all four adventures and collapses
+          into a card as you scroll. See components/home/home-5/FeaturedTrips. */}
       {sections.featured_trips && trips.length > 0 && (
-        <section className="layout-pt-md layout-pb-md">
-          <div className="container">
-            <SectionHead section={sections.featured_trips} />
-            <CarouselNav
-              prev="js-tour-discounts-prev"
-              next="js-tour-discounts-next"
-              pag="js-tour-discount-pagination"
-            />
-            <div className="row y-gap-30 pt-40">
-              <div className="col-xl-5">
-                <DiscountsBanner />
-              </div>
-              <div className="col-xl-7">
-                <Tours3 items={trips.slice(0, sections.featured_trips.limit)} />
-              </div>
-            </div>
-          </div>
-        </section>
+        <FeaturedTrips
+          heading={sections.featured_trips.title}
+          subtitle={sections.featured_trips.subtitle}
+          cta={sections.featured_trips.cta}
+          trips={trips.map((trip) => ({
+            href: trip.href,
+            title: trip.title,
+            subtitle: trip.subtitle,
+            duration: trip.duration,
+            location: trip.destination?.name || trip.location,
+            price: trip.displayPrice,
+            seats: trip.departures?.[0]?.seats_available ?? null,
+            image: trip.images?.[0]?.src,
+            imageAlt: trip.images?.[0]?.alt,
+            adventureSlug: trip.adventure?.slug,
+            adventureName: trip.adventure?.name,
+          }))}
+        />
       )}
 
       {/* The numbers strip */}

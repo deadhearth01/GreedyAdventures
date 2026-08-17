@@ -22,14 +22,30 @@ const TourProperties = () => {
     );
   }
 
+  /* No `data-aos` on these rows, deliberately.
+   *
+   * AOS starts an element at opacity 0 and adds `aos-animate` when it scrolls
+   * into view, but it only scans the DOM when it initialises. These rows are
+   * re-rendered on every filter change, so the new nodes were never observed:
+   * they kept `aos-init` without `aos-animate` and sat at opacity 0 — present
+   * in the layout, taking up height, and invisible. Two of five results
+   * disappeared that way after ticking a filter, and the page appeared to jump
+   * as the height changed under the reader.
+   *
+   * A scroll-triggered entrance animation is the wrong tool for a list that
+   * reorders and refilters anyway. The results are the answer to what the
+   * reader just asked for — they should be there when they look.
+   */
   return (
     <>
       {pageResults.map((item) => (
         <div
           className="col-12"
-          key={item?.id}
-          data-aos="fade"
-          data-aos-delay={item?.delayAnimation}
+          /* The listing mixes experiences, courses and trips, and each type
+             numbers its rows from 1 — so `id` alone collides across types and
+             React warns about duplicate keys. The href is unique per product
+             and already carries the type in its path. */
+          key={item?.href || `${item?.type}-${item?.id}`}
         >
           <div className="border-top-light pt-30">
             <div className="row x-gap-20 y-gap-20">

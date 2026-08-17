@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { site } from "@/data/catalog";
 import { headerActions } from "@/data/catalog/navigation";
 import { resolveHref, isExternal } from "@/lib/whatsapp";
+import useMediaQuery from "@/hooks/useMediaQuery";
 import MainMenu from "../MainMenu";
 import MobileMenu from "../MobileMenu";
 
@@ -31,6 +32,15 @@ const PrimaryAction = () => {
 const Header1 = () => {
   const [navbar, setNavbar] = useState(false);
 
+  /* Desktop gets the full menu in the bar, so the hamburger has nothing to
+     open and is not rendered at all — see hooks/useMediaQuery for why this is
+     a mount decision rather than a CSS one. Until the query has been asked
+     (server render, first paint) we assume small, which is the safe default:
+     a header that briefly has a menu button is fine, one that briefly has no
+     way to navigate is not. */
+  const { matches: isDesktop, mounted } = useMediaQuery("(min-width: 1200px)");
+  const showMenuButton = !mounted || !isDesktop;
+
   const changeBackground = () => {
     if (window.scrollY >= 10) {
       setNavbar(true);
@@ -53,27 +63,6 @@ const Header1 = () => {
           <div className="row justify-between items-center">
             <div className="col-auto mobile-col">
               <div className="d-flex items-center">
-                <div className="mr-20 d-flex items-center">
-                  <button
-                    className="d-flex items-center icon-menu text-dark-1 text-20"
-                    data-bs-toggle="offcanvas"
-                    aria-controls="mobile-sidebar_menu"
-                    data-bs-target="#mobile-sidebar_menu"
-                  ></button>
-
-                  <div
-                    className="offcanvas offcanvas-start  mobile_menu-contnet"
-                    tabIndex="-1"
-                    id="mobile-sidebar_menu"
-                    aria-labelledby="offcanvasMenuLabel"
-                    data-bs-scroll="true"
-                  >
-                    <MobileMenu />
-                    {/* End MobileMenu */}
-                  </div>
-                </div>
-                {/* humberger menu */}
-
                 <Link href="/" className="header-logo mr-20">
                   <img src={site.brand.logo_dark} alt={site.brand.name} />
                   <img src={site.brand.logo_dark} alt="" aria-hidden />
@@ -92,17 +81,43 @@ const Header1 = () => {
             {/* End col */}
 
             <div className="col-auto">
-              <div className="d-flex items-center ml-20 is-menu-opened-hide md:d-none">
-                {/* Start btn-group */}
-                <div className="header__buttons d-flex items-center is-menu-opened-hide">
-                  {/* This build has no accounts, so the template's Sign In and
-                      Register buttons are replaced by the one action that
-                      matters. Label and link come from data/catalog. */}
-                  {headerActions.primary.enabled && (
+              <div className="d-flex items-center">
+                {/* This build has no accounts, so the template's Sign In and
+                    Register buttons are replaced by the one action that
+                    matters. Label and link come from data/catalog. */}
+                {headerActions.primary.enabled && (
+                  <div className="header__buttons d-flex items-center is-menu-opened-hide">
                     <PrimaryAction />
-                  )}
-                </div>
-                {/* End btn-group */}
+                  </div>
+                )}
+
+                {/* The menu button, on the right where a thumb reaches it —
+                    it was on the far left, which on a phone is the hardest
+                    corner of the screen to get to one-handed. */}
+                {showMenuButton && (
+                  <>
+                    <button
+                      className="header__menuToggle"
+                      type="button"
+                      data-bs-toggle="offcanvas"
+                      aria-controls="mobile-sidebar_menu"
+                      data-bs-target="#mobile-sidebar_menu"
+                      aria-label="Open menu"
+                    >
+                      <i className="icon-menu" aria-hidden="true" />
+                    </button>
+
+                    <div
+                      className="offcanvas offcanvas-end mobile_menu-contnet"
+                      tabIndex="-1"
+                      id="mobile-sidebar_menu"
+                      aria-labelledby="offcanvasMenuLabel"
+                      data-bs-scroll="true"
+                    >
+                      <MobileMenu />
+                    </div>
+                  </>
+                )}
               </div>
             </div>
             {/* End col-auto */}
