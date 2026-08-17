@@ -41,13 +41,13 @@
      corner gave #3b46ea, which is close but not the same — and their number is
      the one that should win, because they have the uncompressed master and a
      sampled pixel is only ever as good as the encode it came through. */
-  --footer-blue: #3b48e9;
+  --footer-blue: #3242e0;
   background-color: var(--footer-blue) !important;
 }
 
 .footerBanner {
   position: relative;
-  background: var(--footer-blue, #3b48e9);
+  background: var(--footer-blue, #3242e0);
   line-height: 0;
 
   /* The whole picture, uncropped.
