@@ -41,3 +41,11 @@ yarn-error.log*
 /public/images.zip
 /public/russia-brochure.pdf
 .claude/
+
+# Image and video masters. Multi-megabyte originals that exist only to be
+# re-exported from — the optimised files the site actually serves live in
+# public/ and are committed. Keeping 500 MB of PNG in git history would make
+# every clone of this repo pay for files no deploy ever reads.
+# Keep the README and the build scripts; ignore the binaries.
+assets/source/**/*.png
+assets/source/**/*.zip

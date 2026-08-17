@@ -11,7 +11,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
-SRC=assets/source/shiva-footer-banner.png
+# The version carrying the wordmark. The plain one is kept beside it in case
+# the text ever needs to come back out.
+SRC=assets/source/shiva-footer-banner-withtext.png
 OUT=public/img/footer
 mkdir -p "$OUT"
 
