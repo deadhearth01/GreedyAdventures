@@ -1,0 +1,301 @@
+/* -----------------------------------------------------------------------------
+ * THE BLOG
+ * -------------------------------------------------------------------------- */
+
+.blogHero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(320px, 46vh, 460px);
+  overflow: hidden;
+  background: var(--color-dark-1);
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* The doorframe is on the left of the frame and the reef on the right; this
+       keeps both when the aspect is cropped hard on a narrow screen. */
+    object-position: center;
+  }
+
+  /* Dark at the bottom where the words are, clear at the top where the picture
+     is. A flat scrim over the whole image would waste the photograph. */
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(5, 16, 54, 0.82) 0%,
+      rgba(5, 16, 54, 0.42) 38%,
+      rgba(5, 16, 54, 0.05) 72%
+    );
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__copy {
+    max-width: 640px;
+    padding-bottom: clamp(28px, 5vw, 56px);
+    color: var(--color-white);
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--t-h1);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-white);
+  }
+
+  &__subtitle {
+    margin: 12px 0 0;
+    font-size: clamp(15px, 1.6vw, 18px);
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.86);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Category filters
+ * -------------------------------------------------------------------------- */
+
+.blogFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 36px;
+
+  &__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--r-full);
+    background: transparent;
+    color: var(--color-dark-1);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--color-blue-1);
+      color: var(--color-blue-1);
+    }
+
+    &.is-active {
+      background: var(--color-blue-1);
+      border-color: var(--color-blue-1);
+      color: var(--color-white);
+    }
+  }
+
+  /* How many articles are behind each filter. Without it people click a
+     category to find out whether it is worth clicking. */
+  &__count {
+    font-size: 12px;
+    opacity: 0.65;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * The cards
+ * -------------------------------------------------------------------------- */
+
+.blogLead {
+  margin-bottom: 40px;
+}
+
+.blogGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 30px;
+}
+
+.postCard {
+  &__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  &__media {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--r-sm);
+    background: var(--color-light-2);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform var(--dur-slow) var(--ease-out);
+    }
+  }
+
+  &__link:hover &__media img {
+    transform: scale(1.04);
+  }
+
+  /* On the photograph rather than above the title, so the text block below is
+     date, title, action — three lines that read as one unit. */
+  &__category {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    padding: 5px 11px;
+    border-radius: var(--r-full);
+    background: rgba(255, 255, 255, 0.93);
+    backdrop-filter: blur(6px);
+    color: var(--color-dark-1);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding-top: 16px;
+    min-width: 0;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--color-light-1);
+  }
+
+  &__dot {
+    opacity: 0.6;
+  }
+
+  &__title {
+    margin: 8px 0 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.32;
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-dark-1);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__excerpt {
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-light-1);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 14px;
+    color: var(--color-blue-1);
+    font-size: 14px;
+    font-weight: 500;
+
+    i {
+      font-size: 11px;
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+  }
+
+  &__link:hover &__more i {
+    transform: translate(2px, -2px);
+  }
+
+  /* --- the lead article ---------------------------------------------------
+   * Side by side above lg so it reads as the cover story rather than a bigger
+   * version of the same card. */
+  &--lead {
+    .postCard__link {
+      @media (min-width: 992px) {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 34px;
+        align-items: center;
+      }
+    }
+
+    .postCard__media {
+      aspect-ratio: 16 / 10;
+    }
+
+    .postCard__title {
+      font-size: clamp(22px, 2.6vw, 30px);
+      line-height: 1.2;
+      -webkit-line-clamp: 3;
+    }
+
+    .postCard__body {
+      padding-top: 18px;
+
+      @media (min-width: 992px) {
+        padding-top: 0;
+      }
+    }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Nothing behind a filter
+ * -------------------------------------------------------------------------- */
+
+.blogEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 60px 20px;
+  text-align: center;
+
+  &__icon {
+    color: var(--color-light-1);
+    opacity: 0.7;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 16px;
+    color: var(--color-light-1);
+  }
+
+  &__reset {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-blue-1);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+}
