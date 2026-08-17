@@ -322,6 +322,24 @@
   display: flex;
   align-items: flex-end;
   min-height: clamp(260px, 34vh, 380px);
+
+  /* The four adventure pages are landing pages, not filtered listings — they
+     are where someone arrives having decided which sport they want, and the
+     photograph is most of the answer to "is this for me". At the listing height
+     they read as a band with a title in it rather than as the top of a page
+     about that sport. */
+  &--adventure {
+    min-height: clamp(380px, 58vh, 560px);
+
+    .listingHero__title {
+      font-size: var(--t-display);
+    }
+
+    .listingHero__subtitle {
+      max-width: 620px;
+      font-size: clamp(16px, 1.7vw, 19px);
+    }
+  }
   overflow: hidden;
   background: var(--color-dark-1);
 

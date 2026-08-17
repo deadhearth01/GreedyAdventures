@@ -63,49 +63,40 @@
 }
 
 /* -----------------------------------------------------------------------------
- * Footer links are underlined
+ * Footer links underline on hover
  *
- * White text on a blue ground gives a link nothing to distinguish it by: there
- * is no colour change available, and hover only helps someone who has already
- * guessed there is something to hover. A whole column of navigation read as a
- * list of words.
+ * The first version of this underlined them at rest, on the reasoning that
+ * white on blue leaves a link no colour to distinguish it by. That was wrong in
+ * practice: fifteen permanently underlined items turn three tidy columns into a
+ * ruled page, and it is worse to read than the problem it solved.
  *
- * Selected by structure rather than by class, because the template's footer
- * markup has no class on the link lists — the first attempt at this targeted
- * .footer-content and .copyright, neither of which exists here, and matched
- * nothing at all. What it does have is a column of links in a flex-column and
- * the legal row in a flex row, and those are stable.
+ * It also quietly removed the slide the links already had on hover, which was
+ * doing the job — a link that moves when you point at it has announced itself.
+ * The underline joins that rather than replacing it.
  *
- * Faint at rest and thicker on hover: enough to read as a link without ruling
- * the whole column.
+ * Selected by structure, not class: this markup has no class on the link lists.
+ * An earlier attempt targeted .footer-content and .copyright, neither of which
+ * exists here, and matched nothing at all.
  * -------------------------------------------------------------------------- */
 
 .footer.footer-blue_custom {
-  /* The navigation columns, and the legal row beside the copyright. */
   .d-flex.flex-column > a,
-  .d-flex.x-gap-15 > a {
+  .d-flex.x-gap-15 > a,
+  .col-sm-6 > a {
+    /* `underline` with a transparent colour rather than `none`, so the line is
+       already laid out. Switching text-decoration-line on hover reflows the
+       text box by a pixel; switching only its colour does not. */
     text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.42);
+    text-decoration-color: transparent;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     transition: text-decoration-color var(--dur-fast) var(--ease-out),
-      text-decoration-thickness var(--dur-fast) var(--ease-out);
+      color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
 
     &:hover {
-      text-decoration-color: #fff;
-      text-decoration-thickness: 2px;
-    }
-  }
-
-  /* The phone number and email address in the contact block — same reasoning,
-     and they are the two most likely things anyone actually wants to click. */
-  .col-sm-6 > a {
-    text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.42);
-    text-underline-offset: 3px;
-
-    &:hover {
-      text-decoration-color: #fff;
+      color: #fff;
+      text-decoration-color: currentColor;
     }
   }
 

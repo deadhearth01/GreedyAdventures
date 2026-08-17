@@ -948,16 +948,12 @@ const rows = [
     ],
     images_json: [
       {
-        file: "canopy-tall.jpg",
-        alt: "Paraglider under canopy above the valley"
+        file: "paragliding-flight.jpg",
+        alt: "A paraglider above the Himalayan foothills"
       },
       {
-        file: "pokhara.jpg",
-        alt: "Phewa Lake and the Pokhara valley"
-      },
-      {
-        file: "pokhara-3.jpg",
-        alt: "Himalayan skyline above Pokhara"
+        file: "paragliding-wing.jpg",
+        alt: "A paraglider wing against layered ridgelines"
       }
     ],
     short_description: "Run off the hill at Sarangkot and fly the ridge above Phewa Lake, with the Annapurna range on the skyline.",
@@ -1071,12 +1067,12 @@ const rows = [
     ],
     images_json: [
       {
-        file: "canopy-portrait.jpg",
-        alt: "Pilot under canopy"
+        file: "paragliding-flight.jpg",
+        alt: "A paraglider above the Himalayan foothills"
       },
       {
-        file: "pokhara-2.jpg",
-        alt: "Mountain valley from the air"
+        file: "paragliding-wing.jpg",
+        alt: "A paraglider wing against layered ridgelines"
       }
     ],
     short_description: "Take off from Billing at 2,400 m and fly the ridge down the Kangra valley to the landing meadow at Bir.",
@@ -1187,12 +1183,12 @@ const rows = [
     ],
     images_json: [
       {
-        file: "thailand.jpg",
-        alt: "Clear water off the Thai coast"
+        file: "scuba-reef.jpg",
+        alt: "Divers over a shallow tropical reef"
       },
       {
-        file: "aerial-2.jpg",
-        alt: "Sea and coastline from above"
+        file: "scuba-divers.jpg",
+        alt: "Two divers descending over coral"
       }
     ],
     short_description: "A first breath underwater with an instructor beside you the whole time. No course, no exam, no certification needed.",
@@ -1307,12 +1303,12 @@ const rows = [
     ],
     images_json: [
       {
-        file: "russia.jpg",
-        alt: "Snow-covered mountain slopes"
+        file: "snowboarding-ride.jpg",
+        alt: "A snowboarder carving through fresh snow"
       },
       {
-        file: "russia-trip.jpg",
-        alt: "Riders on a mountain trip"
+        file: "snowboarding-trees.jpg",
+        alt: "A snowboarder riding between snow-covered pines"
       }
     ],
     short_description: "One day on Gulmarg's lower slopes with an instructor, board and boots, and the gondola pass included.",

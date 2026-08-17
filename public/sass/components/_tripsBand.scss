@@ -152,8 +152,14 @@
 
   /* Shrinks as the panel does, so the caption keeps its proportion to the
      frame instead of swelling to fill the smaller card. */
+  /* Explicitly white. It was inheriting the page's heading colour — a dark navy
+     — which over footage that runs from bright cloud to dark water was somewhere
+     between low-contrast and invisible. The gradient underneath already darkens
+     the bottom of the frame; the type only had to stop fighting it. */
   &__reelTitle {
     margin: 0;
+    color: var(--color-white);
+    text-shadow: 0 1px 16px rgba(5, 16, 54, 0.45);
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: calc(38px - (var(--collapse) * 14px));

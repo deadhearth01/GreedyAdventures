@@ -96,6 +96,27 @@ echo "shop"
 mkdir -p public/img/shop
 export_pair public/img/shop/hero 2400 82 4 "assets/source/shop-kit-flatlay.png"
 
+echo "product photographs for the non-skydiving sports"
+# Every paragliding, diving and snowboarding product was pointing at a skydiving
+# photograph — a parachute canopy stood in for a paraglider, an aerial of
+# Thailand stood in for a reef, and a Russian dropzone stood in for Gulmarg. The
+# client has real artwork for all three now, so these give each sport two frames
+# of its own to draw on: the wide hero crop and the square card crop.
+#
+# They land in public/img/client, which is where img() resolves catalogue
+# filenames from — the same convention the skydiving photographs already use.
+product () { # name  master
+  ffmpeg -y -v error -i "$SRC/$2.png" -vf "scale=1200:800:force_original_aspect_ratio=increase,crop=1200:800" -q:v 4 "public/img/client/$1.jpg"
+  ffmpeg -y -v error -i "$SRC/$2.png" -vf "scale=800:800:force_original_aspect_ratio=increase,crop=800:800"   -q:v 4 "public/img/client/sq/$1.jpg"
+}
+
+product paragliding-flight  "Paragliding Hero"
+product paragliding-wing    "Paragliding Card Square"
+product scuba-reef          "Scuba Diving Hero"
+product scuba-divers        "Scuba Card Square"
+product snowboarding-ride   "Snowboarding Hero _ Flat Light"
+product snowboarding-trees  "Snowboarding Card Square"
+
 echo "trip photographs"
 # These replace frames pulled from the stock videos. The catalogue stores a bare
 # filename and resolves it through img(); the wide file lives at the root of

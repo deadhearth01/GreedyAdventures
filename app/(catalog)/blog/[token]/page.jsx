@@ -48,6 +48,20 @@ const BlogPost = async (props) => {
   // DetailsContent expects the template's field names.
   const blog = { ...post, img: img(post.cover_image?.file), date: post.display_date };
 
+  /* Same category first, then anything else, and never this article. The old
+     version showed a fixed list of template posts, so "related" was decoration
+     — this at least keeps someone reading about the thing they were reading
+     about. Three, not four: a row of three reads as a suggestion, a row of four
+     reads as the rest of the blog. */
+  const others = getBlogPosts()
+    .filter((p) => p.id !== post.id)
+    .map((p) => ({ ...p, href: buildHref("blog_post", p) }));
+
+  const related = [
+    ...others.filter((p) => p.category === post.category),
+    ...others.filter((p) => p.category !== post.category),
+  ].slice(0, 3);
+
   return (
     <>
       <div className="header-margin" />
@@ -102,20 +116,17 @@ const BlogPost = async (props) => {
         </div>
       </article>
 
-      <section className="layout-pt-md layout-pb-lg">
-        <div className="container">
-          <div className="row justify-center text-center">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Related guides</h2>
-              </div>
-            </div>
+      {related.length > 0 && (
+        <section className="layout-pt-md layout-pb-lg">
+          <div className="container">
+            {/* Left-aligned, like every other section heading on the site. The
+                centred sectionTitle was the last thing on this page still using
+                the template's centred treatment. */}
+            <h2 className="detailSection__title">Keep reading</h2>
+            <RelatedBlog posts={related} />
           </div>
-          <div className="row y-gap-30 pt-40">
-            <RelatedBlog />
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <CallToActions />
       <SiteFooter />

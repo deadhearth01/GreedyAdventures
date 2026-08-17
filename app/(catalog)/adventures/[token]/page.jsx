@@ -56,6 +56,7 @@ const AdventurePage = async (props) => {
          tabs. Named from the slug, so a fifth adventure only needs its file
          dropped in. */
       hero={`/img/adventures/${adventure.slug}-hero`}
+      heroVariant="adventure"
       title={adventure.name}
       subtitle={comingSoon ? adventure.tagline : adventure.description}
       items={comingSoon ? [] : items}

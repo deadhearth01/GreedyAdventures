@@ -73,6 +73,14 @@ const BookPage = async (props) => {
 
   return (
     <ListingPage
+      /* The adventure's own photograph, same as its /adventures and /learn
+         pages. Someone reaching /book/scuba-diving-a3 has already chosen the
+         sport, so a grey band with the word on it is the least useful thing the
+         top of the page could be. Named from the slug, so every adventure —
+         and every adventure × country pair, which shares the slug — gets the
+         right one with no per-page wiring. */
+      hero={`/img/adventures/${adventure.slug}-hero`}
+      heroVariant="adventure"
       title={country ? `${adventure.name} in ${country.name}` : adventure.name}
       subtitle={country ? country.intro : adventure.tagline}
       items={items}

@@ -60,32 +60,45 @@ const LearnAdventure = async (props) => {
       href: buildHref("blog_post", p),
     }));
 
+
   return (
     <>
       <div className="header-margin" />
       <SiteHeader />
 
-      <section className="pt-40 pb-40 bg-light-2">
-        <div className="container">
-          <div className="row x-gap-10 y-gap-5 items-center text-14 text-light-1 justify-center mb-10">
-            <div className="col-auto">
-              <Link href="/">Home</Link>
-            </div>
-            <div className="col-auto">&gt;</div>
-            <div className="col-auto">
-              <Link href="/learn">Learn</Link>
-            </div>
-            <div className="col-auto">&gt;</div>
-            <div className="col-auto">
-              <span className="text-dark-1">{adventure.name}</span>
-            </div>
-          </div>
+      {/* The adventure's own photograph, same treatment as its /adventures page.
+          This was the last route still opening on a grey band — and it is the
+          page someone lands on having decided to learn this sport, which is the
+          least appropriate place on the site for a heading with nothing behind
+          it. */}
+      <section className="listingHero listingHero--adventure">
+        <picture>
+          <source
+            type="image/webp"
+            srcSet={`/img/adventures/${adventure.slug}-hero.webp`}
+          />
+          <img
+            src={`/img/adventures/${adventure.slug}-hero.jpg`}
+            alt=""
+            className="listingHero__image"
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="listingHero__scrim" />
 
-          <div className="text-center">
-            <h1 className="pageTitle">Learn {adventure.name}</h1>
-            <p className="text-15 text-light-1 mt-10">
+        <div className="container">
+          <div className="listingHero__copy">
+            <div className="listingHero__crumbs">
+              <Link href="/">Home</Link>
+              <span className="listingHero__sep">&rsaquo;</span>
+              <Link href="/learn">Learn</Link>
+              <span className="listingHero__sep">&rsaquo;</span>
+              <span>{adventure.name}</span>
+            </div>
+            <h1 className="listingHero__title">Learn {adventure.name}</h1>
+            <p className="listingHero__subtitle">
               {courses.length > 0
-                ? `${courses.length} ${courses.length === 1 ? "course" : "courses"} at ${adventure.name === "Skydiving" ? "Pattaya Dropzone" : adventure.name}`
+                ? `${courses.length} ${courses.length === 1 ? "course" : "courses"} — ${adventure.tagline}`
                 : adventure.tagline}
             </p>
           </div>

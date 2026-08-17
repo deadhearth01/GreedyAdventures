@@ -50,13 +50,15 @@ const ListingPage = ({
      adventure pages do. A grey band with a heading is what made those pages
      feel like the same page four times with a different word at the top. */
   hero,
+  /* Adventure landing pages get a taller hero than a filtered listing does. */
+  heroVariant,
 }) => (
   <>
     <div className="header-margin" />
     <SiteHeader />
 
     {hero ? (
-      <section className="listingHero">
+      <section className={`listingHero ${heroVariant ? `listingHero--${heroVariant}` : ""}`}>
         <picture>
           <source type="image/webp" srcSet={`${hero}.webp`} />
           <img src={`${hero}.jpg`} alt="" className="listingHero__image" fetchPriority="high" />

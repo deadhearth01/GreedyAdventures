@@ -8,6 +8,15 @@ import Link from "next/link";
 import CardImageSlider from "@/components/catalog/CardImageSlider";
 import { useTourFilters } from "./FilterContext";
 
+/* What the operator is certified by, per adventure. Each of the four is a real
+   and different body, which is exactly why one line cannot cover them. */
+const CREDENTIAL = {
+  skydiving: "USPA-certified instructors",
+  paragliding: "Licensed paragliding pilots",
+  "scuba-diving": "PADI-certified instructors",
+  snowboarding: "Local mountain guides",
+};
+
 const TourProperties = () => {
   const { pageResults, results } = useTourFilters();
 
@@ -87,12 +96,24 @@ const TourProperties = () => {
                 {/* End .row */}
                 <h3 className="text-18 lh-16 fw-500">{item?.title}</h3>
                 <p className="text-14 lh-14 mt-5">{item?.location}</p>
+                {/* Who runs it, per sport.
+                    This line was hardcoded to "USPA-certified instructors" on
+                    every card, so a PADI diving course and a Gulmarg snowboard
+                    day both claimed a skydiving qualification. USPA does not
+                    certify divers; saying it does is worse than saying nothing,
+                    because it is the one claim on the card a reader might rely
+                    on. */}
                 <div className="text-14 lh-15 fw-500 mt-20">
-                  USPA-certified instructors
+                  {CREDENTIAL[item?.adventure?.slug] || "Qualified instructors"}
                 </div>
-                <div className="text-14 text-green-2 fw-500 lh-15 mt-5">
-                  Free cancellation
-                </div>
+                {/* Only when the product actually offers it — it was printed on
+                    everything, including the trips whose deposits are explicitly
+                    non-refundable. */}
+                {item?.freeCancellation && (
+                  <div className="text-14 text-green-2 fw-500 lh-15 mt-5">
+                    Free cancellation
+                  </div>
+                )}
               </div>
               {/* End col-md */}
 
@@ -125,7 +146,9 @@ const TourProperties = () => {
                 <div className="text-22 lh-12 fw-600 mt-5">
                   {item?.priceLabel || `฿${item?.price}`}
                 </div>
-                <div className="text-14 text-light-1 mt-5">per jumper</div>
+                {/* "per jumper" on a dive course reads as a copy-paste, which
+                    is what it was. */}
+                <div className="text-14 text-light-1 mt-5">per person</div>
 
                 {/* Catalog items carry their own href; the template's own tour
                     data falls back to the old route. */}

@@ -899,12 +899,12 @@ const rows = [
     ],
     images_json: [
       {
-        file: "thailand.jpg",
-        alt: "Clear water off Koh Tao"
+        file: "scuba-reef.jpg",
+        alt: "Divers over a shallow tropical reef"
       },
       {
-        file: "aerial-2.jpg",
-        alt: "Sea and coastline from above"
+        file: "scuba-divers.jpg",
+        alt: "Two divers descending over coral"
       }
     ],
     short_description: "The entry-level diving licence, done where it is cheapest to do properly: theory, five confined-water sessions and four open-water dives.",
@@ -1026,12 +1026,12 @@ const rows = [
     ],
     images_json: [
       {
-        file: "canopy-portrait.jpg",
-        alt: "Pilot under canopy"
+        file: "paragliding-flight.jpg",
+        alt: "A paraglider above the Himalayan foothills"
       },
       {
-        file: "pokhara-2.jpg",
-        alt: "Mountain valley from the air"
+        file: "paragliding-wing.jpg",
+        alt: "A paraglider wing against layered ridgelines"
       }
     ],
     short_description: "The first pilot rating: ground handling, low flights on the training slope, then supervised solo flights from the top.",
@@ -1147,12 +1147,12 @@ const rows = [
     ],
     images_json: [
       {
-        file: "russia.jpg",
-        alt: "Snow-covered mountain slopes"
+        file: "snowboarding-ride.jpg",
+        alt: "A snowboarder carving through fresh snow"
       },
       {
-        file: "russia-trip.jpg",
-        alt: "Riders on a mountain trip"
+        file: "snowboarding-trees.jpg",
+        alt: "A snowboarder riding between snow-covered pines"
       }
     ],
     short_description: "Three consecutive days with the same instructor, board and boots included, taking you from the nursery slope to gondola phase one.",
