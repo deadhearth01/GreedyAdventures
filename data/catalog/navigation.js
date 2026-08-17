@@ -41,19 +41,19 @@ const content = {
   pageHeadings: {
     adventures: {
       title: "Adventures",
-      subtitle: "Skydiving today, with more on the way"
+      subtitle: "Four ways to spend the best day of your year"
     },
     book: {
       title: "Book",
-      subtitle: "Every jump, course and trip we run — filter it down to yours"
+      subtitle: "Every experience, course and trip we run — filter it down to yours"
     },
     learn: {
       title: "Learn",
-      subtitle: "Courses and beginner guides, from first jump to licence"
+      subtitle: "Courses and beginner guides, from your first time to qualified"
     },
     "adventure-trips": {
       title: "Adventure Trips",
-      subtitle: "Multi-day camps and fixed-date trips"
+      subtitle: "Multi-day camps and fixed-date trips across all four adventures"
     },
     shop: {
       title: "Shop",
@@ -64,8 +64,8 @@ const content = {
       subtitle: "Destination guides, costs and planning, written by our instructors"
     },
     destinations: {
-      title: "Dropzones",
-      subtitle: "Where we fly, and what runs at each one"
+      title: "Destinations",
+      subtitle: "Every place we run, and what you can do at each one"
     }
   },
   headerActions: {

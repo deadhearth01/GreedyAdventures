@@ -29,7 +29,7 @@ const content = {
   about: {
     slug: "about",
     title: "About Greedy Adventures",
-    subtitle: "One jump changed everything. Now we run them.",
+    subtitle: "One jump changed everything. Now we run four adventures.",
     seo_title: "About Greedy Adventures",
     seo_description: "How Greedy Adventures started, who flies the jumps, and how we run tandems, courses and adventure trips.",
     blocks: [
@@ -183,7 +183,7 @@ const content = {
   helpCenter: {
     slug: "help-center",
     title: "Help centre",
-    subtitle: "Everything people ask before their first jump.",
+    subtitle: "Everything people ask before their first time.",
     seo_title: "Help Centre — Greedy Adventures",
     seo_description: "Booking, safety, requirements, what to bring, courses and cancellations — answered.",
     blocks: [
@@ -211,7 +211,7 @@ const content = {
   becomeInstructor: {
     slug: "become-expert",
     title: "Fly with Greedy Adventures",
-    subtitle: "For instructors, camera flyers and riggers who want more loads.",
+    subtitle: "For instructors, guides, divemasters and camera flyers who want more days out.",
     seo_title: "Work With Us — Greedy Adventures",
     seo_description: "Instructor, camera flyer and rigger opportunities with Greedy Adventures across Thailand, Nepal, Dubai and Russia.",
     blocks: [
@@ -313,7 +313,7 @@ const content = {
     },
     secondary_cta: {
       label: "See all packages",
-      href: "/book/skydiving-in-thailand-a1-c1"
+      href: "/book"
     }
   }
 };

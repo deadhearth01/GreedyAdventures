@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Provider } from "react-redux";
 import { store } from "../../store/store";
+import SmoothScroll from "./SmoothScroll";
 
 export default function ClientProviders({ children }) {
   const pathname = usePathname();
@@ -36,5 +37,10 @@ export default function ClientProviders({ children }) {
     return () => clearTimeout(timeout);
   }, [pathname]);
 
-  return <Provider store={store}>{children}</Provider>;
+  return (
+    <Provider store={store}>
+      <SmoothScroll />
+      {children}
+    </Provider>
+  );
 }

@@ -28,8 +28,8 @@ const content = {
   brand: {
     name: "Greedy Adventures",
     title_suffix: "Greedy Adventures",
-    tagline: "Skydiving experiences, courses and adventure trips",
-    description: "Tandem skydives, AFF and A-Licence courses, group jumps and adventure trips across Thailand, Nepal, Dubai and India.",
+    tagline: "Skydiving, paragliding, diving and snowboarding",
+    description: "Tandem skydives and licence courses, paragliding in the Himalaya, diving on Koh Tao and snowboarding in Kashmir — booked on WhatsApp, paid on the day.",
     logo_dark: "/img/general/logo-dark.svg",
     logo_light: "/img/general/logo-light.svg"
   },
@@ -56,7 +56,7 @@ const content = {
       coming_soon: "Hi Greedy Adventures — let me know when {product} launches.",
       general: "Hi Greedy Adventures — I have a question."
     },
-    reassurance: "No advance payment needed — pay at the dropzone on the day."
+    reassurance: "No advance payment needed — you pay on the day."
   },
   display: {
     language_label: "English (US)",

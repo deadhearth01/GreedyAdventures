@@ -16,6 +16,30 @@ Edit these in `content/greedy.sqlite` (`experiences` and `courses` tables, `pric
 | Gulmarg Snowboard Day | INR | 6,500 | Indicative — instructor, gear and gondola pass |
 | Snowboard Beginner Course (3 days) — Gulmarg | INR | 17,000 | Indicative |
 
+## Adventure trips for paragliding, scuba and snowboarding — placeholders
+
+Three trips were added so the Featured adventure trips section covers all four adventures rather than only skydiving:
+
+| Trip | Adventure | Indicative price | Dates |
+|---|---|---|---|
+| Bir Billing Flying Week | Paragliding | ฿44,000 | 10–17 Oct 2026 |
+| Koh Tao Dive Week | Scuba | ฿32,000 | 5–12 Sep 2026 |
+| Gulmarg Powder Week | Snowboarding | ฿58,000 | 23–30 Jan 2027 |
+
+**Dates, prices and seat counts are indicative** and need the operator's real numbers. The itineraries and inclusions were written from how these trips normally run at each site — check them against what you actually intend to deliver, particularly the guide arrangements at Bir and the avalanche kit at Gulmarg.
+
+**None of the three has a partner set.** The `partners` table only holds dropzones; the flying school, dive centre and mountain guide need adding before these pages can say who runs them.
+
+**The card photographs are frames pulled from the stock videos** in `public/stock-videos`, sitting at `public/img/client/{,sq/}{paragliding,scuba,snowboarding}-trip.jpg`. They are on-topic and legally fine as stock, but they are not the client's own operations. Replace when the real photographs arrive.
+
+## The homepage showreel
+
+`public/video/adventure-reel.mp4` is cut from the five stock clips by `scripts/media/build-adventure-reel.sh` — 12 seconds, one clip per adventure, crossfaded and looping seamlessly. Rerun that script after dropping new footage into `public/stock-videos`.
+
+## The "25K+" figure
+
+Kept from the original copy and relabelled from "Jumps logged" to "Adventures logged". It was never verified here and broadening the label does not make it more or less true — **confirm the real number** before launch, or drop the stat.
+
 ## Reviews — placeholders, and they matter
 
 The homepage reviews band shows **14 reviews. Ten of them are placeholders** written to be plausible and specific to the product they sit against. Nobody said them.

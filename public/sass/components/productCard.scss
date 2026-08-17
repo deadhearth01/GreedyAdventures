@@ -173,7 +173,10 @@
     /* The chips inside are absolutely positioned. Without this they resolve
        against some ancestor further up and land on top of the price. */
     position: relative;
-    border-radius: var(--r-md);
+    /* Was var(--r-md), which put a 16px corner inside a 12px card — an inner
+       radius wider than the box holding it, which reads as a misalignment even
+       when you cannot say why. Matches the card now. */
+    border-radius: var(--r-sm);
   }
 
   /* 1.15 was a lurch on hover — the image visibly jumped past the frame.

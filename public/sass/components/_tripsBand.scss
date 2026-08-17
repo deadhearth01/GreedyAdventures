@@ -1,0 +1,463 @@
+/* -----------------------------------------------------------------------------
+ * FEATURED ADVENTURE TRIPS
+ *
+ * The whole section is driven by one number: `--collapse`, which GSAP scrubs
+ * from 0 to 1 as the band scrolls through the viewport. Everything below reads
+ * that number and nothing else animates on its own.
+ *
+ * Keeping the state in a single custom property is what makes this reversible
+ * and interruptible for free. There is no "opening" or "closing" class to get
+ * stuck in, no transition to finish — at any moment the layout is a pure
+ * function of scroll position, so scrolling back up runs it backwards exactly.
+ * -------------------------------------------------------------------------- */
+
+.tripsBand {
+  --collapse: 0;
+
+  /* The reel's share of the row. Full width at rest, and 42% once collapsed —
+     wide enough that the footage still reads as film rather than a thumbnail. */
+  --reel-w: calc(100% - (var(--collapse) * 58%));
+
+  /* One card height, used by both columns. The cards read it directly and the
+     reel interpolates down to it, so at the end of the collapse the panel and
+     the row of cards finish at exactly the same line. */
+  --card-h: clamp(360px, 27vw, 412px);
+
+  /* The reel is 180px taller than a card while it is the subject, and exactly
+     a card tall once it has stepped aside. Driving its height rather than its
+     aspect ratio is what guarantees the two columns end level — an aspect ratio
+     resolves against whatever width the column happens to have, which is never
+     the same number as the card height. */
+  --reel-h: calc(var(--card-h) + ((1 - var(--collapse)) * 180px));
+
+  padding-top: var(--section-gap-sm);
+  padding-bottom: var(--section-gap-sm);
+  overflow: hidden;
+
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-heading);
+    font-size: var(--t-h2);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-dark-1);
+    margin: 0;
+  }
+
+  &__titleIcon {
+    color: var(--color-blue-1);
+    flex-shrink: 0;
+  }
+
+  &__subtitle {
+    margin: 6px 0 0;
+    font-size: 15px;
+    color: var(--color-light-1);
+  }
+
+  /* Same radius token as every other button — base/_button.scss sets
+     var(--r-sm). It was a pill, which made it the only button on the page
+     with a different shape. */
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 22px;
+    border-radius: var(--r-sm);
+    background: var(--color-blue-2);
+    color: var(--color-blue-1);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      background: var(--color-blue-1);
+      color: var(--color-white);
+    }
+  }
+
+  /* --- the two columns ---------------------------------------------------
+   * `minmax(0, 1fr)` on the rail, not `1fr`. A plain 1fr has an automatic
+   * minimum of its content, so a row of cards would refuse to shrink below
+   * their combined width and push the grid wider than the page. minmax(0,…)
+   * lets it collapse to nothing while the reel is still full width. */
+  &__grid {
+    display: grid;
+    grid-template-columns: var(--reel-w) minmax(0, 1fr);
+    gap: calc(var(--collapse) * 24px);
+    align-items: start;
+  }
+
+  /* --- the reel ----------------------------------------------------------
+   * Aspect ratio travels with the collapse: a wide cinematic band while it is
+   * the subject, squarer once it is sitting beside the trips. Animating the
+   * ratio rather than a fixed height means the video is never letterboxed and
+   * never jumps. */
+  &__reel {
+    position: relative;
+    height: var(--reel-h);
+    align-self: start;
+    /* var(--r-sm), same as the cards beside it and every other card on the
+       page. A large panel can carry a larger radius in the abstract, but not
+       when it sits in the same row as things that do not. */
+    border-radius: var(--r-sm);
+    overflow: hidden;
+    background: var(--color-dark-1);
+    min-width: 0;
+  }
+
+  &__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Keeps the caption legible over footage that runs from bright snow to dark
+     water within one loop. */
+  &__reelOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(5, 16, 54, 0.72) 0%,
+      rgba(5, 16, 54, 0.25) 38%,
+      rgba(5, 16, 54, 0) 68%
+    );
+  }
+
+  &__reelCopy {
+    position: absolute;
+    left: clamp(20px, 3vw, 40px);
+    bottom: clamp(20px, 3vw, 36px);
+    right: clamp(20px, 3vw, 40px);
+    color: var(--color-white);
+  }
+
+
+  /* Shrinks as the panel does, so the caption keeps its proportion to the
+     frame instead of swelling to fill the smaller card. */
+  &__reelTitle {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: calc(38px - (var(--collapse) * 14px));
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
+  }
+
+  /* --- the rail ----------------------------------------------------------
+   * Fades and slides in as the reel gives up the space. The translate is small
+   * on purpose: this is the cards arriving, not sweeping across the screen. */
+  /* `overflow-x: auto` cannot clip one axis on its own — the browser makes the
+     block a scroll container in both directions, so a card lifting on hover had
+     its top sliced off and its shadow cut into a hard line along the bottom
+     edge. That cut is what read as a border under the card.
+     The padding gives the lift and the shadow somewhere to live; the matching
+     negative margin keeps the row sitting exactly where it did. */
+  &__rail {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-top: 14px;
+    margin-top: -14px;
+    padding-bottom: 30px;
+    margin-bottom: -30px;
+    opacity: var(--collapse);
+    transform: translateX(calc((1 - var(--collapse)) * 28px));
+    /* Nothing to click until it has arrived. */
+    pointer-events: auto;
+
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    cursor: grab;
+    &.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      /* Text selection while dragging turns the whole rail blue. */
+      user-select: none;
+    }
+  }
+
+  &__hint {
+    margin: 18px 0 0;
+    font-size: 13px;
+    color: var(--color-light-1);
+    text-align: right;
+    opacity: var(--collapse);
+  }
+
+  /* --- stacked, below xl -------------------------------------------------
+   * One column, no collapse — the JS sets --collapse to 1 and leaves it there,
+   * so the cards are simply present. */
+  @media (max-width: 1199px) {
+    --collapse: 1 !important;
+
+    &__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    &__reel {
+      /* Stacked, so there is no second column to match — a 16:9 band reads
+         better than a card-height one at full width. */
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    &__rail {
+      transform: none;
+      /* Lets the row run to the screen edge, which is what signals there is
+         more to the right on a phone. */
+      margin-inline: calc(var(--bs-gutter-x, 20px) * -0.5);
+      padding-inline: calc(var(--bs-gutter-x, 20px) * 0.5);
+    }
+
+    &__hint {
+      text-align: left;
+    }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * The trip cards
+ * -------------------------------------------------------------------------- */
+
+.tripCard {
+  flex: 0 0 clamp(230px, 20vw, 268px);
+  scroll-snap-align: start;
+
+  /* A fixed height is what makes the 70/30 split mean anything — percentage
+     flex-basis needs a height to be a percentage of. It also keeps every card
+     in the row identical regardless of how long its name or blurb runs, and it
+     is the same variable the reel collapses down to. */
+  height: var(--card-h);
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--color-border);
+    /* var(--r-sm) is what `rounded-4` resolves to, which is on every other card
+       on this page. A card in a different shape from its neighbours is the
+       thing you notice before you notice anything else about it. */
+    border-radius: var(--r-sm);
+    overflow: hidden;
+    background: var(--color-white);
+    transition: transform var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(5, 16, 54, 0.1);
+    }
+  }
+
+  /* 70% of the card. The photograph is the reason anyone stops on one of
+     these, so it gets the space, and the text underneath gets what it needs
+     rather than what is left over. */
+  &__media {
+    position: relative;
+    flex: 0 0 70%;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  /* Which adventure this is, said on the photograph. This is the section's
+     whole argument in one chip — four different marks down a row of cards is
+     what stops it reading as a skydiving page. */
+  &__badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: var(--r-full);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+    color: var(--color-dark-1);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  /* The remaining 30%. min-height: 0 lets the clamped title actually clamp —
+     without it a flex child refuses to shrink below its content and the body
+     pushes past its share. */
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 30%;
+    min-height: 0;
+    padding: 12px 16px 14px;
+    min-width: 0;
+  }
+
+  /* The chips sitting on the bottom of the photograph — duration and places.
+     Facts short enough to be a label go here so the body can be prose. */
+  &__chips {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: var(--r-full);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+    color: var(--color-dark-1);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  /* Two lines, always — so the blurb and the price below start at the same
+     height on every card in the row. */
+  &__title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.3;
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-dark-1);
+  }
+
+  /* One line. The subtitles run long and this is a 268px card — a second line
+     would push the price out of the body's 30%. */
+  &__blurb {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 5px 0 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--color-light-1);
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+    min-width: 0;
+  }
+
+  &__where {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    font-size: 12px;
+    color: var(--color-light-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    svg {
+      flex-shrink: 0;
+      opacity: 0.8;
+    }
+  }
+
+  &__price {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--color-dark-1);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  &__priceLabel {
+    font-family: var(--font-primary);
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--color-light-1);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * The numbers strip
+ * -------------------------------------------------------------------------- */
+
+.statTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  &__icon {
+    color: var(--color-blue-1);
+    opacity: 0.85;
+    margin-bottom: 2px;
+  }
+
+  /* Tabular figures. Without them the digits are different widths, so a
+     counting number visibly jitters as it climbs through 1s and 7s. */
+  &__value {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-blue-1);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  &__label {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-blue-1);
+    opacity: 0.75;
+  }
+}
