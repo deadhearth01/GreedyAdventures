@@ -10,3 +10,55 @@
     }
   }
 }
+
+/* -----------------------------------------------------------------------------
+ * The banner closing the footer
+ *
+ * Full-bleed, hard against the bottom of the page.
+ * -------------------------------------------------------------------------- */
+
+/* -----------------------------------------------------------------------------
+ * The footer takes the artwork's blue
+ *
+ * The banner's ground is #3b46ea; the footer's --color-blue-1 is #3554d1. Close
+ * enough to look like a mistake rather than a choice — a faint horizontal band
+ * across the full width of the page where the two met.
+ *
+ * There were two ways to close that gap: fade between them, or make them the
+ * same colour. A gradient only hides a seam that is still there, and it breaks
+ * the moment the artwork is re-exported at a different tone. Adopting the
+ * artwork's own value means there is no seam to hide — the band and the footer
+ * are one surface, and letterboxing on an ultra-wide screen matches the picture
+ * exactly.
+ *
+ * Scoped to the footer rather than changing the token: --color-blue-1 is on
+ * buttons, links and headings across every page, and this is a decision about
+ * one surface matching one image.
+ * -------------------------------------------------------------------------- */
+
+.footer.footer-blue_custom {
+  /* The value the client specified for this surface. It is a shade off what I
+     sampled out of the artwork's corner (#3b46ea) — close enough that the
+     difference is invisible, and their number is the one that should win: they
+     have the master file, and a sampled pixel is only ever as good as the
+     compression it came through. */
+  --footer-blue: #3844e2;
+  background-color: var(--footer-blue) !important;
+}
+
+.footerBanner {
+  position: relative;
+  background: var(--footer-blue, #3844e2);
+  line-height: 0;
+
+  /* The whole picture, uncropped.
+     It was capped at 340px with object-fit: cover, which cut the flyer's wings
+     off the top and the base of the figure off the bottom — the artwork is a
+     single composition and cropping it is the one thing you cannot do to it.
+     Height follows the width, so the full 2.4:1 frame is always shown. */
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}

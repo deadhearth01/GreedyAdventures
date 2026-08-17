@@ -91,7 +91,7 @@ export default function AdventureTransition({ icon, name, href, className, child
         createPortal(
           <div className="advTransition" role="status" aria-live="polite">
             <div className="advTransition__mark">
-              <HandIcon name={icon} size={64} />
+              <HandIcon name={icon} size={68} />
             </div>
             <p className="advTransition__label">{name}</p>
             <span className="advTransition__bar">
