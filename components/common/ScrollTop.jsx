@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 
 import HandIcon from "@/components/icons/HandIcon";
 
@@ -30,11 +29,13 @@ export default function ScrollToTop() {
   const [atEnd, setAtEnd] = useState(false);
   const ring = useRef(null);
   const button = useRef(null);
-  const pathname = usePathname();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+  /* This used to force window.scrollTo(0, 0) on every route change, which is
+     the wrong tool twice over: it fought Lenis, which keeps its own scroll
+     position, and it broke Back — the browser restores your place and this
+     immediately threw it away. Scroll position across navigations belongs to
+     the router and to SmoothScroll, which re-syncs Lenis to whatever the
+     window actually did. This component only reports position now. */
 
   useEffect(() => {
     let frame = 0;

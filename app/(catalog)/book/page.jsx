@@ -23,6 +23,8 @@ const BookIndex = () => {
 
   return (
     <ListingPage
+      /* The widest page in the catalogue — everything bookable, filtered down. A photograph gives it a top before the filters start. */
+      hero="/img/adventures/book-hero"
       title={heading.title}
       subtitle={heading.subtitle}
       items={items}

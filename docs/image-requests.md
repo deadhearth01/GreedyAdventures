@@ -53,8 +53,42 @@ These three are shot as *groups getting ready* on purpose. The trips sell a week
 
 ---
 
-## 4. Nice to have, not blocking
+## 4. The shop hero — the one gap left
 
+Every other page in the catalogue now opens on a photograph. The shop is the
+exception, because nothing in the delivery suits it: putting a tandem skydive
+above a rack of t-shirts sells the jump, not the shirt, and I would rather ask
+than misuse a good photograph.
+
+`public/img/shop/hero.jpg` — **2400 × 1000**.
+
+> A flat-lay shot from directly above on a concrete or plywood floor: a folded
+> canopy, a packed rig, an altimeter, a logbook, a pair of goggles and a
+> Greedy Adventures t-shirt laid out with space between the objects. Daylight
+> from one side, real shadows, nothing arranged too neatly — it should look like
+> kit laid out to check rather than a product shoot. Muted colours so the
+> merchandise is the brightest thing in frame. Room across the lower third for
+> a headline.
+
+Drop it at that path and it appears; the page already has the hero structure
+waiting for it.
+
+## Unused from the delivery
+
+The **four square cards** (`*-card.jpg/webp`) are exported but not on any page.
+They were tried behind the homepage "Choose your adventure" cards and reverted —
+the card is sized by its text, so a photograph only ever filled the top half, and
+the four hand-drawn marks on a flat ground compare better at a glance than four
+different scenes do. They are kept because they are the right crop for any square
+slot that appears later.
+
+## 5. Nice to have, not blocking
+
+- **A purpose-shot Learn hero.** Learn covers courses across all four
+  adventures, and it is currently using the bluebird snowboarding frame — the
+  only unused wide master. It works, but a single sport heading a page about all
+  four is a compromise. Something like: an instructor and a student side by side
+  going through a briefing, gear in shot, whichever discipline.
 - **`public/img/blog/covers/`** — one 1200 × 800 per post. There are seven posts sharing a small set of covers, so the same photo appears more than once in the grid.
 - **Two or three instructor portraits**, 800 × 1000, shot at the dropzone in working clothes rather than against a backdrop. The trust section talks about certified instructors and shows an icon; a face is worth more.
 - **A short vertical clip per adventure**, 8–12s, 1080 × 1920 — if these exist I can build per-adventure page intros the way the homepage hero works now.

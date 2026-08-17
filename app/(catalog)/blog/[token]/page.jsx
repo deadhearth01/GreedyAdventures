@@ -5,6 +5,7 @@
  * plan and looked up by its ID token rather than a bare number.
  * -------------------------------------------------------------------------- */
 
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import CallToActions from "@/components/common/CallToActions";
@@ -16,6 +17,13 @@ import RelatedBlog from "@/components/blog/blog-details/RelatedBlog";
 import { site } from "@/data/catalog";
 import { img } from "@/data/catalog/_helpers";
 import { allTokens, buildHref, findByToken, getBlogPosts } from "@/lib/catalog";
+
+/* Same figure as the index — roughly 200 words a minute over the rendered
+   text. Derived rather than stored so an edit cannot leave it lying. */
+const readingMinutes = (html = "") => {
+  const words = html.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
+  return Math.max(1, Math.round(words / 200));
+};
 
 export function generateStaticParams() {
   return allTokens("blog_post").map((token) => ({ token }));
@@ -45,32 +53,54 @@ const BlogPost = async (props) => {
       <div className="header-margin" />
       <SiteHeader />
 
-      <section className="layout-pt-md layout-pb-md">
-        <div className="container">
-          <div className="row y-gap-40 justify-center text-center">
-            <div className="col-auto">
-              <div className="text-15 fw-500 text-blue-1 mb-8 text-capitalize">
-                {post.category}
+      {/* The article opens on its own cover with the title over it, rather
+          than a centred heading above a loose photograph. Two reasons: the
+          picture is doing nothing on its own, and a title sitting on it tells
+          you immediately that this page is one article rather than a list. */}
+      <article className="articlePage">
+        <header className="articleHero">
+          <img
+            src={img(post.cover_image?.file)}
+            alt={post.cover_image?.alt || ""}
+            className="articleHero__image"
+            fetchPriority="high"
+          />
+          <div className="articleHero__scrim" />
+
+          <div className="container">
+            <div className="articleHero__copy">
+              <div className="articleHero__crumbs">
+                <Link href="/">Home</Link>
+                <span className="articleHero__sep">&rsaquo;</span>
+                <Link href="/blog">Guides</Link>
               </div>
-              <h1 className="text-30 fw-600">{post.title}</h1>
-              <div className="text-15 text-light-1 mt-10">{post.display_date}</div>
-            </div>
-            <div className="col-12">
-              <img
-                src={img(post.cover_image?.file)}
-                alt={post.cover_image?.alt || post.title}
-                className="col-12 rounded-8 w-100 img_large_details"
-              />
+
+              {post.category && (
+                <span className="articleHero__category">{post.category}</span>
+              )}
+
+              <h1 className="articleHero__title">{post.title}</h1>
+
+              <div className="articleHero__meta">
+                <span>{post.display_date}</span>
+                <span className="articleHero__dot">·</span>
+                <span>{readingMinutes(post.content)} min read</span>
+              </div>
             </div>
           </div>
+        </header>
 
-          <div className="row y-gap-30 justify-center">
-            <div className="col-xl-8 col-lg-10 layout-pt-md">
-              <DetailsContent blog={blog} />
-            </div>
+        {/* The excerpt as a standfirst — the paragraph a magazine sets larger
+            under the headline to tell you whether to read on. It was only being
+            used as card text, which wastes an editor's summary. */}
+        <div className="container">
+          {post.excerpt && <p className="articleStandfirst">{post.excerpt}</p>}
+
+          <div className="articleBody">
+            <DetailsContent blog={blog} />
           </div>
         </div>
-      </section>
+      </article>
 
       <section className="layout-pt-md layout-pb-lg">
         <div className="container">

@@ -496,3 +496,20 @@
     height: 52px;
   }
 }
+
+/* -----------------------------------------------------------------------------
+ * Choose your adventure — icon on a tinted panel, deliberately
+ *
+ * A photograph was tried behind these cards and reverted. Two reasons it was
+ * worse, both worth recording so it is not tried again:
+ *
+ * The card is sized by its content, not by the picture, so the photograph only
+ * ever filled the part of the card above the text — it read as a header image
+ * stuck to a panel rather than as a photographic card. And inverting the copy to
+ * white for the picture left it white over the panel underneath, which is where
+ * most of the card actually is.
+ *
+ * The drawing on a flat ground also does something a photograph cannot: four
+ * marks in one visual language make the four adventures comparable at a glance.
+ * Four photographs are four different scenes, and the eye reads the scenes.
+ * -------------------------------------------------------------------------- */

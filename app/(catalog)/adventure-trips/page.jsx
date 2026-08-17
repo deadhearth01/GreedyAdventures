@@ -46,21 +46,30 @@ const AdventureTrips = () => {
       <div className="header-margin" />
       <SiteHeader />
 
-      <section className="pt-40 pb-40 bg-light-2">
-        <div className="container">
-          <div className="row x-gap-10 y-gap-5 items-center text-14 text-light-1 justify-center mb-10">
-            <div className="col-auto">
-              <Link href="/">Home</Link>
-            </div>
-            <div className="col-auto">&gt;</div>
-            <div className="col-auto">
-              <span className="text-dark-1">{heading.title}</span>
-            </div>
-          </div>
+      {/* The page sells a week away rather than a single booking, so it opens
+          on the view out of the aircraft instead of a grey band with a heading
+          in it. Same treatment as the four adventure pages — see .listingHero. */}
+      <section className="listingHero">
+        <picture>
+          <source type="image/webp" srcSet="/img/adventures/trips-hero.webp" />
+          <img
+            src="/img/adventures/trips-hero.jpg"
+            alt=""
+            className="listingHero__image"
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="listingHero__scrim" />
 
-          <div className="text-center">
-            <h1 className="text-30 fw-600">{heading.title}</h1>
-            <p className="text-15 text-light-1 mt-10">{heading.subtitle}</p>
+        <div className="container">
+          <div className="listingHero__copy">
+            <div className="listingHero__crumbs">
+              <Link href="/">Home</Link>
+              <span className="listingHero__sep">&rsaquo;</span>
+              <span>{heading.title}</span>
+            </div>
+            <h1 className="listingHero__title">{heading.title}</h1>
+            <p className="listingHero__subtitle">{heading.subtitle}</p>
           </div>
         </div>
       </section>

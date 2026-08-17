@@ -75,9 +75,13 @@
 
   &__pill {
     display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 16px;
+    /* Baseline, not centre. Centring a 12px number against 14px text leaves it
+       sitting above the text's baseline, which reads as a superscript — the
+       number looked like a footnote marker rather than a count. Aligning the
+       baselines puts them on the same line, which is what they are. */
+    align-items: baseline;
+    gap: 7px;
+    padding: 9px 15px;
     border: 1px solid var(--color-border);
     border-radius: var(--r-full);
     background: transparent;
@@ -102,10 +106,14 @@
   }
 
   /* How many articles are behind each filter. Without it people click a
-     category to find out whether it is worth clicking. */
+     category to find out whether it is worth clicking.
+     Tabular figures so 2 and 7 occupy the same width and the pills do not
+     change size as the counts change. */
   &__count {
-    font-size: 12px;
-    opacity: 0.65;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+    opacity: 0.6;
   }
 }
 
@@ -297,5 +305,382 @@
     text-decoration: underline;
     text-underline-offset: 3px;
     cursor: pointer;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * LISTING HEROES
+ *
+ * The photograph behind a page title on the adventure, trips and book pages.
+ * Shorter than the blog's, because these pages have work below them — filters
+ * and a grid — and a full-bleed picture that pushes the first result off the
+ * fold costs more than it gives.
+ * -------------------------------------------------------------------------- */
+
+.listingHero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(260px, 34vh, 380px);
+  overflow: hidden;
+  background: var(--color-dark-1);
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(5, 16, 54, 0.8) 0%,
+      rgba(5, 16, 54, 0.4) 42%,
+      rgba(5, 16, 54, 0.05) 78%
+    );
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__copy {
+    max-width: 680px;
+    padding-bottom: clamp(24px, 4vw, 44px);
+    color: var(--color-white);
+  }
+
+  &__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+
+    a {
+      color: inherit;
+
+      &:hover {
+        color: var(--color-white);
+      }
+    }
+  }
+
+  &__sep {
+    opacity: 0.55;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--t-h1);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-white);
+  }
+
+  &__subtitle {
+    margin: 10px 0 0;
+    font-size: clamp(15px, 1.5vw, 17px);
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.86);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * A BLOG ARTICLE
+ *
+ * The article HTML is exported from the client's CMS and carries h2, h3, p,
+ * ul, strong, em, img, figure, table and the occasional iframe. None of it had
+ * any typography behind it, so a 19,000-character guide rendered as one
+ * undifferentiated column of 15px text with no hierarchy and no rhythm.
+ *
+ * Everything below is set on `.blog-content` so it applies to whatever the CMS
+ * emits, without needing the articles rewritten.
+ * -------------------------------------------------------------------------- */
+
+.articleHero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(340px, 52vh, 520px);
+  overflow: hidden;
+  background: var(--color-dark-1);
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(5, 16, 54, 0.88) 0%,
+      rgba(5, 16, 54, 0.5) 40%,
+      rgba(5, 16, 54, 0.1) 78%
+    );
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__copy {
+    max-width: 780px;
+    padding-bottom: clamp(28px, 5vw, 56px);
+    color: var(--color-white);
+  }
+
+  &__crumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+
+    a {
+      color: inherit;
+      &:hover { color: var(--color-white); }
+    }
+  }
+
+  &__sep { opacity: 0.55; }
+
+  &__category {
+    display: inline-block;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+    border-radius: var(--r-full);
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--t-h1);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-white);
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  &__dot { opacity: 0.6; }
+}
+
+/* The standfirst — the larger paragraph under a headline that tells you whether
+   to read on. Set wider and lighter than the body so it reads as an
+   introduction rather than as the first paragraph. */
+.articleStandfirst {
+  max-width: 720px;
+  margin: clamp(32px, 5vw, 52px) auto 0;
+  font-size: clamp(17px, 1.9vw, 20px);
+  line-height: 1.6;
+  color: var(--color-light-1);
+}
+
+.articleBody {
+  /* One measure for the whole article. Long-form text is unreadable across a
+     1300px container — the eye loses the line on the way back. 720px puts a
+     line at roughly 75 characters, which is the range prose has been set in
+     since long before screens. */
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 44px) 0 clamp(48px, 7vw, 88px);
+}
+
+.blog-content {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--color-dark-1);
+
+  /* Vertical rhythm: space belongs above a heading, not below it, so a heading
+     sits with the text it introduces rather than floating between two blocks. */
+  > * + * {
+    margin-top: 1.2em;
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-dark-1);
+    margin-top: 2em;
+    margin-bottom: 0.6em;
+    line-height: 1.25;
+
+    /* Nothing above the first heading to separate it from. */
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  h2 { font-size: clamp(24px, 2.6vw, 30px); }
+  h3 { font-size: clamp(19px, 2vw, 22px); }
+  h4 { font-size: 17px; }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: var(--color-blue-1);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+
+  ul,
+  ol {
+    margin: 1.2em 0;
+    padding-left: 1.3em;
+  }
+
+  li {
+    margin-bottom: 0.5em;
+    padding-left: 0.25em;
+
+    &::marker {
+      color: var(--color-blue-1);
+    }
+  }
+
+  /* Images run to the full measure and keep their own proportions. */
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-sm);
+    margin: 1.8em 0;
+  }
+
+  figure {
+    margin: 1.8em 0;
+
+    img { margin: 0; }
+  }
+
+  figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-light-1);
+    text-align: center;
+  }
+
+  blockquote {
+    margin: 1.8em 0;
+    padding: 4px 0 4px 22px;
+    border-left: 3px solid var(--color-blue-1);
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--color-dark-1);
+  }
+
+  /* Tables are the one thing in these articles wider than the measure — a
+     price comparison across four dropzones does not fit in 720px. It scrolls
+     inside its own box rather than pushing the page sideways. */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 1.8em 0;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  th,
+  td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  th {
+    font-weight: 600;
+    background: var(--color-light-2);
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  /* Embedded video, kept to its aspect rather than a fixed height. */
+  iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+    border-radius: var(--r-sm);
+    margin: 1.8em 0;
+  }
+
+  hr {
+    margin: 2.4em 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+/* The listing hero before its photograph exists — the shop, until the flat-lay
+   arrives. Same structure and same type, on the page's own ground rather than
+   over a picture, so switching over is a matter of dropping a file in. */
+.listingHero--plain {
+  min-height: 0;
+  background: var(--color-light-2);
+  padding-top: 44px;
+  padding-bottom: 44px;
+
+  .listingHero__copy {
+    padding-bottom: 0;
+    color: var(--color-dark-1);
+  }
+
+  .listingHero__title {
+    color: var(--color-dark-1);
+  }
+
+  .listingHero__subtitle {
+    color: var(--color-light-1);
   }
 }

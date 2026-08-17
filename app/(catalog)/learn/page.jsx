@@ -67,21 +67,29 @@ const Learn = () => {
       <div className="header-margin" />
       <SiteHeader />
 
-      <section className="pt-40 pb-40 bg-light-2">
-        <div className="container">
-          <div className="row x-gap-10 y-gap-5 items-center text-14 text-light-1 justify-center mb-10">
-            <div className="col-auto">
-              <Link href="/">Home</Link>
-            </div>
-            <div className="col-auto">&gt;</div>
-            <div className="col-auto">
-              <span className="text-dark-1">Learn</span>
-            </div>
-          </div>
+      {/* Same hero treatment as the trips and book pages — this was the last
+          catalogue page still opening on a grey band. */}
+      <section className="listingHero">
+        <picture>
+          <source type="image/webp" srcSet="/img/adventures/learn-hero.webp" />
+          <img
+            src="/img/adventures/learn-hero.jpg"
+            alt=""
+            className="listingHero__image"
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="listingHero__scrim" />
 
-          <div className="text-center">
-            <h1 className="text-30 fw-600">{heading.title}</h1>
-            <p className="text-15 text-light-1 mt-10">{heading.subtitle}</p>
+        <div className="container">
+          <div className="listingHero__copy">
+            <div className="listingHero__crumbs">
+              <Link href="/">Home</Link>
+              <span className="listingHero__sep">&rsaquo;</span>
+              <span>Learn</span>
+            </div>
+            <h1 className="listingHero__title">{heading.title}</h1>
+            <p className="listingHero__subtitle">{heading.subtitle}</p>
           </div>
         </div>
       </section>

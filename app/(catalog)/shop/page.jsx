@@ -12,6 +12,9 @@ import CallToActions from "@/components/common/CallToActions";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
 import { site } from "@/data/catalog";
 import { pageHeadings } from "@/data/catalog/navigation";
 import { emptyStates } from "@/data/catalog/filters";
@@ -20,6 +23,13 @@ import { buildHref, displayPrice, getShopProducts, hasPriceRange } from "@/lib/c
 import { waLink } from "@/lib/whatsapp";
 
 const heading = pageHeadings.shop;
+
+/* Checked at build time rather than guessed. The page renders the plain band
+   until the artwork lands, so it is never a broken image and never needs a
+   second edit to switch over. */
+const hasHero = existsSync(
+  join(process.cwd(), "public", "img", "shop", "hero.jpg")
+);
 
 export const metadata = {
   title: `${heading.title} | ${site.brand.title_suffix}`,
@@ -34,11 +44,32 @@ const Shop = () => {
       <div className="header-margin" />
       <SiteHeader />
 
-      <section className="pt-40 pb-40 bg-light-2">
+      {/* The hero structure, matching every other catalogue page. It falls back
+          to the plain band until public/img/shop/hero.jpg exists — nothing in
+          the current delivery suits a merchandise page, and a tandem skydive
+          over a rack of t-shirts sells the jump rather than the shirt. The brief
+          for the shot it wants is in docs/image-requests.md; drop the file in
+          and this switches over with no code change. */}
+      <section className={`listingHero ${hasHero ? "" : "listingHero--plain"}`}>
+        {hasHero && (
+          <>
+            <picture>
+              <source type="image/webp" srcSet="/img/shop/hero.webp" />
+              <img
+                src="/img/shop/hero.jpg"
+                alt=""
+                className="listingHero__image"
+                fetchPriority="high"
+              />
+            </picture>
+            <div className="listingHero__scrim" />
+          </>
+        )}
+
         <div className="container">
-          <div className="text-center">
-            <h1 className="text-30 fw-600">{heading.title}</h1>
-            <p className="text-15 text-light-1 mt-10">{heading.subtitle}</p>
+          <div className="listingHero__copy">
+            <h1 className="listingHero__title">{heading.title}</h1>
+            <p className="listingHero__subtitle">{heading.subtitle}</p>
           </div>
         </div>
       </section>

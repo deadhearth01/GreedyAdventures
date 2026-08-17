@@ -70,6 +70,25 @@ export_square public/img/adventures/paragliding-card  1200 "$SRC/Paragliding Car
 export_square public/img/adventures/scuba-diving-card 1200 "$SRC/Scuba Card Square.png"
 export_square public/img/adventures/snowboarding-card 1200 "$SRC/Snowboarding Card Square.png"
 
+echo "listing heroes"
+# The two unnamed variants that came with the delivery are alternate takes on
+# the blog hero — the same view out of an aircraft door. They are wasted sitting
+# in a folder, and both listing pages below open on a grey band, so they go
+# there: Generation 2 has the better light and gets the trips page, which sells
+# travel; the flatter one goes to /book, where a filter panel sits over it.
+export_pair public/img/adventures/trips-hero 2400 82 4 "$SRC/Generation 2.png"
+export_pair public/img/adventures/book-hero  2400 82 4 "$SRC/Generation.png"
+
+# The bluebird snowboarding take, as the Learn page's hero.
+#
+# Learn covers courses across all four adventures, so strictly it wants an image
+# that is not any one sport — which nobody has shot yet. This is the closest
+# honest fit: it is the only unused wide master, it is about being taught to
+# ride rather than about the sport itself, and it is visually far enough from
+# the flat-light Gulmarg hero that the two never read as the same picture.
+# Flagged in docs/image-requests.md as worth replacing with a purpose-shot one.
+export_pair public/img/adventures/learn-hero 2400 82 4 "$SRC/Snowboarding Hero.png"
+
 echo "trip photographs"
 # These replace frames pulled from the stock videos. The catalogue stores a bare
 # filename and resolves it through img(); the wide file lives at the root of

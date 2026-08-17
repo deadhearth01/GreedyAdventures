@@ -45,11 +45,46 @@ const ListingPage = ({
   items = [],
   breadcrumbs = [],
   emptyState = emptyStates.country_no_products,
+  /* A photograph behind the page title. Optional, because most listings are a
+     filtered slice of the catalogue and do not warrant one — but the four
+     adventure pages do. A grey band with a heading is what made those pages
+     feel like the same page four times with a different word at the top. */
+  hero,
 }) => (
   <>
     <div className="header-margin" />
     <SiteHeader />
 
+    {hero ? (
+      <section className="listingHero">
+        <picture>
+          <source type="image/webp" srcSet={`${hero}.webp`} />
+          <img src={`${hero}.jpg`} alt="" className="listingHero__image" fetchPriority="high" />
+        </picture>
+        <div className="listingHero__scrim" />
+
+        <div className="container">
+          <div className="listingHero__copy">
+            {breadcrumbs.length > 0 && (
+              <div className="listingHero__crumbs">
+                {breadcrumbs.map((crumb, i) => (
+                  <span key={crumb.href || crumb.label}>
+                    {crumb.href ? (
+                      <Link href={crumb.href}>{crumb.label}</Link>
+                    ) : (
+                      <span>{crumb.label}</span>
+                    )}
+                    {i < breadcrumbs.length - 1 && <span className="listingHero__sep">›</span>}
+                  </span>
+                ))}
+              </div>
+            )}
+            <h1 className="listingHero__title">{title}</h1>
+            {subtitle && <p className="listingHero__subtitle">{subtitle}</p>}
+          </div>
+        </div>
+      </section>
+    ) : (
     <section className="pt-40 pb-40 bg-light-2">
       <div className="container">
         <div className="row">
@@ -77,6 +112,7 @@ const ListingPage = ({
         </div>
       </div>
     </section>
+    )}
 
     {items.length === 0 ? (
       <section className="layout-pt-md layout-pb-lg">

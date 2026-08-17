@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap } from "gsap";
@@ -37,6 +37,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function SmoothScroll() {
   const pathname = usePathname();
+  const lenisRef = useRef(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -53,6 +54,8 @@ export default function SmoothScroll() {
       smoothWheel: true,
       smoothTouch: false,
     });
+
+    lenisRef.current = lenis;
 
     const onScroll = () => ScrollTrigger.update();
     lenis.on("scroll", onScroll);
@@ -80,13 +83,31 @@ export default function SmoothScroll() {
       gsap.ticker.remove(raf);
       lenis.off("scroll", onScroll);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
   /* Every route change replaces the page under ScrollTrigger's cached
      measurements. Without this, triggers on the new page fire at the old
-     page's offsets. */
+     page's offsets.
+     
+     It also has to re-sync Lenis, which is the cause of a bug worth spelling
+     out: Lenis keeps its own idea of the scroll position and drives the window
+     from it. When Next navigates — including a browser Back — the window is
+     moved by something other than Lenis, so the two disagree. Lenis then
+     "corrects" the page back to the position it still believes in, which is
+     wherever the reader was on the page they just left. Opening an article
+     from halfway down the blog index and pressing Back therefore landed you in
+     the footer.
+     
+     Telling Lenis where the window actually is, immediately and without
+     animating, makes the two agree again. */
   useEffect(() => {
+    const lenis = lenisRef.current;
+    if (lenis) {
+      lenis.resize();
+      lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+    }
     ScrollTrigger.refresh();
   }, [pathname]);
 

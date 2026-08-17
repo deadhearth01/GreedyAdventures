@@ -128,6 +128,10 @@ const Home = () => {
     id: a.id,
     name: a.name,
     icon: a.icon,
+    /* The card's photograph is named from the slug, so a fifth adventure needs
+       its image dropped in and nothing else. It was missing from this mapping,
+       which resolved the filename to "undefined-card.webp". */
+    slug: a.slug,
     summary: a.tagline,
     href: buildHref("adventure", a),
     comingSoon: a.status === STATUS.COMING_SOON,

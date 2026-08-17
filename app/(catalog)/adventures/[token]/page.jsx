@@ -50,6 +50,12 @@ const AdventurePage = async (props) => {
 
   return (
     <ListingPage
+      /* Each adventure opens on its own photograph. Without this the four
+         pages were the same grey band with a different word in it, which is
+         most of why the site still read as a skydiving site with three extra
+         tabs. Named from the slug, so a fifth adventure only needs its file
+         dropped in. */
+      hero={`/img/adventures/${adventure.slug}-hero`}
       title={adventure.name}
       subtitle={comingSoon ? adventure.tagline : adventure.description}
       items={comingSoon ? [] : items}
