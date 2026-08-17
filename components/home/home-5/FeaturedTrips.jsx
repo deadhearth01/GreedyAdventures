@@ -6,6 +6,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import HandIcon from "@/components/icons/HandIcon";
+import CardFooter from "@/components/catalog/CardFooter";
+import CardMediaChips from "@/components/catalog/CardMediaChips";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,59 +57,50 @@ const ADVENTURE_ICON = {
   snowboarding: "snowboarding",
 };
 
+/* The same card as Featured experiences — deliberately the same markup and the
+   same classes, not a lookalike. Two card styles a screen apart makes a page
+   look assembled from parts; and the moment they are two implementations, they
+   start drifting the first time either is touched.
+   What is added here is the adventure tag, since which of the four this is, is
+   the one thing a trip has to say that an experience does not. */
 const TripCard = ({ trip }) => (
-  <article className="tripCard">
-    <Link href={trip.href} className="tripCard__link">
-      {/* The photograph carries the facts that fit in a word or two — which
-          adventure, how long, how many places — so the body below is free to
-          be the name and the pitch rather than a stack of labels. Same chip
-          language as the product cards elsewhere on the page. */}
-      <div className="tripCard__media">
-        <img src={trip.image} alt={trip.imageAlt || ""} loading="lazy" />
+  <Link href={trip.href} className="tripCard tourCard -type-1 productCard rounded-4">
+    <div className="tourCard__image productCard__media">
+      <div className="cardImage ratio ratio-1:1">
+        <div className="cardImage__content">
+          <img
+            className="rounded-4 col-12 js-lazy"
+            src={trip.image}
+            alt={trip.imageAlt || ""}
+            loading="lazy"
+          />
+        </div>
+      </div>
 
-        <span className="tripCard__badge">
-          <HandIcon name={ADVENTURE_ICON[trip.adventureSlug] || "compass"} size={15} />
+      {/* Adventure tag, in the corner the experience cards use for "Best
+          seller". Carries the hand-drawn mark so the four are separable at a
+          glance rather than by reading. */}
+      <div className="cardImage__leftBadge">
+        <div className="tripCard__tag">
+          <HandIcon name={ADVENTURE_ICON[trip.adventureSlug] || "compass"} size={14} />
           {trip.adventureName}
-        </span>
-
-        <div className="tripCard__chips">
-          {trip.duration && (
-            <span className="tripCard__chip">
-              <HandIcon name="timer" size={12} />
-              {trip.duration}
-            </span>
-          )}
-          {trip.seats != null && (
-            <span className="tripCard__chip">
-              <HandIcon name="people" size={12} />
-              {trip.seats} places
-            </span>
-          )}
         </div>
       </div>
 
-      <div className="tripCard__body">
-        <h3 className="tripCard__title">{trip.title}</h3>
+      <CardMediaChips
+        fact={trip.duration}
+        secondary={trip.seats != null ? `${trip.seats} places` : null}
+      />
+    </div>
 
-        {/* Trips carry no reviews yet, so there is no rating to show and an
-            invented one would be worse than none. The subtitle is the real
-            thing this card can say about itself. */}
-        {trip.subtitle && <p className="tripCard__blurb">{trip.subtitle}</p>}
-
-        <div className="tripCard__footer">
-          {trip.location && (
-            <span className="tripCard__where">
-              <HandIcon name="pin" size={12} />
-              {trip.location}
-            </span>
-          )}
-          <span className="tripCard__price">
-            <span className="tripCard__priceLabel">From</span> {trip.price}
-          </span>
-        </div>
-      </div>
-    </Link>
-  </article>
+    <div className="tourCard__content productCard__body mt-10">
+      <h4 className="tourCard__title productCard__title text-dark-1 text-18 lh-16 fw-500">
+        {trip.title}
+      </h4>
+      <p className="productCard__meta">{trip.location}</p>
+      <CardFooter price={trip.price} />
+    </div>
+  </Link>
 );
 
 const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
@@ -154,6 +147,35 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
     }, node);
 
     return () => context.revert();
+  }, [trips.length]);
+
+  /* --- keep the panel exactly as tall as a card ---------------------------- */
+  /* The card has no fixed height any more — it is the shared product card, so
+     its height is a 1:1 photograph plus however much room the title, the place
+     and the price need. That total is not a number this stylesheet can know:
+     it moves with the font, with a title that wraps to two lines, with the
+     viewport.
+     So it is measured. The reel's collapsed height is whatever a real card
+     currently is, which is the only way the two columns finish on the same
+     line rather than near it. */
+  useEffect(() => {
+    const node = root.current;
+    const card = node?.querySelector(".tripCard");
+    if (!node || !card) return;
+
+    const sync = () => {
+      const height = Math.round(card.getBoundingClientRect().height);
+      if (height > 0) node.style.setProperty("--card-h", `${height}px`);
+    };
+
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(card);
+    // A late-loading card photograph changes the height after the first pass.
+    const image = card.querySelector("img");
+    if (image && !image.complete) image.addEventListener("load", sync, { once: true });
+
+    return () => observer.disconnect();
   }, [trips.length]);
 
   /* --- drag the rail ------------------------------------------------------ */
