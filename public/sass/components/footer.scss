@@ -37,18 +37,17 @@
  * -------------------------------------------------------------------------- */
 
 .footer.footer-blue_custom {
-  /* The value the client specified for this surface. It is a shade off what I
-     sampled out of the artwork's corner (#3b46ea) — close enough that the
-     difference is invisible, and their number is the one that should win: they
-     have the master file, and a sampled pixel is only ever as good as the
-     compression it came through. */
-  --footer-blue: #3844e2;
+  /* The value the client specified for this surface. Sampling the artwork's
+     corner gave #3b46ea, which is close but not the same — and their number is
+     the one that should win, because they have the uncompressed master and a
+     sampled pixel is only ever as good as the encode it came through. */
+  --footer-blue: #3b48e9;
   background-color: var(--footer-blue) !important;
 }
 
 .footerBanner {
   position: relative;
-  background: var(--footer-blue, #3844e2);
+  background: var(--footer-blue, #3b48e9);
   line-height: 0;
 
   /* The whole picture, uncropped.
