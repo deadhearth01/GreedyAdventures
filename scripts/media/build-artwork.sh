@@ -89,6 +89,13 @@ export_pair public/img/adventures/book-hero  2400 82 4 "$SRC/Generation.png"
 # Flagged in docs/image-requests.md as worth replacing with a purpose-shot one.
 export_pair public/img/adventures/learn-hero 2400 82 4 "$SRC/Snowboarding Hero.png"
 
+echo "shop"
+# The kit flat-lay. This is what the shop hero was waiting for — the page has an
+# existsSync check on the exported jpg, so writing it here is all that is needed
+# to switch the page off its plain fallback.
+mkdir -p public/img/shop
+export_pair public/img/shop/hero 2400 82 4 "assets/source/shop-kit-flatlay.png"
+
 echo "trip photographs"
 # These replace frames pulled from the stock videos. The catalogue stores a bare
 # filename and resolves it through img(); the wide file lives at the root of

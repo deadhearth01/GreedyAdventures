@@ -38,6 +38,13 @@ gsap.registerPlugin(ScrollTrigger);
 export default function SmoothScroll() {
   const pathname = usePathname();
   const lenisRef = useRef(null);
+  /* Whether the navigation about to happen is a Back/Forward, and where each
+     route was left. The router does not tell us either, and the two cases want
+     opposite things: a new page starts at the top, a Back returns to where you
+     were. */
+  const poppedRef = useRef(false);
+  const positionsRef = useRef(new Map());
+  const previousPathRef = useRef(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -57,7 +64,16 @@ export default function SmoothScroll() {
 
     lenisRef.current = lenis;
 
-    const onScroll = () => ScrollTrigger.update();
+    const onScroll = () => {
+      ScrollTrigger.update();
+      /* Remember where this route is, continuously. Restoring on Back cannot
+         rely on reading the window afterwards: Lenis drives the window from its
+         own position every frame, so by the time a route effect runs, whatever
+         the browser restored has already been overwritten. Recording it while
+         it is still true is the only reading that survives. */
+      const path = previousPathRef.current;
+      if (path) positionsRef.current.set(path, window.scrollY);
+    };
     lenis.on("scroll", onScroll);
 
     const raf = (time) => lenis.raf(time * 1000); // GSAP ticks in seconds
@@ -66,6 +82,11 @@ export default function SmoothScroll() {
 
     // Anchor links, which stop working the moment scrolling is intercepted —
     // the detail pages' section nav depends on these.
+    const onPopState = () => {
+      poppedRef.current = true;
+    };
+    window.addEventListener("popstate", onPopState);
+
     const onAnchorClick = (event) => {
       const link = event.target.closest?.('a[href^="#"]');
       if (!link) return;
@@ -79,6 +100,7 @@ export default function SmoothScroll() {
     document.addEventListener("click", onAnchorClick);
 
     return () => {
+      window.removeEventListener("popstate", onPopState);
       document.removeEventListener("click", onAnchorClick);
       gsap.ticker.remove(raf);
       lenis.off("scroll", onScroll);
@@ -88,27 +110,53 @@ export default function SmoothScroll() {
   }, []);
 
   /* Every route change replaces the page under ScrollTrigger's cached
-     measurements. Without this, triggers on the new page fire at the old
-     page's offsets.
+     measurements, and moves the window out from under Lenis. Both need
+     resetting, and the two kinds of navigation want opposite things.
      
-     It also has to re-sync Lenis, which is the cause of a bug worth spelling
-     out: Lenis keeps its own idea of the scroll position and drives the window
-     from it. When Next navigates — including a browser Back — the window is
-     moved by something other than Lenis, so the two disagree. Lenis then
-     "corrects" the page back to the position it still believes in, which is
-     wherever the reader was on the page they just left. Opening an article
-     from halfway down the blog index and pressing Back therefore landed you in
-     the footer.
+     WHY READING window.scrollY IS NOT ENOUGH
      
-     Telling Lenis where the window actually is, immediately and without
-     animating, makes the two agree again. */
+     Lenis keeps its own scroll position and drives the window from it every
+     frame. That means it does not merely disagree with the router — it
+     overrules it. Next scrolls to the top on a new page, Lenis's loop writes
+     its old position back on the next frame, and the new page opens wherever
+     the reader had got to on the previous one. Clicking "All adventures" from
+     halfway down the homepage landed in the footer of /adventures.
+     
+     Reading window.scrollY back does not help either, because by the time it
+     is read it is Lenis's number rather than the router's.
+     
+     So the intent has to be stated rather than inferred. A push starts at the
+     top; a Back or Forward hands control to whatever the browser restored. */
   useEffect(() => {
-    const lenis = lenisRef.current;
-    if (lenis) {
-      lenis.resize();
-      lenis.scrollTo(window.scrollY, { immediate: true, force: true });
-    }
-    ScrollTrigger.refresh();
+    // Set before the frame so the scroll handler starts recording against the
+    // new route immediately rather than crediting it to the old one.
+    if (previousPathRef.current === null) previousPathRef.current = pathname;
+
+    const frame = requestAnimationFrame(() => {
+      const lenis = lenisRef.current;
+
+      // Where this route should open: its remembered position on a Back,
+      // the top on anything else.
+      const target = poppedRef.current
+        ? positionsRef.current.get(pathname) ?? 0
+        : 0;
+
+      if (lenis) {
+        lenis.resize();
+        // Both, so the two cannot disagree on the first frame.
+        lenis.scrollTo(target, { immediate: true, force: true });
+        window.scrollTo(0, target);
+      } else {
+        // Reduced motion, so no Lenis and nothing fighting the router.
+        window.scrollTo(0, target);
+      }
+
+      poppedRef.current = false;
+      previousPathRef.current = pathname;
+      ScrollTrigger.refresh();
+    });
+
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   return null;

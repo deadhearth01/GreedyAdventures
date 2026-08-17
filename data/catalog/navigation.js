@@ -158,98 +158,93 @@ const content = {
   footerColumns: [
     {
       id: 1,
-      title: "Company",
+      title: "Adventures",
       links: [
         {
           id: 1,
-          label: "About Us",
-          href: "/about"
+          label: "Skydiving",
+          href: "/adventures/skydiving-a1"
         },
         {
           id: 2,
-          label: "Our Dropzones",
-          href: "/destinations"
+          label: "Paragliding",
+          href: "/adventures/paragliding-a2"
         },
         {
           id: 3,
-          label: "Blog",
-          href: "/blog"
+          label: "Scuba diving",
+          href: "/adventures/scuba-diving-a3"
         },
         {
           id: 4,
-          label: "Contact",
-          href: "/contact"
+          label: "Snowboarding",
+          href: "/adventures/snowboarding-a4"
         },
         {
           id: 5,
-          label: "Help Center",
-          href: "/help-center"
+          label: "All adventures",
+          href: "/adventures"
         }
       ]
     },
     {
       id: 2,
-      title: "Support",
+      title: "Book and learn",
       links: [
         {
           id: 1,
-          label: "Safety & Requirements",
-          href: "/help-center"
+          label: "Book an experience",
+          href: "/book"
         },
         {
           id: 2,
-          label: "Terms and Conditions",
-          href: "/terms"
+          label: "Courses",
+          href: "/learn"
         },
         {
           id: 3,
-          label: "Privacy Policy",
-          href: "/terms"
+          label: "Adventure trips",
+          href: "/adventure-trips"
         },
         {
           id: 4,
-          label: "Cancellations",
-          href: "/terms"
+          label: "Where we go",
+          href: "/destinations"
         },
         {
           id: 5,
-          label: "FAQs",
-          href: "/help-center"
+          label: "Shop",
+          href: "/shop"
         }
       ]
     },
     {
       id: 3,
-      title: "Experiences",
+      title: "Company",
       links: [
         {
           id: 1,
-          label: "Tandem jumps",
-          href: "/book"
+          label: "About us",
+          href: "/about"
         },
         {
           id: 2,
-          label: "AFF and licence courses",
-          href: "/learn"
+          label: "Guides and stories",
+          href: "/blog"
         },
         {
           id: 3,
-          label: "Group jumps",
-          href: "/book"
-        },
-        {
-          id: 4,
-          label: "Adventure trips",
-          href: "/adventure-trips"
-        },
-        {
-          id: 5,
-          label: "Gift a Jump",
+          label: "Contact",
           href: "/contact"
         },
         {
-          id: 6,
-          label: "Become an Instructor",
+          id: 4,
+          label: "Help centre",
+          href: "/help-center"
+        },
+        {
+          id: 5,
+          label: "Work with us",
           href: "/become-expert"
         }
       ]

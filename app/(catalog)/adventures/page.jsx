@@ -27,11 +27,35 @@ const AdventuresIndex = () => {
       <div className="header-margin" />
       <SiteHeader />
 
-      <section className="pt-40 pb-40 bg-light-2">
+      {/* Four pictures rather than one.
+          Every other page in the catalogue opens on a single photograph, but
+          this page is not about one adventure — it is the page whose whole job
+          is to say there are four. A single hero would have to pick one, and
+          picking one is exactly the impression the client asked us to stop
+          giving. The four square crops sit side by side so the answer to "what
+          do you do" is legible before the heading is read.
+
+          They are the card crops that were exported and then had nowhere to
+          live once the homepage photo experiment was reverted. */}
+      <section className="adventuresHero">
+        <div className="adventuresHero__collage" aria-hidden="true">
+          {adventures.map((adventure) => (
+            <picture key={adventure.id} className="adventuresHero__tile">
+              <source
+                type="image/webp"
+                srcSet={`/img/adventures/${adventure.slug}-card.webp`}
+              />
+              <img src={`/img/adventures/${adventure.slug}-card.jpg`} alt="" />
+            </picture>
+          ))}
+        </div>
+
+        <div className="adventuresHero__scrim" />
+
         <div className="container">
-          <div className="text-center">
-            <h1 className="text-30 fw-600">{heading.title}</h1>
-            <p className="text-15 text-light-1 mt-10">{heading.subtitle}</p>
+          <div className="adventuresHero__copy">
+            <h1 className="adventuresHero__title">{heading.title}</h1>
+            <p className="adventuresHero__subtitle">{heading.subtitle}</p>
           </div>
         </div>
       </section>

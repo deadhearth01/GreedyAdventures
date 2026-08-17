@@ -61,3 +61,61 @@
     height: auto;
   }
 }
+
+/* -----------------------------------------------------------------------------
+ * Footer links are underlined
+ *
+ * White text on a blue ground gives a link nothing to distinguish it by: there
+ * is no colour change available, and hover only helps someone who has already
+ * guessed there is something to hover. A whole column of navigation read as a
+ * list of words.
+ *
+ * Selected by structure rather than by class, because the template's footer
+ * markup has no class on the link lists — the first attempt at this targeted
+ * .footer-content and .copyright, neither of which exists here, and matched
+ * nothing at all. What it does have is a column of links in a flex-column and
+ * the legal row in a flex row, and those are stable.
+ *
+ * Faint at rest and thicker on hover: enough to read as a link without ruling
+ * the whole column.
+ * -------------------------------------------------------------------------- */
+
+.footer.footer-blue_custom {
+  /* The navigation columns, and the legal row beside the copyright. */
+  .d-flex.flex-column > a,
+  .d-flex.x-gap-15 > a {
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.42);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--dur-fast) var(--ease-out),
+      text-decoration-thickness var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      text-decoration-color: #fff;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  /* The phone number and email address in the contact block — same reasoning,
+     and they are the two most likely things anyone actually wants to click. */
+  .col-sm-6 > a {
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.42);
+    text-underline-offset: 3px;
+
+    &:hover {
+      text-decoration-color: #fff;
+    }
+  }
+
+  /* Anything already shaped like a button, and the social icons, keep their
+     shape — an underline through a button looks like a mistake, and there is
+     nothing to underline on an icon. */
+  .button,
+  a:has(img),
+  a:has(svg),
+  a:has(i) {
+    text-decoration: none !important;
+  }
+}
