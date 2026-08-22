@@ -6,7 +6,7 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(320px, 46vh, 460px);
+  min-height: var(--hero-h);
   overflow: hidden;
   background: var(--color-dark-1);
 
@@ -74,7 +74,10 @@
     gap: 7px;
     padding: 9px 15px;
     border: 1px solid var(--color-border);
-    border-radius: var(--r-full);
+    /* --r-sm, not --r-full. These sat directly above the article cards, which
+       are 12px, so a row of full pills was the only fully-round thing on the
+       page — the corner that did not match. */
+    border-radius: var(--r-sm);
     background: transparent;
     color: var(--color-dark-1);
     font-size: 14px;
@@ -312,7 +315,7 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(260px, 34vh, 380px);
+  min-height: var(--hero-h);
 
   /* The four adventure pages are landing pages, not filtered listings — they
      are where someone arrives having decided which sport they want, and the
@@ -320,7 +323,7 @@
      they read as a band with a title in it rather than as the top of a page
      about that sport. */
   &--adventure {
-    min-height: clamp(380px, 58vh, 560px);
+    min-height: var(--hero-h-tall);
 
     .listingHero__title {
       font-size: var(--t-display);
@@ -410,7 +413,7 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(340px, 52vh, 520px);
+  min-height: var(--hero-h);
   overflow: hidden;
   background: var(--color-dark-1);
 
@@ -698,7 +701,7 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(300px, 42vh, 440px);
+  min-height: var(--hero-h);
   overflow: hidden;
   background: var(--color-dark-1);
 

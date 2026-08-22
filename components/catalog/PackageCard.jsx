@@ -27,13 +27,22 @@ const PackageCard = ({ item, href, meta, badge, type = "course" }) => {
 
   return (
     <div className="col-lg-4 col-md-6">
-      {/* overflow-hidden on the card itself, so the photograph is clipped by the
-          card's own corners and runs all the way to the border. */}
-      <Link
-        href={href}
-        className="productCard d-block rounded-4 border-light h-full overflow-hidden"
-      >
-        <div className="productCard__media ratio ratio-3:2">
+      {/* SAME CARD AS THE HOMEPAGE, NOT A SECOND ONE
+          This used to be `productCard rounded-4 border-light overflow-hidden`
+          with a 3:2 photograph running flush to a 1px border. The homepage
+          cards are `tourCard -type-1 productCard rounded-4`: no border, and a
+          1:1 photograph inset with its own corner.
+
+          Two card designs, and you met them one page apart — /learn and
+          /adventure-trips looked like a different site from the homepage. That
+          is not a styling detail, it is two components that were never the
+          same object.
+
+          The homepage version is the one that was signed off, so this adopts
+          its classes wholesale rather than approximating them. Anything that
+          changes about the card now changes in one stylesheet for both. */}
+      <Link href={href} className="tourCard -type-1 productCard rounded-4 d-block h-full">
+        <div className="tourCard__image productCard__media ratio ratio-1:1">
           {/* loading="lazy" is not a micro-optimisation here.
               React 19 emits <link rel="preload" as="image"> for every eagerly
               loaded <img> it renders, so without this attribute each card on a
@@ -43,8 +52,8 @@ const PackageCard = ({ item, href, meta, badge, type = "course" }) => {
               screens down. That is the whole of "pages take too long to load".
               One attribute per card component, site-wide. */}
           <img
-            className="img-ratio"
-            src={img(item.images_json?.[0]?.file)}
+            className="img-ratio rounded-4"
+            src={img(item.images_json?.[0]?.file, "square")}
             alt={item.images_json?.[0]?.alt || item.title}
             loading="lazy"
             decoding="async"
@@ -58,12 +67,16 @@ const PackageCard = ({ item, href, meta, badge, type = "course" }) => {
           />
         </div>
 
-        <div className="productCard__body px-20 py-20">
+        {/* mt-10 and no side padding, because the photograph above is inset and
+            the text lines up with the card's own edge — the same block the
+            homepage uses. `px-20 py-20` was correct for a bordered card and
+            wrong for this one. */}
+        <div className="tourCard__content productCard__body mt-10">
           {badge && (
             <div className="text-13 fw-500 text-blue-1">{badge}</div>
           )}
 
-          <h4 className="productCard__title">{item.title}</h4>
+          <h4 className="tourCard__title productCard__title">{item.title}</h4>
           <p className="productCard__meta">{item.location_display}</p>
 
           <CardFooter

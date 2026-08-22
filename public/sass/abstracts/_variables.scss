@@ -45,6 +45,16 @@
   --section-gap: 96px;
   --section-gap-sm: 56px;
 
+  /* How tall a page opens.
+     There were five hero heights — 380, 440, 460, 520 and 560 at the cap —
+     one per hero, each written on the day that hero was built. Moving between
+     /blog and /learn, the page visibly changed shape for no reason anybody
+     could name. Two now, and the rule for choosing is what is behind the
+     title: a photograph of the thing you are about to buy earns the tall one,
+     everything else opens at the standard height. */
+  --hero-h: clamp(300px, 40vh, 440px);
+  --hero-h-tall: clamp(380px, 58vh, 560px);
+
   /* Motion. One easing and a short scale, so nothing on the site animates with
      a curve nobody chose.
 
