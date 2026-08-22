@@ -5,11 +5,12 @@ import WhyChoose from "@/components/block/BlockGuide";
 import Address from "@/components/block/Address";
 import Social from "@/components/common/social/Social";
 import ContactForm from "@/components/common/ContactForm";
-import LocationTopBar from "@/components/common/LocationTopBar";
+import PageHero from "@/components/common/PageHero";
 
 export const metadata = {
-  title: "Contact || Greedy Adventures - Skydiving Experiences",
-  description: "Greedy Adventures - Skydiving Experiences",
+  title: "Contact | Greedy Adventures",
+  description:
+    "Talk to the crew — WhatsApp, phone and email, and where to find us in Pattaya.",
 };
 
 const Contact = () => {
@@ -23,8 +24,17 @@ const Contact = () => {
       <SiteHeader />
       {/* End Header 1 */}
 
-      <LocationTopBar />
-      {/* End location top bar section */}
+      {/* This page used to open on the map iframe with no heading of any kind —
+          no <h1>, so nothing told a reader or a search engine what the page
+          was. Above it sat LocationTopBar, the template's hardcoded breadcrumb,
+          which announced "Home › Dropzones › Pattaya, Thailand" and linked to
+          "Sea View Dropzone: jumps from 13,000 ft" on the contact page. */}
+      <PageHero
+        title="Contact us"
+        subtitle="A message on WhatsApp is the fastest way to reach us — we answer in minutes on jump days."
+        image="/img/client/first-chat.jpg"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+      />
 
       <div className="map-outer">
         <div className="map-canvas">
@@ -52,7 +62,7 @@ const Contact = () => {
         <div className="container">
           <div className="row x-gap-80 y-gap-20 justify-between">
             <div className="col-12">
-              <div className="text-30 sm:text-24 fw-600">Talk to the crew</div>
+              <h2 className="detailSection__title">Talk to the crew</h2>
             </div>
             {/* End .col */}
 

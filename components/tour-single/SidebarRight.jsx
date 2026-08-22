@@ -61,7 +61,7 @@ const SidebarRight = ({ tour }) => {
 
           {tour?.included?.length > 0 && (
             <div className="border-top-light mt-20 pt-20">
-              <a href="#included" className="d-flex items-center text-14">
+              <a href="#included" className="d-flex items-center text-14 detailDisclosure">
                 <i className="icon-check text-10 text-green-2 mr-10" />
                 <span className="text-dark-1">
                   {tour.included.length} things included in the price

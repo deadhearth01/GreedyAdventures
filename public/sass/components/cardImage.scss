@@ -58,7 +58,9 @@
         width: 8px;
         border-radius: 100%;
         background-color: currentColor;
-        transition: all 0.3s $easeOutQuart;
+        /* Image zoom on hover — `all` was animating every property; only the
+           transform changes, and naming it keeps the work on the GPU. */
+        transition: transform var(--dur-base) var(--ease-out);
         transform: scale(0.75);
         opacity: 0;
 

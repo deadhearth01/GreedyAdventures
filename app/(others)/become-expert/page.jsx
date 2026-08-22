@@ -1,15 +1,16 @@
 import CallToActions from "@/components/common/CallToActions";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
-import Image from "next/image";
 import HowWorks from "@/components/block/HowWorks";
 import Block2 from "@/components/about/Block2";
 import Faq from "@/components/faq/Faq";
 import Link from "next/link";
+import PageHero from "@/components/common/PageHero";
 
 export const metadata = {
-  title: "Become Expert || Greedy Adventures - Skydiving Experiences",
-  description: "Greedy Adventures - Skydiving Experiences",
+  title: "Work with us | Greedy Adventures",
+  description:
+    "Instructors, camera flyers and riggers — we are always hiring.",
 };
 
 const BecomeExpert = () => {
@@ -20,41 +21,26 @@ const BecomeExpert = () => {
       <div className="header-margin"></div>
       {/* header top margin */}
 
-      <section className="section-bg layout-pt-lg layout-pb-lg">
-        <div className="section-bg__item col-12">
-          <Image
-            width={1920}
-            height={400}
-            src="/img/client/ground-school.jpg"
-            alt="image"
-            priority
-          />
-        </div>
-        {/* End section-bg__item */}
+      <SiteHeader />
 
-        <div className="container">
-          <div className="row justify-center text-center">
-            <div className="col-xl-6 col-lg-8 col-md-10">
-              <h1 className="text-40 md:text-25 fw-600 text-white">
-                Fly With Us. Teach the Sky.
-              </h1>
-              <div className="text-white mt-15">
-                Instructors, camera flyers and riggers — we are always hiring
-              </div>
-              <div className="d-inline-block">
-                <Link
-                  href="/contact"
-                  className="button -md -blue-1 w-180 bg-white text-dark-1 mt-30 md:mt-20"
-                >
-                  Register
-                </Link>
-              </div>
-            </div>
-          </div>
+      {/* The site's hero, not this page's own. It carried the template's
+          `text-40 md:text-25` for its title, which is why the page title here
+          was a different size from the page title everywhere else. */}
+      <PageHero
+        title="Fly with us. Teach the sky."
+        subtitle="Instructors, camera flyers and riggers — we are always hiring."
+        image="/img/client/ground-school.jpg"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Work with us" }]}
+      >
+        <div className="d-inline-block">
+          <Link
+            href="/contact"
+            className="button -md -blue-1 w-180 bg-white text-dark-1 mt-30 md:mt-20"
+          >
+            Get in touch
+          </Link>
         </div>
-        {/* End .container */}
-      </section>
-      {/* End About Banner Section */}
+      </PageHero>
 
       <section className="layout-pt-lg layout-pb-lg">
         <div className="container">
@@ -115,9 +101,6 @@ const BecomeExpert = () => {
         {/* End .container */}
       </section>
       {/* End faq section block */}
-
-      <SiteHeader />
-      {/* End Header 1 */}
 
       <CallToActions />
       {/* End Call To Actions Section */}

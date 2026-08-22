@@ -74,6 +74,8 @@ const AdventuresIndex = () => {
                       className="img-ratio js-lazy"
                       src={img(adventure.card_image?.file, "tall")}
                       alt={adventure.card_image?.alt || adventure.name}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <div className="citiesCard__content d-flex flex-column justify-between text-center pt-30 pb-20 px-20">

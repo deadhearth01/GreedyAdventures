@@ -46,20 +46,11 @@
   }
 
   &__title {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: var(--t-h1);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: var(--tracking-display);
-    color: var(--color-white);
+    @extend %heroTitle;
   }
 
   &__subtitle {
-    margin: 12px 0 0;
-    font-size: clamp(15px, 1.6vw, 18px);
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.86);
+    @extend %heroSubtitle;
   }
 }
 
@@ -337,7 +328,6 @@
 
     .listingHero__subtitle {
       max-width: 620px;
-      font-size: clamp(16px, 1.7vw, 19px);
     }
   }
   overflow: hidden;
@@ -396,20 +386,11 @@
   }
 
   &__title {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: var(--t-h1);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: var(--tracking-display);
-    color: var(--color-white);
+    @extend %heroTitle;
   }
 
   &__subtitle {
-    margin: 10px 0 0;
-    font-size: clamp(15px, 1.5vw, 17px);
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.86);
+    @extend %heroSubtitle;
   }
 }
 
@@ -493,13 +474,11 @@
   }
 
   &__title {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: var(--t-h1);
-    font-weight: 700;
+    @extend %heroTitle;
+    /* A headline is the one hero title that is a sentence rather than a name,
+       so it is the one that reliably wraps. It gets a hair more room between
+       lines than the shared definition; nothing else about it differs. */
     line-height: 1.1;
-    letter-spacing: var(--tracking-display);
-    color: var(--color-white);
   }
 
   &__meta {
@@ -769,20 +748,11 @@
   }
 
   &__title {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: var(--t-h1);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: var(--tracking-display);
-    color: var(--color-white);
+    @extend %heroTitle;
   }
 
   &__subtitle {
-    margin: 10px 0 0;
-    font-size: clamp(15px, 1.5vw, 17px);
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.86);
+    @extend %heroSubtitle;
   }
 
   /* Two up rather than four across on a phone — four square crops in a 390px
@@ -793,5 +763,84 @@
       grid-template-columns: 1fr 1fr;
       grid-auto-rows: 1fr;
     }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * TOUCH TARGETS
+ *
+ * Measured at 390px, the breadcrumb links in the hero were 17–21px tall and the
+ * footer's contact and legal links 24–26px. Both are well under the 44px the
+ * platform guidelines ask for, and it is not a theoretical problem: a
+ * breadcrumb is a row of small words separated by a chevron, so a near-miss
+ * lands on the separator and nothing happens. That is the "things aren't
+ * clicking properly" report.
+ *
+ * The fix is padding rather than font-size — the type is right, the hit area
+ * was not. A negative margin on the y-axis keeps the row's visual height where
+ * it was, so nothing moves; only the area that responds grows.
+ *
+ * Phone and tablet only. A mouse can hit a 17px target; a thumb cannot.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+  /* `.footer a` was the obvious guess and it matched nothing: the phone number,
+     the email and the social icons live in `.pro-footer` inside the mobile
+     menu's offcanvas panel, not in <footer>. Measuring first, then writing the
+     selector, is the only way to know that. */
+  .listingHero__crumbs a,
+  .articleHero__crumbs a,
+  .detailHero__crumbs a,
+  .offcanvas .pro-footer a,
+  .detailCrumbs a,
+  /* Utility class for anything built from here on that needs a hand-sized
+     target without a shape of its own. */
+  .tapTarget,
+  /* The contact block's phone, email and social row — same links as the mobile
+     menu's, different place in the markup. */
+  .contactChannels a,
+  /* "6 things included in this price" — a disclosure link at the foot of a
+     panel, 22px tall and the only way to see what you are buying. */
+  .detailDisclosure,
+  .termsNav__link,
+  .footer a {
+    display: inline-block;
+    padding-top: 9px;
+    padding-bottom: 9px;
+    margin-top: -9px;
+    margin-bottom: -9px;
+  }
+
+  /* The separator is decoration, and a chevron with a hit area of its own eats
+     the gap between two links that both want to be bigger. */
+  .listingHero__sep,
+  .articleHero__sep,
+  .detailHero__sep {
+    pointer-events: none;
+  }
+
+  /* Text buttons that sit inline in a panel — the filter sidebar's "Show all 13
+     categories" was 22px. Padding rather than a min-height, so the label stays
+     where it sits in the list. */
+  .sidebar__showAll,
+  .blogFilters__reset,
+  .blogEmpty__reset {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  /* Carousel arrows and the wishlist heart on a card. 30px is small for a
+     control whose whole job is to be hit while the other thumb holds the
+     phone, and unlike the links above these have room to simply be bigger. */
+  .cardImage__wishlist .button,
+  .socialLink,
+  .js-adventure-prev,
+  .js-adventure-next,
+  .js-country-prev,
+  .js-country-next,
+  .swiper-button-prev,
+  .swiper-button-next {
+    min-width: 44px;
+    min-height: 44px;
   }
 }

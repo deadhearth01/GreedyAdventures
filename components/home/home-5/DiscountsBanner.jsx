@@ -23,6 +23,8 @@ const DiscountsBanner = () => {
           className="img-ratio js-lazy"
           src={img(promoBanner.image?.file)}
           alt={promoBanner.image?.alt || ""}
+          loading="lazy"
+          decoding="async"
         />
       </div>
 

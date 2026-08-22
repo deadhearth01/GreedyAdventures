@@ -10,6 +10,7 @@
 import Link from "next/link";
 
 import CallToActions from "@/components/common/CallToActions";
+import PageHero from "@/components/common/PageHero";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import TopHeaderFilter from "@/components/tour-list/tour-list-v1/TopHeaderFilter";
@@ -57,64 +58,18 @@ const ListingPage = ({
     <div className="header-margin" />
     <SiteHeader />
 
-    {hero ? (
-      <section className={`listingHero ${heroVariant ? `listingHero--${heroVariant}` : ""}`}>
-        <picture>
-          <source type="image/webp" srcSet={`${hero}.webp`} />
-          <img src={`${hero}.jpg`} alt="" className="listingHero__image" fetchPriority="high" />
-        </picture>
-        <div className="listingHero__scrim" />
-
-        <div className="container">
-          <div className="listingHero__copy">
-            {breadcrumbs.length > 0 && (
-              <div className="listingHero__crumbs">
-                {breadcrumbs.map((crumb, i) => (
-                  <span key={crumb.href || crumb.label}>
-                    {crumb.href ? (
-                      <Link href={crumb.href}>{crumb.label}</Link>
-                    ) : (
-                      <span>{crumb.label}</span>
-                    )}
-                    {i < breadcrumbs.length - 1 && <span className="listingHero__sep">›</span>}
-                  </span>
-                ))}
-              </div>
-            )}
-            <h1 className="listingHero__title">{title}</h1>
-            {subtitle && <p className="listingHero__subtitle">{subtitle}</p>}
-          </div>
-        </div>
-      </section>
-    ) : (
-    <section className="pt-40 pb-40 bg-light-2">
-      <div className="container">
-        <div className="row">
-          <div className="col-12">
-            {breadcrumbs.length > 0 && (
-              <div className="row x-gap-10 y-gap-5 items-center text-14 text-light-1 justify-center mb-10">
-                {breadcrumbs.map((crumb, i) => (
-                  <div className="col-auto" key={crumb.href || crumb.label}>
-                    {crumb.href ? (
-                      <Link href={crumb.href}>{crumb.label}</Link>
-                    ) : (
-                      <span className="text-dark-1">{crumb.label}</span>
-                    )}
-                    {i < breadcrumbs.length - 1 && <span className="ml-10">&gt;</span>}
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <div className="text-center">
-              <h1 className="pageTitle">{title}</h1>
-              {subtitle && <p className="text-15 text-light-1 mt-10">{subtitle}</p>}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    )}
+    {/* The hero used to be written out twice here — once with a photograph and
+        once as a grey band — which is how the plain version drifted into using
+        `pageTitle` and `text-15` while the photographic one used the hero type.
+        Both now come from the same component; passing no `hero` picks the
+        plain variant, and the type is identical either way. */}
+    <PageHero
+      title={title}
+      subtitle={subtitle}
+      image={hero}
+      variant={heroVariant}
+      breadcrumbs={breadcrumbs}
+    />
 
     {items.length === 0 ? (
       <section className="layout-pt-md layout-pb-lg">

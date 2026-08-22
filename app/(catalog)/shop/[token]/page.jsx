@@ -54,6 +54,8 @@ const ShopProduct = async (props) => {
                         className="img-ratio"
                         src={img(image.file, "square")}
                         alt={image.alt || product.title}
+                        loading="lazy"
+                        decoding="async"
                       />
                     </div>
                   </div>
@@ -63,7 +65,7 @@ const ShopProduct = async (props) => {
 
             <div className="col-lg-6">
               <div className="text-14 text-light-1">{product.category}</div>
-              <h1 className="text-30 fw-600 mt-5">{product.title}</h1>
+              <h1 className="pageTitle mt-5">{product.title}</h1>
               <div className="text-24 fw-500 mt-15">
                 {hasPriceRange(product) ? "From " : ""}
                 {displayPrice(product)}

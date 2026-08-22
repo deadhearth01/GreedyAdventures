@@ -1,9 +1,9 @@
 import CallToActions from "@/components/common/CallToActions";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
+import PageHero from "@/components/common/PageHero";
 import WhyChoose from "@/components/block/BlockGuide";
 import Block1 from "@/components/about/Block1";
-import Image from "next/image";
 import Counter from "@/components/counter/Counter";
 import Team1 from "@/components/team/Team1";
 import Testimonial from "@/components/testimonial/Testimonial";
@@ -26,33 +26,15 @@ const About = () => {
       <SiteHeader />
       {/* End Header 1 */}
 
-      <section className="section-bg layout-pt-lg layout-pb-lg">
-        <div className="section-bg__item col-12">
-          <Image
-            width={1920}
-            height={400}
-            src="/img/client/freefall-wide.jpg"
-            alt="image"
-            priority
-          />
-        </div>
-        {/* End section-bg__item */}
-
-        <div className="container">
-          <div className="row justify-center text-center">
-            <div className="col-xl-6 col-lg-8 col-md-10">
-              <h1 className="text-40 md:text-25 fw-600 text-white">
-                Chasing the sky since 2014
-              </h1>
-              <div className="text-white mt-15">
-                India&rsquo;s most trusted skydiving crew
-              </div>
-            </div>
-          </div>
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End About Banner Section */}
+      {/* Was the template's section-bg banner with the title at
+          `text-40 md:text-25` — its own size, on its own markup, when every
+          other page on the site opens with PageHero. */}
+      <PageHero
+        title="Chasing the sky since 2014"
+        subtitle="The crew behind every jump, flight, dive and descent we run."
+        image="/img/client/about-hero.jpg"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "About us" }]}
+      />
 
       <section className="layout-pt-lg layout-pb-md">
         <div className="container">

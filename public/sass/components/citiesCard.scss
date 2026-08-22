@@ -44,6 +44,17 @@
       }
     }
 
+    /* THE HOVER TIMING ON THIS CARD
+       It was `all 0.5s` on three elements, with the caption travelling 80px.
+       Half a second is a long time to wait for an answer to your own pointer,
+       and 80px of travel at that speed is what made a grid of these feel heavy
+       — the card was still arriving after the cursor had moved on.
+       200ms in, and the caption travels 24px instead of 80. The return is
+       slower and settles rather than snapping, which is the one case where the
+       exit may be the more elaborate half.
+       `all` is also gone: it was animating background-color, border-radius and
+       everything else these rules touch, which is work the compositor cannot
+       skip. Naming opacity and transform keeps it on the GPU. */
     &__bg {
       position: absolute;
       z-index: -1;
@@ -53,18 +64,18 @@
       height: 100%;
       background-color: color-opac(dark-1, 0.4);
       border-radius: inherit;
-      transition: all 0.5s $easeOutQuart;
       opacity: 0;
+      transition: opacity var(--dur-base) var(--ease-out);
     }
 
     &__top {
-      transition: all 0.5s $easeOutQuart;
       opacity: 0;
+      transition: opacity var(--dur-base) var(--ease-out);
     }
 
     &__bottom {
-      transition: all 0.5s $easeOutQuart;
-      transform: translateY(80px);
+      transform: translateY(24px);
+      transition: transform var(--dur-base) var(--ease-settle);
     }
   }
 
@@ -72,16 +83,22 @@
     cursor: pointer;
 
     .citiesCard {
+      /* Hover-in is the direct answer to the pointer, so it is quicker than the
+         return above. Same properties, shorter duration — the asymmetry is the
+         whole point. */
       &__top {
         opacity: 1;
+        transition-duration: var(--dur-fast);
       }
 
       &__bottom {
         transform: translateY(0);
+        transition-duration: var(--dur-fast);
       }
 
       &__bg {
         opacity: 1;
+        transition-duration: var(--dur-fast);
       }
     }
   }
@@ -96,7 +113,11 @@
       overflow: hidden;
 
       img {
-        transition: all 0.6s $easeOutQuart;
+        /* Image zoom on hover: a deliberate slow reveal, so it keeps its
+           length. `all` becomes `transform` because that is the only thing
+           that changes, and it is the only one the GPU can do without
+           repainting the photograph every frame. */
+        transition: transform var(--dur-slow) var(--ease-out);
       }
     }
   }
@@ -130,7 +151,11 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: all 0.6s $easeOutQuart;
+        /* Image zoom on hover: a deliberate slow reveal, so it keeps its
+           length. `all` becomes `transform` because that is the only thing
+           that changes, and it is the only one the GPU can do without
+           repainting the photograph every frame. */
+        transition: transform var(--dur-slow) var(--ease-out);
       }
     }
 
@@ -172,7 +197,11 @@
       overflow: hidden;
 
       img {
-        transition: all 0.6s $easeOutQuart;
+        /* Image zoom on hover: a deliberate slow reveal, so it keeps its
+           length. `all` becomes `transform` because that is the only thing
+           that changes, and it is the only one the GPU can do without
+           repainting the photograph every frame. */
+        transition: transform var(--dur-slow) var(--ease-out);
       }
     }
   }

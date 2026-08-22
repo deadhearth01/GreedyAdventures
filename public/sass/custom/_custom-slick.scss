@@ -204,7 +204,7 @@
     border-radius: 10px;
     transition: 0.3s;
     &.swiper-pagination-bullet-active{
-    background-color: #3554d1;
+    background-color: var(--color-blue-1);
     width:20px;
     }
 }

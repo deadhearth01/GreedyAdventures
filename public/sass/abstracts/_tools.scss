@@ -113,3 +113,40 @@ $aspect-ratios: (
 //     }
 //   }
 // }
+
+/* -----------------------------------------------------------------------------
+ * PAGE HERO TYPE
+ *
+ * Every page that opens on a photograph puts a title and a line of copy over
+ * it. There are five such heroes — the catalogue listing, the adventure
+ * landing, the blog index, an article, the adventures collage — and each one
+ * was written on its own day with its own numbers. They ended up at four
+ * different subtitle sizes and two different line-heights for what is visibly
+ * the same object. That is not a bug in any one hero; it is the absence of a
+ * shared definition, and it is why the site was called inconsistent.
+ *
+ * These placeholders are that definition. A sixth hero inherits the decision
+ * instead of re-making it.
+ *
+ * Two title roles, and the rule for choosing between them is the size of the
+ * picture behind it, not the page's importance:
+ *   %heroTitle         a title over a full-bleed photograph
+ *   %heroTitle--tall   the same, where the hero is tall enough to carry it
+ * -------------------------------------------------------------------------- */
+
+%heroTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--t-h1);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-white);
+}
+
+%heroSubtitle {
+  margin: 12px 0 0;
+  font-size: var(--t-lede);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}

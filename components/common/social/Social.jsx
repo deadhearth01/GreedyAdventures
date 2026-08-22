@@ -16,6 +16,10 @@ const Social = () => (
           target="_blank"
           rel="noopener noreferrer"
           aria-label={item.name}
+          /* An icon link is as tall as its icon — 14px of glyph in a 26px box,
+             measured on a phone. socialLink gives it a thumb-sized target
+             without changing how it looks. */
+          className="socialLink"
         >
           <i className={`${item.icon} text-14`} />
         </a>

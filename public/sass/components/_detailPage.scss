@@ -69,7 +69,11 @@
   gap: 4px clamp(16px, 2.5vw, 28px);
   padding: clamp(14px, 2vw, 20px) clamp(16px, 2vw, 24px);
   border: 1px solid var(--color-border);
-  border-radius: var(--r-lg);
+  /* --r-md, not --r-lg. A panel sits on the same page as the cards, and the
+     cards are 16px; at 20px this read as a slightly different family of
+     object. The client asked for one corner across the site, and a panel is
+     card-sized, so it takes the card's corner. */
+  border-radius: var(--r-md);
   background: var(--color-light-3);
 
   &__item {
@@ -177,7 +181,11 @@
   height: 100%;
   padding: clamp(16px, 2vw, 22px);
   border: 1px solid var(--color-border);
-  border-radius: var(--r-lg);
+  /* --r-md, not --r-lg. A panel sits on the same page as the cards, and the
+     cards are 16px; at 20px this read as a slightly different family of
+     object. The client asked for one corner across the site, and a panel is
+     card-sized, so it takes the card's corner. */
+  border-radius: var(--r-md);
   background: var(--color-white);
 
   &__head {
