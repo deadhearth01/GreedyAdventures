@@ -1162,9 +1162,18 @@ $_displays: none, inline-block, block, flex;
   }
 }
 
+/* The floating-label field, used by the contact form and the booking forms.
+   Three things were wrong with it and all three were visible:
+
+   1. `border-radius: 4px` — the last 4px corner on the site, sitting inside a
+      16px panel next to 16px cards.
+   2. `&:focus { border: 2px solid }` — the border grew from 1px to 2px, so
+      every field nudged its own contents 1px on focus. Clicking into a field
+      made the label and the text you were typing jump.
+   3. `transition: all` on three rules, which animates padding, min-height and
+      font-size along with the two properties that actually change. */
 .form-input {
   position: relative;
-  transition: all 0.2s $easeOutQuart;
   display: flex;
 
   label {
@@ -1174,20 +1183,33 @@ $_displays: none, inline-block, block, flex;
     padding: 0 15px;
     pointer-events: none;
     font-size: 14px;
-    transition: all 0.2s $easeOutQuart;
+    /* The label is the one thing here that moves, and it moves on focus — a
+       direct answer to a click, so it takes the fast step. */
+    transition: transform var(--dur-fast) var(--ease-out),
+      font-size var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
   }
 
   textarea,
   input {
     border: 1px solid var(--color-border);
-    border-radius: 4px;
+    /* Inner radius shrinks: --r-sm inside the panel's --r-md. Two equal radii
+       never line up, which is the same reason the card images use --r-sm. */
+    border-radius: var(--r-sm);
     padding: 0 15px;
     padding-top: 25px;
     min-height: 70px;
-    transition: all 0.2s $easeOutQuart;
+    transition: border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
 
+    /* A ring drawn outside the border rather than a thicker border. box-shadow
+       takes no space, so the field's contents do not move — and the ring is
+       heavier than a 1px change, so the focused field is easier to find, not
+       harder. */
     &:focus {
-      border: 2px solid #051036 !important;
+      outline: none;
+      border-color: var(--color-blue-1);
+      box-shadow: 0 0 0 3px rgba(50, 66, 224, 0.16);
     }
   }
 
@@ -1196,6 +1218,12 @@ $_displays: none, inline-block, block, flex;
   input:focus ~ label,
   input:valid ~ label {
     transform: translateY(-10px);
+    font-size: 13px;
+  }
+
+  textarea:focus ~ label,
+  input:focus ~ label {
+    color: var(--color-blue-1);
   }
 }
 
