@@ -45,13 +45,25 @@
     }
 
     /* THE HOVER TIMING ON THIS CARD
-       It was `all 0.5s` on three elements, with the caption travelling 80px.
+       It was `all 0.5s` on three elements, with the button travelling 80px.
        Half a second is a long time to wait for an answer to your own pointer,
        and 80px of travel at that speed is what made a grid of these feel heavy
        — the card was still arriving after the cursor had moved on.
-       200ms in, and the caption travels 24px instead of 80. The return is
-       slower and settles rather than snapping, which is the one case where the
-       exit may be the more elaborate half.
+
+       Cutting the travel to 24px on its own was wrong, and it showed: the 80px
+       was not a motion choice, it was doing the hiding. The button is 60px
+       tall, so 80px put it below the content box's clip edge; at 24px it sat
+       half in view with its bottom sliced off by the card's corner, on all
+       four cards, at rest.
+
+       Opacity does the hiding now and the transform only does the movement,
+       which is what the two properties are each good at. The button is fully
+       gone at rest, travels a short distance, and the distance is free to be
+       whatever reads best rather than however tall the button happens to be.
+
+       200ms in; the return is slower and settles rather than snapping, which
+       is the one case where the exit may be the more elaborate half.
+
        `all` is also gone: it was animating background-color, border-radius and
        everything else these rules touch, which is work the compositor cannot
        skip. Naming opacity and transform keeps it on the GPU. */
@@ -74,8 +86,10 @@
     }
 
     &__bottom {
-      transform: translateY(24px);
-      transition: transform var(--dur-base) var(--ease-settle);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: transform var(--dur-base) var(--ease-settle),
+        opacity var(--dur-base) var(--ease-out);
     }
   }
 
@@ -92,6 +106,7 @@
       }
 
       &__bottom {
+        opacity: 1;
         transform: translateY(0);
         transition-duration: var(--dur-fast);
       }
