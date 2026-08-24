@@ -126,6 +126,26 @@ const Tours2 = ({
                     </div>
                   </div>
 
+                  {/* badge */}
+                  <div className="cardImage__leftBadge">
+                    <div
+                      className={`py-5 px-15 rounded-right-4 text-12 lh-16 fw-500 uppercase ${
+                        isTextMatched(item?.tag, "likely to sell out*")
+                          ? "bg-dark-1 text-white"
+                          : ""
+                      } ${
+                        isTextMatched(item?.tag, "best seller")
+                          ? "bg-blue-1 text-white"
+                          : ""
+                      } ${
+                        isTextMatched(item?.tag, "top rated")
+                          ? "bg-yellow-1 text-dark-1"
+                          : ""
+                      }`}
+                    >
+                      {item.tag}
+                    </div>
+                  </div>
 
                   {/* Duration and rating sit on the photograph, so the text
                       block below is only title, place and price. */}

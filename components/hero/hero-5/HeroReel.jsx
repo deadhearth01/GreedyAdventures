@@ -84,11 +84,35 @@ function waitForHeroAssets(root) {
     );
   }
 
-  /* Images anywhere in the hero, plus the background pattern, which is a CSS-
-     less <img> in its own layer. `decode()` resolves once the bitmap is ready
-     to paint, which is later — and more useful — than `load`. */
-  const section = root.closest(".masthead") || document;
-  section.querySelectorAll("img").forEach((image) => {
+  /* Images, and not only the hero's.
+     The loading screen used to wait for the masthead alone, so it lifted onto a
+     finished hero above a page that was still assembling itself — which is the
+     same problem it exists to solve, moved one screen down. It waits for
+     everything above the fold now: the hero plus whatever the first screen and
+     a bit actually contains.
+
+     NOT the whole document. Most of this page is lazy-loaded by design — the
+     card photographs three screens down are deliberately not fetched yet, and
+     waiting for them would hold the curtain on images the reader cannot see and
+     the browser has not even requested.
+
+     `decode()` resolves once the bitmap is ready to paint, which is later — and
+     more useful — than `load`. */
+  const fold = window.innerHeight * 1.25;
+  const inView = (element) => {
+    const box = element.getBoundingClientRect();
+    return box.top < fold && box.bottom > -1 && box.width > 0;
+  };
+
+  const section = root.closest(".masthead");
+  const images = new Set(section ? section.querySelectorAll("img") : []);
+  document.querySelectorAll("img").forEach((image) => {
+    /* A lazy image that has not started loading is not something to wait for —
+       asking would defeat the attribute. */
+    if (inView(image) && image.loading !== "lazy") images.add(image);
+  });
+
+  images.forEach((image) => {
     waits.push(
       image.complete && image.naturalWidth > 0
         ? image.decode?.().catch(() => {}) ?? Promise.resolve()
@@ -116,9 +140,39 @@ const HeroReel = ({ poster }) => {
     const desktop = window.matchMedia("(min-width: 1200px)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!desktop || reduced) {
+    /* ONCE PER VISIT, NOT ONCE PER PAGE VIEW
+       There was no guard at all, so the intro ran its 1400ms minimum hold every
+       single time the homepage was opened — including coming back to it from
+       /book, which is the most common navigation on the site. A first-time
+       flourish that fires on the fourth visit of one session is not a flourish,
+       it is a delay.
+
+       sessionStorage rather than a cookie, deliberately. A cookie would persist
+       across sessions, which means a returning reader never sees the film
+       again; and it would be a cookie, which would make the line on /privacy
+       saying this site sets none of its own untrue. Per-session keeps the
+       brand moment for people arriving fresh and stops it being a toll on
+       every page view after that. It is also not sent with any request, so it
+       costs nothing on the wire.
+
+       In a private window or with storage blocked this throws — in which case
+       the intro simply plays, which is the old behaviour. */
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem("ga:intro") === "1";
+    } catch {
+      alreadySeen = false;
+    }
+
+    if (!desktop || reduced || alreadySeen) {
       setIntroDone(true);
       return;
+    }
+
+    try {
+      window.sessionStorage.setItem("ga:intro", "1");
+    } catch {
+      /* Storage unavailable. The intro plays every time, as it did before. */
     }
 
     /* Sitting over the whole page, the intro covers the header and the hero

@@ -63,6 +63,23 @@ const TourProperties = () => {
                   <CardImageSlider images={item?.slideImg ?? []} alt={item?.title ?? ""} />
                   {/* End .cardImage__content */}
 
+                </div>
+                {/* End cartImage */}
+              </div>
+              {/* End .col-auto */}
+
+              <div className="col-md">
+                <div className="row x-gap-10 items-center">
+                  <div className="col-auto">
+                    <p className="text-14 lh-14 mb-5">
+                      {item?.duration}
+                    </p>
+                  </div>
+                  {/* End col-auto */}
+
+                  <div className="col-auto">
+                    <div className="size-3 rounded-full bg-light-1 mb-5"></div>
+                  </div>
                   {/* End col-auto */}
 
                   <div className="col-auto">
