@@ -33,7 +33,7 @@ const AdventureGear = ({ heading, intro, items = [] }) => {
 
         <div className="row y-gap-30 pt-50">
           {items.map((item) => (
-            <div className="col-lg-3 col-sm-6" key={item.id}>
+            <div className="col-lg-3 col-6" key={item.id}>
               <div className="gearCard">
                 <HandIcon name={item.icon} size={38} className="gearCard__icon" />
                 <h3 className="gearCard__title">{item.title}</h3>

@@ -36,10 +36,11 @@ const nextConfig = {
    *
    * Two different rules, because two different kinds of file.
    *
-   * FINGERPRINTED — anything under /_next/static and the font files. The name
-   * changes when the contents change, so a browser can keep them for a year and
-   * never ask again. `immutable` is the part that stops the revalidation
-   * request most caches would otherwise still make.
+   * FINGERPRINTED — anything under /_next/static, fonts included. Next already
+   * serves those `immutable` for a year in production, and setting a header of
+   * our own on that path is both redundant and something Next warns about at
+   * boot because it interferes with dev. So there is deliberately no rule for
+   * it here; the framework has it right.
    *
    * NAMED BY HAND — everything in /img and /video. `skydiving-hero.jpg` keeps
    * its name when the photograph behind it is replaced, which happened four
@@ -69,17 +70,6 @@ const nextConfig = {
           {
             key: "Cache-Control",
             value: "public, max-age=2592000, stale-while-revalidate=604800",
-          },
-        ],
-      },
-      {
-        /* Fonts are fingerprinted by next/font and never change under a given
-           name, so they take the strong version. */
-        source: "/_next/static/media/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
           },
         ],
       },

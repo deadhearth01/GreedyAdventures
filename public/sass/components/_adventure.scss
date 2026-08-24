@@ -149,28 +149,58 @@
     }
   }
 
-  /* On a phone the marker column costs a quarter of the width for a number.
-     The number goes inline above the title instead and the line goes away —
-     a vertical rule connecting single-column rows adds nothing. */
+  /* THE LADDER STAYS A LADDER ON A PHONE
+     The first version collapsed to a single column below 575px, which put the
+     number alone on one line, the icon alone on the next, then the title, then
+     the body — four stacked blocks where the desktop has two, and the numbers
+     no longer lined up with anything so the sequence stopped reading as a
+     sequence.
+
+     The two columns are kept and the marker is narrowed instead. 36px is enough
+     for a numeral and small enough that the body still gets 300px on a 390px
+     screen. The connecting line stays with it, because that line is what says
+     these are steps rather than four unrelated cards. */
   @media (max-width: 575px) {
     &__step {
-      grid-template-columns: 1fr;
-      gap: 12px;
-      padding-bottom: 32px;
+      grid-template-columns: 36px 1fr;
+      gap: 14px;
+      padding-bottom: 30px;
     }
 
-    &__marker {
-      justify-content: flex-start;
-
-      &::after {
-        display: none;
-      }
+    &__marker::after {
+      top: 36px;
+      bottom: -30px;
     }
 
     &__number {
-      width: 40px;
-      height: 40px;
-      font-size: 16px;
+      width: 36px;
+      height: 36px;
+      font-size: 15px;
+    }
+
+    /* The icon and the title share a line — the icon is a label for the step,
+       not an illustration above it, and on its own row it was costing 46px of
+       height to say what the title says. */
+    &__body {
+      padding-top: 6px;
+    }
+
+    &__icon {
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 8px 0 0;
+      height: 22px;
+      width: auto;
+    }
+
+    &__title {
+      display: inline;
+      font-size: 17px;
+    }
+
+    &__text {
+      font-size: 14px;
+      margin-top: 8px;
     }
   }
 }
@@ -185,6 +215,26 @@
 
 .gearCard {
   height: 100%;
+
+  /* Centred on a phone. The section's heading and its intro are centred, and
+     the cards under them were left-aligned — so the block had two alignments
+     arguing with each other down a 390px column. Two-up at this size, which
+     also stops four single-file cards running for most of a screen. */
+  @media (max-width: 767px) {
+    text-align: center;
+
+    &__icon {
+      margin-inline: auto;
+    }
+
+    &__title {
+      font-size: 15px;
+    }
+
+    &__text {
+      font-size: 13px;
+    }
+  }
 
   &__icon {
     display: block;
