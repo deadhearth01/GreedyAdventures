@@ -21,11 +21,20 @@ const TopHeaderFilter = () => {
 
     const check = () => {
       frame = 0;
-      const scrolled = window.scrollY + window.innerHeight;
-      /* 220px is roughly the newsletter band — the bar hides as the footer
-         arrives rather than exactly at the last pixel of the page, which would
-         be too late to be useful. */
-      setAtEnd(scrolled >= document.documentElement.scrollHeight - 220);
+
+      /* Measured against the END OF THE RESULTS, not the end of the page.
+         A distance from the page bottom was the wrong reference: below the last
+         result sit the newsletter band and the whole footer, which together are
+         far taller than any fixed threshold, so the bar was still floating over
+         the newsletter field. What matters is whether there are still results
+         on screen to sort or filter — once the list is behind you, the controls
+         have nothing to act on. */
+      const list = document.querySelector(".listingResults");
+      if (!list) return;
+      const end = list.getBoundingClientRect().bottom;
+      /* 24px of grace so it goes as the last card leaves rather than the
+         instant its final pixel crosses. */
+      setAtEnd(end < 24);
     };
 
     const onScroll = () => {

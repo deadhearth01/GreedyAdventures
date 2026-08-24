@@ -948,16 +948,22 @@
   .listingResult > .col-md-auto:last-child {
     display: grid;
     grid-template-columns: auto auto 1fr;
-    align-items: center;
+    /* Baseline, not centre. "From" and "per person" are 14px sitting either
+       side of a 20px figure; centred, they float half a line above its
+       baseline and the three stop reading as one sentence. Baseline puts them
+       on the line the price sits on, which is what "From ฿9,900 per person"
+       is. */
+    align-items: baseline;
     column-gap: 8px;
     row-gap: 10px;
     margin-top: 16px;
     text-align: left !important;
 
-    /* stars */
-    > *:nth-child(1) { grid-area: 1 / 1 / 2 / 2; }
+    /* stars — icons, not text, so they centre against the review count rather
+       than sitting on its baseline. */
+    > *:nth-child(1) { grid-area: 1 / 1 / 2 / 2; align-self: center; }
     /* "1 review" */
-    > *:nth-child(2) { grid-area: 1 / 2 / 2 / 4; }
+    > *:nth-child(2) { grid-area: 1 / 2 / 2 / 4; align-self: center; }
     /* "From" */
     > *:nth-child(3) { grid-area: 2 / 1 / 3 / 2; margin-top: 0 !important; }
     /* the figure */
@@ -974,6 +980,7 @@
        thing to hit and the last thing read. */
     .button {
       grid-area: 3 / 1 / 4 / 4;
+      align-self: stretch;
       width: 100%;
       height: 46px !important;
       justify-content: center;
@@ -987,5 +994,57 @@
 @media (max-width: 991px) {
   :root {
     --header-h: 84px;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * THE CARD SLIDER'S DOTS
+ *
+ * The arrows are hidden on a phone (`sm:d-none`) because they are a pointer
+ * affordance, and the images now cycle themselves as a card scrolls into view.
+ * That left no indication at all of how many photographs there are or which one
+ * you are on — the picture simply changed. The dots are the smallest thing that
+ * answers both.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+  .cardImage .swiper-pagination,
+  .cardImage-slider .swiper-pagination {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    pointer-events: none;
+  }
+
+  .cardImage .swiper-pagination-bullet {
+    width: 5px;
+    height: 5px;
+    margin: 0 !important;
+    border-radius: var(--r-full);
+    /* White on a photograph, with a shadow so it survives a bright frame. */
+    background: rgba(255, 255, 255, 0.55);
+    opacity: 1;
+    box-shadow: 0 1px 2px rgba(5, 16, 54, 0.35);
+    transition: width var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+
+    &.swiper-pagination-bullet-active {
+      width: 14px;
+      background: var(--color-white);
+    }
+  }
+
+  /* The scroll-to-top ring and the listing's control bar both live in the
+     bottom-right of the screen, and on the listing pages they overlapped —
+     two floating controls fighting for the same corner. The bar is the more
+     useful of the two while there are results to filter, so the ring stands
+     down on the pages that have one. */
+  body:has(.listingControls) .scrollTop {
+    display: none;
   }
 }

@@ -121,7 +121,9 @@ const ListingPage = ({
                 <TopHeaderFilter />
 
                 <div className="mt-30" />
-                <div className="row y-gap-30">
+                {/* Named so the bottom control bar can tell when the reader has
+                    scrolled past the results — see TopHeaderFilter. */}
+                <div className="row y-gap-30 listingResults">
                   <TourProperties />
                 </div>
                 <TourPagination />

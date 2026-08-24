@@ -23,7 +23,7 @@
  * -------------------------------------------------------------------------- */
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 
@@ -56,6 +56,7 @@ const CardImageSlider = ({
   selfHover = true,
 }) => {
   const swiperRef = useRef(null);
+  const rootRef = useRef(null);
 
   const slides = normalise(images, alt);
   if (slides.length === 0) return null;
@@ -73,8 +74,49 @@ const CardImageSlider = ({
     swiperRef.current?.slideToLoop?.(0);
   };
 
+  /* ON A TOUCH SCREEN THE CARDS CYCLE THEMSELVES
+     The whole gallery is behind `hover` — point at a card and it plays. A phone
+     has no pointer, so every card on every listing showed one photograph and
+     the other two were unreachable unless you found the small arrows.
+
+     Scrolling is the phone's equivalent of pointing: whichever card is in front
+     of you is the one you are looking at. An IntersectionObserver starts the
+     card that is mostly on screen and stops the ones that are not, so the
+     images cycle as the page moves and nothing plays off-screen burning
+     battery on decode.
+
+     Guarded on `hover: none` so a desktop still behaves exactly as before —
+     one card playing, the one under the cursor. */
+  useEffect(() => {
+    if (!many) return;
+    const node = rootRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+
+    const touch = window.matchMedia("(hover: none)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!touch || reduced) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) swiperRef.current?.autoplay?.start();
+        else {
+          swiperRef.current?.autoplay?.stop();
+          swiperRef.current?.slideToLoop?.(0);
+        }
+      },
+      /* 0.6 rather than any sliver: with a low threshold every card in a
+         scrolling row plays at once, which is a page full of flicking
+         photographs and no sense of which one you are looking at. */
+      { threshold: 0.6 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [many]);
+
   return (
     <div
+      ref={rootRef}
       className="cardImage__content custom_inside-slider"
       onMouseEnter={selfHover ? start : undefined}
       onMouseLeave={selfHover ? stop : undefined}
