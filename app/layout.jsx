@@ -1,5 +1,6 @@
 import SrollTop from "../components/common/ScrollTop";
 import Haptics from "../components/common/Haptics";
+import HeaderHeight from "../components/common/HeaderHeight";
 import ClientProviders from "../components/common/ClientProviders";
 import { fontVariables } from "./fonts";
 import "swiper/css";
@@ -38,6 +39,9 @@ export default function RootLayout({ children }) {
             {/* Touch feedback for the whole site, from one delegated listener.
                 See components/common/Haptics. */}
             <Haptics />
+            {/* Measures the bar and publishes --header-h, so everything that
+                sticks below it is correct on any device. */}
+            <HeaderHeight />
           </ClientProviders>
         </main>
       </body>

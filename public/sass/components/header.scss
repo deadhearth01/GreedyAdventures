@@ -790,8 +790,72 @@
 
 /* Under 400px even that is too much: the button goes, and the menu it is also
    listed inside takes over. */
-@media (max-width: 400px) {
+/* -----------------------------------------------------------------------------
+ * THE BAR HAS TO FIT, NOT SHED ITS CONTENTS
+ *
+ * The logo is 120px, "Book a Jump" is 147px and the menu button is 44px. With
+ * the container's gutters that is more than 390px, so on every iPhone narrower
+ * than 414 the row simply overflowed and the menu button was cut in half by the
+ * screen edge — the control that opens the entire navigation.
+ *
+ * There was a rule meant to catch this: `.header__buttons { display: none }`
+ * below 400px. It never fired, because the element carries `d-flex`, and every
+ * display utility in this template is declared `!important` — so a plain rule
+ * loses however specific it is. It had presumably never worked.
+ *
+ * Hiding the primary call to action on small phones is the wrong fix anyway.
+ * The button shrinks instead: tighter padding, smaller type, and permission to
+ * truncate. The menu button never shrinks, because a half-width hamburger is
+ * the thing we are fixing.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 479px) {
+  .header .header__container > .row {
+    /* The gutters are what tip it over the edge at 360. */
+    margin-inline: 0;
+
+    > .col-auto {
+      padding-inline: 0;
+    }
+  }
+
   .header__buttons {
-    display: none;
+    /* Allowed to give up width; the menu button is not. */
+    min-width: 0;
+    margin-left: 10px !important;
+
+    .button {
+      min-width: 0;
+      max-width: 100%;
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+      height: 42px !important;
+      font-size: 13px !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .header__menuToggle {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    margin-left: 6px;
+  }
+
+  .header-logo img {
+    /* 120px of wordmark is a third of a 360px screen. */
+    max-width: 104px;
+    height: auto;
+  }
+}
+
+/* Under about 340px even the shortened button cannot share the row. At that
+   width the menu is the thing that must survive — it contains the same booking
+   link at its foot. */
+@media (max-width: 339px) {
+  .header__buttons {
+    display: none !important;
   }
 }
