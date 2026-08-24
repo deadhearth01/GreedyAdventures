@@ -42,8 +42,12 @@ const AppButton = () => {
       icon: <WhatsAppIcon />,
       href: waLink(),
       external: true,
-      label: "Book on",
-      value: "WhatsApp",
+      /* One line, not a label over a value. Two tiles side by side on a phone
+         are ~170px each — "anubhav.agwl@gmail.com" cannot fit in that and was
+         truncating mid-domain, and "Book on / WhatsApp" was wrapping a
+         two-word phrase across two lines for no reason. The address is already
+         printed in full directly above these tiles; the tile is the action. */
+      label: "Book on WhatsApp",
     },
     {
       id: 2,
@@ -51,7 +55,6 @@ const AppButton = () => {
       href: mailLink(),
       external: false,
       label: "Email us",
-      value: site.contact.email,
     },
   ];
 
@@ -69,10 +72,7 @@ const AppButton = () => {
             className="d-flex items-center px-20 py-10 rounded-4 bg-white-10 h-full"
           >
             <span className="d-flex items-center">{tile.icon}</span>
-            <span className="ml-15">
-              <span className="d-block text-14 lh-14">{tile.label}</span>
-              <span className="d-block text-15 lh-14 fw-500">{tile.value}</span>
-            </span>
+            <span className="ml-15 text-15 fw-500 lh-14">{tile.label}</span>
           </a>
         </div>
       ))}

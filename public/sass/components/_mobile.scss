@@ -386,6 +386,44 @@
     }
   }
 
+  /* THE DRAWER'S FOOT
+     Three blocks — the contact details, the social row, the button — separated
+     by mt-10 and mt-20 utilities that were chosen against desktop type. Once
+     the type came down they read as one run of text with a button stuck to the
+     bottom of it. Real separation, set here so all three agree rather than each
+     carrying its own utility. */
+  .pro-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    /* The utilities are now doing the same job twice. */
+    > .mt-10,
+    > .mt-20 {
+      margin-top: 0 !important;
+    }
+
+    h5 {
+      margin-bottom: 12px !important;
+    }
+
+    /* The icon row: 44px targets, evenly spaced, not crowded against the
+       button below them. */
+    .d-flex.x-gap-20 {
+      gap: 10px;
+    }
+
+    .socialLink {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-full);
+      border: 1px solid var(--color-border);
+    }
+  }
+
   /* Full width, and a real height — it was a desktop-proportioned pill in a
      column with nothing beside it. */
   .pro-footer .button {
@@ -548,12 +586,12 @@
       font-size: 15px !important;
     }
 
-    /* The two contact tiles sit side by side, so the label and the value stack
-       inside each one rather than running on one line and truncating. */
-    .col-6 [class*="px-20"] {
-      padding-inline: 12px !important;
-      font-size: 13px !important;
-      line-height: 1.35;
+    /* The two contact tiles. One line of label each, so they can be a real
+       target rather than a box holding a truncated address. */
+    .col-6 > a[class*="px-20"] {
+      min-height: 56px;
+      padding-inline: 14px !important;
+      font-size: 14px !important;
     }
 
     a,
@@ -561,6 +599,20 @@
     .text-15,
     .text-14 {
       font-size: 14px !important;
+      line-height: 1.5;
+    }
+
+    /* THE BOTTOM BAR
+       The copyright is a bare <div> with no size class, so it inherited the
+       body's 16px and ended up LARGER than the legal links under it — the least
+       important line in the footer set biggest. The selector list above misses
+       it precisely because it has no class to catch.
+
+       13px for both, which puts the whole bar below the navigation above it,
+       where a copyright belongs. */
+    .col-auto > .d-flex.items-center,
+    .d-flex.x-gap-15 a {
+      font-size: 13px !important;
       line-height: 1.5;
     }
   }
