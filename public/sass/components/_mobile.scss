@@ -910,6 +910,30 @@
     &::before {
       display: none;
     }
+
+    /* THE SLIDER HAS TO SHRINK WITH THE BOX
+       Overriding the ratio changed `.cardImage` to 206px, but everything inside
+       it still sized itself to the old 1:1 — the Swiper stayed 366px tall and
+       `overflow: hidden` simply clipped the bottom 160px. The photograph looked
+       right because the top of a square crop is a reasonable 16:9; the
+       pagination dots did not, because they live at the bottom of the slider
+       and were being cut off 353px below the visible edge.
+
+       Everything from the content box down is pinned to the real height, so the
+       slider is the size of the box rather than the size the box used to be. */
+    .cardImage__content,
+    .cardImage-slider,
+    .swiper,
+    .swiper-wrapper,
+    .swiper-slide {
+      height: 100% !important;
+    }
+
+    .swiper-slide img {
+      width: 100%;
+      height: 100% !important;
+      object-fit: cover;
+    }
   }
 
   .listingResult > .col-md {

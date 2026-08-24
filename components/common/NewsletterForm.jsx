@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useWebHaptics } from "web-haptics/react";
 
 /* -----------------------------------------------------------------------------
  * The newsletter field in the footer band.
@@ -37,15 +38,22 @@ const NewsletterForm = () => {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle"); // idle | error | done
 
+  /* The two outcomes of this form feel different in the hand, which is the one
+     thing the delegated listener in components/common/Haptics cannot infer —
+     it fires on the tap, before anything has been validated. */
+  const { trigger } = useWebHaptics();
+
   const onSubmit = (event) => {
     event.preventDefault();
 
     if (!LOOKS_LIKE_EMAIL.test(email.trim())) {
       setStatus("error");
+      trigger("error");
       return;
     }
 
     setStatus("done");
+    trigger("success");
   };
 
   if (status === "done") {

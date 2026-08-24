@@ -38,7 +38,8 @@
     "react-redux": "^9.2.0",
     "react-tabs": "^6.1.0",
     "sass": "^1.89.0",
-    "swiper": "^12.1.3"
+    "swiper": "^12.1.3",
+    "web-haptics": "^0.0.6"
   },
   "devDependencies": {
     "better-sqlite3": "^13.0.3"

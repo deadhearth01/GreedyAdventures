@@ -1,4 +1,5 @@
 import SrollTop from "../components/common/ScrollTop";
+import Haptics from "../components/common/Haptics";
 import ClientProviders from "../components/common/ClientProviders";
 import { fontVariables } from "./fonts";
 import "swiper/css";
@@ -34,6 +35,9 @@ export default function RootLayout({ children }) {
           <ClientProviders>
             {children}
             <SrollTop />
+            {/* Touch feedback for the whole site, from one delegated listener.
+                See components/common/Haptics. */}
+            <Haptics />
           </ClientProviders>
         </main>
       </body>
