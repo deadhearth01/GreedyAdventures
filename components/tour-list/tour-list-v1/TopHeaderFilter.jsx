@@ -25,7 +25,11 @@ const TopHeaderFilter = () => {
         </div>
         {/* End .col */}
 
-        <div className="col-auto">
+        {/* On a phone this pair leaves the toolbar and becomes a bar fixed to
+            the bottom of the screen — see .listingControls. Sort and Filter are
+            the two things a reader reaches for repeatedly while working down a
+            long list, and at the top they scroll away after the first result. */}
+        <div className="col-auto listingControls">
           <div className="row x-gap-20 y-gap-20">
             <div className="col-auto">
               <div className="dropdown js-dropdown">

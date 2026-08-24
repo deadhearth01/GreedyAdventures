@@ -57,35 +57,12 @@ const TourProperties = () => {
           key={item?.href || `${item?.type}-${item?.id}`}
         >
           <div className="border-top-light pt-30">
-            <div className="row x-gap-20 y-gap-20">
+            <div className="row x-gap-20 y-gap-20 listingResult">
               <div className="col-md-auto">
-                <div className="cardImage ratio ratio-1:1 w-250 md:w-1/1 rounded-4">
+                <div className="cardImage ratio ratio-1:1 w-250 md:w-1/1 rounded-4 listingResult__media">
                   <CardImageSlider images={item?.slideImg ?? []} alt={item?.title ?? ""} />
                   {/* End .cardImage__content */}
 
-                  <div className="cardImage__wishlist">
-                    <button className="button -blue-1 bg-white size-30 rounded-full shadow-2">
-                      <i className="icon-heart text-12" />
-                    </button>
-                  </div>
-                  {/* End .cardImage__wishlist */}
-                </div>
-                {/* End cartImage */}
-              </div>
-              {/* End .col-auto */}
-
-              <div className="col-md">
-                <div className="row x-gap-10 items-center">
-                  <div className="col-auto">
-                    <p className="text-14 lh-14 mb-5">
-                      {item?.duration}
-                    </p>
-                  </div>
-                  {/* End col-auto */}
-
-                  <div className="col-auto">
-                    <div className="size-3 rounded-full bg-light-1 mb-5"></div>
-                  </div>
                   {/* End col-auto */}
 
                   <div className="col-auto">

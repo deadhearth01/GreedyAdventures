@@ -250,13 +250,12 @@
 
 .sectionNav {
   position: sticky;
-  top: 90px;
-
-  /* The header collapses to a shorter bar below lg, so the nav has to follow
-     it up or it leaves a gap you can see straight through. */
-  @media (max-width: 991px) {
-    top: 70px;
-  }
+  /* Measured from the header rather than guessed. It was hardcoded at 90px and
+     70px below lg; the header is actually 84px on a phone, so the nav stuck
+     14px UNDER it — overlapping, not sitting below — and `backdrop-filter`
+     compositing that overlap against the content scrolling behind it is what
+     read as the bar shaking. */
+  top: var(--header-h);
   z-index: 20;
   margin-top: 40px;
   background: rgba(255, 255, 255, 0.92);

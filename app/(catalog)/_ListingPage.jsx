@@ -120,20 +120,6 @@ const ListingPage = ({
               <div className="col-xl-9">
                 <TopHeaderFilter />
 
-                {/* The filter button follows the reader down the list. The one
-                    in the toolbar scrolls away after the first few results, and
-                    a filter you have to scroll back up to reach is a filter
-                    most people do not use. Phone only. */}
-                <button
-                  type="button"
-                  className="listingFilterFab"
-                  data-bs-toggle="offcanvas"
-                  data-bs-target="#listingSidebar"
-                  aria-controls="listingSidebar"
-                >
-                  <i className="icon-up-down text-14" />
-                  Filters
-                </button>
                 <div className="mt-30" />
                 <div className="row y-gap-30">
                   <TourProperties />

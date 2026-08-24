@@ -780,35 +780,173 @@
     }
   }
 
-  /* The trigger. The toolbar's own Filter button scrolls away after the first
-     few results, and a control you have to scroll back up to reach is one most
-     people never use twice. */
-  .listingFilterFab {
+  /* THE CONTROLS LIVE AT THE BOTTOM
+     Sort and Filter are the two things a reader reaches for repeatedly while
+     working down a long list, and at the top of the page they scroll away after
+     the first result — a control you have to scroll back up to reach is one
+     most people never use twice.
+
+     The real controls move rather than being duplicated by a floating button:
+     one Sort dropdown and one Filter trigger, wherever they are on the screen,
+     so there is no second implementation to keep in step. */
+  .listingControls {
     position: fixed;
-    /* Clear of the iOS home indicator. */
-    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 30;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 48px;
-    padding: 0 22px;
-    border: 0;
-    border-radius: var(--r-full);
-    background: var(--color-dark-1);
-    color: var(--color-white);
-    font-size: 15px;
-    font-weight: 500;
-    box-shadow: 0 10px 30px rgba(5, 16, 54, 0.28);
+    width: 100% !important;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--color-white);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -8px 24px rgba(5, 16, 54, 0.08);
+
+    .row {
+      margin: 0;
+      flex-wrap: nowrap;
+      gap: 10px;
+    }
+
+    .row > .col-auto {
+      flex: 1 1 0;
+      padding: 0;
+      width: auto;
+      max-width: none;
+    }
+
+    .button {
+      width: 100%;
+      height: 46px !important;
+      justify-content: center;
+      /* The template gives these `rounded-100`, which is a pill. Every other
+         button on the site is --r-sm, and two pills in a bar under a page of
+         12px corners is the one shape that does not belong. */
+      border-radius: var(--r-sm) !important;
+    }
+
+    /* The sheet's own corner, so the menu that opens out of the bar agrees with
+       the bar it came from. */
+    .dropdown-menu {
+      border-radius: var(--r-md);
+    }
+
+    /* The sort menu opens upward — there is nothing below the bar. */
+    .dropdown-menu {
+      top: auto !important;
+      bottom: calc(100% + 10px) !important;
+      transform: none !important;
+    }
+  }
+
+  /* The bar covers the foot of the page, so the last results and the footer
+     need room to clear it. */
+  .listingPage-hasControls {
+    padding-bottom: 84px;
   }
 }
 
-/* Desktop has the sidebar in the page; a floating button for a panel that is
-   already open would be a control for nothing. */
-@media (min-width: 992px) {
-  .listingFilterFab {
-    display: none;
+/* -----------------------------------------------------------------------------
+ * A BOOKING RESULT ON A PHONE
+ *
+ * Three Bootstrap columns — photograph, details, price — stacking full width
+ * below md made one result about 700px tall, because the photograph is 1:1 and
+ * therefore as tall as the screen is wide. Two results filled a screen and a
+ * half.
+ *
+ * The first attempt at fixing that shrank the photograph to a 112px thumbnail
+ * beside the text. That was worse, and worth writing down why: a 112px crop of
+ * a skydive is not a photograph of anything, and it left the title in a narrow
+ * ragged column with the rating, the price and the button floating loose
+ * underneath it. It saved height by removing the one element that makes someone
+ * want the thing.
+ *
+ * WHAT IT IS NOW, AND THE ORDER IT IS IN
+ *
+ * Vertical, in the order a person actually reads a result:
+ *
+ *   the photograph   — wide and short, 16:9 rather than 1:1. Still the first
+ *                      and largest thing, but 220px tall instead of 390.
+ *   the name         — what they are deciding about.
+ *   place · duration — one compact line, not three stacked ones.
+ *   price and action — on the same row, because "how much" and "yes" are one
+ *                      decision and splitting them across two rows makes the
+ *                      reader hold a number in their head while they travel.
+ *
+ * That lands a result at roughly 380px: two and a bit per screen, the
+ * photograph still doing its job, and nothing floating.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .listingResult {
+    display: block !important;
+    margin: 0 !important;
+
+    > * {
+      padding: 0 !important;
+      max-width: none !important;
+      width: 100% !important;
+    }
+  }
+
+  /* Wide and short. `ratio-1:1` is on the element, so the ratio has to be
+     overridden rather than the height set — the padding-top trick that gives
+     the box its height comes from that class. */
+  .listingResult__media {
+    width: 100% !important;
+    aspect-ratio: 16 / 9;
+    height: auto !important;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .listingResult > .col-md {
+    margin-top: 14px;
+
+    .text-18,
+    h3,
+    h4 {
+      font-size: 16px !important;
+      line-height: 1.3;
+    }
+
+    .text-15,
+    .text-14,
+    p {
+      font-size: 13px !important;
+      line-height: 1.45;
+    }
+  }
+
+  /* Price and button on one line. */
+  .listingResult > .col-md-auto:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 14px;
+    text-align: left !important;
+
+    .text-22,
+    .text-24 {
+      font-size: 20px !important;
+    }
+
+    .button {
+      width: auto;
+      flex: 0 0 auto;
+      height: 46px !important;
+      padding-inline: 20px !important;
+      margin: 0;
+    }
+  }
+}
+
+/* The header is 84px on a phone, not the 90px of the desktop bar. One token,
+   so the sticky section nav and the anchor offsets both follow it. */
+@media (max-width: 991px) {
+  :root {
+    --header-h: 84px;
   }
 }

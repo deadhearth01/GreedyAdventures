@@ -24,6 +24,8 @@
  * which needs the files. The client asked for the embed instead.
  * -------------------------------------------------------------------------- */
 
+import ScrollerNav from "@/components/common/ScrollerNav";
+
 import { site } from "@/data/catalog";
 import { instagramReels } from "@/data/instagramReels";
 
@@ -57,10 +59,20 @@ const InstagramWall = ({
           </div>
         </div>
 
+        {/* Arrows on a phone, where the reels become a scroll row — same
+            control every other row on the site has. */}
+        <div className="row justify-end sectionHead">
+          <div className="col-auto">
+            <div className="sectionHead__actions">
+              <ScrollerNav targetId="reelRow" />
+            </div>
+          </div>
+        </div>
+
         {/* Four across when there are four, three when there are three. A
             fixed col-lg-4 puts a fourth reel alone on a second row under three
             — the layout has to follow the count, not the other way round. */}
-        <div className="row y-gap-30 justify-center pt-40">
+        <div className="row y-gap-30 justify-center pt-40 mobileScroller" id="reelRow">
           {reels.map((code) => (
             <div className={`${wide ? "col-xl-3 col-lg-4" : "col-lg-4"} col-md-6`} key={code}>
               {/* THE WHOLE TILE IS THE LINK, AND THE IFRAME IS SCENERY

@@ -52,6 +52,13 @@
      could name. Two now, and the rule for choosing is what is behind the
      title: a photograph of the thing you are about to buy earns the tall one,
      everything else opens at the standard height. */
+  /* How tall the fixed header actually is. Anything that sticks below it —
+     the detail pages' section nav, anchor scroll offsets — has to measure from
+     this rather than carry its own guess. The two had drifted 14px apart, which
+     put the sticky nav *behind* the header and made it shimmer against the
+     content moving underneath. */
+  --header-h: 90px;
+
   --hero-h: clamp(300px, 40vh, 440px);
   --hero-h-tall: clamp(380px, 58vh, 560px);
 

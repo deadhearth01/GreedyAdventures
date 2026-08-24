@@ -137,3 +137,32 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* -----------------------------------------------------------------------------
+ * THE REELS ON A PHONE
+ *
+ * Full width, a reel tile is 366px across and therefore about 515px tall — the
+ * ratio is fixed by the media, so width is the only thing that sets height, and
+ * three of them stacked ran for a screen and a half of nothing but embeds.
+ *
+ * Narrower and side by side in a scroll row instead: the same gesture as every
+ * other card row on the site, and the section costs one screen rather than
+ * three. 64vw keeps the reel large enough to read while showing that a second
+ * one follows.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+  .mobileScroller > .col-lg-4,
+  .mobileScroller > .col-xl-3 {
+    &:has(.igReel) {
+      flex: 0 0 clamp(210px, 64vw, 280px);
+      max-width: clamp(210px, 64vw, 280px);
+    }
+  }
+
+  .igReel__frame {
+    /* The Instagram header is a fixed 56px at any width, so at a narrower tile
+       it is a larger share of the box. Trimmed to keep the reel dominant. */
+    padding-bottom: calc(125.4% + 44px);
+  }
+}
