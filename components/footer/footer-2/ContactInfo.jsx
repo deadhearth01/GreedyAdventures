@@ -9,8 +9,8 @@ const ContactInfo = () => {
     {
       id: 2,
       title: "Prefer email?",
-      action: "mailto:hello@greedyadventures.com",
-      text: "hello@greedyadventures.com",
+      action: "mailto:anubhav.agwl@gmail.com",
+      text: "anubhav.agwl@gmail.com",
     },
   ];
   return (

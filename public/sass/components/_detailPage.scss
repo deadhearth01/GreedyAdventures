@@ -525,8 +525,7 @@
   gap: 12px;
 }
 
-.contactChannel,
-.contactWhere {
+.contactChannel {
   display: flex;
   align-items: flex-start;
   gap: 14px;
@@ -588,12 +587,6 @@
     line-height: 1.45;
     color: var(--color-light-1);
   }
-}
-
-/* Not a link — nothing useful to click now the map is gone, and a row that
-   looks clickable and is not is worse than a plain one. */
-.contactWhere {
-  background: var(--color-light-3);
 }
 
 .contactForm {

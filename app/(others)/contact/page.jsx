@@ -22,6 +22,12 @@
  * would bury it. Each channel carries the hand-drawn mark from the icon set, so
  * the row reads as three ways to reach a person rather than three lines of
  * small type.
+ *
+ * There is no address row. The map went for being 3.8 MB of nothing, and the
+ * address card that replaced it had the same problem in miniature: a row that
+ * looks like the others, is not a link, and names a town rather than a meeting
+ * point. The meeting point is on each dropzone page, which is where somebody
+ * who needs it is actually going.
  */
 
 import CallToActions from "@/components/common/CallToActions";
@@ -39,7 +45,7 @@ import { waLink, mailLink } from "@/lib/whatsapp";
 export const metadata = {
   title: "Contact | Greedy Adventures",
   description:
-    "Talk to the crew — WhatsApp, phone and email, and where to find us in Pattaya.",
+    "Talk to the crew on WhatsApp, phone or email — we reply within the hour.",
 };
 
 /* WhatsApp first: it is the channel the business answers on, and the one the
@@ -99,7 +105,8 @@ const Contact = () => (
                   className="contactChannel"
                   /* 40ms per row. The skill's rule is to keep the total
                      stagger under ~300ms so the last item does not feel late —
-                     four rows at 40ms is 120ms, well inside it. */
+                     three rows at 40ms is 80ms, well inside it, and the
+                     Follow-us block picks up the next slot at 120ms. */
                   data-aos="fade-up"
                   data-aos-delay={i * 40}
                   {...(channel.external
@@ -119,22 +126,7 @@ const Contact = () => (
               ))}
             </div>
 
-            <div className="contactWhere mt-30" data-aos="fade-up" data-aos-delay={120}>
-              <span className="contactChannel__icon" aria-hidden="true">
-                <HandIcon name="pin" size={22} />
-              </span>
-              <span className="contactChannel__body">
-                <span className="contactChannel__label">Where we are</span>
-                <span className="contactChannel__value">
-                  {site.contact.address_lines.join(", ")}
-                </span>
-                <span className="contactChannel__note">
-                  Exact meeting points are on each dropzone page.
-                </span>
-              </span>
-            </div>
-
-            <div className="mt-30">
+            <div className="mt-30" data-aos="fade-up" data-aos-delay={120}>
               <div className="text-14 text-light-1">Follow us</div>
               <div className="d-flex x-gap-20 items-center mt-10">
                 <Social />

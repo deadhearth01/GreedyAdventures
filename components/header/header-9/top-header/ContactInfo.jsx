@@ -14,8 +14,8 @@ const ContactInfo = () => {
       </div>
       {/* End .col-auto */}
       <div className="col-auto">
-        <a href="mailto:hello@greedyadventures.com" className="text-12 text-white">
-          hello@greedyadventures.com
+        <a href="mailto:anubhav.agwl@gmail.com" className="text-12 text-white">
+          anubhav.agwl@gmail.com
         </a>
       </div>
       {/* End .col-auto */}
