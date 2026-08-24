@@ -21,6 +21,12 @@
   --t-h2: clamp(28px, 3vw, 40px);
   --t-h3: clamp(20px, 2vw, 26px);
 
+  /* The line under a page title. It existed in four slightly different sizes —
+     18, 19, 17 and 20 at the cap — because each hero was written on its own
+     day. Nobody can name the difference between them; everybody can feel that
+     the pages don't match. One token, one size. */
+  --t-lede: clamp(16px, 1.7vw, 19px);
+
   --tracking-display: -0.02em;
   --tracking-heading: -0.01em;
 
@@ -39,9 +45,33 @@
   --section-gap: 96px;
   --section-gap-sm: 56px;
 
-  /* Motion. One easing and three durations, so nothing on the site animates
-     with a curve nobody chose. */
+  /* How tall a page opens.
+     There were five hero heights — 380, 440, 460, 520 and 560 at the cap —
+     one per hero, each written on the day that hero was built. Moving between
+     /blog and /learn, the page visibly changed shape for no reason anybody
+     could name. Two now, and the rule for choosing is what is behind the
+     title: a photograph of the thing you are about to buy earns the tall one,
+     everything else opens at the standard height. */
+  --hero-h: clamp(300px, 40vh, 440px);
+  --hero-h-tall: clamp(380px, 58vh, 560px);
+
+  /* Motion. One easing and a short scale, so nothing on the site animates with
+     a curve nobody chose.
+
+     Two rules govern which step to use, and they are about intent, not taste:
+
+     ENTER SLOWER THAN YOU LEAVE. Opening is an invitation and can take its
+     time; closing should get out of the way. A dropdown opens in --dur-fast
+     and closes in --dur-quick. Never bounce a close, and never delay one.
+
+     HOVER IN FAST, HOVER OUT SOFT. A hover-in is a direct answer to the
+     pointer, so it is --dur-fast or quicker. The return is the one place the
+     exit may be the more elaborate of the two: --ease-settle lets a card come
+     back to rest rather than snapping, which is what makes a grid of them feel
+     alive instead of twitchy. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-settle: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-quick: 150ms;
   --dur-fast: 200ms;
   --dur-base: 300ms;
   --dur-slow: 500ms;
@@ -88,7 +118,16 @@ $colors: (
   light-2: #f5f5f5,
   light-3: #fbfcff,
 
-  blue-1: #3554d1,
+  /* THE BRAND BLUE.
+     This was #3554d1 — the colour the GoTrip template shipped with, which
+     nobody chose. Meanwhile the footer was painted #3242e0 to blend into the
+     banner artwork. So every page carried two blues: buttons and links in one,
+     the footer in the other, four degrees apart — near enough to look like a
+     mistake rather than a decision.
+     #3242e0 wins because it is the one that was actually picked, and because
+     it is tied to a real asset. 254 `bg-blue-1` and 354 `text-blue-1` uses
+     across the site all follow from this single line. */
+  blue-1: #3242e0,
   blue-2: #e5f0fd,
 
   green-1: #ebfcea,

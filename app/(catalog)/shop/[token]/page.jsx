@@ -5,6 +5,7 @@
  * message with the product, the chosen size and the price already filled in.
  * -------------------------------------------------------------------------- */
 
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import CallToActions from "@/components/common/CallToActions";
@@ -42,6 +43,29 @@ const ShopProduct = async (props) => {
       <div className="header-margin" />
       <SiteHeader />
 
+      {/* The only detail page in the catalogue that was not built on
+          _DetailPage, and so the only one that shipped without a breadcrumb —
+          you could land on a product from search with no way back to the shop
+          but the browser button. Same markup and same `detailCrumbs` hook as
+          every other detail page, so the touch-target rule finds it too. */}
+      <section className="py-10 d-flex items-center bg-light-2">
+        <div className="container">
+          <div className="detailCrumbs row x-gap-10 y-gap-5 items-center text-14 text-light-1">
+            <div className="col-auto">
+              <Link href="/">Home</Link>
+              <span className="ml-10">&gt;</span>
+            </div>
+            <div className="col-auto">
+              <Link href="/shop">Shop</Link>
+              <span className="ml-10">&gt;</span>
+            </div>
+            <div className="col-auto">
+              <span className="text-dark-1">{product.title}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="layout-pt-md layout-pb-lg">
         <div className="container">
           <div className="row y-gap-30">
@@ -54,6 +78,8 @@ const ShopProduct = async (props) => {
                         className="img-ratio"
                         src={img(image.file, "square")}
                         alt={image.alt || product.title}
+                        loading="lazy"
+                        decoding="async"
                       />
                     </div>
                   </div>
@@ -63,7 +89,7 @@ const ShopProduct = async (props) => {
 
             <div className="col-lg-6">
               <div className="text-14 text-light-1">{product.category}</div>
-              <h1 className="text-30 fw-600 mt-5">{product.title}</h1>
+              <h1 className="pageTitle mt-5">{product.title}</h1>
               <div className="text-24 fw-500 mt-15">
                 {hasPriceRange(product) ? "From " : ""}
                 {displayPrice(product)}

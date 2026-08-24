@@ -20,28 +20,26 @@
 /* -----------------------------------------------------------------------------
  * The footer takes the artwork's blue
  *
- * The banner's ground is #3b46ea; the footer's --color-blue-1 is #3554d1. Close
- * enough to look like a mistake rather than a choice — a faint horizontal band
- * across the full width of the page where the two met.
+ * The banner's ground is #3b46ea, and the client specified #3242e0 for the
+ * surface it sits on. Sampling the artwork's corner gave #3b46ea, which is
+ * close but not the same — their number wins, because they have the
+ * uncompressed master and a sampled pixel is only ever as good as the encode
+ * it came through.
  *
- * There were two ways to close that gap: fade between them, or make them the
- * same colour. A gradient only hides a seam that is still there, and it breaks
- * the moment the artwork is re-exported at a different tone. Adopting the
- * artwork's own value means there is no seam to hide — the band and the footer
- * are one surface, and letterboxing on an ultra-wide screen matches the picture
- * exactly.
+ * This used to be scoped to the footer, on the grounds that --color-blue-1 is
+ * on buttons and links across every page and this was only a decision about one
+ * surface. That was wrong, and it is what the site got called inconsistent for:
+ * it left two blues four degrees apart on every page — links in the template's
+ * #3554d1, the footer in the chosen #3242e0 — which reads as a mistake rather
+ * than a decision.
  *
- * Scoped to the footer rather than changing the token: --color-blue-1 is on
- * buttons, links and headings across every page, and this is a decision about
- * one surface matching one image.
+ * The token is now the chosen colour (see abstracts/_variables.scss), so the
+ * footer asks for the brand blue like everything else and there is one blue on
+ * the site.
  * -------------------------------------------------------------------------- */
 
 .footer.footer-blue_custom {
-  /* The value the client specified for this surface. Sampling the artwork's
-     corner gave #3b46ea, which is close but not the same — and their number is
-     the one that should win, because they have the uncompressed master and a
-     sampled pixel is only ever as good as the encode it came through. */
-  --footer-blue: #3242e0;
+  --footer-blue: var(--color-blue-1);
   background-color: var(--footer-blue) !important;
 }
 

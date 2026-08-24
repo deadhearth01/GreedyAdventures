@@ -4,10 +4,12 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import HelpSearchBlock from "@/components/block/HelpSearchBlock";
 import HelpBlock from "@/components/block/HelpBlock";
+import PageHero from "@/components/common/PageHero";
 
 export const metadata = {
-  title: "Help Center || Greedy Adventures - Skydiving Experiences",
-  description: "Greedy Adventures - Skydiving Experiences",
+  title: "Help centre | Greedy Adventures",
+  description:
+    "Booking, safety, weather and course questions — answered.",
 };
 
 const HelpCenter = () => {
@@ -21,20 +23,21 @@ const HelpCenter = () => {
       <SiteHeader />
       {/* End Header 1 */}
 
+      {/* Linked from the footer of all 75 pages, and it opened on a centred
+          heading in the middle of a white page while every other page opened on
+          a photograph. Same hero as the rest of the site now — the reason it
+          felt like a different website was that structurally it was one. */}
+      <PageHero
+        title="How can we help?"
+        subtitle="Booking, safety, weather and course questions — answered."
+        image="/img/client/first-chat.jpg"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Help centre" }]}
+      />
+
       <section className="layout-pt-md">
         <div className="container">
           <div className="row justify-center text-center">
             <div className="col-xl-6 col-lg-8 col-md-10">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">
-                  How can we help?
-                </h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Booking, safety, weather and course questions — answered.
-                </p>
-              </div>
-              {/* End .sectiontitle */}
-
               <HelpSearchBlock />
             </div>
           </div>

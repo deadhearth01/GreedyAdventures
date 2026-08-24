@@ -36,7 +36,7 @@ const content = {
   contact: {
     whatsapp: "919535768554",
     phone_display: "+91 95357 68554",
-    email: "hello@greedyadventures.com",
+    email: "anubhav.agwl@gmail.com",
     address_lines: [
       "Pattaya, Chonburi",
       "Thailand"
@@ -95,19 +95,19 @@ const content = {
       id: 2,
       name: "Facebook",
       icon: "icon-facebook",
-      url: "https://facebook.com/greedyadventures"
+      url: "https://facebook.com"
     },
     {
       id: 3,
       name: "Twitter",
       icon: "icon-twitter",
-      url: "https://twitter.com/greedyadventure"
+      url: "https://twitter.com"
     },
     {
       id: 4,
       name: "LinkedIn",
       icon: "icon-linkedin",
-      url: "https://www.linkedin.com/company/greedy-adventures"
+      url: "https://www.linkedin.com"
     }
   ]
 };

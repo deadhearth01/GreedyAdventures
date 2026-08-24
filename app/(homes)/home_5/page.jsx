@@ -327,6 +327,8 @@ const Home = () => {
                         className="img-ratio"
                         src={img(product.images_json?.[0]?.file, "square")}
                         alt={product.images_json?.[0]?.alt || product.title}
+                        loading="lazy"
+                        decoding="async"
                       />
                     </div>
                     <h4 className="text-16 fw-500 mt-15">{product.title}</h4>

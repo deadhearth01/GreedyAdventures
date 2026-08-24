@@ -69,7 +69,11 @@
   gap: 4px clamp(16px, 2.5vw, 28px);
   padding: clamp(14px, 2vw, 20px) clamp(16px, 2vw, 24px);
   border: 1px solid var(--color-border);
-  border-radius: var(--r-lg);
+  /* --r-md, not --r-lg. A panel sits on the same page as the cards, and the
+     cards are 16px; at 20px this read as a slightly different family of
+     object. The client asked for one corner across the site, and a panel is
+     card-sized, so it takes the card's corner. */
+  border-radius: var(--r-md);
   background: var(--color-light-3);
 
   &__item {
@@ -177,7 +181,11 @@
   height: 100%;
   padding: clamp(16px, 2vw, 22px);
   border: 1px solid var(--color-border);
-  border-radius: var(--r-lg);
+  /* --r-md, not --r-lg. A panel sits on the same page as the cards, and the
+     cards are 16px; at 20px this read as a slightly different family of
+     object. The client asked for one corner across the site, and a panel is
+     card-sized, so it takes the card's corner. */
+  border-radius: var(--r-md);
   background: var(--color-white);
 
   &__head {
@@ -496,4 +504,94 @@
       padding-top: 5px;
     }
   }
+}
+
+/* -----------------------------------------------------------------------------
+ * CONTACT CHANNELS
+ *
+ * Replaces the map. The page used to open on a 3.8 MB Google Maps iframe with
+ * the form floated over its corner; the channels themselves were three lines of
+ * 18px text in a row, which read as a footer rather than as the point of the
+ * page.
+ *
+ * Each row is a target in its own right — the whole row is the link, not just
+ * the number — so the hit area is the full width of the column on a phone
+ * rather than the width of the digits.
+ * -------------------------------------------------------------------------- */
+
+.contactChannels {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contactChannel {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-md);
+  background: var(--color-white);
+  color: inherit;
+}
+
+.contactChannel {
+  transition: border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+
+  /* Hover-in quicker than the return, as everywhere else on the site. */
+  &:hover {
+    border-color: var(--color-blue-1);
+    box-shadow: 0 8px 24px rgba(5, 16, 54, 0.08);
+    transition-duration: var(--dur-fast);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-full);
+    background: rgba(50, 66, 224, 0.08);
+    color: var(--color-blue-1);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: 13px;
+    color: var(--color-light-1);
+  }
+
+  &__value {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.35;
+    color: var(--color-dark-1);
+    /* An email address is the one value here long enough to overflow a narrow
+       column, and breaking it mid-address beats a scrollbar. */
+    overflow-wrap: anywhere;
+  }
+
+  &__note {
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--color-light-1);
+  }
+}
+
+.contactForm {
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-md);
+  background: var(--color-white);
 }

@@ -23,7 +23,11 @@ const TermsContent = () => {
           <div className="row y-gap-10">
             {sections.map((section) => (
               <div className="col-12" key={section.id}>
-                <a href={`#terms-${section.id}`} className="text-15">
+                {/* termsNav rather than a bare link: on a phone these were 20px
+                    tall, which is half a thumb, and they sit 10px apart so a
+                    near-miss hits the gap. The class gives them a real hit
+                    area — see the touch-target block in components/blog.scss. */}
+                <a href={`#terms-${section.id}`} className="text-15 termsNav__link">
                   {section.heading}
                 </a>
               </div>

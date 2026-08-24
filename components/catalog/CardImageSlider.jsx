@@ -7,58 +7,150 @@
  * cycling, and moving away stops it and returns to the first photo. Before this
  * you had to notice the small arrows and click through, so most people only
  * ever saw one picture of a package.
+ *
+ * WHAT THIS COMPONENT DOES AND DOES NOT RENDER
+ *
+ * It renders `.cardImage__content` and everything inside it. The `.cardImage
+ * ratio ratio-1:1` box around it belongs to the caller, because the caller is
+ * what decides the shape: /book wants a fixed 250px square beside a row of
+ * text, a card in a grid wants a square that follows the column. Both are the
+ * same slider in a different frame.
+ *
+ * Corners are inherited rather than set. `.cardImage` takes the card's radius,
+ * `.cardImage__content` inherits it, and the photograph inherits it again — so
+ * there is exactly one radius in play and no inner box drawing a second arc
+ * inset from the first. Adding `rounded-4` in here would be that second arc.
  * -------------------------------------------------------------------------- */
 
 import Image from "next/image";
 import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules";
 
-const CardImageSlider = ({ images = [], alt = "", width = 300, height = 300 }) => {
+/* Callers hand images over in two shapes and both are legitimate: /book passes
+   the bare URLs it already had on `slideImg`, while a card built from the
+   catalogue passes `toSlides` output, which carries the alt text with it.
+   Normalising here means neither caller has to reshape its data — and an entry
+   with no file is dropped rather than rendered, which is what was putting
+   `src=""` on the page and making the browser refetch the document. */
+const normalise = (images, fallbackAlt) =>
+  (images || [])
+    .map((entry) =>
+      typeof entry === "string"
+        ? { src: entry, alt: fallbackAlt }
+        : { src: entry?.src || "", alt: entry?.alt || fallbackAlt }
+    )
+    .filter((slide) => slide.src);
+
+const CardImageSlider = ({
+  images = [],
+  alt = "",
+  width = 300,
+  height = 300,
+  /* Hand the Swiper instance up so the card can drive it. A card in a grid
+     wants the whole card to be the hover target — reading the title should
+     cycle the photographs too — and only the card knows where its own edges
+     are. Callers that pass this should also pass `selfHover={false}`, or the
+     slider resets as the pointer crosses from the picture onto the title. */
+  onSwiper,
+  selfHover = true,
+}) => {
   const swiperRef = useRef(null);
+
+  const slides = normalise(images, alt);
+  if (slides.length === 0) return null;
+
+  const many = slides.length > 1;
 
   const start = () => {
     // Nothing to cycle through with a single photo.
-    if (images.length < 2) return;
+    if (!many) return;
     swiperRef.current?.autoplay?.start();
   };
 
   const stop = () => {
     swiperRef.current?.autoplay?.stop();
-    swiperRef.current?.slideTo(0);
+    swiperRef.current?.slideToLoop?.(0);
   };
 
   return (
     <div
       className="cardImage__content custom_inside-slider"
-      onMouseEnter={start}
-      onMouseLeave={stop}
+      onMouseEnter={selfHover ? start : undefined}
+      onMouseLeave={selfHover ? stop : undefined}
     >
       <Swiper
-        className="mySwiper"
-        modules={[Pagination, Navigation, Autoplay]}
+        className="cardImage-slider"
+        modules={[Pagination, Autoplay]}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
           // Off until the pointer is over the card.
           swiper.autoplay?.stop();
+          onSwiper?.(swiper);
         }}
         autoplay={{ delay: 1200, disableOnInteraction: false }}
-        loop={images.length > 1}
+        /* Looping a single slide makes Swiper clone it and warn. */
+        loop={many}
         pagination={{ clickable: true }}
-        navigation={true}
       >
-        {images.map((slide, i) => (
-          <SwiperSlide key={`${slide}-${i}`}>
+        {slides.map((slide, i) => (
+          <SwiperSlide key={`${slide.src}-${i}`}>
             <Image
               width={width}
               height={height}
-              className="rounded-4 col-12 js-lazy"
-              src={slide}
-              alt={alt}
+              className="col-12 js-lazy"
+              src={slide.src}
+              alt={slide.alt}
             />
           </SwiperSlide>
         ))}
       </Swiper>
+
+      {/* One photograph needs no controls, and drawing them anyway is how you
+          end up with dead arrows on a card.
+
+          THE ARROWS DRIVE THE INSTANCE DIRECTLY, rather than going through
+          Swiper's Navigation module. That module wants either a CSS selector or
+          an element, and both were wrong here. A selector has to be unique per
+          card, which means minting an id and threading it through every caller
+          — and two cards that end up sharing one quietly drive each other.
+          Element refs avoid that but have to exist when Swiper initialises, and
+          wiring them through `onBeforeInit` left the arrows rendered and inert:
+          they looked right and did nothing.
+
+          Calling `slideNext` on the instance we already hold has neither
+          problem. It cannot collide, and there is no initialisation order to
+          get wrong.
+
+          `preventDefault` because the whole card is a link: without it,
+          stepping to the next photograph navigates to the product. */}
+      {many && (
+        <div className="custom_inside-slider">
+          <button
+            type="button"
+            aria-label="Previous photo"
+            className="slick_arrow-between slick_arrow -prev arrow-md flex-center button -blue-1 bg-white shadow-1 size-30 rounded-full sm:d-none"
+            onClick={(e) => {
+              e.preventDefault();
+              swiperRef.current?.slidePrev();
+            }}
+          >
+            <span className="icon icon-chevron-left text-12" />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Next photo"
+            className="slick_arrow-between slick_arrow -next arrow-md flex-center button -blue-1 bg-white shadow-1 size-30 rounded-full sm:d-none"
+            onClick={(e) => {
+              e.preventDefault();
+              swiperRef.current?.slideNext();
+            }}
+          >
+            <span className="icon icon-chevron-right text-12" />
+          </button>
+        </div>
+      )}
     </div>
   );
 };

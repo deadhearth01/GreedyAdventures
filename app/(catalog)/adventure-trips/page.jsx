@@ -9,9 +9,8 @@
  * and how many seats are left on it.
  * -------------------------------------------------------------------------- */
 
-import Link from "next/link";
-
 import CallToActions from "@/components/common/CallToActions";
+import PageHero from "@/components/common/PageHero";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import PackageCard from "@/components/catalog/PackageCard";
@@ -48,31 +47,14 @@ const AdventureTrips = () => {
 
       {/* The page sells a week away rather than a single booking, so it opens
           on the view out of the aircraft instead of a grey band with a heading
-          in it. Same treatment as the four adventure pages — see .listingHero. */}
-      <section className="listingHero">
-        <picture>
-          <source type="image/webp" srcSet="/img/adventures/trips-hero.webp" />
-          <img
-            src="/img/adventures/trips-hero.jpg"
-            alt=""
-            className="listingHero__image"
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="listingHero__scrim" />
-
-        <div className="container">
-          <div className="listingHero__copy">
-            <div className="listingHero__crumbs">
-              <Link href="/">Home</Link>
-              <span className="listingHero__sep">&rsaquo;</span>
-              <span>{heading.title}</span>
-            </div>
-            <h1 className="listingHero__title">{heading.title}</h1>
-            <p className="listingHero__subtitle">{heading.subtitle}</p>
-          </div>
-        </div>
-      </section>
+          in it. Same shared hero as every other page — it was hand-written
+          here, which is how heroes drift apart in the first place. */}
+      <PageHero
+        title={heading.title}
+        subtitle={heading.subtitle}
+        image="/img/adventures/trips-hero"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: heading.title }]}
+      />
 
       <section className="layout-pt-md layout-pb-lg">
         <div className="container">

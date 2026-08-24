@@ -1,0 +1,70 @@
+/* -----------------------------------------------------------------------------
+ * THE INSTAGRAM REEL WALL
+ *
+ * An embed is somebody else's document in a box, and it arrives with somebody
+ * else's decisions about corners, borders and white. The job here is to make it
+ * sit inside this site's card language rather than beside it: the same radius
+ * as every other card, the same hairline border, and the same light ground
+ * behind it while the iframe is still loading, so a slow connection shows a
+ * card-shaped gap rather than a white hole.
+ * -------------------------------------------------------------------------- */
+
+.igReel {
+  display: block;
+  border-radius: var(--r-lg);
+  /* The iframe has square corners of its own and no way to reach inside it, so
+     the clip has to happen out here. */
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-light-2);
+
+  &__frame {
+    position: relative;
+    height: 0;
+    /* The crop.
+       Instagram's embed renders three things stacked: a header with the
+       account, the reel itself, and then a footer — "View more on Instagram",
+       the like count, and an "Add a comment…" box that does not work here
+       because it is somebody else's form in somebody else's document. That
+       footer is roughly 250px of grey furniture under every tile and it is the
+       single thing that made the wall look bolted on rather than designed.
+
+       There is no embed parameter to turn it off, so the box is sized to the
+       header and the reel only and the iframe is clipped to it. `scrolling`
+       is off on the element, so what falls past the bottom edge is simply
+       gone — no scrollbar, no way to reach it.
+
+       125.4% is the media's measured shape in the embed (Instagram letterboxes
+       a 9:16 reel into a shorter box), and 56px is the header, which is a fixed
+       height and so is added rather than scaled. */
+    padding-bottom: calc(125.4% + 56px);
+    overflow: hidden;
+
+    iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      /* See the note in InstagramWall.jsx: this is what keeps the wheel with
+         the page instead of handing it to Instagram's document mid-scroll. The
+         anchor wrapping the frame carries the click. */
+      pointer-events: none;
+    }
+  }
+}
+
+/* It is a link now, so it should behave like one of this site's cards when the
+   pointer is on it — same 4px lift and the same settle curve as citiesCard,
+   rather than a second, unrelated idea of what hover means. */
+.igReel {
+  transition: transform var(--dur-base) var(--ease-settle),
+    border-color var(--dur-base) var(--ease-out);
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-blue-1);
+  }
+}

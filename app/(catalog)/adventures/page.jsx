@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import CallToActions from "@/components/common/CallToActions";
+import PageHero from "@/components/common/PageHero";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 
@@ -36,29 +37,18 @@ const AdventuresIndex = () => {
           do you do" is legible before the heading is read.
 
           They are the card crops that were exported and then had nowhere to
-          live once the homepage photo experiment was reverted. */}
-      <section className="adventuresHero">
-        <div className="adventuresHero__collage" aria-hidden="true">
-          {adventures.map((adventure) => (
-            <picture key={adventure.id} className="adventuresHero__tile">
-              <source
-                type="image/webp"
-                srcSet={`/img/adventures/${adventure.slug}-card.webp`}
-              />
-              <img src={`/img/adventures/${adventure.slug}-card.jpg`} alt="" />
-            </picture>
-          ))}
-        </div>
+          live once the homepage photo experiment was reverted.
 
-        <div className="adventuresHero__scrim" />
-
-        <div className="container">
-          <div className="adventuresHero__copy">
-            <h1 className="adventuresHero__title">{heading.title}</h1>
-            <p className="adventuresHero__subtitle">{heading.subtitle}</p>
-          </div>
-        </div>
-      </section>
+          The collage used to be hand-written `adventuresHero` markup, which is
+          how this page ended up without a breadcrumb. It is the listing hero
+          with several images instead of one now, so the trail, the height and
+          the type all come from the same place as every other page. */}
+      <PageHero
+        title={heading.title}
+        subtitle={heading.subtitle}
+        images={adventures.map((a) => `/img/adventures/${a.slug}-card`)}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: heading.title }]}
+      />
 
       <section className="layout-pt-md layout-pb-lg">
         <div className="container">
@@ -74,6 +64,8 @@ const AdventuresIndex = () => {
                       className="img-ratio js-lazy"
                       src={img(adventure.card_image?.file, "tall")}
                       alt={adventure.card_image?.alt || adventure.name}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <div className="citiesCard__content d-flex flex-column justify-between text-center pt-30 pb-20 px-20">

@@ -1,264 +1,154 @@
+/* /destinations — the index of every dropzone we run from.
+ *
+ * WHAT THIS PAGE USED TO BE
+ *
+ * The GoTrip template's single-destination page, kept whole. It opened on a
+ * hardcoded photograph of Thailand with the <h1> "Explore Pattaya" — on the
+ * page that is meant to list all nine dropzones — followed by the template's
+ * Categories, IntroTown, Weather and GeneralInfo blocks, all describing Pattaya
+ * and only Pattaya. Above it sat LocationTopBar, a fixed breadcrumb reading
+ * "Home › Dropzones › Pattaya, Thailand".
+ *
+ * Two of its buttons ("More", "Explore more") pointed at href="#".
+ *
+ * So the index of nine dropzones was a page about one of them, at a title size
+ * used nowhere else on the site, with dead controls. Someone clicking
+ * "Dropzones" in the nav landed on it. That is the single clearest example of
+ * the site not feeling like one site.
+ *
+ * WHAT IT IS NOW
+ *
+ * The nine real dropzones from the catalogue, grouped by country, using the
+ * same hero and the same cards as every other index. Pattaya's own content
+ * still exists and is still good — it lives at /destinations/pattaya-d1, which
+ * is where a page about Pattaya belongs.
+ */
+
+import Link from "next/link";
+
 import CallToActions from "@/components/common/CallToActions";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
-import TopDestinations2 from "@/components/destinations/TopDestinations2";
-import Faq from "@/components/faq/Faq";
-import TestimonialLeftCol from "@/components/home/home-1/TestimonialLeftCol";
-import Testimonial from "@/components/home/home-1/Testimonial";
-import Link from "next/link";
-import Slights from "@/components/block/Slights";
-import Blog from "@/components/blog/Blog3";
-import LocationTopBar from "@/components/common/LocationTopBar";
-import Banner from "@/components/destinations/components/Banner";
-import Categories from "@/components/destinations/components/Categories";
-import IntroTown from "@/components/destinations/components/IntroTown";
-import Weather from "@/components/destinations/components/Weather";
-import GeneralInfo from "@/components/destinations/components/GeneralInfo";
-import Tours from "@/components/tours/Tours";
+import PageHero from "@/components/common/PageHero";
 
-import { getExperiences, toTourView } from "@/lib/catalog";
+import { img } from "@/data/catalog/_helpers";
+import { pageHeadings } from "@/data/catalog/navigation";
+import {
+  buildHref,
+  getCountries,
+  getDestinations,
+  getDestinationsByCountry,
+} from "@/lib/catalog";
+
+const heading = pageHeadings.destinations;
 
 export const metadata = {
-  title: "Destinations || Greedy Adventures - Skydiving Experiences",
-  description: "Greedy Adventures - Skydiving Experiences",
+  title: "Dropzones and destinations | Greedy Adventures",
+  description:
+    "Every dropzone, mountain and dive site we run from — what flies at each one, and when to go.",
 };
 
 const Destinations = () => {
+  /* Countries in catalogue order, each with the destinations that belong to it.
+     Countries with nothing live are dropped rather than rendered empty — an
+     empty heading reads as a broken page. */
+  const groups = getCountries()
+    .map((country) => ({
+      country,
+      destinations: getDestinationsByCountry(country.id),
+    }))
+    .filter((group) => group.destinations.length > 0);
+
+  const total = getDestinations().length;
+
   return (
     <>
-      {/* End Page Title */}
-
-      <div className="header-margin"></div>
-      {/* header top margin */}
-
+      <div className="header-margin" />
       <SiteHeader />
-      {/* End Header 1 */}
 
-      <LocationTopBar />
-      {/* End location top bar section */}
-
-      <section className="layout-pb-md">
-        <div className="container">
-          <div className="row">
-            <Banner />
-          </div>
-          {/* End .row */}
-
-          <div className="row x-gap-20 y-gap-20 items-center pt-20 item_gap-x10">
-            <Categories />
-          </div>
-          {/* End .row */}
-
-          <div className="row y-gap-20 pt-40">
-            <div className="col-auto">
-              <h2>What to know before jumping in Pattaya</h2>
-            </div>
-            {/* End .col-auto */}
-
-            <IntroTown />
-          </div>
-          {/* End .row */}
-
-          <div className="pt-30 mt-30 border-top-light" />
-          {/* border separation */}
-
-          <div className="row y-gap-20">
-            <div className="col-12">
-              <h2 className="text-22 fw-500">Local weather</h2>
-            </div>
-            {/* End. col-12 */}
-
-            <Weather />
-          </div>
-          {/* End local weather */}
-
-          <div className="pt-30 mt-30 border-top-light" />
-          <div className="row y-gap-20">
-            <div className="col-12">
-              <h2 className="text-22 fw-500">General info</h2>
-            </div>
-            {/* End .col */}
-            <GeneralInfo />
-          </div>
-          {/* End .row */}
-          <div className="mt-30 border-top-light" />
-          {/* border separation */}
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End Top Banner,categorie,intro,weather, generic info section */}
-
-      <section className="layout-pt-md layout-pb-md">
-        <div className="container">
-          <div className="row y-gap-20 justify-between items-end">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Most Popular Jumps</h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Tandem jumps, courses and group adventures
-                </p>
-              </div>
-            </div>
-            {/* End .col */}
-
-            <div className="col-auto">
-              <Link
-                href="#"
-                className="button -md -blue-1 bg-blue-1-05 text-blue-1"
-              >
-                More <div className="icon-arrow-top-right ml-15" />
-              </Link>
-            </div>
-            {/* End .col */}
-          </div>
-          {/* End .row */}
-
-          <div className="row y-gap-30 pt-40 sm:pt-20 item_gap-x30">
-            <Tours items={getExperiences().map((e) => toTourView(e, "experience"))} />
-          </div>
-          {/* End .row */}
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End Tours Sections */}
-
-      <section className="layout-pt-md layout-pb-md">
-        <div className="container">
-          <div className="row justify-center text-center">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">
-                  Learn before you jump
-                </h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Guides, costs and dropzone breakdowns from our instructors
-                </p>
-              </div>
-            </div>
-          </div>
-          {/* End .row  */}
-          <div className="row y-gap-30 pt-40">
-            <Blog />
-          </div>
-          {/* End .row */}
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End blog Section */}
+      <PageHero
+        title={heading.title}
+        subtitle={heading.subtitle}
+        image="/img/client/dropzone.jpg"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Dropzones" }]}
+      />
 
       <section className="layout-pt-md layout-pb-lg">
         <div className="container">
-          <div className="row">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Top sights from 13,000 ft</h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Thrill you will remember, safety you can check
-                </p>
+          <p className="text-15 text-light-1">
+            {total} places across {groups.length} countries.
+          </p>
+
+          {groups.map(({ country, destinations }) => (
+            <div className="pt-40" key={country.id}>
+              <div className="row y-gap-10 justify-between items-end">
+                <div className="col-auto">
+                  <h2 className="detailSection__title">{country.name}</h2>
+                </div>
+
+                <div className="col-auto">
+                  <Link
+                    href={buildHref("country", country)}
+                    className="text-14 fw-500 text-blue-1 tapTarget"
+                  >
+                    Everything in {country.name}
+                    <span className="icon-arrow-top-right ml-10" />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="row y-gap-30 pt-20">
+                {destinations.map((destination) => {
+                  const cover = destination.images_json?.[0];
+
+                  return (
+                    <div
+                      className="col-xl-3 col-lg-4 col-sm-6"
+                      key={destination.id}
+                    >
+                      <Link
+                        href={buildHref("destination", destination)}
+                        className="citiesCard -type-1 d-block rounded-4"
+                      >
+                        <div className="citiesCard__image ratio ratio-3:4">
+                          <img
+                            className="img-ratio"
+                            src={img(cover?.file, "tall")}
+                            alt={cover?.alt || destination.name}
+                            loading="lazy"
+                          />
+                        </div>
+
+                        <div className="citiesCard__content d-flex flex-column justify-between text-center pt-30 pb-20 px-20">
+                          <div className="citiesCard__bg" />
+
+                          <div className="citiesCard__top">
+                            <div className="text-14 text-white">
+                              {destination.best_season}
+                            </div>
+                          </div>
+
+                          <div className="citiesCard__bottom">
+                            <h3 className="text-26 md:text-20 lh-13 text-white mb-20">
+                              {destination.name}
+                            </h3>
+                            <span className="button col-12 h-60 -blue-1 bg-white text-dark-1">
+                              See what runs here
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+                  );
+                })}
               </div>
             </div>
-          </div>
-          {/* End .row */}
-
-          <div className="row y-gap-30 pt-40">
-            <Slights />
-          </div>
-          {/* End .row */}
-
-          <div className="row justify-center mt-40">
-            <div className="col-auto">
-              <Link
-                href="#"
-                className="button h-50 w-250 -outline-blue-1 text-blue-1"
-              >
-                Explore more <div className="icon-arrow-top-right ml-15" />
-              </Link>
-            </div>
-          </div>
-          {/* End .row */}
+          ))}
         </div>
-        {/* End .container */}
       </section>
-      {/* End Top sights */}
-
-      <section className="layout-pt-lg layout-pb-lg bg-light-2">
-        <div className="container">
-          <div className="row y-gap-40 justify-between">
-            <div className="col-xl-5 col-lg-6" data-aos="fade-up">
-              <TestimonialLeftCol />
-            </div>
-            {/* End col */}
-
-            <div className="col-lg-6">
-              <div
-                className="overflow-hidden js-testimonials-slider-3"
-                data-aos="fade-up"
-                data-aos-delay="50"
-              >
-                <Testimonial />
-              </div>
-            </div>
-          </div>
-          {/* End .row */}
-        </div>
-        {/* End container */}
-      </section>
-      {/* End testimonial Section */}
-
-      <section className="layout-pt-lg layout-pb-md">
-        <div className="container">
-          <div className="row y-gap-20">
-            <div className="col-lg-4">
-              <h2 className="text-30 fw-500">
-                FAQs about
-                <br />
-                jumping here
-              </h2>
-            </div>
-            {/* End .col */}
-
-            <div className="col-lg-8">
-              <div className="accordion -simple row y-gap-20 js-accordion">
-                <Faq />
-              </div>
-            </div>
-            {/* End .col-lg-8 */}
-          </div>
-          {/* End .row */}
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End Faq Section */}
-
-      <section className="layout-pt-md layout-pb-lg">
-        <div className="container">
-          <div className="row y-gap-20">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">
-                  Dropzones near Pattaya
-                </h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Thrill you will remember, safety you can check
-                </p>
-              </div>
-            </div>
-          </div>
-          {/* End .row */}
-
-          <div className="pt-40 relative">
-            <TopDestinations2 />
-          </div>
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End top destinations */}
 
       <CallToActions />
-      {/* End Call To Actions Section */}
-
       <SiteFooter />
-      {/* End Call To Actions Section */}
     </>
   );
 };

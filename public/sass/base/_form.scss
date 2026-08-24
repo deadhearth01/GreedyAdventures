@@ -2,11 +2,17 @@
   select,
   input:not([type="range"]),
   textarea {
-    border-radius: 4px;
+    /* 4px was the template's default and it is the one corner on /contact that
+       did not match the rest of the page — a 4px field sitting inside a 12px
+       card. Fields are small surfaces, so they take the small step. */
+    border-radius: var(--r-sm);
     padding: 17px 20px;
     font-size: 15px;
     letter-spacing: 0.02em;
-    transition: all 0.3s $easeOutQuart;
+    /* `all` was animating padding and font-size along with the border colour;
+       only the border and shadow change on focus. */
+    transition: border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
 
     &:focus {
       outline: none;

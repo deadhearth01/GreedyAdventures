@@ -103,10 +103,13 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
       <div className="header-margin" />
       <SiteHeader />
 
-      {/* Breadcrumb — real links, not the template's fixed trail. */}
+      {/* Breadcrumb — real links, not the template's fixed trail.
+          `detailCrumbs` carries no styling of its own; it exists so the
+          touch-target rule can find these. On a phone they were 18px tall,
+          which is not a target. */}
       <section className="py-10 d-flex items-center bg-light-2">
         <div className="container">
-          <div className="row x-gap-10 y-gap-5 items-center text-14 text-light-1">
+          <div className="detailCrumbs row x-gap-10 y-gap-5 items-center text-14 text-light-1">
             {breadcrumbs.map((crumb, i) => (
               <div className="col-auto" key={crumb.href || crumb.label}>
                 {crumb.href ? (

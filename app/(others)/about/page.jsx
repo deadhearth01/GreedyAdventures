@@ -1,14 +1,11 @@
 import CallToActions from "@/components/common/CallToActions";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
+import PageHero from "@/components/common/PageHero";
 import WhyChoose from "@/components/block/BlockGuide";
 import Block1 from "@/components/about/Block1";
-import Image from "next/image";
 import Counter from "@/components/counter/Counter";
-import Team1 from "@/components/team/Team1";
-import Testimonial from "@/components/testimonial/Testimonial";
-import Counter2 from "@/components/counter/Counter2";
-import Brand from "@/components/brand/Brand";
+import InstagramWall from "@/components/social/InstagramWall";
 
 export const metadata = {
   title: "About || Greedy Adventures - Skydiving Experiences",
@@ -26,33 +23,15 @@ const About = () => {
       <SiteHeader />
       {/* End Header 1 */}
 
-      <section className="section-bg layout-pt-lg layout-pb-lg">
-        <div className="section-bg__item col-12">
-          <Image
-            width={1920}
-            height={400}
-            src="/img/client/freefall-wide.jpg"
-            alt="image"
-            priority
-          />
-        </div>
-        {/* End section-bg__item */}
-
-        <div className="container">
-          <div className="row justify-center text-center">
-            <div className="col-xl-6 col-lg-8 col-md-10">
-              <h1 className="text-40 md:text-25 fw-600 text-white">
-                Chasing the sky since 2014
-              </h1>
-              <div className="text-white mt-15">
-                India&rsquo;s most trusted skydiving crew
-              </div>
-            </div>
-          </div>
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End About Banner Section */}
+      {/* Was the template's section-bg banner with the title at
+          `text-40 md:text-25` — its own size, on its own markup, when every
+          other page on the site opens with PageHero. */}
+      <PageHero
+        title="Chasing the sky since 2014"
+        subtitle="The crew behind every jump, flight, dive and descent we run."
+        image="/img/client/about-hero.jpg"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "About us" }]}
+      />
 
       <section className="layout-pt-lg layout-pb-md">
         <div className="container">
@@ -97,73 +76,17 @@ const About = () => {
       </section>
       {/* End counter Section */}
 
-      <section className="layout-pt-lg layout-pb-lg">
-        <div className="container">
-          <div className="row y-gap-20 justify-between items-end">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Our Instructors</h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  The people strapped to you at 13,000 ft
-                </p>
-              </div>
-            </div>
-          </div>
-          {/* End .row */}
+      {/* Where "Our Instructors" was.
+          That section was the template's Team1 carousel, and it was showing
+          stock portraits of four people who do not work here, under a heading
+          claiming they are the ones strapped to you at 13,000 ft. Real
+          instructor photography is not in yet, and inventing staff is worse
+          than not having a staff section.
 
-          <div className=" pt-40 js-section-slider">
-            <div className="item_gap-x30">
-              <Team1 />
-            </div>
-          </div>
-          {/* End  js-section-slider */}
-        </div>
-        {/* End container */}
-      </section>
-      {/* End team section */}
-
-      <section className="section-bg layout-pt-lg layout-pb-lg">
-        <div className="section-bg__item -mx-20 bg-light-2" />
-        <div className="container">
-          <div className="row justify-center text-center">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">
-                  Overheard after landing
-                </h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  First-timers, students and returning jumpers
-                </p>
-              </div>
-            </div>
-          </div>
-          {/* End .row */}
-
-          <div className="overflow-hidden pt-80 js-section-slider">
-            <div className="item_gap-x30">
-              <Testimonial />
-            </div>
-          </div>
-          {/* End .overflow-hidden */}
-
-          <div className="row y-gap-30 items-center pt-40 sm:pt-20">
-            <div className="col-xl-4">
-              <Counter2 />
-            </div>
-            {/* End .col */}
-
-            <div className="col-xl-8">
-              <div className="row y-gap-30 justify-between items-center">
-                <Brand />
-              </div>
-            </div>
-            {/* End .col */}
-          </div>
-          {/* End .row */}
-        </div>
-        {/* End .container */}
-      </section>
-      {/* End testimonial section */}
+          The client's Instagram is the honest version of what that block was
+          reaching for — it is the actual crew, actually jumping, and it stays
+          current without anybody editing this page. */}
+      <InstagramWall />
 
       <CallToActions />
       {/* End Call To Actions Section */}

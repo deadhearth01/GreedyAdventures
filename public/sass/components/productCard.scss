@@ -252,6 +252,20 @@
   position: relative;
   overflow: hidden;
 
+  /* ROOM FOR THE CARD THAT OPENS
+     An open card lifts 8px. `overflow: hidden` is here to keep the track — which
+     is wider than the window by design — from scrolling the page sideways, but
+     it clips vertically too, so those 8px came off the top of the open card:
+     you clicked a review and its top border and the top of its avatar
+     disappeared into the band's edge.
+
+     Padding moves the clip line out of the way and the matching negative margin
+     puts the band's outer box back where it was, so nothing else on the page
+     moves. Clipping happens at the padding edge, which is the whole reason this
+     works. */
+  padding-block: 16px;
+  margin-block: -16px;
+
   /* Fades the band into the page at both ends instead of cutting cards off at
      a hard edge, which is what makes it read as continuous. */
   mask-image: linear-gradient(
@@ -264,6 +278,17 @@
 
   &__track {
     display: flex;
+    /* NOT the default `stretch`.
+       A flex row stretches every item to the tallest one, so opening a single
+       review made all twenty-eight cards in the track grow to match it — one
+       click, and the entire band lurched taller with twenty-seven cards each
+       carrying a block of empty white where the extra text would have gone.
+       That is the "on-click issue": the card you opened was working, and every
+       card you did not open reacted to it.
+
+       Aligned to the top, each card is its own height, so opening one changes
+       one. */
+    align-items: flex-start;
     gap: 24px;
     width: max-content;
     animation: reviewBandDrift 90s linear infinite;
@@ -299,7 +324,11 @@
   margin: 0;
   padding: 24px;
   border: 1px solid var(--color-border);
-  border-radius: var(--r-lg);
+  /* --r-md, not --r-lg. A panel sits on the same page as the cards, and the
+     cards are 16px; at 20px this read as a slightly different family of
+     object. The client asked for one corner across the site, and a panel is
+     card-sized, so it takes the card's corner. */
+  border-radius: var(--r-md);
   background: var(--color-white);
   transition: box-shadow var(--dur-base) var(--ease-out),
     transform var(--dur-base) var(--ease-out);
@@ -312,8 +341,13 @@
     color: inherit;
   }
 
+  /* Hover-in is quicker than the return: the shadow answers the pointer at
+     --dur-fast, and settles back over --dur-base when you leave. Both were
+     300ms, which reads as slightly late on the way in and abrupt on the way
+     out — the same number doing two different jobs. */
   &:hover {
     box-shadow: 0 8px 24px rgba(5, 16, 54, 0.08);
+    transition-duration: var(--dur-fast);
   }
 
   /* Lifts and opens out. The movement is what tells you the click did
@@ -332,12 +366,53 @@
     width: 100%;
   }
 
+  /* A monogram, not a photograph — see the note in home-5/Testimonial.jsx for
+     why. Five scene photographs were being cycled across fourteen reviewers,
+     and only one of them was a portrait; one reviewer's face was a helicopter.
+
+     Sized and shaped exactly as the photograph was, so the row it sits in did
+     not move. */
   &__avatar {
     width: 48px;
     height: 48px;
-    border-radius: var(--r-full);
-    object-fit: cover;
     flex-shrink: 0;
+    border-radius: var(--r-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 16px;
+    /* Two capitals in a circle sit slightly left of centre with default
+       tracking, because the trailing letter has side bearing and the leading
+       one does not. */
+    letter-spacing: 0.04em;
+    text-indent: 0.04em;
+    user-select: none;
+
+    /* Four tints from the site's own palette rather than generated hues, so a
+       row of these still reads as one family. Each pairs a light ground with a
+       dark ink from the same colour, which keeps every one of them legible
+       without a per-tint contrast check. */
+    &--a {
+      background: rgba(50, 66, 224, 0.12);
+      color: var(--color-blue-1);
+    }
+
+    &--b {
+      background: rgba(5, 16, 54, 0.08);
+      color: var(--color-dark-1);
+    }
+
+    &--c {
+      background: rgba(13, 40, 87, 0.1);
+      color: var(--color-dark-2);
+    }
+
+    &--d {
+      background: rgba(50, 66, 224, 0.07);
+      color: var(--color-dark-3);
+    }
   }
 
   &__identity {

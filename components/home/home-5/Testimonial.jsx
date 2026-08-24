@@ -19,6 +19,47 @@ import reviews from "@/data/catalog/reviews";
  * like it is fighting you. Clicking is a decision; hovering is not.
  * -------------------------------------------------------------------------- */
 
+/* -----------------------------------------------------------------------------
+ * THE AVATAR
+ *
+ * These used to be five photographs from the client's library, cycled across
+ * fourteen reviews. Only one of the five was a portrait. The others were a
+ * helicopter on a lawn, a group of three people, a tandem pair in freefall too
+ * far away to have a face, and a kit-up scene — all cropped to a 48px circle.
+ *
+ * So "Vikram S., AFF graduate" had a photograph of a helicopter for a face, and
+ * two other reviewers shared a photo of the same three strangers.
+ *
+ * A monogram is the honest fix, not a nicer photograph. These reviews are
+ * placeholder copy (see docs/content-to-confirm.md) — attaching a stock face to
+ * an invented name is inventing a person, and when the real reviews arrive the
+ * names change but the faces would not. Initials carry the same "a person said
+ * this" signal without claiming anything that is not true.
+ *
+ * The colour is derived from the name, so it is stable per reviewer and two
+ * cards side by side are unlikely to match.
+ * -------------------------------------------------------------------------- */
+
+const AVATAR_TINTS = ["a", "b", "c", "d"];
+
+const initials = (name = "") =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .replace(/[^A-Za-z]/g, "")
+    .toUpperCase() || "?";
+
+/* Sum of char codes rather than anything cleverer: it only has to be stable and
+   spread four ways. */
+const tintFor = (name = "") => {
+  let total = 0;
+  for (let i = 0; i < name.length; i += 1) total += name.charCodeAt(i);
+  return AVATAR_TINTS[total % AVATAR_TINTS.length];
+};
+
 const ReviewCard = ({ review, open, onToggle }) => (
   <button
     type="button"
@@ -27,14 +68,12 @@ const ReviewCard = ({ review, open, onToggle }) => (
     aria-expanded={open}
   >
     <span className="reviewCard__person">
-      <img
-        className="reviewCard__avatar"
-        src={review.user_avatar}
-        alt=""
-        width="48"
-        height="48"
-        loading="lazy"
-      />
+      <span
+        className={`reviewCard__avatar reviewCard__avatar--${tintFor(review.user_name)}`}
+        aria-hidden="true"
+      >
+        {initials(review.user_name)}
+      </span>
       <span className="reviewCard__identity">
         <span className="reviewCard__name">{review.user_name}</span>
         <span className="reviewCard__context">{review.user_context}</span>

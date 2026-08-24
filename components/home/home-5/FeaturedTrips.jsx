@@ -285,12 +285,21 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
         <div className="tripsBand__grid">
           {/* THE REEL. Autoplay needs muted + playsInline or iOS refuses and
               Chrome pauses it; the poster covers the gap before the first
-              frame decodes. preload="none" keeps 2.4 MB off the initial load —
-              it starts fetching when the element scrolls near. */}
+              frame decodes.
+
+              preload="none" is a lie the browser ignores here: autoPlay means
+              "start playing as soon as you can", which means "fetch it now".
+              The 2.4 MB file was landing on every homepage visit regardless —
+              on a phone as well, where it is displayed about 380px wide.
+
+              So the size is chosen the way the hero reel already chooses it,
+              with a media query on the source. A phone takes the 720p cut at
+              656 KB instead of the 2.4 MB master. Ordering matters: the browser
+              takes the FIRST source whose media matches, so the desktop file
+              has to be listed first with its own condition. */}
           <div className="tripsBand__reel" ref={reel}>
             <video
               className="tripsBand__video"
-              src="/video/adventure-reel.mp4"
               poster="/video/adventure-reel-poster.jpg"
               autoPlay
               muted
@@ -298,7 +307,14 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
               playsInline
               preload="none"
               aria-label="Skydiving, paragliding, diving and snowboarding"
-            />
+            >
+              <source
+                src="/video/adventure-reel.mp4"
+                type="video/mp4"
+                media="(min-width: 768px)"
+              />
+              <source src="/video/adventure-reel-720.mp4" type="video/mp4" />
+            </video>
             <div className="tripsBand__reelOverlay" />
             {/* No caption over the footage. The clips say what they are — a
                 canopy, a reef, a snowfield — and a label on top of that is the
