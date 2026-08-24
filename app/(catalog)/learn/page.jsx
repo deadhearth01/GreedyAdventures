@@ -10,6 +10,7 @@
 import Link from "next/link";
 
 import CallToActions from "@/components/common/CallToActions";
+import PageHero from "@/components/common/PageHero";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Blog3 from "@/components/blog/Blog3";
@@ -67,32 +68,16 @@ const Learn = () => {
       <div className="header-margin" />
       <SiteHeader />
 
-      {/* Same hero treatment as the trips and book pages — this was the last
-          catalogue page still opening on a grey band. */}
-      <section className="listingHero">
-        <picture>
-          <source type="image/webp" srcSet="/img/adventures/learn-hero.webp" />
-          <img
-            src="/img/adventures/learn-hero.jpg"
-            alt=""
-            className="listingHero__image"
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="listingHero__scrim" />
-
-        <div className="container">
-          <div className="listingHero__copy">
-            <div className="listingHero__crumbs">
-              <Link href="/">Home</Link>
-              <span className="listingHero__sep">&rsaquo;</span>
-              <span>Learn</span>
-            </div>
-            <h1 className="listingHero__title">{heading.title}</h1>
-            <p className="listingHero__subtitle">{heading.subtitle}</p>
-          </div>
-        </div>
-      </section>
+      {/* Same hero treatment as the trips and book pages. The crumb, the
+          height and the type used to be written out here by hand; they come
+          from the shared component now, so there is one hero on the site
+          rather than six that merely resemble each other. */}
+      <PageHero
+        title={heading.title}
+        subtitle={heading.subtitle}
+        image="/img/adventures/learn-hero"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: heading.title }]}
+      />
 
       {groups.map((group) => (
         <section
@@ -107,11 +92,16 @@ const Learn = () => {
                   <h2 className="sectionTitle__title">
                     {group.adventure.name} courses
                   </h2>
+                  {/* Read "1 courses at Paragliding" before this — the count
+                      was never pluralised, and the fallback repeated the
+                      heading directly above it. The place is only worth naming
+                      when there is one to name. */}
                   <p className="sectionTitle__text mt-5 sm:mt-0">
-                    {group.courses.length} courses at{" "}
+                    {group.courses.length}{" "}
+                    {group.courses.length === 1 ? "course" : "courses"}
                     {group.adventure.name === "Skydiving"
-                      ? "Pattaya Dropzone"
-                      : group.adventure.name}
+                      ? " at Pattaya Dropzone"
+                      : ""}
                   </p>
                 </div>
               </div>

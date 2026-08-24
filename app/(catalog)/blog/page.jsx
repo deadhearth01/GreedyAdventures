@@ -7,6 +7,7 @@
  */
 
 import CallToActions from "@/components/common/CallToActions";
+import PageHero from "@/components/common/PageHero";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import BlogIndex from "@/components/blog/BlogIndex";
@@ -42,35 +43,19 @@ const BlogIndexPage = () => {
       {/* The hero. A blog that opens on a centred heading and a row of cards
           looks like a list of files; a page about jumping out of aircraft can
           afford to show one. The picture is shot from the door rather than from
-          a drone, because these are guides by people who sit there. */}
-      <section className="blogHero">
-        <picture>
-          <source
-            media="(max-width: 767px)"
-            type="image/webp"
-            srcSet="/img/blog/hero-sm.webp"
-          />
-          <source media="(max-width: 767px)" srcSet="/img/blog/hero-sm.jpg" />
-          <source type="image/webp" srcSet="/img/blog/hero.webp" />
-          <img
-            src="/img/blog/hero.jpg"
-            alt=""
-            className="blogHero__image"
-            /* The one image on the page worth blocking for — it is the whole
-               first screen. */
-            fetchPriority="high"
-          />
-        </picture>
+          a drone, because these are guides by people who sit there.
 
-        <div className="blogHero__scrim" />
-
-        <div className="container">
-          <div className="blogHero__copy">
-            <h1 className="blogHero__title">{heading.title}</h1>
-            <p className="blogHero__subtitle">{heading.subtitle}</p>
-          </div>
-        </div>
-      </section>
+          This was hand-written `blogHero` markup until now, which is exactly
+          why /blog was one of the two pages with no breadcrumb — the trail is
+          rendered by PageHero, so a page opening on its own markup never got
+          one. The portrait crop for phones survives the move as `imageSm`. */}
+      <PageHero
+        title={heading.title}
+        subtitle={heading.subtitle}
+        image="/img/blog/hero"
+        imageSm="/img/blog/hero-sm"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: heading.title }]}
+      />
 
       <section className="layout-pt-md layout-pb-lg">
         <div className="container">

@@ -2,58 +2,6 @@
  * THE BLOG
  * -------------------------------------------------------------------------- */
 
-.blogHero {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: var(--hero-h);
-  overflow: hidden;
-  background: var(--color-dark-1);
-
-  &__image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* The doorframe is on the left of the frame and the reef on the right; this
-       keeps both when the aspect is cropped hard on a narrow screen. */
-    object-position: center;
-  }
-
-  /* Dark at the bottom where the words are, clear at the top where the picture
-     is. A flat scrim over the whole image would waste the photograph. */
-  &__scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(5, 16, 54, 0.82) 0%,
-      rgba(5, 16, 54, 0.42) 38%,
-      rgba(5, 16, 54, 0.05) 72%
-    );
-  }
-
-  .container {
-    position: relative;
-    z-index: 1;
-  }
-
-  &__copy {
-    max-width: 640px;
-    padding-bottom: clamp(28px, 5vw, 56px);
-    color: var(--color-white);
-  }
-
-  &__title {
-    @extend %heroTitle;
-  }
-
-  &__subtitle {
-    @extend %heroSubtitle;
-  }
-}
-
 /* -----------------------------------------------------------------------------
  * Category filters
  * -------------------------------------------------------------------------- */
@@ -697,15 +645,16 @@
  * adventures would give five columns, not four and a wrap.
  * -------------------------------------------------------------------------- */
 
-.adventuresHero {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: var(--hero-h);
-  overflow: hidden;
-  background: var(--color-dark-1);
+/* Four photographs in a row behind the title instead of one, for the page whose
+   subject is the set rather than a member of it. Everything else — height,
+   type, scrim, breadcrumb — is the listing hero's, because it is the listing
+   hero; only what sits behind the words changes.
 
-  &__collage {
+   The tiles are a grid with an explicit column per image rather than auto-fit,
+   so the count is always exactly what the catalogue has: five adventures would
+   give five columns, not four and a wrap. */
+.listingHero--collage {
+  .listingHero__collage {
     position: absolute;
     inset: 0;
     display: grid;
@@ -716,7 +665,7 @@
     gap: 2px;
   }
 
-  &__tile {
+  .listingHero__tile {
     display: block;
     overflow: hidden;
 
@@ -728,9 +677,9 @@
     }
   }
 
-  &__scrim {
-    position: absolute;
-    inset: 0;
+  /* Heavier than the single-image scrim: four photographs meeting at hard
+     edges are busier behind a line of text than one is. */
+  .listingHero__scrim {
     background: linear-gradient(
       to top,
       rgba(5, 16, 54, 0.88) 0%,
@@ -739,29 +688,10 @@
     );
   }
 
-  .container {
-    position: relative;
-    z-index: 1;
-  }
-
-  &__copy {
-    max-width: 680px;
-    padding-bottom: clamp(26px, 4vw, 48px);
-    color: var(--color-white);
-  }
-
-  &__title {
-    @extend %heroTitle;
-  }
-
-  &__subtitle {
-    @extend %heroSubtitle;
-  }
-
   /* Two up rather than four across on a phone — four square crops in a 390px
      row are 97px each, which is not a photograph of anything. */
   @media (max-width: 767px) {
-    &__collage {
+    .listingHero__collage {
       grid-auto-flow: row;
       grid-template-columns: 1fr 1fr;
       grid-auto-rows: 1fr;
