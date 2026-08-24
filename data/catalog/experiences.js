@@ -948,12 +948,12 @@ const rows = [
     ],
     images_json: [
       {
-        file: "paragliding-flight.jpg",
-        alt: "A paraglider above the Himalayan foothills"
+        file: "paragliding-phewa.jpg",
+        alt: "A tandem paraglider over Phewa Lake with the Annapurna range behind"
       },
       {
-        file: "paragliding-wing.jpg",
-        alt: "A paraglider wing against layered ridgelines"
+        file: "paragliding-wide.jpg",
+        alt: "A paraglider wing against layered Himalayan ridges"
       }
     ],
     short_description: "Run off the hill at Sarangkot and fly the ridge above Phewa Lake, with the Annapurna range on the skyline.",
@@ -1067,8 +1067,8 @@ const rows = [
     ],
     images_json: [
       {
-        file: "paragliding-flight.jpg",
-        alt: "A paraglider above the Himalayan foothills"
+        file: "paragliding-kangra.jpg",
+        alt: "A tandem paraglider high over the terraced fields of the Kangra Valley"
       },
       {
         file: "paragliding-wing.jpg",
@@ -1183,12 +1183,12 @@ const rows = [
     ],
     images_json: [
       {
-        file: "scuba-reef.jpg",
-        alt: "Divers over a shallow tropical reef"
+        file: "scuba-discover.jpg",
+        alt: "An instructor and one student in bright shallow water above a sandy bottom"
       },
       {
-        file: "scuba-divers.jpg",
-        alt: "Two divers descending over coral"
+        file: "scuba-reef.jpg",
+        alt: "Divers over a shallow tropical reef"
       }
     ],
     short_description: "A first breath underwater with an instructor beside you the whole time. No course, no exam, no certification needed.",
@@ -1303,12 +1303,12 @@ const rows = [
     ],
     images_json: [
       {
-        file: "snowboarding-ride.jpg",
-        alt: "A snowboarder carving through fresh snow"
+        file: "snowboard-gulmarg.jpg",
+        alt: "A beginner mid-turn on an open slope with an instructor downhill"
       },
       {
-        file: "snowboarding-trees.jpg",
-        alt: "A snowboarder riding between snow-covered pines"
+        file: "snowboarding-ride.jpg",
+        alt: "Carving a fresh line in Gulmarg powder"
       }
     ],
     short_description: "One day on Gulmarg's lower slopes with an instructor, board and boots, and the gondola pass included.",

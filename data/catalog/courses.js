@@ -899,8 +899,8 @@ const rows = [
     ],
     images_json: [
       {
-        file: "scuba-reef.jpg",
-        alt: "Divers over a shallow tropical reef"
+        file: "scuba-openwater.jpg",
+        alt: "Three divers in a line over a reef slope, an instructor leading"
       },
       {
         file: "scuba-divers.jpg",
@@ -1026,12 +1026,12 @@ const rows = [
     ],
     images_json: [
       {
-        file: "paragliding-flight.jpg",
-        alt: "A paraglider above the Himalayan foothills"
+        file: "paragliding-course.jpg",
+        alt: "A student ground-handling a wing on a training slope, instructor watching"
       },
       {
-        file: "paragliding-wing.jpg",
-        alt: "A paraglider wing against layered ridgelines"
+        file: "paragliding-flight.jpg",
+        alt: "A paraglider above the Himalayan foothills"
       }
     ],
     short_description: "The first pilot rating: ground handling, low flights on the training slope, then supervised solo flights from the top.",
@@ -1147,8 +1147,8 @@ const rows = [
     ],
     images_json: [
       {
-        file: "snowboarding-ride.jpg",
-        alt: "A snowboarder carving through fresh snow"
+        file: "snowboard-gulmarg.jpg",
+        alt: "A beginner mid-turn on an open slope with an instructor downhill"
       },
       {
         file: "snowboarding-trees.jpg",

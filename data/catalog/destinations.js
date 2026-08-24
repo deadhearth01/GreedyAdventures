@@ -112,15 +112,7 @@ const rows = [
     images_json: [
       {
         file: "pokhara.jpg",
-        alt: "The Annapurna range above Pokhara"
-      },
-      {
-        file: "pokhara-3.jpg",
-        alt: "Phewa Lake from the air"
-      },
-      {
-        file: "pokhara-2.jpg",
-        alt: "Mountains on the climb to altitude"
+        alt: "The Annapurna range at first light across Phewa Lake, with a paraglider over the Sarangkot ridge"
       }
     ],
     exit_altitude_ft: 12000,
@@ -205,8 +197,8 @@ const rows = [
     description: "Billing sits at 2,400 m and is the launch site that made Bir the centre of Indian paragliding. You take off above the tree line, fly the ridge over the Kangra valley and land on the meadow at Bir, fourteen kilometres away. Flying runs October to June; the monsoon closes it from July to September.",
     images_json: [
       {
-        file: "pokhara-2.jpg",
-        alt: "Mountain valley from the air"
+        file: "bir-billing.jpg",
+        alt: "The Kangra Valley from the Billing launch, terraced fields below the Dhauladhar range"
       }
     ],
     exit_altitude_ft: null,
@@ -232,8 +224,8 @@ const rows = [
     description: "Koh Tao certifies more divers than almost anywhere on earth, and for good reason: shallow, warm, sheltered bays, year-round visibility and short boat rides to the sites. It is the cheapest place in the world to qualify as a diver without cutting corners on the training.",
     images_json: [
       {
-        file: "thailand.jpg",
-        alt: "Thai coastline and clear water"
+        file: "koh-tao.jpg",
+        alt: "A granite headland on Koh Tao falling into shallow turquoise water"
       }
     ],
     exit_altitude_ft: null,
@@ -259,8 +251,8 @@ const rows = [
     description: "Gulmarg is the serious end of riding in India. The gondola climbs to just under 4,000 m on Apharwat Peak and opens long, mostly ungroomed descents — this is powder and off-piste terrain rather than a manicured resort. The season runs November to late March, with the most reliable snow in January and February.",
     images_json: [
       {
-        file: "russia.jpg",
-        alt: "Snow-covered mountain terrain"
+        file: "gulmarg.jpg",
+        alt: "The Gulmarg bowl above the treeline, snow-laden pines below the Pir Panjal range"
       }
     ],
     exit_altitude_ft: null,

@@ -39,6 +39,9 @@ yarn-error.log*
 
 # Unreferenced client drop-ins (wire in intentionally when needed)
 /public/images.zip
+# Image drops. The masters get extracted to assets/source/ and exported from
+# there; a zip left in public/ is served to the browser and is hundreds of MB.
+/public/*.zip
 /public/russia-brochure.pdf
 .claude/
 
