@@ -168,15 +168,19 @@
     }
   }
 
-  /* Everything above is a pointer affordance. On a touch screen there is no
-     pointer, the hover state is never entered, and the button would be
-     permanently unreachable — so the card shows its full face at rest instead.
-     `hover: none` is the query that actually means "this device cannot hover",
-     rather than guessing from width. */
+  /* THE TOUCH STATE IS THE CARD'S ONLY STATE
+     Everything above is a pointer affordance, and a touch screen never enters
+     it — so without this the card would sit in its rest state forever and the
+     button would be unreachable.
+
+     The name and the button show. The season line at the top does not: it is
+     the least useful of the three, and on a 210px card three stacked elements
+     over a photograph is a crowded card rather than an informative one. Order
+     of value on a small screen is where it goes, then how to get there; when it
+     is a good time to go is a detail for the page itself. */
   @media (hover: none) {
     .citiesCard__top {
-      opacity: 1;
-      transform: none;
+      opacity: 0;
     }
 
     .citiesCard__bottom {

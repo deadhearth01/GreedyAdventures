@@ -26,14 +26,18 @@ const Tours2 = ({
   return (
     <>
       <Swiper
-        spaceBetween={30}
         modules={[Pagination, Navigation]}
         onSwiper={(swiper) => (outerSwiperRef.current = swiper)}
         navigation={{ prevEl: navPrev, nextEl: navNext }}
         pagination={{ el: pagEl, clickable: true }}
+        /* See TourCategories: no base slidesPerView meant one full-width card
+           per phone screen and no sign the row continued. */
+        slidesPerView={1.7}
+        spaceBetween={14}
         breakpoints={{
-          500: { slidesPerView: 2, spaceBetween: 20 },
-          768: { slidesPerView: 2, spaceBetween: 22 },
+          420: { slidesPerView: 1.85, spaceBetween: 14 },
+          560: { slidesPerView: 2.2, spaceBetween: 16 },
+          768: { slidesPerView: 2.6, spaceBetween: 20 },
           1024: { slidesPerView: 3 },
           1200: { slidesPerView: 4 },
         }}

@@ -1,0 +1,219 @@
+/* -----------------------------------------------------------------------------
+ * THE PHONE
+ *
+ * Everything in this file exists because the site was a desktop layout being
+ * made narrower rather than a layout for a small screen. The symptom was always
+ * the same: components kept their desktop proportions — a card the width of the
+ * phone, a 60px button, 18px body copy — so a section that held four things at
+ * 1440px held two-thirds of one thing at 390px.
+ *
+ * TWO RULES THIS FILE FOLLOWS
+ *
+ * 1. Fluid, not stepped. Values are clamps against the viewport, so there is no
+ *    width between breakpoints where something looks wrong. A rule that only
+ *    fires at exactly 414px fixes one phone and no others.
+ *
+ * 2. Say what scrolls. On a desktop a carousel shows four cards and the row
+ *    visibly runs past the edge. On a phone it shows one, which reads as a card
+ *    that happens to be cut off. Every horizontal scroller here shows a peek of
+ *    the next card and gets a pair of arrows beside its heading.
+ * -------------------------------------------------------------------------- */
+
+/* -----------------------------------------------------------------------------
+ * SECTION HEADS AND THEIR MOBILE ARROWS
+ * -------------------------------------------------------------------------- */
+
+.sectionHead {
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Desktop already says "scrollable" by showing the row continue past the
+     edge, and CarouselNav sits under the heading there. This pair is only for
+     the width where neither of those is true. */
+  &__nav {
+    display: none;
+    gap: 8px;
+  }
+
+  &__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* 44px, which is the platform's minimum for a thumb. The template's own
+       carousel arrows are 30px and were measured as one of the "things aren't
+       clicking" reports. */
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-full);
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+    color: var(--color-dark-1);
+    font-size: 16px;
+    transition: border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--color-blue-1);
+      color: var(--color-blue-1);
+    }
+
+    /* Swiper adds this at the ends of a non-looping track. Without it both
+       arrows look live at the first card, which is a small lie. */
+    &.swiper-button-disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+  }
+
+  @media (max-width: 991px) {
+    &__nav {
+      display: flex;
+    }
+
+    /* The actions row spans the container and pushes the arrows to the right
+       edge. Sitting them immediately beside the "All adventures" button put two
+       unrelated controls in one clump in the middle of the row — the link goes
+       to another page, the arrows move this one. Opposite ends says that. */
+    &__actions {
+      flex-wrap: nowrap;
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+}
+
+/* The desktop carousel controls, under the heading. They and the section-head
+   arrows do the same job, so only one of them is ever on screen: this pair
+   below 992px, where the section head shows its own. */
+@media (max-width: 991px) {
+  .sectionHead + .d-flex.x-gap-15 {
+    display: none !important;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * CARDS AT PHONE SIZE
+ *
+ * The cards were built for a 300px-wide column in a four-up row. On a phone the
+ * same card is 340px wide and keeps 30px of padding and 26px headings, so it
+ * reads as an enlargement rather than a card. Everything below shrinks the
+ * chrome and the type while leaving the structure alone.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+  /* The adventure cards — "Choose your adventure". pt-60/pb-24/px-30 is a lot
+     of air around one icon and two lines. */
+  .tourTypeCard__content {
+    padding: 34px 18px 20px !important;
+  }
+
+  .tourTypeCard__title,
+  .tourTypeCard .text-18 {
+    font-size: 16px !important;
+  }
+
+  /* The country cards — "Where we go". The button inside was h-60 and full
+     width, which on a card two-thirds of a phone wide is most of the card. */
+  .citiesCard.-type-1 {
+    .citiesCard__content {
+      padding: 20px 14px 14px !important;
+    }
+
+    h3,
+    h4 {
+      font-size: 19px !important;
+    }
+
+    .button {
+      height: 44px !important;
+      font-size: 14px;
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+    }
+
+    /* The button is 44px here rather than 60, so every rule that reveals it
+       has to say 44 too — a max-height of 60 on a 44px button leaves 16px of
+       dead space under it and lifts the name too far. Both the pointer hover
+       and the touch state are covered. */
+    &:hover .citiesCard__bottom .button,
+    .citiesCard__bottom .button {
+      max-height: 44px;
+    }
+  }
+
+  /* Product cards — featured experiences, learn, shop. */
+  .productCard__title {
+    font-size: 16px !important;
+    line-height: 1.35;
+  }
+
+  .productCard__meta {
+    font-size: 13px;
+  }
+
+  .productCard__priceValue {
+    font-size: 16px;
+  }
+
+  .mediaChip {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * A PLAIN HORIZONTAL SCROLLER
+ *
+ * For rows that are a Bootstrap grid rather than a Swiper — the shop strip and
+ * the guides. Turning those into carousels would mean a client component and a
+ * second scroll implementation for the same gesture; a scroll-snap row is the
+ * same behaviour in eight lines of CSS and it keeps them server-rendered.
+ *
+ * `scroll-padding-inline` and the negative margin let the first and last card
+ * sit against the container's gutter rather than floating a gutter in from it.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+  .mobileScroller {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 14px;
+    /* Bleeds to the screen edge so the row visibly runs off it. */
+    margin-inline: calc(var(--bs-gutter-x, 20px) * -0.5);
+    padding-inline: calc(var(--bs-gutter-x, 20px) * 0.5);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: calc(var(--bs-gutter-x, 20px) * 0.5);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > * {
+      /* The same 1.15-card peek the Swipers use, so a grid row and a carousel
+         row behave identically to the thumb. */
+      flex: 0 0 clamp(200px, 78vw, 300px);
+      max-width: clamp(200px, 78vw, 300px);
+      scroll-snap-align: start;
+      padding-inline: 0 !important;
+    }
+  }
+
+  /* "Drag to see more" under the trips rail. The progress bar under every
+     other scroller says the same thing without a sentence, and a line of prose
+     explaining an interaction is the thing you write when the interaction does
+     not explain itself. It does now. */
+  .tripsBand__hint {
+    display: none;
+  }
+
+}
+
+@media (min-width: 992px) {
+}

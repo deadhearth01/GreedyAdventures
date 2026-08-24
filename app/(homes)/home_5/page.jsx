@@ -97,27 +97,63 @@ const CarouselNav = ({ prev, next, pag }) => (
   </div>
 );
 
-/** Section heading plus its "more" link — the template's own markup. */
-const SectionHead = ({ section }) => (
-  <div className="row y-gap-20 justify-between items-end">
+/**
+ * Section heading, its "more" link, and — on a phone — a pair of arrows.
+ *
+ * The arrows are mobile-only and deliberate. On a desktop a carousel shows four
+ * cards at once and the row visibly continues past the edge, so it reads as
+ * scrollable without being told. On a phone it shows one and a bit, which reads
+ * as a single card that happens to be cut off. `sectionHead__nav` is hidden
+ * above 991px; the desktop equivalent is CarouselNav, further down the page.
+ *
+ * `prev` and `next` are class names rather than refs because that is the
+ * contract Swiper's navigation option already uses throughout this file.
+ */
+const SectionHead = ({ section, prev, next }) => (
+  <div className="row y-gap-20 justify-between items-end sectionHead">
     <div className="col-auto">
       <div className="sectionTitle -md">
         <h2 className="sectionTitle__title">{section.title}</h2>
         <p className="sectionTitle__text mt-5 sm:mt-0">{section.subtitle}</p>
       </div>
     </div>
-    {section.cta && (
+
+    {(section.cta || prev) && (
       <div className="col-auto">
-        <Link
-          href={section.cta.href}
-          className="button -md -blue-1 bg-blue-1-05 text-blue-1"
-        >
-          {section.cta.label} <div className="icon-arrow-top-right ml-15" />
-        </Link>
+        <div className="sectionHead__actions">
+          {section.cta && (
+            <Link
+              href={section.cta.href}
+              className="button -md -blue-1 bg-blue-1-05 text-blue-1"
+            >
+              {section.cta.label} <div className="icon-arrow-top-right ml-15" />
+            </Link>
+          )}
+
+          {prev && (
+            <div className="sectionHead__nav">
+              <button
+                type="button"
+                className={`sectionHead__arrow ${prev}`}
+                aria-label="Previous"
+              >
+                <i className="icon icon-arrow-left" />
+              </button>
+              <button
+                type="button"
+                className={`sectionHead__arrow ${next}`}
+                aria-label="Next"
+              >
+                <i className="icon icon-arrow-right" />
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     )}
   </div>
 );
+
 
 const Home = () => {
   const sections = Object.fromEntries(
@@ -200,7 +236,11 @@ const Home = () => {
       {sections.featured_adventures && adventures.length > 0 && (
         <section className="layout-pt-lg layout-pb-md">
           <div className="container">
-            <SectionHead section={sections.featured_adventures} />
+            <SectionHead
+              section={sections.featured_adventures}
+              prev="js-tour-type-prev"
+              next="js-tour-type-next"
+            />
             <div className="relative overflow-hidden pt-40 sm:pt-20">
               <TourCategories
                 adventures={adventures.slice(0, sections.featured_adventures.limit)}
@@ -214,7 +254,11 @@ const Home = () => {
       {sections.countries && (
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
-            <SectionHead section={sections.countries} />
+            <SectionHead
+              section={sections.countries}
+              prev="js-country-prev"
+              next="js-country-next"
+            />
             <CarouselNav
               prev="js-country-prev"
               next="js-country-next"
@@ -231,7 +275,11 @@ const Home = () => {
       {sections.featured_experiences && featuredExperiences.length > 0 && (
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
-            <SectionHead section={sections.featured_experiences} />
+            <SectionHead
+              section={sections.featured_experiences}
+              prev="js-tour-prev_active"
+              next="js-tour-next_active"
+            />
             <CarouselNav
               prev="js-tour-prev_active"
               next="js-tour-next_active"
@@ -284,7 +332,11 @@ const Home = () => {
       {sections.learn && courses.length > 0 && (
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
-            <SectionHead section={sections.learn} />
+            <SectionHead
+              section={sections.learn}
+              prev="js-course-prev"
+              next="js-course-next"
+            />
             <div className="row y-gap-30 pt-40 sm:pt-20 item_gap-x30">
               <Tours2
                 items={courses.slice(0, sections.learn.limit)}

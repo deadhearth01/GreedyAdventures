@@ -23,9 +23,17 @@ const TourCategories = ({ adventures = [] }) => (
     modules={[Navigation, Pagination]}
     navigation={{ nextEl: ".js-tour-type-next", prevEl: ".js-tour-type-prev" }}
     pagination={{ el: ".js-tour-type-pag", clickable: true }}
+    /* THE PEEK.
+       There was no base slidesPerView, so below 500px Swiper fell back to 1 and
+       every card was the full width of the phone — desktop-sized cards on a
+       360px screen, and no hint that anything followed. 1.15 shows a sliver of
+       the next card, which is the cheapest possible way to say "this scrolls". */
+    slidesPerView={1.7}
+    spaceBetween={14}
     breakpoints={{
-      500: { slidesPerView: 2, spaceBetween: 20 },
-      768: { slidesPerView: 2, spaceBetween: 22 },
+      420: { slidesPerView: 1.85, spaceBetween: 14 },
+      560: { slidesPerView: 2.2, spaceBetween: 16 },
+      768: { slidesPerView: 2.6, spaceBetween: 20 },
       1024: { slidesPerView: 3 },
       1200: { slidesPerView: 4 },
     }}

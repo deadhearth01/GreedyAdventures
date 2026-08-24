@@ -18,9 +18,14 @@ const Locations = ({ countries = [] }) => (
     modules={[Navigation, Pagination]}
     navigation={{ prevEl: ".js-country-prev", nextEl: ".js-country-next" }}
     pagination={{ el: ".js-country-pag", clickable: true }}
+    /* See the note in TourCategories: no base slidesPerView meant one
+       full-width card per phone screen. */
+    slidesPerView={1.7}
+    spaceBetween={14}
     breakpoints={{
-      500: { slidesPerView: 2, spaceBetween: 20 },
-      768: { slidesPerView: 2, spaceBetween: 22 },
+      420: { slidesPerView: 1.85, spaceBetween: 14 },
+      560: { slidesPerView: 2.2, spaceBetween: 16 },
+      768: { slidesPerView: 2.6, spaceBetween: 20 },
       1024: { slidesPerView: 3 },
       1200: { slidesPerView: 4 },
     }}
