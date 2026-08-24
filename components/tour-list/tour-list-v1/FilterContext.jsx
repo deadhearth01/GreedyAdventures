@@ -42,6 +42,11 @@ export const FilterProvider = ({ children, items }) => {
   const [freeCancellation, setFreeCancellation] = useState(false);
   const [price, setPrice] = useState(null); // null = the full range for this list
   const [sort, setSort] = useState(SORTS[0].label);
+  /* Free-text search. Matches the title, the dropzone and the type — the three
+     things anybody types into a box on a page like this. Not the description:
+     matching body copy makes a search that returns everything for common words
+     like "jump", which is worse than no search. */
+  const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
 
   // Any filter change drops you back to the first page of results.
@@ -51,7 +56,20 @@ export const FilterProvider = ({ children, items }) => {
   };
 
   const results = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+
     const out = tours.filter((t) => {
+      if (needle) {
+        /* Every word has to appear somewhere in the haystack, in any order —
+           so "pattaya tandem" finds the tandem jumps at Pattaya, which typing
+           it as one phrase would not. */
+        const haystack = [t.title, t.location, t.tourType, t.adventure?.name]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        if (!needle.split(/\s+/).every((word) => haystack.includes(word))) return false;
+      }
+
       if (categories.length && !categories.includes(t.tourType)) return false;
       if (durations.length && !DURATIONS.some((d) => durations.includes(d.label) && d.test(t)))
         return false;
@@ -63,7 +81,7 @@ export const FilterProvider = ({ children, items }) => {
     });
     const active = SORTS.find((s) => s.label === sort);
     return active?.fn ? [...out].sort(active.fn) : out;
-  }, [tours, categories, durations, languages, freeCancellation, price, sort]);
+  }, [tours, query, categories, durations, languages, freeCancellation, price, sort]);
 
   const perPage = 5;
   const pageCount = Math.max(1, Math.ceil(results.length / perPage));
@@ -71,6 +89,12 @@ export const FilterProvider = ({ children, items }) => {
   const pageResults = results.slice((current - 1) * perPage, current * perPage);
 
   const value = {
+    query,
+    setQuery: (v) => {
+      // A new search starts at the first page, like every other filter here.
+      setPage(1);
+      setQuery(v);
+    },
     categories,
     toggleCategory: toggle(categories, setCategories),
     durations,

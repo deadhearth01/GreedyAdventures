@@ -1048,3 +1048,98 @@
     display: none;
   }
 }
+
+/* -----------------------------------------------------------------------------
+ * THE LISTING SEARCH
+ *
+ * Sticks under the header at every width. On a long list the alternative is
+ * scrolling back to the top to change one word, which is the same reason the
+ * sort and filter controls moved to the bottom of the screen.
+ *
+ * `--header-h` rather than a number: this is the third thing on the site that
+ * has to sit exactly below the header, and the last one that guessed ended up
+ * 14px behind it.
+ * -------------------------------------------------------------------------- */
+
+.listingSearch {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 18;
+  padding: 12px 0 14px;
+  margin-bottom: 4px;
+  background: var(--color-white);
+
+  &__field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 50px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--r-sm);
+    background: var(--color-white);
+    transition: border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+
+    &:focus-within {
+      border-color: var(--color-blue-1);
+      /* A ring rather than a thicker border, so nothing inside the field
+         shifts by a pixel when it takes focus. */
+      box-shadow: 0 0 0 3px color-opac(blue-1, 0.12);
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    margin: 0 10px 0 14px;
+    font-size: 15px;
+    color: var(--color-light-1);
+  }
+
+  &__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: none;
+    /* 16px exactly. Below it, iOS Safari zooms the page when the field takes
+       focus and does not zoom back out — which on a sticky bar leaves the
+       reader looking at a magnified fragment of the page. */
+    font-size: 16px;
+    color: var(--color-dark-1);
+    outline: none;
+
+    &::placeholder {
+      color: var(--color-light-1);
+    }
+
+    /* Safari's own clear affordance, which would sit beside ours. */
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  &__clear {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-right: 5px;
+    border: 0;
+    border-radius: var(--r-full);
+    background: none;
+    color: var(--color-light-1);
+    font-size: 12px;
+
+    &:hover {
+      color: var(--color-dark-1);
+    }
+  }
+
+  &__count {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--color-light-1);
+  }
+}

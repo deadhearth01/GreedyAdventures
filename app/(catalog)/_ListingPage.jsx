@@ -14,6 +14,7 @@ import PageHero from "@/components/common/PageHero";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import TopHeaderFilter from "@/components/tour-list/tour-list-v1/TopHeaderFilter";
+import ListingSearch from "@/components/tour-list/tour-list-v1/ListingSearch";
 import TourProperties from "@/components/tour-list/tour-list-v1/TourProperties";
 import Sidebar from "@/components/tour-list/tour-list-v1/Sidebar";
 import { FilterProvider } from "@/components/tour-list/tour-list-v1/FilterContext";
@@ -118,6 +119,7 @@ const ListingPage = ({
               </div>
 
               <div className="col-xl-9">
+                <ListingSearch />
                 <TopHeaderFilter />
 
                 <div className="mt-30" />
