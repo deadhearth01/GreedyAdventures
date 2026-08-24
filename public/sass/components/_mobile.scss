@@ -790,6 +790,17 @@
      one Sort dropdown and one Filter trigger, wherever they are on the screen,
      so there is no second implementation to keep in step. */
   .listingControls {
+    transition: transform var(--dur-base) var(--ease-out),
+      opacity var(--dur-base) var(--ease-out);
+
+    /* Slides out rather than disappearing, so it is obviously the same bar
+       coming back when the reader scrolls up. */
+    &.is-hidden {
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
     position: fixed;
     left: 0;
     right: 0;
@@ -919,26 +930,54 @@
     }
   }
 
-  /* Price and button on one line. */
+  /* THE PRICE BLOCK
+     This column has six flat children and no wrappers: the star row, the review
+     count, the word "From", the figure, "per person", and the button. Making it
+     a flex row put all six on one line and pushed the button 140px past the
+     card's right edge.
+
+     Grid with explicit placement instead, because with unwrapped siblings that
+     is the only way to say what belongs on which line:
+
+       row 1   stars   review count
+       row 2   From    ฿14,000   per person
+       row 3   the button, full width
+
+     Reading order is rating, then price, then action — which is the order the
+     decision is actually made in. */
   .listingResult > .col-md-auto:last-child {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    margin-top: 14px;
+    column-gap: 8px;
+    row-gap: 10px;
+    margin-top: 16px;
     text-align: left !important;
+
+    /* stars */
+    > *:nth-child(1) { grid-area: 1 / 1 / 2 / 2; }
+    /* "1 review" */
+    > *:nth-child(2) { grid-area: 1 / 2 / 2 / 4; }
+    /* "From" */
+    > *:nth-child(3) { grid-area: 2 / 1 / 3 / 2; margin-top: 0 !important; }
+    /* the figure */
+    > *:nth-child(4) { grid-area: 2 / 2 / 3 / 3; }
+    /* "per person" */
+    > *:nth-child(5) { grid-area: 2 / 3 / 3 / 4; margin-top: 0 !important; }
 
     .text-22,
     .text-24 {
       font-size: 20px !important;
     }
 
+    /* The action, on its own line and the full width of the card — the easiest
+       thing to hit and the last thing read. */
     .button {
-      width: auto;
-      flex: 0 0 auto;
+      grid-area: 3 / 1 / 4 / 4;
+      width: 100%;
       height: 46px !important;
-      padding-inline: 20px !important;
-      margin: 0;
+      justify-content: center;
+      margin: 4px 0 0;
     }
   }
 }

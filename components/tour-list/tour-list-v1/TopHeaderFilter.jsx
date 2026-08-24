@@ -1,10 +1,46 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import { SORTS, useTourFilters } from "./FilterContext";
 
 const TopHeaderFilter = () => {
   // Counted from the results rather than the hardcoded 8 the template shipped.
   const { tours, results, sort, setSort } = useTourFilters();
+
+  /* The bottom control bar gets out of the way at the end of the list.
+     Once the reader has reached the footer they have finished with the results,
+     and a bar fixed over the newsletter field and the footer links is covering
+     content rather than offering a control. It comes back the moment they
+     scroll up, because that is when sorting or filtering is on their mind
+     again. */
+  const [atEnd, setAtEnd] = useState(false);
+
+  useEffect(() => {
+    let frame = 0;
+
+    const check = () => {
+      frame = 0;
+      const scrolled = window.scrollY + window.innerHeight;
+      /* 220px is roughly the newsletter band — the bar hides as the footer
+         arrives rather than exactly at the last pixel of the page, which would
+         be too late to be useful. */
+      setAtEnd(scrolled >= document.documentElement.scrollHeight - 220);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   const dropzoneCount = new Set(
     (results || []).map((t) => t.location).filter(Boolean)
@@ -29,7 +65,7 @@ const TopHeaderFilter = () => {
             the bottom of the screen — see .listingControls. Sort and Filter are
             the two things a reader reaches for repeatedly while working down a
             long list, and at the top they scroll away after the first result. */}
-        <div className="col-auto listingControls">
+        <div className={`col-auto listingControls${atEnd ? " is-hidden" : ""}`}>
           <div className="row x-gap-20 y-gap-20">
             <div className="col-auto">
               <div className="dropdown js-dropdown">

@@ -73,6 +73,15 @@ const NewsletterForm = () => {
           </label>
           <input
             id="newsletter-email"
+            /* Password managers and form-filler extensions inject their own
+               attributes and a sibling icon element into email fields before
+               React hydrates — data-sharkid, data-sharklabel, a
+               <shark-icon-container> — which React then reports as a hydration
+               mismatch and re-renders the tree over. The markup is not wrong;
+               something outside the app edited it. This tells React to accept
+               attribute differences on this one node, which is what the flag is
+               for. */
+            suppressHydrationWarning
             className="bg-white h-60"
             type="email"
             name="email"
