@@ -215,6 +215,21 @@ const HeroReel = ({ poster }) => {
            critical path — the poster paints immediately and the file follows. */
         preload="auto"
       >
+        {/* THREE CUTS, AND THE PORTRAIT ONE IS THE POINT
+            A phone hero is portrait — roughly 414x896. Covering that from the
+            landscape 720x406 cut meant the browser scaled the film until its
+            height fitted: 2.2x up, and the reader saw about a quarter of the
+            frame's width. That was the blur.
+
+            hero-reel-portrait.mp4 is the same edit cropped to 9:16 before it
+            ever reaches the browser, so the same box needs 1.24x and shows 82%
+            of the frame. Ordered narrowest-first, because a <source> list takes
+            the first media query that matches. */}
+        <source
+          src="/video/hero-reel-portrait.mp4"
+          type="video/mp4"
+          media="(max-width: 767px) and (orientation: portrait)"
+        />
         <source src="/video/hero-reel.mp4" type="video/mp4" media="(min-width: 768px)" />
         <source src="/video/hero-reel-720.mp4" type="video/mp4" />
       </video>

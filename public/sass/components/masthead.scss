@@ -969,6 +969,117 @@
 }
 
 /* -----------------------------------------------------------------------------
+ * THE HERO ON A PHONE
+ *
+ * Three things were wrong and they share one cause: the hero was a desktop
+ * layout being made narrower, rather than a layout for a tall screen.
+ *
+ * 1. THE COPY SAT IN THE MIDDLE. The content block is top-aligned, so on a
+ *    896px-tall screen the buttons landed around the halfway mark with a third
+ *    of the viewport below them showing nothing but film. The section is a full
+ *    screen tall; the copy should use it. Flex column, copy at the top, actions
+ *    pushed to the bottom with margin-top:auto — so the two things a reader
+ *    needs are at the two ends of the screen and the film fills between them.
+ *
+ * 2. THE TYPE WAS STEPPED, NOT FLUID. `text-60 lg:text-40 md:text-30` is three
+ *    fixed sizes with jumps between them, so the headline is 30px at 767px wide
+ *    and still 30px at 360px, where it is proportionally twice as large. Fluid
+ *    clamps below scale continuously — which also means there is no width
+ *    between the breakpoints where it looks wrong, which was the brief.
+ *
+ * 3. THE BUTTONS WERE DESKTOP BUTTONS. `px-40 h-60` side by side does not fit
+ *    360px, so they wrapped into two rows of pill-shaped things floating in the
+ *    middle of the screen. Full width and stacked is the phone pattern.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+  .masthead.-type-5 {
+    /* THE SECTION OWNS NO PADDING HERE — THE CONTENT DOES
+       The section is `min-height: 100svh` AND carries 120px/72px of its own
+       padding. The content inside is also 100svh. Those compose rather than
+       overlap, so the hero measured 1088px on an 896px screen — every width
+       came out exactly 192px too tall, which is the padding — and the second
+       CTA was pushed below the fold by precisely that much.
+
+       One box owns the height. The content already pads itself to clear the
+       fixed header, so the section stops padding and the two stop fighting. */
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+
+    .container,
+    .container > .row {
+      height: 100%;
+    }
+
+    .masthead__content {
+      display: flex;
+      flex-direction: column;
+      /* border-box, or min-height measures the content box and the padding is
+         added on top of it — which made the hero 1088px tall on an 896px
+         screen, so the "full screen" hero was a screen and a fifth and the
+         section below started off-screen by exactly the padding. */
+      box-sizing: border-box;
+      /* Clears the fixed header, and leaves the film visible under the copy. */
+      padding-top: clamp(88px, 16vh, 140px);
+      padding-bottom: clamp(28px, 5vh, 56px);
+      min-height: 100svh;
+    }
+
+    h1 {
+      /* 26px at 320 up to 40px at 991. The floor matters more than the
+         ceiling: a headline that will not fit two words per line on a small
+         phone is the one thing that makes a hero feel broken. */
+      font-size: clamp(26px, 7.2vw, 40px) !important;
+      line-height: 1.12;
+      letter-spacing: var(--tracking-display);
+    }
+
+    p {
+      font-size: clamp(15px, 3.8vw, 17px);
+      line-height: 1.55;
+      /* ~60 characters. Longer than this on a phone and the eye loses the
+         line; the subtitle is three lines of orientation, not an article. */
+      max-width: 34em;
+    }
+
+    /* The actions, pinned to the foot of the screen. */
+    .row.x-gap-20 {
+      margin-top: auto;
+      padding-top: clamp(24px, 5vh, 48px);
+      row-gap: 12px;
+    }
+
+    .row.x-gap-20 > .col-auto {
+      width: 100%;
+    }
+
+    .row.x-gap-20 .button {
+      width: 100%;
+      /* !important because the height comes from the `h-60` utility, and every
+         spacing and sizing utility in this template is declared !important —
+         a plain rule loses regardless of specificity. */
+      height: 52px !important;
+      padding-left: 20px;
+      padding-right: 20px;
+      font-size: 15px;
+    }
+  }
+}
+
+/* Landscape on a phone is short, not tall — a 100svh column with the buttons
+   at the bottom would push the headline off the top. Back to flowing. */
+@media (max-width: 991px) and (orientation: landscape) and (max-height: 560px) {
+  .masthead.-type-5 .masthead__content {
+    min-height: 0;
+    padding-top: 96px;
+  }
+
+  .masthead.-type-5 .row.x-gap-20 {
+    margin-top: 0;
+  }
+}
+
+/* -----------------------------------------------------------------------------
  * The line over the opening film
  *
  * Only while the film is full-screen. It is inside .heroReel so it travels and
