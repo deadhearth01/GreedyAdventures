@@ -14,6 +14,7 @@ import PageHero from "@/components/common/PageHero";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import PackageCard from "@/components/catalog/PackageCard";
+import ScrollerNav from "@/components/common/ScrollerNav";
 
 import { site } from "@/data/catalog";
 import { pageHeadings } from "@/data/catalog/navigation";
@@ -76,7 +77,7 @@ const AdventureTrips = () => {
             </div>
           ) : (
             <>
-              <div className="row y-gap-20 justify-between items-end">
+              <div className="row y-gap-20 justify-between items-end sectionHead">
                 <div className="col-auto">
                   <div className="sectionTitle -md">
                     <h2 className="sectionTitle__title">
@@ -87,9 +88,14 @@ const AdventureTrips = () => {
                     </p>
                   </div>
                 </div>
+                <div className="col-auto">
+                  <div className="sectionHead__actions">
+                    <ScrollerNav targetId="tripsGrid" />
+                  </div>
+                </div>
               </div>
 
-              <div className="row y-gap-30 pt-40">
+              <div className="row y-gap-30 pt-40 mobileScroller" id="tripsGrid">
                 {trips.map((trip) => (
                   <PackageCard
                     key={trip.id}

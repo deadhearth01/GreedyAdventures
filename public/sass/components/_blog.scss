@@ -730,8 +730,13 @@
      target without a shape of its own. */
   .tapTarget,
   /* The contact block's phone, email and social row — same links as the mobile
-     menu's, different place in the markup. */
-  .contactChannels a,
+     menu's, different place in the markup.
+     NOT `.contactChannel`, the card. That is an <a> inside `.contactChannels`,
+     so it matched this rule and `display: inline-block` overrode its own
+     `display: flex` — which is why the icon sat above the text instead of
+     beside it on every phone. The card is 130px tall; it has never needed help
+     being a target. */
+  .contactChannels a:not(.contactChannel),
   /* "6 things included in this price" — a disclosure link at the foot of a
      panel, 22px tall and the only way to see what you are buying. */
   .detailDisclosure,

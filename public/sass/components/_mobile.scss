@@ -91,6 +91,15 @@
       justify-content: space-between;
     }
 
+    /* Some heads have no "see all" link — the trips count and the shop count
+       are statements, not links. With one child, space-between has nothing to
+       push against and leaves the arrows at the left of a full-width row, which
+       measured 282px short of where every other section puts them. Pushed to
+       the end explicitly. */
+    &__actions > .sectionHead__nav:only-child {
+      margin-left: auto;
+    }
+
     > .col-auto:last-child {
       flex: 0 0 100%;
       width: 100%;
@@ -357,6 +366,17 @@
        the rule the rest of the site follows is that a nested radius shrinks
        inward — two equal radii never line up. */
     border-radius: var(--r-sm);
+  }
+
+  /* THE CURRENT SECTION, MARKED
+     `menu-active` is put on the SubMenu whose section you are in, and it had no
+     styling anywhere — the class was being set and never painted, so "Book"
+     looked identical on /book as on any other page. `menu-active-link` (the
+     leaf items) was styled; its parent never was. */
+  .menu-active > .ps-menu-button {
+    color: var(--color-blue-1) !important;
+    background: color-opac(blue-1, 0.06);
+    font-weight: 500;
   }
 
   /* react-pro-sidebar paints the open submenu's own container too, so the
@@ -631,5 +651,76 @@
       font-size: 13px !important;
       line-height: 1.5;
     }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * ONE HERO HEIGHT ON A PHONE
+ *
+ * Measured across eleven pages at 390: every listing hero was 338px, the
+ * adventure landing pages were 490 and /terms was 242. Those differences are
+ * deliberate on a desktop — an adventure page earns a taller opening because
+ * the photograph is most of the answer to "is this for me", and a text page
+ * needs no photograph at all.
+ *
+ * On a phone they stop being deliberate and start being inconsistent. 490px is
+ * 58% of an 844px screen given to a title and an image before a word of content,
+ * and moving between two pages that open at different heights reads as two
+ * different templates. One height, so the site opens the same way everywhere.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+  .listingHero,
+  .listingHero--adventure {
+    min-height: clamp(260px, 38svh, 340px);
+  }
+
+  .listingHero--adventure .listingHero__title {
+    /* The tall variant bumps the title to --t-display. At this height that is
+       a title too large for the box it sits in. */
+    font-size: var(--t-h1);
+  }
+
+  /* The plain variant has no photograph, so it is padding rather than height —
+     bringing it closer to the others without inventing an image for it. */
+  .listingHero--plain {
+    padding-top: 34px;
+    padding-bottom: 34px;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * LONG-FORM PROSE ON A PHONE
+ *
+ * The about page's body copy and the adventure pages' intro both run at the
+ * lede size, which is right beside a heading and too large for four consecutive
+ * paragraphs on a 390px screen — it fits about seven words to a line.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .about-content p,
+  .aboutProse p,
+  .adventureProse p,
+  .blockGuide p {
+    font-size: 15px !important;
+    line-height: 1.6;
+  }
+
+  /* The section heading above them comes down with the body, or the ratio
+     between the two is a desktop ratio on a phone. */
+  .sectionTitle -md .sectionTitle__title,
+  .sectionTitle__title {
+    font-size: clamp(21px, 5.6vw, 26px) !important;
+    line-height: 1.22;
+  }
+
+  .sectionTitle__text {
+    font-size: 14px !important;
+    line-height: 1.5;
+  }
+
+  .pageTitle {
+    font-size: clamp(21px, 5.6vw, 28px) !important;
+    line-height: 1.2;
   }
 }

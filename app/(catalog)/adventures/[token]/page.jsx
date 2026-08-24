@@ -37,6 +37,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import PackageCard from "@/components/catalog/PackageCard";
 import Blog3 from "@/components/blog/Blog3";
+import ScrollerNav from "@/components/common/ScrollerNav";
 import AdventureIntro from "@/components/adventure/AdventureIntro";
 import AdventurePath from "@/components/adventure/AdventurePath";
 import AdventureGear from "@/components/adventure/AdventureGear";
@@ -200,7 +201,7 @@ const AdventurePage = async (props) => {
         packages.length > 0 && (
           <section className="layout-pt-md layout-pb-md">
             <div className="container">
-              <div className="row y-gap-20 justify-between items-end">
+              <div className="row y-gap-20 justify-between items-end sectionHead">
                 <div className="col-auto">
                   <div className="sectionTitle -md">
                     <h2 className="sectionTitle__title">
@@ -212,17 +213,20 @@ const AdventurePage = async (props) => {
                   </div>
                 </div>
                 <div className="col-auto">
-                  <Link
-                    href={bookHref}
-                    className="button -md -blue-1 bg-blue-1-05 text-blue-1"
-                  >
-                    Every {adventure.name.toLowerCase()} package
-                    <div className="icon-arrow-top-right ml-15" />
-                  </Link>
+                  <div className="sectionHead__actions">
+                    <Link
+                      href={bookHref}
+                      className="button -md -blue-1 bg-blue-1-05 text-blue-1"
+                    >
+                      Every {adventure.name.toLowerCase()} package
+                      <div className="icon-arrow-top-right ml-15" />
+                    </Link>
+                    <ScrollerNav targetId="advPackages" />
+                  </div>
                 </div>
               </div>
 
-              <div className="row y-gap-30 pt-40">
+              <div className="row y-gap-30 pt-40 mobileScroller" id="advPackages">
                 {packages.map(({ item, type, href, meta, badge }) => (
                   <PackageCard
                     key={`${type}-${item.id}`}
@@ -242,7 +246,7 @@ const AdventurePage = async (props) => {
       {!comingSoon && places.length > 0 && (
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
-            <div className="row y-gap-20 justify-between items-end">
+            <div className="row y-gap-20 justify-between items-end sectionHead">
               <div className="col-auto">
                 <div className="sectionTitle -md">
                   <h2 className="sectionTitle__title">Where you can do it</h2>
@@ -254,17 +258,20 @@ const AdventurePage = async (props) => {
                 </div>
               </div>
               <div className="col-auto">
-                <Link
-                  href="/destinations"
-                  className="button -md -blue-1 bg-blue-1-05 text-blue-1"
-                >
-                  All dropzones
-                  <div className="icon-arrow-top-right ml-15" />
-                </Link>
+                <div className="sectionHead__actions">
+                  <Link
+                    href="/destinations"
+                    className="button -md -blue-1 bg-blue-1-05 text-blue-1"
+                  >
+                    All dropzones
+                    <div className="icon-arrow-top-right ml-15" />
+                  </Link>
+                  <ScrollerNav targetId="advPlaces" />
+                </div>
               </div>
             </div>
 
-            <div className="row y-gap-30 pt-40">
+            <div className="row y-gap-30 pt-40 mobileScroller" id="advPlaces">
               {places.map((destination) => {
                 const cover = destination.images_json?.[0];
                 return (
@@ -319,7 +326,7 @@ const AdventurePage = async (props) => {
       {guides.length > 0 && (
         <section className="layout-pt-lg layout-pb-md">
           <div className="container">
-            <div className="row y-gap-20 justify-between items-end">
+            <div className="row y-gap-20 justify-between items-end sectionHead">
               <div className="col-auto">
                 <div className="sectionTitle -md">
                   <h2 className="sectionTitle__title">
@@ -331,16 +338,19 @@ const AdventurePage = async (props) => {
                 </div>
               </div>
               <div className="col-auto">
-                <Link
-                  href="/blog"
-                  className="button -md -blue-1 bg-blue-1-05 text-blue-1"
-                >
-                  All guides <div className="icon-arrow-top-right ml-15" />
-                </Link>
+                <div className="sectionHead__actions">
+                  <Link
+                    href="/blog"
+                    className="button -md -blue-1 bg-blue-1-05 text-blue-1"
+                  >
+                    All guides <div className="icon-arrow-top-right ml-15" />
+                  </Link>
+                  <ScrollerNav targetId="advGuides" />
+                </div>
               </div>
             </div>
 
-            <div className="row y-gap-30 pt-40">
+            <div className="row y-gap-30 pt-40 mobileScroller" id="advGuides">
               <Blog3 items={guides} limit={3} />
             </div>
           </div>

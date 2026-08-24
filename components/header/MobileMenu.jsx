@@ -51,7 +51,14 @@ const MobileMenu = () => {
               <SubMenu
                 key={item.id}
                 label={item.label}
+                /* The parent's OWN href counts too, not just its children's.
+                   /book is the "Book" item's own page — no child matches it —
+                   so a reader on /book opened the drawer and saw nothing
+                   marked, on the one page where the menu should be able to say
+                   where they are. This is the same test the desktop menu makes;
+                   the two had quietly diverged. */
                 className={
+                  isCurrent(item.href, pathname) ||
                   item.children.some((child) => isCurrent(child.href, pathname))
                     ? "menu-active"
                     : ""

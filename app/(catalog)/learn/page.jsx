@@ -15,6 +15,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Blog3 from "@/components/blog/Blog3";
 import PackageCard from "@/components/catalog/PackageCard";
+import ScrollerNav from "@/components/common/ScrollerNav";
 
 import { site } from "@/data/catalog";
 import { pageHeadings } from "@/data/catalog/navigation";
@@ -86,7 +87,7 @@ const Learn = () => {
           id={`${group.adventure.slug}-a${group.adventure.id}`}
         >
           <div className="container">
-            <div className="row y-gap-20 justify-between items-end">
+            <div className="row y-gap-20 justify-between items-end sectionHead">
               <div className="col-auto">
                 <div className="sectionTitle -md">
                   <h2 className="sectionTitle__title">
@@ -105,18 +106,28 @@ const Learn = () => {
                   </p>
                 </div>
               </div>
+              {/* Same pattern as the homepage: the link goes to another page,
+                  the arrows move this row, and they sit at opposite ends of the
+                  line. `sectionHead__actions` is what pushes them apart below
+                  992px — see components/mobile.scss. */}
               <div className="col-auto">
-                <Link
-                  href={buildHref("adventure", group.adventure)}
-                  className="button -md -blue-1 bg-blue-1-05 text-blue-1"
-                >
-                  Everything {group.adventure.name.toLowerCase()}
-                  <div className="icon-arrow-top-right ml-15" />
-                </Link>
+                <div className="sectionHead__actions">
+                  <Link
+                    href={buildHref("adventure", group.adventure)}
+                    className="button -md -blue-1 bg-blue-1-05 text-blue-1"
+                  >
+                    Everything {group.adventure.name.toLowerCase()}
+                    <div className="icon-arrow-top-right ml-15" />
+                  </Link>
+                  <ScrollerNav targetId={`courses-${group.adventure.slug}`} />
+                </div>
               </div>
             </div>
 
-            <div className="row y-gap-30 pt-40">
+            <div
+              className="row y-gap-30 pt-40 mobileScroller"
+              id={`courses-${group.adventure.slug}`}
+            >
               {group.courses.map((course) => (
                 <PackageCard
                   key={course.id}
@@ -164,7 +175,7 @@ const Learn = () => {
       {guides.length > 0 && (
         <section className="layout-pt-md layout-pb-lg">
           <div className="container">
-            <div className="row y-gap-20 justify-between items-end">
+            <div className="row y-gap-20 justify-between items-end sectionHead">
               <div className="col-auto">
                 <div className="sectionTitle -md">
                   <h2 className="sectionTitle__title">Start with a guide</h2>
@@ -174,13 +185,16 @@ const Learn = () => {
                 </div>
               </div>
               <div className="col-auto">
-                <Link href="/blog" className="button -md -blue-1 bg-blue-1-05 text-blue-1">
-                  All guides <div className="icon-arrow-top-right ml-15" />
-                </Link>
+                <div className="sectionHead__actions">
+                  <Link href="/blog" className="button -md -blue-1 bg-blue-1-05 text-blue-1">
+                    All guides <div className="icon-arrow-top-right ml-15" />
+                  </Link>
+                  <ScrollerNav targetId="learnGuides" />
+                </div>
               </div>
             </div>
 
-            <div className="row y-gap-30 pt-40">
+            <div className="row y-gap-30 pt-40 mobileScroller" id="learnGuides">
               <Blog3 items={guides} limit={3} />
             </div>
           </div>

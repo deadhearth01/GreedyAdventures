@@ -10,6 +10,7 @@ import Link from "next/link";
 
 import CallToActions from "@/components/common/CallToActions";
 import PageHero from "@/components/common/PageHero";
+import ScrollerNav from "@/components/common/ScrollerNav";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 
@@ -77,7 +78,7 @@ const Shop = () => {
                   heading, which is what made its type feel wrong rather than
                   merely sparse. Same `sectionTitle -md` pair as /learn and
                   /adventure-trips. */}
-              <div className="row y-gap-20 justify-between items-end">
+              <div className="row y-gap-20 justify-between items-end sectionHead">
                 <div className="col-auto">
                   <div className="sectionTitle -md">
                     <h2 className="sectionTitle__title">
@@ -89,9 +90,14 @@ const Shop = () => {
                     </p>
                   </div>
                 </div>
+                <div className="col-auto">
+                  <div className="sectionHead__actions">
+                    <ScrollerNav targetId="shopGrid" />
+                  </div>
+                </div>
               </div>
 
-              <div className="row y-gap-30 pt-40">
+              <div className="row y-gap-30 pt-40 mobileScroller" id="shopGrid">
               {products.map((product) => (
                 <div className="col-lg-3 col-sm-6" key={product.id}>
                   <Link href={buildHref("shop_product", product)} className="d-block">
