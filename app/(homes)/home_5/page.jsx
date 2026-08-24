@@ -33,6 +33,7 @@ import Counter3 from "@/components/counter/Counter3";
 import BlockGuide from "@/components/block/BlockGuide";
 import Testimonial from "@/components/home/home-5/Testimonial";
 import Blog3 from "@/components/blog/Blog3";
+import ScrollerNav from "@/components/common/ScrollerNav";
 
 import { site } from "@/data/catalog";
 import {
@@ -109,7 +110,7 @@ const CarouselNav = ({ prev, next, pag }) => (
  * `prev` and `next` are class names rather than refs because that is the
  * contract Swiper's navigation option already uses throughout this file.
  */
-const SectionHead = ({ section, prev, next }) => (
+const SectionHead = ({ section, prev, next, scroller }) => (
   <div className="row y-gap-20 justify-between items-end sectionHead">
     <div className="col-auto">
       <div className="sectionTitle -md">
@@ -118,7 +119,7 @@ const SectionHead = ({ section, prev, next }) => (
       </div>
     </div>
 
-    {(section.cta || prev) && (
+    {(section.cta || prev || scroller) && (
       <div className="col-auto">
         <div className="sectionHead__actions">
           {section.cta && (
@@ -129,6 +130,10 @@ const SectionHead = ({ section, prev, next }) => (
               {section.cta.label} <div className="icon-arrow-top-right ml-15" />
             </Link>
           )}
+
+          {/* A plain scroll row rather than a Swiper — its arrows have to move
+              the element themselves. See ScrollerNav. */}
+          {scroller && <ScrollerNav targetId={scroller} />}
 
           {prev && (
             <div className="sectionHead__nav">
@@ -321,7 +326,10 @@ const Home = () => {
       {stats.enabled && (
         <section className="layout-pt-md layout-pb-lg">
           <div className="container">
-            <div className="row justify-center text-center">
+            {/* y-gap because these wrap to two rows of two on a phone and the
+                base .row has no vertical gutter — the second pair sat directly
+                against the first with no air between them. */}
+            <div className="row y-gap-30 justify-center text-center">
               <Counter3 />
             </div>
           </div>
@@ -359,8 +367,8 @@ const Home = () => {
       {sections.shop && products.length > 0 && (
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
-            <SectionHead section={sections.shop} />
-            <div className="row y-gap-30 pt-40">
+            <SectionHead section={sections.shop} scroller="shopRow" />
+            <div className="row y-gap-30 pt-40 mobileScroller" id="shopRow">
               {products.slice(0, sections.shop.limit).map((product) => (
                 <div className="col-lg-3 col-sm-6" key={product.id}>
                   <Link href={buildHref("shop_product", product)} className="d-block">
@@ -390,8 +398,8 @@ const Home = () => {
       {sections.blog && posts.length > 0 && (
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
-            <SectionHead section={sections.blog} />
-            <div className="row y-gap-30 pt-40">
+            <SectionHead section={sections.blog} scroller="guidesRow" />
+            <div className="row y-gap-30 pt-40 mobileScroller" id="guidesRow">
               <Blog3 items={posts} limit={sections.blog.limit} />
             </div>
           </div>

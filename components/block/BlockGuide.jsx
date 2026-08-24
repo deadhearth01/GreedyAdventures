@@ -13,7 +13,12 @@ const BlockGuide = ({ items = whyChooseUs.reasons }) => (
   <>
     {items.map((item, i) => (
       <div
-        className="col-lg-4 col-sm-6"
+        /* col-4 rather than col-sm-6: below 576 these were one per row, so the
+           six blocks of the trust section became six full-width rows and the
+           section ran for two screens. Three across at every width keeps it to
+           two rows — the composition the client asked for — and the type below
+           comes down to suit the narrower column. */
+        className="col-lg-4 col-4"
         key={item.id}
         data-aos="fade"
         data-aos-delay={(i + 1) * 100}

@@ -60,9 +60,12 @@
       color: var(--color-blue-1);
     }
 
-    /* Swiper adds this at the ends of a non-looping track. Without it both
-       arrows look live at the first card, which is a small lie. */
-    &.swiper-button-disabled {
+    /* Swiper marks its end-of-track arrows with a class; the CSS-scroller ones
+       are real buttons and use the attribute. Both mean the same thing, and
+       without it two live-looking arrows claim the row continues when it does
+       not. */
+    &.swiper-button-disabled,
+    &:disabled {
       opacity: 0.35;
       pointer-events: none;
     }
@@ -73,14 +76,24 @@
       display: flex;
     }
 
-    /* The actions row spans the container and pushes the arrows to the right
-       edge. Sitting them immediately beside the "All adventures" button put two
-       unrelated controls in one clump in the middle of the row — the link goes
-       to another page, the arrows move this one. Opposite ends says that. */
+    /* The arrows belong at the end of the line, not beside the button. The
+       link goes to another page and the arrows move this one; two unrelated
+       controls clumped together read as one control group.
+
+       `width: 100%` on the actions row alone was not enough: it sits inside a
+       Bootstrap `.col-auto`, which is width:auto, so 100% resolved to the width
+       of its own content and the pair stayed glued to the button. The column
+       has to be told to span the row first — then space-between has somewhere
+       to push to. */
     &__actions {
       flex-wrap: nowrap;
       width: 100%;
       justify-content: space-between;
+    }
+
+    > .col-auto:last-child {
+      flex: 0 0 100%;
+      width: 100%;
     }
   }
 }
@@ -196,10 +209,12 @@
     }
 
     > * {
-      /* The same 1.15-card peek the Swipers use, so a grid row and a carousel
-         row behave identically to the thumb. */
-      flex: 0 0 clamp(200px, 78vw, 300px);
-      max-width: clamp(200px, 78vw, 300px);
+      /* The same card width the Swipers resolve to — 54vw lands on 210px at
+         390, which is the size the client marked as right. A grid row and a
+         carousel row have to agree, or the page has two card sizes depending on
+         which component drew the row. */
+      flex: 0 0 clamp(170px, 54vw, 240px);
+      max-width: clamp(170px, 54vw, 240px);
       scroll-snap-align: start;
       padding-inline: 0 !important;
     }
@@ -216,4 +231,158 @@
 }
 
 @media (min-width: 992px) {
+}
+
+/* -----------------------------------------------------------------------------
+ * THE STATS STRIP
+ *
+ * Four figures, two per row on a phone. They looked misaligned because each
+ * tile is only as tall as its own label — "Adventure logs" wraps to two lines,
+ * "Countries" does not — so the two tiles in a row ended at different heights
+ * and the pair below started at different points.
+ *
+ * Stretching the tile to the row's height and pushing the label to a two-line
+ * floor lines all four up on both axes, regardless of how the words break.
+ * -------------------------------------------------------------------------- */
+
+.statTile {
+  height: 100%;
+  justify-content: flex-start;
+}
+
+@media (max-width: 991px) {
+  .statTile {
+    &__value {
+      font-size: clamp(26px, 8vw, 34px);
+    }
+
+    &__label {
+      font-size: 13px;
+      /* Two lines' worth, so a one-line label reserves the same space as a
+         two-line one and the four tiles agree on where the baseline sits. */
+      min-height: calc(2 * 1.4em);
+    }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * TRUST AND SUPPORT — THREE ACROSS
+ *
+ * Six blocks at col-4 rather than one per row. Three across a 390px screen is a
+ * ~112px column, so the 52px icon and 18px heading that suit a desktop third
+ * have to come down with it or the words break mid-syllable.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .blockGuide,
+  .row > [class*="col-4"] .text-center {
+    h4 {
+      font-size: 13px !important;
+      line-height: 1.3;
+      margin-top: 14px !important;
+    }
+
+    p {
+      font-size: 12px !important;
+      line-height: 1.45;
+      margin-top: 6px !important;
+    }
+
+    svg {
+      width: auto;
+      height: 34px;
+    }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * THE DRAWER
+ *
+ * It slides in from the right and stops short of the left edge, so its left
+ * corners are a visible edge sitting against the dimmed page — and they were
+ * square, while every card, panel and button behind them is rounded. The two
+ * corners that are actually seen get the panel radius; the right pair stay
+ * square because they are flush with the screen edge and rounding them would
+ * leave two slivers of dimmed page in the corners.
+ * -------------------------------------------------------------------------- */
+
+.mobile_menu-contnet.offcanvas-end {
+  border-top-left-radius: var(--r-lg);
+  border-bottom-left-radius: var(--r-lg);
+  overflow: hidden;
+
+  /* A drawer that covers the whole screen is a page, not a drawer — leaving a
+     strip of the dimmed page visible is what says it is temporary. */
+  width: min(88vw, 400px);
+}
+
+.mobile_menu-contnet {
+  /* One gutter down the whole drawer. The header, the links and the footer
+     block each carried their own padding, so the logo, the first menu item and
+     the phone number all started at different distances from the edge. */
+  --drawer-gutter: 22px;
+
+  .pro-header {
+    padding: 18px var(--drawer-gutter);
+  }
+
+  .ps-sidebar-root {
+    padding-inline: calc(var(--drawer-gutter) - 8px);
+  }
+
+  .pro-footer {
+    padding: 22px var(--drawer-gutter);
+  }
+
+  /* The links. 16px is the size a menu item wants on a phone — the template's
+     15px reads as body copy in a list rather than as navigation. */
+  .ps-menu-button {
+    font-size: 16px !important;
+    height: 48px !important;
+    padding-inline: 12px !important;
+
+    /* THE PRESSED AND OPEN STATES GET THE SITE'S CORNER
+       Opening "Learn" fills its row with a grey block that ran square-cornered
+       from edge to edge, against a site where every card, button, panel and
+       chip is rounded. It was the one square thing in the drawer.
+
+       --r-sm rather than --r-md: this sits inside the drawer's 20px corner, and
+       the rule the rest of the site follows is that a nested radius shrinks
+       inward — two equal radii never line up. */
+    border-radius: var(--r-sm);
+  }
+
+  /* react-pro-sidebar paints the open submenu's own container too, so the
+     highlight is two stacked boxes and rounding only the button leaves square
+     corners showing behind it. */
+  .ps-submenu-content,
+  .ps-menuitem-root > .ps-menu-button:hover,
+  .ps-menuitem-root.ps-open > .ps-menu-button,
+  .ps-menuitem-root.ps-active > .ps-menu-button {
+    border-radius: var(--r-sm);
+  }
+
+  .pro-footer {
+    font-size: 14px;
+
+    .text-14,
+    .text-15 {
+      font-size: 14px !important;
+    }
+
+    /* The number and the email are the two things anybody opens this drawer
+       for at the bottom. They were the same size as their own labels. */
+    .text-18,
+    .text-20 {
+      font-size: 17px !important;
+      line-height: 1.35;
+    }
+  }
+
+  /* Full width, and a real height — it was a desktop-proportioned pill in a
+     column with nothing beside it. */
+  .pro-footer .button {
+    width: 100%;
+    height: 48px !important;
+  }
 }
