@@ -58,7 +58,10 @@ const AppButton = () => {
   return (
     <>
       {tiles.map((tile) => (
-        <div className="col-12" key={tile.id}>
+        /* col-6 on a phone: two tiles side by side rather than two
+           full-width bars stacked, which read as a menu rather than as the
+           two ways to reach a person. */
+        <div className="col-6 col-sm-12" key={tile.id}>
           <a
             href={tile.href}
             target={tile.external ? "_blank" : undefined}

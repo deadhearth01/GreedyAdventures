@@ -548,6 +548,14 @@
       font-size: 15px !important;
     }
 
+    /* The two contact tiles sit side by side, so the label and the value stack
+       inside each one rather than running on one line and truncating. */
+    .col-6 [class*="px-20"] {
+      padding-inline: 12px !important;
+      font-size: 13px !important;
+      line-height: 1.35;
+    }
+
     a,
     p,
     .text-15,

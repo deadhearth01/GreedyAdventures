@@ -16,7 +16,10 @@ const columns = getFooterColumns(footerColumns);
 const FooterContent = () => (
   <>
     {columns.map((column) => (
-      <div className="col-lg-4 col-sm-6" key={column.id}>
+      /* col-6 rather than full width below 576: three stacked lists of
+           five links is a very long footer on a phone, and they grid into two
+           columns perfectly well. */
+      <div className="col-lg-4 col-6" key={column.id}>
         <h5 className="text-16 fw-500 mb-30">{column.title}</h5>
         <div className="d-flex y-gap-10 flex-column">
           {column.links.map((link) => (

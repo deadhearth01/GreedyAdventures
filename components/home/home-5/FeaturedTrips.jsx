@@ -186,9 +186,18 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
           "--collapse": 1,
           ease: "none",
           scrollTrigger: {
-            trigger: node,
-            start: "top 85%",
-            end: "top 30%",
+            /* The REEL, not the section. Tied to the section, the range was
+               measured from the section's top — which is above the heading, the
+               subtitle and the arrows — so the collapse had already finished by
+               the time the film itself scrolled into view and the reader only
+               ever saw the finished state.
+
+               Anchored to the film, the whole move happens while the film is on
+               screen: it is at its tallest as it enters and has become the band
+               by the time it reaches the upper third. */
+            trigger: reelEl || node,
+            start: "top 88%",
+            end: "top 26%",
             scrub: 0.5,
             invalidateOnRefresh: true,
             onRefresh: setShort,
