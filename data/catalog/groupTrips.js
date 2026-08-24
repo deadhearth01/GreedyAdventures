@@ -430,6 +430,14 @@ const rows = [
       {
         file: "paragliding-trip.jpg",
         alt: "A paraglider above the Himalayan foothills"
+      },
+      {
+        file: "paragliding-flight.jpg",
+        alt: "Flying the ridge line above Bir Billing"
+      },
+      {
+        file: "paragliding-wing.jpg",
+        alt: "A paraglider wing against layered ridgelines"
       }
     ],
     short_description: "Seven days flying Bir Billing in the autumn window, with a guide on the hill and retrieves included.",
@@ -532,6 +540,14 @@ const rows = [
       {
         file: "scuba-trip.jpg",
         alt: "Divers over a reef with tropical fish"
+      },
+      {
+        file: "scuba-reef.jpg",
+        alt: "Divers over a shallow tropical reef at Koh Tao"
+      },
+      {
+        file: "scuba-divers.jpg",
+        alt: "Two divers descending over coral"
       }
     ],
     short_description: "A week on Koh Tao — Open Water certification for beginners, and guided dives on the outer sites for everyone else.",
@@ -639,6 +655,14 @@ const rows = [
       {
         file: "snowboarding-trip.jpg",
         alt: "A snowboarder carving through fresh snow between pines"
+      },
+      {
+        file: "snowboarding-ride.jpg",
+        alt: "Carving a fresh line in Gulmarg powder"
+      },
+      {
+        file: "snowboarding-trees.jpg",
+        alt: "A snowboarder riding between snow-covered pines"
       }
     ],
     short_description: "A week riding Gulmarg in the January window, with a local guide, gondola passes and avalanche kit included.",

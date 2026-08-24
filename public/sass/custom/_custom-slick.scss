@@ -176,6 +176,21 @@
     }
 }
 
+/* The photo arrows appear when the pointer is over the picture they belong to.
+   `.hover-inside-slider` above only covers cards that opt in by carrying that
+   class, and the /book listing does not — its rows are a square photograph
+   beside a block of text rather than a card. The arrows were therefore drawn
+   and permanently invisible there: three photographs per result and no way to
+   reach the second one.
+
+   `.cardImage` is the box every slider sits in, whichever layout is around it,
+   so hanging the reveal off that covers both without either caller having to
+   remember a class. */
+.cardImage:hover .arrow-md {
+    opacity: 1;
+    visibility: visible;
+}
+
 // arrow top right
 .arrow-top-right {
     position: absolute;

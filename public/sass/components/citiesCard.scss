@@ -1,13 +1,22 @@
 .citiesCard.-type-1 {
   position: relative;
   z-index: 0;
+  /* The lift. Small — 4px — because a grid of nine of these all rising 10px is
+     a trampoline, not a hover state. Paired with the image zoom below it reads
+     as the card coming forward rather than as the card moving. */
+  transition: transform var(--dur-base) var(--ease-settle);
 
   .citiesCard {
     &__image {
       border-radius: inherit;
+      /* The zoom has to be clipped by something, and the image box is the only
+         element with the card's shape. Without this the photograph grows past
+         the rounded corner on hover. */
+      overflow: hidden;
 
       img {
         width: 100%;
+        transition: transform var(--dur-slow) var(--ease-out);
       }
     }
 
@@ -50,23 +59,12 @@
        and 80px of travel at that speed is what made a grid of these feel heavy
        — the card was still arriving after the cursor had moved on.
 
-       Cutting the travel to 24px on its own was wrong, and it showed: the 80px
-       was not a motion choice, it was doing the hiding. The button is 60px
-       tall, so 80px put it below the content box's clip edge; at 24px it sat
-       half in view with its bottom sliced off by the card's corner, on all
-       four cards, at rest.
-
-       Opacity does the hiding now and the transform only does the movement,
-       which is what the two properties are each good at. The button is fully
-       gone at rest, travels a short distance, and the distance is free to be
-       whatever reads best rather than however tall the button happens to be.
-
        200ms in; the return is slower and settles rather than snapping, which
        is the one case where the exit may be the more elaborate half.
 
        `all` is also gone: it was animating background-color, border-radius and
        everything else these rules touch, which is work the compositor cannot
-       skip. Naming opacity and transform keeps it on the GPU. */
+       skip. Naming the properties keeps what can be on the GPU on it. */
     &__bg {
       position: absolute;
       z-index: -1;
@@ -82,38 +80,115 @@
 
     &__top {
       opacity: 0;
-      transition: opacity var(--dur-base) var(--ease-out);
+      transform: translateY(-6px);
+      transition: opacity var(--dur-base) var(--ease-out),
+        transform var(--dur-base) var(--ease-settle);
     }
 
+    /* THE NAME SITS ON THE CARD, THE BUTTON ARRIVES
+       Two things were wrong with the original. The whole content box faded in
+       on hover, name included, so a grid of these read as a wall of unlabelled
+       photographs — you had to point at a card to find out which country it
+       was. Then, once the name was made permanent, the button still held its
+       60px of layout while invisible, which left the name floating in the
+       lower third with an empty gap under it.
+
+       So the button collapses rather than merely fading: no height at rest, its
+       full height on hover. Because the content box is `justify-between` over
+       the whole card, that puts the name hard at the bottom edge when nothing
+       is hovered, and lifts it as the button grows in underneath — the name
+       rises to sit above the button instead of the button appearing beside it.
+
+       `max-height` rather than `height` because the button's height is known
+       and fixed (`h-60`); this is the one case where a max-height transition is
+       not a guess. */
     &__bottom {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: transform var(--dur-base) var(--ease-settle),
-        opacity var(--dur-base) var(--ease-out);
+      .button {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(10px);
+        transition: max-height var(--dur-base) var(--ease-settle),
+          transform var(--dur-base) var(--ease-settle),
+          opacity var(--dur-base) var(--ease-out);
+      }
+
+      /* The gap between the name and the button belongs to the hover state, so
+         it closes with it — otherwise the name sits 20px off the bottom edge
+         at rest, hanging over nothing.
+
+         `!important` is not a preference here: the markup carries `.mb-20`,
+         and every spacing utility in this template is declared `!important`.
+         A rule without it loses regardless of specificity. */
+      h3,
+      h4 {
+        margin-bottom: 0 !important;
+        transition: margin-bottom var(--dur-base) var(--ease-settle);
+      }
     }
   }
 
   &:hover {
     cursor: pointer;
+    transform: translateY(-4px);
 
     .citiesCard {
       /* Hover-in is the direct answer to the pointer, so it is quicker than the
          return above. Same properties, shorter duration — the asymmetry is the
          whole point. */
-      &__top {
-        opacity: 1;
-        transition-duration: var(--dur-fast);
+      &__image img {
+        transform: scale(1.06);
       }
 
-      &__bottom {
+      &__top {
         opacity: 1;
         transform: translateY(0);
         transition-duration: var(--dur-fast);
       }
 
+      &__bottom {
+        .button {
+          max-height: 60px;
+          opacity: 1;
+          transform: translateY(0);
+          transition-duration: var(--dur-fast);
+        }
+
+        h3,
+        h4 {
+          margin-bottom: 20px !important;
+          transition-duration: var(--dur-fast);
+        }
+      }
+
       &__bg {
         opacity: 1;
         transition-duration: var(--dur-fast);
+      }
+    }
+  }
+
+  /* Everything above is a pointer affordance. On a touch screen there is no
+     pointer, the hover state is never entered, and the button would be
+     permanently unreachable — so the card shows its full face at rest instead.
+     `hover: none` is the query that actually means "this device cannot hover",
+     rather than guessing from width. */
+  @media (hover: none) {
+    .citiesCard__top {
+      opacity: 1;
+      transform: none;
+    }
+
+    .citiesCard__bottom {
+      .button {
+        max-height: 60px;
+        opacity: 1;
+        transform: none;
+      }
+
+      h3,
+      h4 {
+        margin-bottom: 20px !important;
       }
     }
   }

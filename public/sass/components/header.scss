@@ -239,14 +239,35 @@
             font-size: 7px;
           }
 
+          /* The notch that points the dropdown panel at the menu item it
+             belongs to.
+
+             It is a square rotated 45 degrees, and it used to be white with no
+             border — which was fine on the homepage, where the header sits over
+             a dark hero and a white diamond is the most visible thing on the
+             screen, and invisible everywhere else on the site, where the header
+             is white on a white page and so was the diamond. That is the whole
+             bug: the panel gained a border at some point and the notch did not
+             come with it, so the tip simply stopped existing on /learn, /shop
+             and every other inner page.
+
+             After the rotation the box's top and left edges are the two that
+             face upward and outward, so those are the two that take the border.
+             The other two sit inside the panel and must not, or the line would
+             cut across the join. The lower half of the diamond covers the
+             panel's own top border, which is what makes the two read as one
+             shape rather than a square stuck on a box. */
           > .subnav::before {
             content: "";
             position: absolute;
-            top: -5px;
+            top: -6px;
             left: 20px;
             width: 10px;
             height: 10px;
-            background-color: white;
+            background-color: var(--color-white);
+            border-top: 1px solid var(--color-border);
+            border-left: 1px solid var(--color-border);
+            border-top-left-radius: 2px;
             transform: rotate(45deg);
           }
         }
