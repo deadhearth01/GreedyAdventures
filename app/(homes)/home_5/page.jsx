@@ -201,11 +201,6 @@ const Home = () => {
         <section className="layout-pt-lg layout-pb-md">
           <div className="container">
             <SectionHead section={sections.featured_adventures} />
-            <CarouselNav
-              prev="js-tour-type-prev"
-              next="js-tour-type-next"
-              pag="js-tour-type-pag"
-            />
             <div className="relative overflow-hidden pt-40 sm:pt-20">
               <TourCategories
                 adventures={adventures.slice(0, sections.featured_adventures.limit)}
@@ -290,11 +285,6 @@ const Home = () => {
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
             <SectionHead section={sections.learn} />
-            <CarouselNav
-              prev="js-course-prev"
-              next="js-course-next"
-              pag="js-course-pag"
-            />
             <div className="row y-gap-30 pt-40 sm:pt-20 item_gap-x30">
               <Tours2
                 items={courses.slice(0, sections.learn.limit)}
