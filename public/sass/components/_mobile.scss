@@ -407,10 +407,18 @@
       margin-bottom: 12px !important;
     }
 
-    /* The icon row: 44px targets, evenly spaced, not crowded against the
-       button below them. */
+    /* The icon row. `x-gap-20` works by pulling the row out with a negative
+       margin and pushing each child back in with padding, so the row measured
+       10px wider on each side than the button and the headings — three things
+       in one column with three different left edges. Gap does the same job
+       without the negative margin. */
     .d-flex.x-gap-20 {
+      margin-inline: 0 !important;
       gap: 10px;
+
+      > * {
+        padding-inline: 0 !important;
+      }
     }
 
     .socialLink {
@@ -424,9 +432,17 @@
     }
   }
 
-  /* Full width, and a real height — it was a desktop-proportioned pill in a
-     column with nothing beside it. */
+  /* Full width, a real height, and actually centred.
+     The button is `display: inline-block`, so the `justify-content: center` and
+     `align-items: center` it carries do nothing at all — those are flex
+     properties on a box that is not flex. Horizontal centring came from
+     text-align; vertically the label just sat on its line box inside a 48px
+     button, which is the misplacement. Making it flex makes the two properties
+     it already had start working. */
   .pro-footer .button {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     height: 48px !important;
   }
