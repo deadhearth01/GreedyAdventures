@@ -1,353 +1,316 @@
-# Image prompts
+# Master image prompts — Greedy Adventures
 
-**Status: the artwork from these prompts has been generated and is live.** What
-landed where is listed at the bottom under "What is in place". The prompts stay
-here so anything can be regenerated in the same style.
+Everything the site needs generated, with a prompt for each slot written to be
+pasted whole into an image model.
 
-Prompts for the artwork the site needs. Each one says where the image
-goes, what size and shape it has to be, and what file to save it as — so it
-drops straight in with no code change.
+Read **§1 The master block** once. It is the half of every prompt that never
+changes. Each numbered shot after it is that block plus a few lines of subject —
+paste the master block, then the subject, as one prompt.
 
-**Read this first.** Every prompt below shares one house style, and getting that
-consistent matters more than any single image. The site already uses a small set
-of flat vector icons (`public/img/featureIcons/`) drawn in one navy-and-blue
-palette. New artwork that ignores that will look bought-in, however good it is
-on its own.
+---
 
-## The house style — paste this into every prompt
+## 1 · The master block
 
-```
-Flat vector illustration, clean geometric shapes, no gradients except a single
-soft one where depth is essential, no drop shadows, no outlines heavier than
-2px. Limited palette only: deep navy #051036, primary blue #3554D1, pale blue
-#E5F0FD, light grey #F5F5F5, white #FFFFFF. Generous negative space. No text,
-no lettering, no numbers, no logos, no watermarks. Centred composition on a
-transparent background. Modern travel-brand aesthetic, confident and calm —
-not playful, not cartoonish, not corporate clip-art.
-```
+Paste this above every subject.
 
-## Colour reference
+> Editorial adventure-sports photograph. Full-frame camera, fast prime lens,
+> natural available light only — no flash, no HDR, no studio lighting. Real
+> people in real conditions, candid rather than posed: genuine expressions,
+> slightly imperfect framing, the look of a working photographer who was
+> actually there.
+>
+> Colour is true to life and a touch cool — deep blues, clean whites, muted
+> earth and rock tones. No orange-and-teal grade, no crushed blacks, no
+> oversaturation. Fine natural film grain. Sharp on the subject, shallow but
+> believable depth of field.
+>
+> Composition leaves clean, uncluttered negative space in the lower-left third
+> for text.
+>
+> Must not contain: text, lettering, numbers, logos, watermarks, brand marks,
+> sponsor patches, signage, illustration, 3D render, CGI, painterly or plastic
+> skin, over-smoothed retouching, lens flare, heavy vignette, tilt-shift,
+> fisheye distortion, duplicated or malformed hands, malformed harness straps,
+> motion blur on the primary subject.
+>
+> Equipment realism is mandatory: every item correctly worn and correctly
+> fastened, helmets on where the sport requires them, harnesses tight and
+> buckled, gauges clipped off rather than dangling, nothing improvised.
 
-| Name | Hex | Used for |
+That last paragraph is load-bearing. These pages name the reserve parachute, the
+second regulator and the fitted harness in copy sitting beside the photograph. A
+picture showing kit worn wrongly contradicts the text on the same screen.
+
+**Never generate text into an image.** Two current files break this — see §3.
+
+---
+
+## 2 · Ratios, paths and sizes
+
+| Slot | Path | Ratio | Pixels |
+|---|---|---|---|
+| Adventure hero | `public/img/adventures/<slug>-hero.jpg` | 16:9 | 2400 × 1350 |
+| Adventure index tile | `public/img/adventures/<slug>-card.jpg` | 1:1 | 1200 × 1200 |
+| Product card | `public/img/client/sq/<name>.jpg` | 1:1 | 1200 × 1200 |
+| Destination card | `public/img/client/pt/<name>.jpg` | 3:4 | 1200 × 1600 |
+| Wide / blog / CTA | `public/img/client/<name>.jpg` | 3:2 | 2400 × 1600 |
+| Video poster | `public/video/<name>-poster.jpg` | 16:9 | 2400 × 1350 |
+
+Slugs: `skydiving`, `paragliding`, `scuba-diving`, `snowboarding`.
+
+Every photo needs its **square** and **tall** crops as well as the wide one —
+see `data/catalog/_helpers.js`. Generate at the ratio in the table above for the
+slot you are filling; do not crop a 16:9 hero down to a square card, because the
+subject placement that works for a hero is wrong for a card.
+
+**Heroes:** the box is `clamp(380px, 58vh, 560px)` tall and full-bleed, so a
+16:9 source is centre-cropped hard on a phone. Keep the subject in the middle
+third and the lower-left quarter clear — title, subtitle and breadcrumb sit
+there over a dark scrim.
+
+---
+
+## 3 · What is wrong right now
+
+Generate these first. They are not "could be better" — they are wrong.
+
+### Photographs of the wrong country
+
+| Page shows | File used | The file actually is |
 |---|---|---|
-| Navy | `#051036` | Outlines, primary shapes |
-| Blue | `#3554D1` | Accents, highlights, the one "hero" element |
-| Pale blue | `#E5F0FD` | Fills, sky, water |
-| Light grey | `#F5F5F5` | Backgrounds, ground |
-| White | `#FFFFFF` | Highlights, snow, cloud |
+| **Bir Billing**, Himachal, India | `pokhara-2.jpg` | Nepal |
+| **Gulmarg**, Kashmir | `russia.jpg` | Russia |
+
+A card that names Bir Billing and shows Nepal is the single most damaging thing
+in the set, because the whole promise of a destination card is that it is that
+destination.
+
+### Photographs of the wrong sport
+
+`Pokhara Dropzone` uses a tandem **skydiving** shot, and it appears on the
+**paragliding** page under "Where you can do it".
+
+### Files with baked-in text
+
+One Bir Billing card is a graphic reading "SKYDIVE NEPAL" in display type. It is
+the wrong sport, the wrong country and it has text burned into it. Replace, do
+not re-crop.
+
+### Duplicates
+
+Both paragliding experiences — *Tandem Paragliding over Phewa Lake* and *Bir
+Billing Tandem Paragliding* — carry the identical two files
+(`paragliding-flight.jpg`, `paragliding-wing.jpg`). Three cards in a row on the
+paragliding page show what reads as the same orange wing over the same valley.
+Nepal and Himachal are different mountains; the photographs should be too.
 
 ---
 
-# 1. Adventure icons
+## 4 · Adventure heroes — 16:9, 2400 × 1350
 
-**Where:** homepage, "Choose your adventure" — the four carousel cards.
-**Also:** the Learn menu and every adventure page.
+**4.1 `skydiving-hero.jpg`**
+> [MASTER BLOCK]
+> Subject: two skydivers in freefall in a stable belly position high above a
+> tropical coastline, shot from slightly above and to the side by a third
+> jumper. Turquoise sea meeting a green headland far below, scattered cumulus at
+> mid-frame, high-altitude haze on the horizon. Bright midday sun. The pair sit
+> in the middle third; the lower-left quarter is open sea and sky.
 
-Right now these use the theme's icon font, which has no parachute, no wing and
-no dive gear — so Skydiving currently shows an aeroplane and Scuba shows a beach
-umbrella. Wrong in a way people notice.
+**4.2 `paragliding-hero.jpg`**
+> [MASTER BLOCK]
+> Subject: a single paraglider wing in flight along a Himalayan ridge line,
+> photographed from a neighbouring slope so the wing sits against layered blue
+> ridges receding into haze. Late afternoon light raking across the ridges,
+> terraced fields far below. The wing is small in frame, placed in the upper
+> middle third; the lower-left quarter is open valley haze.
 
-**Format:** SVG, 70 × 70 px viewBox, transparent background, single weight.
-Save as:
+**4.3 `scuba-diving-hero.jpg`**
+> [MASTER BLOCK]
+> Subject: two divers in mid-water above a shallow tropical coral reef, shot
+> from below looking up so the surface and sun read as a bright disc through
+> clear blue-green water. Small reef fish, no murk. Both divers neutrally
+> buoyant and horizontal with fins level — not vertical, not kneeling on the
+> coral. Regulators in mouths, gauges clipped off. Divers in the middle third.
 
-```
-public/img/adventureIcons/skydiving.svg
-public/img/adventureIcons/paragliding.svg
-public/img/adventureIcons/scuba-diving.svg
-public/img/adventureIcons/snowboarding.svg
-```
-
-Then set `icon:` in `data/catalog/adventures.js` to that path — the components
-already accept a file path as well as an icon-font class.
-
-> **All four must be drawn as a set**, same line weight, same optical size,
-> same amount of detail. Generate them in one session and compare them side by
-> side before accepting any of them. An icon that is right on its own but
-> heavier than its neighbours will look broken in a row of four.
-
-### Skydiving
-
-```
-A single skydiver in a stable belly-to-earth freefall position seen from
-directly above — arms bent at the elbows, legs bent at the knees, symmetrical.
-Simplified to essential geometry: helmet, torso, four limbs, a suggestion of a
-rig on the back. The figure in deep navy, the helmet in primary blue as the one
-accent. Perfectly centred, filling about 70% of a 70×70 square.
-[house style]
-```
-
-### Paragliding
-
-```
-A paraglider seen from the side: a wide elliptical canopy arcing across the top
-third, thin straight lines down to a small simplified pilot figure seated in a
-harness below. The canopy in pale blue with one primary-blue cell to break it
-up; the lines and pilot in deep navy. The whole shape reads as a wing above a
-person. Centred in a 70×70 square with room above the canopy.
-[house style]
-```
-
-### Scuba diving
-
-```
-A diving mask and snorkel seen straight on, or a single diver silhouette
-finning horizontally with a tank on the back — whichever reads more clearly at
-small size. Two or three simple bubble circles rising, in decreasing sizes.
-Mask lens in pale blue, frame and figure in deep navy, bubbles in primary blue.
-Centred in a 70×70 square.
-[house style]
-```
-
-### Snowboarding
-
-```
-A snowboarder mid-turn seen from the side, knees bent, board angled, one arm
-out for balance — the pose simplified to a few confident geometric shapes. A
-short curved line beneath suggests the slope. Figure in deep navy, board in
-primary blue, slope line in pale blue. Centred in a 70×70 square.
-[house style]
-```
+**4.4 `snowboarding-hero.jpg`**
+> [MASTER BLOCK]
+> Subject: a snowboarder carving through untracked powder on an open Himalayan
+> face, spray lifting behind the board and catching the light. Snow-loaded pines
+> scattered across the slope, high peaks behind under a pale winter sky, cold
+> blue shadows in the snow. Rider in the middle third moving left to right; the
+> lower-left quarter is clean untracked snow.
 
 ---
 
-# 2. Empty-state illustrations
+## 5 · Adventure index tiles — 1:1, 1200 × 1200
 
-**Where:** `/learn/paragliding-a2`, `/learn/scuba-diving-a3`,
-`/learn/snowboarding-a4` — shown when an adventure has no courses yet.
+These four sit side by side in one collage at the top of `/adventures`, so they
+must read as a set: same light, same season feel, same distance from subject.
+Generate all four in one session.
 
-Placeholders are in place so nothing is broken; these replace them.
+**5.1 `skydiving-card.jpg`**
+> [MASTER BLOCK]
+> Subject: a tandem pair a second after exit, arms out, the instructor's canopy
+> container visible on his back, the passenger grinning. Aircraft door edge just
+> clipping the top-left. Sea and cloud below.
 
-**Format:** SVG, 320 × 240 viewBox (4:3), transparent background.
-Save as `public/img/empty-states/<slug>.svg`, overwriting the placeholder:
+**5.2 `paragliding-card.jpg`**
+> [MASTER BLOCK]
+> Subject: a pilot on launch, wing inflated and overhead, brake lines in both
+> hands, leaning into the harness a step before running off the slope. Mountains
+> behind, grass underfoot, helmet on and chin strap fastened.
 
-```
-public/img/empty-states/paragliding.svg
-public/img/empty-states/scuba-diving.svg
-public/img/empty-states/snowboarding.svg
-public/img/empty-states/skydiving.svg      (fallback, rarely seen)
-```
+**5.3 `scuba-diving-card.jpg`**
+> [MASTER BLOCK]
+> Subject: a single diver close to camera above a shallow reef bommie, mask
+> clear and eyes visible, one hand on the BCD inflator. Coral and fish filling
+> the lower half. Bright sunlit shallow water.
 
-These are bigger and calmer than the icons — a small scene, not a symbol. They
-should feel like "not yet", not like "error".
-
-### Paragliding
-
-```
-A wide, calm scene: a paraglider wing high in an open sky, small in the frame,
-with a soft hillside along the bottom edge. Plenty of empty sky — the emptiness
-is the point, it should feel like a place waiting to be used rather than
-something broken. Wing in primary blue and pale blue, hill in light grey, sky
-left as transparent. 320×240, composition weighted to the lower left with the
-wing upper right.
-[house style]
-```
-
-### Scuba diving
-
-```
-A calm underwater scene: a gentle wave line across the upper third, a few
-bubbles rising, and the suggestion of a reef or seabed along the bottom edge in
-simple rounded shapes. No figure. Water in pale blue, reef in primary blue,
-seabed in light grey. Wide open middle. 320×240.
-[house style]
-```
-
-### Snowboarding
-
-```
-A quiet mountain scene: two or three overlapping peaks with white snow caps
-along the bottom half, an empty sky above, and a single track line curving down
-one slope. No figure. Peaks in pale blue and light grey, snow in white, track in
-primary blue. 320×240, most of the frame empty sky.
-[house style]
-```
-
-### Skydiving (fallback)
-
-```
-An open sky with a single small canopy descending, seen from a distance, and a
-soft horizon line low in the frame. Almost entirely empty. Canopy in primary
-blue, horizon in pale blue. 320×240.
-[house style]
-```
+**5.4 `snowboarding-card.jpg`**
+> [MASTER BLOCK]
+> Subject: a rider stopped on a ridge looking down the line they are about to
+> take, board across the slope, goggles up on the helmet. Peaks and pines
+> behind. Overcast flat light with texture still visible in the snow.
 
 ---
 
-# 3. Shop product photography
+## 6 · Destination cards — 3:4, 1200 × 1600
 
-**Where:** `/shop`, each `/shop/<slug>-p<id>`, and the homepage Shop section.
+Portrait, and the name is overlaid across the bottom third — so keep the bottom
+third simple and mid-to-dark in tone or the white name will not read.
 
-⚠ **These are the highest priority and they are not really a prompt problem.**
-The shop currently shows dropzone photographs standing in for products — a
-picture of the crew where a t-shirt should be. That is fine while the pages are
-being reviewed and **not fine on a live site**, because it misrepresents what is
-being sold.
+**6.1 `pokhara.jpg` — Pokhara Dropzone, Nepal**
+> [MASTER BLOCK]
+> Subject: the Annapurna range at first light seen across Phewa Lake, with
+> Sarangkot ridge in the middle distance and a single paraglider wing small
+> against the peaks. Still water, mist on the lake, warm light on snow high up
+> and cool shadow below. Vertical composition; the lower third is calm lake
+> surface.
 
-The right fix is a real photograph of each item. Generated product images of
-merchandise that then arrives looking different is a returns problem, not a
-design problem. Only use the prompt below if the client explicitly accepts that.
+**6.2 `bir-billing.jpg` — Bir Billing, Himachal Pradesh, India** *(new file — replaces `pokhara-2.jpg`)*
+> [MASTER BLOCK]
+> Subject: the Kangra Valley from the Billing launch in Himachal Pradesh —
+> terraced green fields and small villages on the valley floor, tea gardens,
+> the Dhauladhar range rising steeply behind with patchy late snow. Two
+> paraglider wings circling low in the middle distance. Indian Himalayan
+> foothills, not high-altitude Nepal. Vertical; the lower third is valley floor
+> in soft shadow.
 
-**Format:** JPG, square 1:1, minimum 1200 × 1200.
-Save as `public/img/client/sq/shop-<slug>.jpg`, then update `images_json` in
-`data/catalog/shopProducts.js`.
+**6.3 `koh-tao.jpg` — Koh Tao, Thailand** *(new file — replaces generic `thailand.jpg`)*
+> [MASTER BLOCK]
+> Subject: a granite-boulder headland on a small Thai island falling into
+> shallow turquoise water, longtail boats moored over pale sand, dense green
+> jungle behind. Shot from a low hillside looking down into a bay. Vertical; the
+> lower third is clear water over sand.
 
-### If real photography is coming — brief for the photographer
-
-```
-Flat-lay on a plain light grey (#F5F5F5) background, shot from directly above,
-soft even daylight, no harsh shadow. Product fills roughly 70% of a square
-frame, centred. One product per shot. Second shot of each item on a person or
-in use at the dropzone for the gallery.
-```
-
-### If generated images are accepted instead
-
-```
-Product photograph of a [plain navy cotton t-shirt / heavyweight navy hoodie /
-skydiving logbook / analogue wrist-mounted altimeter], flat-lay from directly
-above on a plain light grey background, soft even daylight, no harsh shadows,
-no text or logos on the product, centred, square 1:1 crop, photorealistic,
-neutral colour, e-commerce catalogue style.
-```
-
-> No logo, no wordmark, no lettering. A generated garment with invented Greedy
-> Adventures branding on it is worse than a plain one.
+**6.4 `gulmarg.jpg` — Gulmarg, Kashmir** *(new file — replaces `russia.jpg`)*
+> [MASTER BLOCK]
+> Subject: the Gulmarg bowl in Kashmir — a wide open snow face above the
+> treeline, snow-laden Himalayan pines below it, the Pir Panjal range behind.
+> A gondola pylon small in the middle distance. Cold flat winter light, blue
+> shadow in the snow. Vertical; the lower third is untracked snow.
 
 ---
 
-# 4. About page — the main image
+## 7 · Paragliding product cards — 1:1, 1200 × 1200
 
-**Where:** `/about`, the large image beside "Why be a Local Expert".
+Three cards sit in one row and currently share two files. Each needs its own.
 
-The template had a "Watch Video" overlay here that opened an unrelated YouTube
-clip over a stock background. There is no Greedy Adventures video, so it now
-shows a real instructor photograph. This prompt is for a purpose-made
-replacement if one is wanted.
+**7.1 `paragliding-phewa.jpg` — Tandem over Phewa Lake, Sarangkot**
+> [MASTER BLOCK]
+> Subject: a tandem paraglider over a large still lake, the passenger in front
+> with feet dangling and hands on the harness, pilot behind. Lake, town edge and
+> the Annapurna range far behind. Morning light. Shot from a wing-mounted camera
+> at arm's length so both faces are visible.
 
-**Format:** JPG, 450 × 350 (roughly 9:7 landscape), minimum 1350 × 1050.
-Save as `public/img/client/about-hero.jpg`, then update the `src` in
-`components/about/Block2.jsx`.
+**7.2 `paragliding-kangra.jpg` — Bir Billing, the Kangra Valley flight**
+> [MASTER BLOCK]
+> Subject: a tandem paraglider high over terraced green Indian valley fields,
+> shot from behind and slightly above so the whole wing and the valley are both
+> in frame. Dhauladhar ridge on the horizon. Afternoon haze. Distinctly Indian
+> foothill landscape — cultivated terraces and small flat-roofed buildings.
 
-> The frame is not very tall, and on desktop it sits **hard against the right
-> edge of the viewport with its left third overlapped by text**. So: keep the
-> subject in the right two-thirds, and leave the left side quiet.
-
-```
-Photograph of a skydiving instructor and a first-time jumper at a dropzone,
-just before boarding — the instructor checking the student's harness, both in
-jump gear, warm late-afternoon light. Shot slightly wide so the aircraft and
-open airfield are visible behind them, softly out of focus. The two figures
-positioned in the right two-thirds of the frame with open sky and empty ground
-on the left third. Natural documentary style, not posed, not stock-photo
-smiling-at-camera. Warm neutral colour grade, no heavy filter. 9:7 landscape.
-```
-
-**Alternative, if a wider scene works better:**
-
-```
-Photograph looking out of an open aircraft door at altitude, coastline and sea
-far below, a jumper's shoulder and helmet just visible in the right of the
-frame. Bright natural daylight, deep blue sea, no lens flare. The left of the
-frame is open sky. Documentary, not dramatic. 9:7 landscape.
-```
+**7.3 `paragliding-course.jpg` — Pilot course (P1)**
+> [MASTER BLOCK]
+> Subject: a student on a shallow grassy training hill doing ground handling —
+> wing partly inflated overhead, both arms up on the brakes, concentrating,
+> instructor a few metres away watching. Low slope, not a mountain launch. Late
+> afternoon side light. This is the unglamorous part of learning and should look
+> like work, not like a flight.
 
 ---
 
-# 5. Other places that need attention
+## 8 · Scuba and snowboarding product cards — 1:1, 1200 × 1200
 
-Found while auditing, listed so nothing is lost. Some are content problems, not
-image problems.
+**8.1 `scuba-discover.jpg` — Discover Scuba Diving**
+> [MASTER BLOCK]
+> Subject: an instructor and one student in shallow, bright water, facing each
+> other, the instructor's hand near the student's BCD. Sandy bottom visible
+> below, reef edge behind. Both horizontal and neutrally buoyant. The student
+> looks calm rather than alarmed.
 
-| Where | Problem | What it needs |
-|---|---|---|
-| About — instructor cards | Names sit beside photographs that are not of those people; three cards showed no person at all | A real headshot per person, **or** drop the names and run it as an unnamed crew gallery. See the warning at the top of `data/teamData.js` |
-| Homepage — partner strip | Currently switched off; the template shipped it with Amazon, AMD and Cisco logos | Real partner logos, plus written permission to name them. Switch on via `partnerStrip.enabled` in `data/catalog/homepage.js` |
-| Trip cards | Camps use general freefall and formation photos | One photograph per trip that shows that specific place |
-| Country cards | Thailand and Russia had each other's photograph — now swapped | Fine as is. Worth a second look once more photos exist |
-| Blog covers | Reused across posts | One cover per article eventually; low priority |
+**8.2 `scuba-openwater.jpg` — Open Water course**
+> [MASTER BLOCK]
+> Subject: three divers in a loose line over a reef slope, mid-water, an
+> instructor leading and signalling. Clear blue water, good visibility, reef
+> life below. Reads as a class in progress rather than a single hero shot.
 
----
-
-# How to use these
-
-1. Generate all four adventure icons **in one batch**, compare side by side,
-   regenerate any that sit heavier or lighter than the rest.
-2. Same for the empty states — they appear one at a time, so they need to match
-   each other less strictly, but they must match the icons in palette.
-3. Save each file at the exact path listed, then:
-   - adventure icons → set `icon:` in `data/catalog/adventures.js`
-   - empty states → no code change, they load by slug
-   - shop photos → set `images_json` in `data/catalog/shopProducts.js`
-   - about image → set the `src` in `components/about/Block2.jsx`
-4. Check every one against a light *and* a dark card background before
-   accepting it. Several existing icons only work on pale blue.
-
+**8.3 `snowboard-gulmarg.jpg` — Gulmarg snowboard day**
+> [MASTER BLOCK]
+> Subject: a beginner on a gentle open slope mid-turn, instructor a few metres
+> downhill facing them. Helmet and wrist guards clearly worn. Snow-covered pines
+> and Himalayan peaks behind. Bright overcast light.
 
 ---
 
-# What is in place
+## 9 · Backgrounds and video
 
-Generated from the prompts above and wired in.
+**9.1 CTA band background — 3:2, 2400 × 1600, `cta-band.jpg`**
+> [MASTER BLOCK]
+> Subject: an aircraft interior a moment before exit, shot from the rear of the
+> cabin toward an open jump door with bright sky and coastline beyond. Jumpers
+> seated along the bench in silhouette against the doorway. Strong contrast
+> between dark cabin and blown-out doorway.
+>
+> Additional: the image will sit behind white text at 40% opacity under a dark
+> overlay, so keep it low in detail across the middle band and avoid any single
+> bright highlight in the centre.
 
-| Asset | Path | Used by |
-|---|---|---|
-| Adventure icons ×4 | `public/img/adventureIcons/<slug>.png` | Homepage "Choose your adventure", adventure pages |
-| Empty states ×4 | `public/img/empty-states/<slug>.jpg` | `/learn/<adventure>` when it has no courses |
-| Shop products ×4 | `public/img/client/{,sq/,pt/}shop-<slug>.jpg` | `/shop`, product pages, homepage Shop |
-| About hero | `public/img/client/about-hero.jpg` | `/about`, beside the story |
-
-Icons were exported from the `_white bg` variants with the background made
-transparent, so they sit on the pale blue cards without a white square behind
-them. Shop photos exist in all three crops the site uses (wide, square, tall),
-like every other image in `public/img/client/`.
-
-**Still outstanding, and still the important one:** the About page names five
-people next to photographs that are not of them. See the note at the top of
-`data/teamData.js`. Also open: partner logos, and per-trip photography.
-
-**On the shop images** — these are unbranded studio shots of a generic navy tee,
-hoodie, logbook and altimeter. They show the right kind of thing, not the exact
-item that will ship. Fine for review; swap for photographs of real stock before
-taking orders.
+**9.2 Homepage video poster — 16:9, 2400 × 1350, `hero-reel-poster.jpg`**
+> [MASTER BLOCK]
+> Subject: the first frame of a jump — a skydiver in the aircraft doorway,
+> one hand on each side of the frame, looking out at the coastline below,
+> a second before exit. Shot from inside the cabin. The poster stands in for a
+> video that has not loaded, so it must look like a held moment rather than a
+> still of motion.
 
 ---
 
-## New adventures — Paragliding, Scuba Diving, Snowboarding
+## 10 · Consistency rules for a batch
 
-These three are now live pages rather than "coming soon" states, and they are
-running on skydiving photographs as placeholders. Plausible, but not the
-activity. Each needs a wide hero and two or three supporting shots; export the
-usual three crops (wide 3:2, square 1:1, tall 3:4) into
-`public/img/client/{,sq/,pt/}`.
+1. **Generate a set in one session.** The four index tiles are seen side by
+   side; four sessions produce four different-looking photographers.
+2. **Vary the distance.** If two cards in a row are both mid-distance shots of
+   a wing against a valley, they read as duplicates even when they are not —
+   that is exactly the current paragliding problem. Alternate wide / mid /
+   close within a row.
+3. **Keep the place true.** Nepal is high, bare and glacial; Himachal is green,
+   terraced and cultivated; Kashmir is pine and open bowl; Koh Tao is granite
+   boulders and shallow turquoise. These are not interchangeable mountains.
+4. **No text, ever.** There is already one file on the site with display type
+   burned into it.
+5. **Name the file exactly as the table says**, drop it in the path in §2, then
+   run the artwork build so the `.webp` is written beside it.
 
-Paths the pages already expect are listed against each prompt.
+---
 
-### Paragliding
+## 11 · Before generating anything
 
-| File | Prompt |
-|---|---|
-| `paragliding-sarangkot.jpg` | A tandem paraglider in flight high above a large lake at golden hour, snow-capped Himalayan peaks filling the horizon behind, forested ridge below, pilot and passenger seated in the harness, canopy fully inflated overhead, photographed from another wing in flight, natural light, documentary travel photography, no text |
-| `paragliding-launch.jpg` | A paraglider pilot and passenger running off a grassy mountain launch slope as the canopy lifts, seen from the side, valley dropping away behind them, morning light, motion in the fabric, documentary sports photography |
-| `paragliding-bir-billing.jpg` | A paraglider soaring along a Himalayan ridge line above a wide green valley, terraced fields far below, hazy blue mountain ranges layered into the distance, shot from above and behind the wing, late afternoon light |
-| `paragliding-portrait.jpg` | Close portrait of a paragliding pilot in helmet and flight suit checking lines before launch, mountain background thrown out of focus, warm natural light, shallow depth of field |
+There are **76 real client photographs** in `docs/skydiving_photos/`. Check
+there first for every slot. They are almost all skydiving, which is why the
+paragliding, scuba and snowboarding slots are the ones that actually need
+generating.
 
-### Scuba diving
-
-| File | Prompt |
-|---|---|
-| `scuba-koh-tao.jpg` | Two scuba divers swimming above a shallow tropical coral reef in clear turquoise water, sunlight rays coming down from the surface, small reef fish around them, natural underwater light, no colour cast, documentary underwater photography |
-| `scuba-first-dive.jpg` | A diving instructor and a first-time student facing each other underwater in a shallow sandy bay, instructor giving the OK hand signal, student wide-eyed behind the mask, bright shallow water, natural light |
-| `scuba-boat.jpg` | Divers in wetsuits sitting on the side of a small wooden Thai dive boat, tanks on their backs, tropical island coastline behind, bright midday sun, documentary travel photography |
-| `scuba-gear.jpg` | Flat overhead shot of scuba equipment laid out on a wooden boat deck — mask, fins, regulator, BCD and tank — clean composition, natural daylight |
-
-### Snowboarding
-
-| File | Prompt |
-|---|---|
-| `snowboard-gulmarg.jpg` | A snowboarder carving through deep untracked powder on an open mountain face, spray of snow behind them, Himalayan peaks and pine trees in the background, bright winter daylight, documentary action photography |
-| `snowboard-lesson.jpg` | A snowboard instructor beside a beginner on a gentle nursery slope, both strapped in, instructor demonstrating a heel-edge turn, wide open snowfield behind, overcast bright light |
-| `snowboard-gondola.jpg` | A mountain gondola cabin climbing above a snow-covered ridge, riders visible inside with boards, dramatic snowy peaks behind, cold blue winter light |
-| `snowboard-group.jpg` | A group of five snowboarders standing at the top of a run looking out over a snow-covered mountain range, boards underarm, backs to camera, late afternoon light |
-
-Shoot or generate these in landscape at 2000px on the long edge or larger, so
-the tall 3:4 crop still has resolution to work with.
+Everything generated is a placeholder. A generated reef is a reef; a photograph
+of Koh Tao is Koh Tao — and on a card that names the place, that difference is
+the entire point of the card.

@@ -109,6 +109,31 @@
   }
 
   &.-type-5 {
+    /* THE HEADER BUTTON IS DARK AT EVERY WIDTH, SCROLLED OR NOT
+       This rule used to live only inside `media-below(md)` and inside
+       `.-header-5-sticky`, so on a desktop at the top of a page the button kept
+       the `bg-white text-blue-1` it carries in the markup. On the homepage that
+       was invisible-but-survivable, because the header sits over a dark hero
+       there. On every other page the header is white at the top — so "Book a
+       Jump" was white text-on-white until you scrolled far enough to make the
+       header sticky, which is when it suddenly appeared.
+
+       The header's ground is white in every state that matters, so the button
+       is dark in every state. The sticky block below repeats it harmlessly. */
+    .header__buttons {
+      > *:nth-child(1) {
+        color: white !important;
+        background-color: var(--color-dark-1) !important;
+        border-color: var(--color-dark-1) !important;
+
+        &:hover {
+          background-color: var(--color-blue-1) !important;
+          color: white !important;
+          border-color: var(--color-blue-1) !important;
+        }
+      }
+    }
+
     @include media-below(md) {
       .header__buttons {
         > *:nth-child(1) {

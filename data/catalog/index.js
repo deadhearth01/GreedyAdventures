@@ -99,6 +99,12 @@ export { about, contact, helpCenter, becomeInstructor, terms, notFound, team } f
 
 /* --- Content -------------------------------------------------------------- */
 export { default as adventures } from "./adventures";
+export { default as adventurePages } from "./adventurePages";
+export {
+  facts as adventurePageFacts,
+  steps as adventurePageSteps,
+  gear as adventurePageGear,
+} from "./adventurePages";
 export { default as countries } from "./countries";
 export { default as destinations } from "./destinations";
 export { default as partners } from "./partners";
