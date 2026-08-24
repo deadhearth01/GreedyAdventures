@@ -302,7 +302,7 @@ export const steps = [
     sort_order: 0,
     icon: "parachute",
     title: "Jump tandem",
-    body: "Attached to an instructor for the whole jump. Twenty minutes of briefing, one body position to remember, and you are done. This is where everybody starts.",
+    body: "Attached to an instructor for the whole jump. Twenty minutes of briefing, one body position to remember.",
     link_label: "See tandem packages",
     link_href: "/book/skydiving-a1"
   },
@@ -312,9 +312,9 @@ export const steps = [
     sort_order: 1,
     icon: "coach",
     title: "Learn to jump alone — AFF",
-    body: "Accelerated Freefall. Seven to ten days, two instructors holding you on the early jumps and letting go on the later ones. You leave jumping solo.",
-    link_label: "AFF course",
-    link_href: "/courses/aff-skydiving-course-thailand-crs1"
+    body: "Seven to ten days. Two instructors hold you on the early jumps and let go on the later ones.",
+    link_label: "AFF courses",
+    link_href: "/learn#skydiving-a1"
   },
   {
     id: 3,
@@ -322,9 +322,9 @@ export const steps = [
     sort_order: 2,
     icon: "licence",
     title: "Get your A-Licence",
-    body: "Twenty-five jumps, the canopy and formation work, and the USPA exam. Three to four weeks. This is the card that lets you jump at any dropzone without supervision.",
-    link_label: "A-Licence course",
-    link_href: "/learn"
+    body: "Twenty-five jumps and the USPA exam. The card that lets you jump anywhere unsupervised.",
+    link_label: "Licence courses",
+    link_href: "/learn#skydiving-a1"
   },
   {
     id: 4,
@@ -332,9 +332,9 @@ export const steps = [
     sort_order: 3,
     icon: "camera",
     title: "Keep going",
-    body: "Coached jumps, canopy piloting, formation flying, wingsuit. The point of a licence is everything it opens up afterwards.",
+    body: "Coaching, canopy piloting, formation, wingsuit. The point of a licence is what it opens up.",
     link_label: "All skydiving courses",
-    link_href: "/learn"
+    link_href: "/learn#skydiving-a1"
   },
   {
     id: 5,
@@ -342,7 +342,7 @@ export const steps = [
     sort_order: 0,
     icon: "paraglider",
     title: "Fly tandem",
-    body: "A qualified pilot flies; you sit in front. A short run at launch and a short walk at landing is all that is asked of you. Fifteen to thirty minutes in the air depending on conditions.",
+    body: "A pilot flies; you sit in front. A short run at launch, and fifteen to thirty minutes in the air.",
     link_label: "See tandem flights",
     link_href: "/book/paragliding-a2"
   },
@@ -352,9 +352,9 @@ export const steps = [
     sort_order: 1,
     icon: "coach",
     title: "Learn on the training hill",
-    body: "The P1 course starts on a shallow slope doing ground handling — inflating the wing, holding it overhead, walking with it. Unglamorous, and it is the part that makes everything after it safe.",
-    link_label: "Pilot course (P1)",
-    link_href: "/courses/paragliding-pilot-course-p1-bir-billing-crs9"
+    body: "Ten to fourteen days, starting on a shallow slope. Unglamorous, and it is what makes the rest safe.",
+    link_label: "Pilot courses",
+    link_href: "/learn#paragliding-a2"
   },
   {
     id: 7,
@@ -362,9 +362,9 @@ export const steps = [
     sort_order: 2,
     icon: "licence",
     title: "Fly your own wing",
-    body: "By the end of the course you are launching, flying a circuit and landing on your own at a site you know, with a radio and an instructor watching.",
+    body: "By the end you launch, fly a circuit and land on your own, with a radio and an instructor watching.",
     link_label: "All paragliding courses",
-    link_href: "/learn"
+    link_href: "/learn#paragliding-a2"
   },
   {
     id: 8,
@@ -372,7 +372,7 @@ export const steps = [
     sort_order: 0,
     icon: "divingMask",
     title: "Try one dive",
-    body: "Discover Scuba Diving. An instructor beside you the whole dive, skills done standing in shallow water first. If you hate it you have lost a morning.",
+    body: "One dive, instructor within arm's reach, skills done standing in shallow water. Half a day.",
     link_label: "Discover Scuba Diving",
     link_href: "/book/scuba-diving-a3"
   },
@@ -382,9 +382,9 @@ export const steps = [
     sort_order: 1,
     icon: "licence",
     title: "Get certified — Open Water",
-    body: "Three to four days: theory, confined-water skills, then four open-water dives. You come out qualified to dive to 18 metres anywhere in the world with a buddy.",
-    link_label: "Open Water course",
-    link_href: "/courses/padi-open-water-diver-course-koh-tao-crs8"
+    body: "Three to four days. You come out qualified to 18 metres anywhere in the world, and it never expires.",
+    link_label: "Open Water courses",
+    link_href: "/learn#scuba-diving-a3"
   },
   {
     id: 10,
@@ -392,9 +392,9 @@ export const steps = [
     sort_order: 2,
     icon: "compass",
     title: "Go deeper",
-    body: "Advanced Open Water adds navigation, deep and night diving. After that the specialities are wreck, nitrox and whatever the site you are on is known for.",
+    body: "Advanced adds navigation, deep and night diving. Then the specialities the site you are on is known for.",
     link_label: "All diving courses",
-    link_href: "/learn"
+    link_href: "/learn#scuba-diving-a3"
   },
   {
     id: 11,
@@ -402,7 +402,7 @@ export const steps = [
     sort_order: 0,
     icon: "snowboarding",
     title: "Take a day",
-    body: "A lesson, a lift pass and all the gear. Falling over is the curriculum on day one — everybody does it and it is why the slope is a nursery slope.",
+    body: "A lesson, a lift pass and all the gear. Falling over is the curriculum on day one.",
     link_label: "See the day package",
     link_href: "/book/snowboarding-a4"
   },
@@ -412,9 +412,9 @@ export const steps = [
     sort_order: 1,
     icon: "coach",
     title: "Do the three-day course",
-    body: "Three consecutive days with the same instructor. Long enough to get past the two days of frustration and out onto a real run.",
-    link_label: "Beginner course",
-    link_href: "/courses/snowboard-beginner-course-gulmarg-crs10"
+    body: "Three days with the same instructor — long enough to get past the frustration and onto a real run.",
+    link_label: "Beginner courses",
+    link_href: "/learn#snowboarding-a4"
   },
   {
     id: 13,
@@ -422,7 +422,7 @@ export const steps = [
     sort_order: 2,
     icon: "summit",
     title: "Ride the mountain",
-    body: "Once you can link turns confidently, Gulmarg's upper gondola opens up terrain most resorts would rope off. Go with a guide the first time.",
+    body: "Gulmarg's upper gondola opens terrain most resorts would rope off. Take a guide the first time.",
     link_label: "Snowboarding trips",
     link_href: "/adventure-trips"
   }
