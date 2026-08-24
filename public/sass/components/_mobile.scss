@@ -724,3 +724,91 @@
     line-height: 1.2;
   }
 }
+
+/* -----------------------------------------------------------------------------
+ * THE LISTING FILTERS ON A PHONE
+ *
+ * The panel came in from the left as a full-height drawer, which is a
+ * navigation gesture — it reads as "you have left the results" rather than "you
+ * are adjusting them". A filter is a task you come back from, so it comes up
+ * from the bottom and stops short of the top, leaving the results visible
+ * behind it. That, and the bottom is where a thumb already is.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+  .listingFilters.offcanvas {
+    /* Overrides offcanvas-start, which is kept in the markup for the
+       desktop-narrow case. */
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    /* Short enough that the results stay visible above it — the panel is an
+       adjustment to what is behind it, not a replacement for it. */
+    height: min(78svh, 640px) !important;
+    border-top-left-radius: var(--r-lg);
+    border-top-right-radius: var(--r-lg);
+    transform: translateY(100%);
+
+    &.showing,
+    &.show {
+      transform: translateY(0);
+    }
+
+    .offcanvas-header {
+      /* A grab handle above the title, which is the convention for a sheet and
+         says "drag me down" without a line of text. */
+      position: relative;
+      padding-top: 22px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 9px;
+        left: 50%;
+        width: 40px;
+        height: 4px;
+        margin-left: -20px;
+        border-radius: var(--r-full);
+        background: var(--color-border);
+      }
+    }
+
+    .offcanvas-body {
+      padding-bottom: 40px;
+    }
+  }
+
+  /* The trigger. The toolbar's own Filter button scrolls away after the first
+     few results, and a control you have to scroll back up to reach is one most
+     people never use twice. */
+  .listingFilterFab {
+    position: fixed;
+    /* Clear of the iOS home indicator. */
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: var(--r-full);
+    background: var(--color-dark-1);
+    color: var(--color-white);
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 10px 30px rgba(5, 16, 54, 0.28);
+  }
+}
+
+/* Desktop has the sidebar in the page; a floating button for a panel that is
+   already open would be a control for nothing. */
+@media (min-width: 992px) {
+  .listingFilterFab {
+    display: none;
+  }
+}

@@ -90,7 +90,16 @@ const ListingPage = ({
                   <Sidebar />
                 </aside>
 
-                <div className="offcanvas offcanvas-start" tabIndex="-1" id="listingSidebar">
+                {/* Slides up from the bottom on a phone rather than in from
+                    the left: a filter panel is a task you come back from, and
+                    the bottom is where a thumb is. Bootstrap's `offcanvas-start`
+                    is kept for the desktop-narrow case and overridden below
+                    992px — see .listingFilters in components/mobile.scss. */}
+                <div
+                  className="offcanvas offcanvas-start listingFilters"
+                  tabIndex="-1"
+                  id="listingSidebar"
+                >
                   <div className="offcanvas-header">
                     <h5 className="offcanvas-title">Filter</h5>
                     <button
@@ -110,6 +119,21 @@ const ListingPage = ({
 
               <div className="col-xl-9">
                 <TopHeaderFilter />
+
+                {/* The filter button follows the reader down the list. The one
+                    in the toolbar scrolls away after the first few results, and
+                    a filter you have to scroll back up to reach is a filter
+                    most people do not use. Phone only. */}
+                <button
+                  type="button"
+                  className="listingFilterFab"
+                  data-bs-toggle="offcanvas"
+                  data-bs-target="#listingSidebar"
+                  aria-controls="listingSidebar"
+                >
+                  <i className="icon-up-down text-14" />
+                  Filters
+                </button>
                 <div className="mt-30" />
                 <div className="row y-gap-30">
                   <TourProperties />
