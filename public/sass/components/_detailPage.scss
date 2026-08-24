@@ -309,7 +309,11 @@
 [id="reviews"],
 [id="faqs"],
 [id="departures"] {
-  scroll-margin-top: 150px;
+  /* Header + section nav, from the measured variable rather than a number.
+     At 150 it was clearing a bar that is 84 + ~50, and at the 120 below it was
+     not clearing it at all — the heading landed behind the nav you had just
+     clicked. */
+  scroll-margin-top: calc(var(--header-h, 84px) + 62px);
 }
 
 /* -----------------------------------------------------------------------------
@@ -364,7 +368,7 @@
   [id="reviews"],
   [id="faqs"],
   [id="departures"] {
-    scroll-margin-top: 120px;
+    scroll-margin-top: calc(var(--header-h, 84px) + 58px);
   }
 }
 
