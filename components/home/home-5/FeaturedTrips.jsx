@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import HandIcon from "@/components/icons/HandIcon";
+import ScrollerNav from "@/components/common/ScrollerNav";
 import CardFooter from "@/components/catalog/CardFooter";
 import CardMediaChips from "@/components/catalog/CardMediaChips";
 
@@ -154,14 +155,18 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
          the bottom up until it is the band that labels the row, revealing the
          cards underneath.
 
-         This one IS pinned, which is the opposite of the decision above and for
-         a reason: the point of the move is that the film shrinks *in place*.
-         Unpinned, the section scrolls up the screen while it shrinks and the
-         two motions cancel — the film's top edge barely moves relative to the
-         viewport and the whole thing reads as a scroll, not a collapse.
+         NOT PINNED, and that is a correction rather than a preference. Pinning
+         made the move read better in isolation and left a screen of empty white
+         under the section: `pinSpacing` reserves the full pin distance, but the
+         section's own height *shrinks* as the film collapses, so the spacer was
+         sized for a tall section that no longer existed by the time the pin
+         released. Every combination of end distance and spacing trades one gap
+         for another, because the thing being pinned is the thing changing
+         height.
 
-         The pin lasts 70% of a screen. Long enough to feel deliberate, short
-         enough that nobody feels held. */
+         Scrubbed without a pin, the film still visibly gives up its height as
+         you scroll — the collapse is tied to scroll position either way — and
+         the section occupies exactly the room it needs. */
       const reelEl = reel.current;
 
       /* 16:9 of the reel's own measured width. A percentage cannot resolve
@@ -182,12 +187,9 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
           ease: "none",
           scrollTrigger: {
             trigger: node,
-            start: "top top",
-            end: "+=70%",
-            scrub: 0.4,
-            pin: true,
-            pinSpacing: true,
-            anticipatePin: 1,
+            start: "top 85%",
+            end: "top 30%",
+            scrub: 0.5,
             invalidateOnRefresh: true,
             onRefresh: setShort,
           },
@@ -323,12 +325,17 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
             {subtitle && <p className="tripsBand__subtitle">{subtitle}</p>}
           </div>
 
-          {cta?.href && (
+          {/* Same arrows as every other section on the page. The rail is a
+              plain scroll row, so ScrollerNav moves it — see that component. */}
+          <div className="tripsBand__actions">
+            <ScrollerNav targetId="tripsRail" />
+            {cta?.href && (
             <Link href={cta.href} className="tripsBand__cta">
               {cta.label}
               <i className="icon-arrow-top-right ml-10" />
             </Link>
-          )}
+            )}
+          </div>
         </header>
 
         <div className="tripsBand__grid">
@@ -374,7 +381,7 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
           </div>
 
           {/* THE TRIPS */}
-          <div className="tripsBand__rail" ref={rail}>
+          <div className="tripsBand__rail" id="tripsRail" ref={rail}>
             {trips.map((trip) => (
               <TripCard key={trip.href} trip={trip} />
             ))}

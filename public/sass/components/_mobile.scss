@@ -439,3 +439,123 @@
     gap: 14px;
   }
 }
+
+/* -----------------------------------------------------------------------------
+ * THE TRIPS RAIL AND ITS ARROWS
+ *
+ * The rail bleeds to the screen edge so the row visibly runs off it, but the
+ * bleed was applied without putting the gutter back as padding — so the first
+ * card started hard against the left edge and the last was clipped by the
+ * right. A full-bleed row still needs its first and last card to line up with
+ * everything else on the page.
+ * -------------------------------------------------------------------------- */
+
+.tripsBand__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 1199px) {
+  .tripsBand {
+    &__head {
+      flex-wrap: wrap;
+      row-gap: 16px;
+    }
+
+    /* The arrows to the right of the line, as in every other section. */
+    &__actions {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    &__rail {
+      /* Puts back the gutter the negative margin above takes away, and adds it
+         to the scroll padding so a snapped card lands on the gutter rather than
+         on the screen edge. */
+      padding-inline: calc(var(--bs-gutter-x, 20px) * 0.5) !important;
+      scroll-padding-inline: calc(var(--bs-gutter-x, 20px) * 0.5);
+      scroll-snap-type: x mandatory;
+      gap: 14px;
+
+      > * {
+        scroll-snap-align: start;
+        flex: 0 0 clamp(170px, 54vw, 240px);
+        max-width: clamp(170px, 54vw, 240px);
+      }
+    }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * THE CLOSING CTA
+ *
+ * Two desktop-proportioned buttons side by side do not fit a phone, so they
+ * wrapped awkwardly and the panel's type stayed at desktop size above them.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .ctaCard,
+  .cta-card,
+  [class*="ctaBand"] {
+    h2,
+    .sectionTitle__title {
+      font-size: clamp(22px, 6vw, 28px) !important;
+      line-height: 1.2;
+    }
+
+    p {
+      font-size: 14px !important;
+      line-height: 1.55;
+    }
+
+    .button {
+      width: 100%;
+      height: 48px !important;
+      font-size: 15px;
+      padding-inline: 18px !important;
+    }
+
+    .row > .col-auto {
+      width: 100%;
+    }
+  }
+
+  /* -----------------------------------------------------------------------------
+   * THE FOOTER
+   *
+   * Everything in it kept desktop type and a desktop-sized wordmark banner —
+   * the banner alone was taller than a phone screen is wide.
+   * -------------------------------------------------------------------------- */
+  .footer {
+    h4,
+    h5,
+    .text-16,
+    .text-18 {
+      font-size: 15px !important;
+    }
+
+    a,
+    p,
+    .text-15,
+    .text-14 {
+      font-size: 14px !important;
+      line-height: 1.5;
+    }
+
+    /* The contact rows — "Book on WhatsApp", "Email us" — were desktop pills in
+       a single column. */
+    .button,
+    [class*="contactChannels"] a {
+      width: 100%;
+    }
+
+    /* The wordmark banner at the foot. It is decorative, and at desktop scale
+       on a phone it is a screen and a half of it. */
+    img[src*="footer"],
+    [class*="footerBanner"] img {
+      max-height: 34vw;
+      object-fit: contain;
+    }
+  }
+}

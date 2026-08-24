@@ -29,7 +29,7 @@ const Blog3 = ({ items, limit = 3 }) => {
               </div>
             </div>
             <div className="mt-20">
-              <h4 className="text-dark-1 text-18 fw-500">{item.title}</h4>
+              <h4 className="productCard__title">{item.title}</h4>
               <div className="text-light-1 text-15 lh-14 mt-5">{item.date}</div>
             </div>
           </Link>
