@@ -490,23 +490,38 @@
 /* -----------------------------------------------------------------------------
  * THE CLOSING CTA
  *
- * Two desktop-proportioned buttons side by side do not fit a phone, so they
- * wrapped awkwardly and the panel's type stayed at desktop size above them.
+ * Two `px-40 h-60` buttons side by side do not fit a phone. They wrapped into
+ * two rows of pills with the heading still at desktop size above them.
+ *
+ * Targeted by a real class on the section. The first attempt guessed at
+ * `.ctaCard` and `[class*="ctaBand"]` — neither exists; this is
+ * home-5/CallToActions.jsx and it had no class of its own, so the rules matched
+ * nothing at all and the section was never touched.
  * -------------------------------------------------------------------------- */
 
 @media (max-width: 767px) {
-  .ctaCard,
-  .cta-card,
-  [class*="ctaBand"] {
-    h2,
+  .closingCta {
     .sectionTitle__title {
       font-size: clamp(22px, 6vw, 28px) !important;
       line-height: 1.2;
     }
 
-    p {
+    .sectionTitle__text {
       font-size: 14px !important;
       line-height: 1.55;
+    }
+
+    /* Both buttons full width and stacked, which is the phone pattern and also
+       the one the hero already uses — the page should not have two answers to
+       the same question. */
+    .row.x-gap-20 {
+      width: 100%;
+      row-gap: 12px;
+    }
+
+    .row.x-gap-20 > .col-auto,
+    > .container > .row > .col-auto:last-child {
+      width: 100%;
     }
 
     .button {
@@ -515,17 +530,15 @@
       font-size: 15px;
       padding-inline: 18px !important;
     }
-
-    .row > .col-auto {
-      width: 100%;
-    }
   }
 
   /* -----------------------------------------------------------------------------
    * THE FOOTER
    *
-   * Everything in it kept desktop type and a desktop-sized wordmark banner —
-   * the banner alone was taller than a phone screen is wide.
+   * Type only. The wordmark banner is deliberately uncropped at `height: auto`
+   * — see the note in footer.scss — and an earlier attempt here capped it with
+   * object-fit: contain, which is exactly the crop that note forbids. Removed.
+   * The footer also has no buttons, so a rule sizing them matched nothing.
    * -------------------------------------------------------------------------- */
   .footer {
     h4,
@@ -541,21 +554,6 @@
     .text-14 {
       font-size: 14px !important;
       line-height: 1.5;
-    }
-
-    /* The contact rows — "Book on WhatsApp", "Email us" — were desktop pills in
-       a single column. */
-    .button,
-    [class*="contactChannels"] a {
-      width: 100%;
-    }
-
-    /* The wordmark banner at the foot. It is decorative, and at desktop scale
-       on a phone it is a screen and a half of it. */
-    img[src*="footer"],
-    [class*="footerBanner"] img {
-      max-height: 34vw;
-      object-fit: contain;
     }
   }
 }

@@ -34,7 +34,7 @@ const CallToActions = () => {
   if (closingCta.enabled === false) return null;
 
   return (
-    <section className="layout-pt-md layout-pb-lg">
+    <section className="layout-pt-md layout-pb-lg closingCta">
       <div className="container">
         <div className="row y-gap-20 justify-between items-end">
           <div className="col-auto">
