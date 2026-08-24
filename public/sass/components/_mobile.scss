@@ -266,26 +266,33 @@
 }
 
 /* -----------------------------------------------------------------------------
- * TRUST AND SUPPORT — THREE ACROSS
+ * TRUST AND SUPPORT — THREE ACROSS, TITLES ONLY
  *
- * Six blocks at col-4 rather than one per row. Three across a 390px screen is a
- * ~112px column, so the 52px icon and 18px heading that suit a desktop third
- * have to come down with it or the words break mid-syllable.
+ * Six blocks at col-4 rather than one per row, which is the composition asked
+ * for. Three across a 390px screen is a ~112px column, and a 40-word paragraph
+ * in 112px is nine lines of two or three words each — a column of text so
+ * narrow it reads as a smear rather than a sentence.
+ *
+ * So the paragraph goes on a phone and the icon and title stay. Those two carry
+ * the point of the block ("Qualified instructors, every time"); the paragraph
+ * qualifies it, and a qualification nobody can read is worth less than the
+ * space it costs. Everything is still there above 768px, where the column is
+ * wide enough to hold it.
  * -------------------------------------------------------------------------- */
 
 @media (max-width: 767px) {
-  .blockGuide,
-  .row > [class*="col-4"] .text-center {
+  .blockGuide__item {
+    p {
+      display: none;
+    }
+
     h4 {
       font-size: 13px !important;
       line-height: 1.3;
-      margin-top: 14px !important;
-    }
-
-    p {
-      font-size: 12px !important;
-      line-height: 1.45;
-      margin-top: 6px !important;
+      margin-top: 12px !important;
+      /* Two lines reserved, so a one-line title and a two-line title leave the
+         row's baselines level instead of staggered. */
+      min-height: calc(2 * 1.3em);
     }
 
     svg {
@@ -384,5 +391,51 @@
   .pro-footer .button {
     width: 100%;
     height: 48px !important;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * THE REVIEW BAND ON A PHONE
+ *
+ * The cards are a fixed 340px, which is wider than a 360px screen once the
+ * container's gutters are taken off — so the first card was clipped on both
+ * sides and the one beside it was a sliver. The band is a drifting marquee, not
+ * a carousel, so a card that never fully fits is a card nobody ever reads.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+  .reviewCard--interactive {
+    width: clamp(230px, 72vw, 290px);
+    flex: 0 0 clamp(230px, 72vw, 290px);
+    padding: 18px;
+  }
+
+  .reviewCard {
+    &__avatar {
+      width: 40px;
+      height: 40px;
+      font-size: 14px;
+    }
+
+    &__name {
+      font-size: 14px;
+    }
+
+    &__context {
+      font-size: 12px;
+    }
+
+    &__quote {
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    &__more {
+      font-size: 13px;
+    }
+  }
+
+  .reviewBand__track {
+    gap: 14px;
   }
 }

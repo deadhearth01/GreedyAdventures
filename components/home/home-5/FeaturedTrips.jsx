@@ -116,16 +116,64 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const wide = window.matchMedia("(min-width: 1200px)").matches;
 
-    /* Below the xl breakpoint the reel and the trips are stacked, so there is
-       no second column for the panel to collapse away from — the animation has
-       nothing to say and is skipped. Reduced-motion gets the finished state for
-       the same reason: the layout is the point, not the movement. */
-    if (!wide || reduced) {
+    /* Reduced motion gets the finished state. The layout is the point, not the
+       movement, and the finished state is the layout. */
+    if (reduced) {
       node.style.setProperty("--collapse", "1");
       return;
     }
 
     const context = gsap.context(() => {
+      if (wide) {
+        /* DESKTOP — the panel gives up its width, right to left. Not pinned:
+           scroll-jacking a homepage band costs the reader a screen they did not
+           ask to spend, and the whole move fits inside the distance the section
+           was already travelling. */
+        gsap.fromTo(
+          node,
+          { "--collapse": 0 },
+          {
+            "--collapse": 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: node,
+              /* Starts once the section is properly on screen and finishes
+                 before it leaves, so the whole move is visible. Tied to the
+                 section rather than the viewport, so it behaves the same on a
+                 laptop and a tall monitor. */
+              start: "top 78%",
+              end: "top 22%",
+              scrub: 0.6,
+            },
+          }
+        );
+        return;
+      }
+
+      /* PHONE AND TABLET — the film gives up its HEIGHT instead, shrinking from
+         the bottom up until it is the band that labels the row, revealing the
+         cards underneath.
+
+         This one IS pinned, which is the opposite of the decision above and for
+         a reason: the point of the move is that the film shrinks *in place*.
+         Unpinned, the section scrolls up the screen while it shrinks and the
+         two motions cancel — the film's top edge barely moves relative to the
+         viewport and the whole thing reads as a scroll, not a collapse.
+
+         The pin lasts 70% of a screen. Long enough to feel deliberate, short
+         enough that nobody feels held. */
+      const reelEl = reel.current;
+
+      /* 16:9 of the reel's own measured width. A percentage cannot resolve
+         against width inside a height calc, so the short height is written back
+         as a pixel value and re-measured on resize. */
+      const setShort = () => {
+        if (!reelEl) return;
+        const w = reelEl.getBoundingClientRect().width;
+        if (w > 0) node.style.setProperty("--reel-short", `${Math.round(w * 9 / 16)}px`);
+      };
+      setShort();
+
       gsap.fromTo(
         node,
         { "--collapse": 0 },
@@ -134,13 +182,14 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
           ease: "none",
           scrollTrigger: {
             trigger: node,
-            /* Starts once the section is properly on screen and finishes before
-               it leaves, so the whole move is visible. Tying it to the section
-               rather than to the viewport means it behaves the same on a laptop
-               and a tall monitor. */
-            start: "top 78%",
-            end: "top 22%",
-            scrub: 0.6,
+            start: "top top",
+            end: "+=70%",
+            scrub: 0.4,
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onRefresh: setShort,
           },
         }
       );

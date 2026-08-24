@@ -214,21 +214,52 @@
   }
 
   /* --- stacked, below xl -------------------------------------------------
-   * One column, no collapse — the JS sets --collapse to 1 and leaves it there,
-   * so the cards are simply present. */
+   * One column. There is no second column for the film to collapse away from,
+   * so the desktop move — a panel giving up its width from right to left —
+   * has nothing to say here.
+   *
+   * The same idea works on the other axis. The film opens tall, filling most of
+   * the screen, and gives up its HEIGHT as you scroll: it shrinks from the
+   * bottom up until it is the wide band that labels the row, and the cards it
+   * was covering are revealed underneath. Same story, rotated ninety degrees.
+   *
+   * `--collapse` drives it exactly as it does on desktop, so there is one
+   * variable and one timeline for both, and the JS only has to decide which
+   * ScrollTrigger to build.
+   *
+   * The section is pinned for the length of the move — the one place on this
+   * page where that is worth the scroll it costs, because the whole point is
+   * that the film shrinks *in place* rather than sliding up the screen while it
+   * does it. See the note in FeaturedTrips.jsx about why the desktop version
+   * deliberately does not pin. */
   @media (max-width: 1199px) {
-    --collapse: 1 !important;
-
     &__grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: 28px;
+      gap: calc(12px + (var(--collapse) * 16px));
     }
 
     &__reel {
-      /* Stacked, so there is no second column to match — a 16:9 band reads
-         better than a card-height one at full width. */
-      height: auto;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: auto;
+      /* From most of the screen down to a 16:9 band. Both ends are computed
+         from the reel's own width, so the finished state is the same shape at
+         every viewport rather than a height that happens to suit one phone. */
+      height: calc(
+        (var(--reel-tall) * (1 - var(--collapse))) +
+        (var(--reel-short) * var(--collapse))
+      );
+      min-height: 0;
+    }
+
+    /* Measured from the element in JS — a percentage of its own width cannot be
+       used inside calc against a viewport unit, and 16:9 of the reel's width is
+       the only correct short height. */
+    --reel-tall: 68svh;
+    --reel-short: 210px;
+
+    /* The cards arrive as the film gets out of their way, rather than being
+       there the whole time behind it. */
+    &__rail {
+      opacity: calc(0.25 + (var(--collapse) * 0.75));
     }
 
     &__rail {

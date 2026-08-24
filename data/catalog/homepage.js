@@ -282,19 +282,19 @@ export const supportNotes = [
   {
     id: 1,
     icon: "coach",
-    title: "Who runs your day",
+    title: "Licensed operators",
     text: "Every booking goes to a licensed operator — a dropzone, a flying school, a dive centre or a mountain guide. We book the slot, brief you and stay reachable throughout."
   },
   {
     id: 2,
     icon: "cloudy",
-    title: "If the weather turns",
+    title: "Free weather reschedule",
     text: "Nothing runs in unsafe conditions — not a load, not a launch, not a boat. If your slot is held you take the next window that day, or move to another date at no cost."
   },
   {
     id: 3,
     icon: "refund",
-    title: "Paying and cancelling",
+    title: "Pay on the day",
     text: "No advance payment — you pay on the day. Most bookings can be moved or cancelled free up to 24 hours before your slot."
   }
 ];

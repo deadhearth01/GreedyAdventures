@@ -18,12 +18,12 @@ const BlockGuide = ({ items = whyChooseUs.reasons }) => (
            section ran for two screens. Three across at every width keeps it to
            two rows — the composition the client asked for — and the type below
            comes down to suit the narrower column. */
-        className="col-lg-4 col-4"
+        className="col-lg-4 col-4 blockGuide__col"
         key={item.id}
         data-aos="fade"
         data-aos-delay={(i + 1) * 100}
       >
-        <div className="text-center">
+        <div className="text-center blockGuide__item">
           <HandIcon
             name={item.icon}
             size={52}
