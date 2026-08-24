@@ -777,3 +777,62 @@
     min-height: 44px;
   }
 }
+
+/* -----------------------------------------------------------------------------
+ * THE LEGAL PAGES' SIDEBAR
+ *
+ * Terms, cancellations and privacy were one page. Splitting them is right —
+ * each answers a different question and the cancellation policy in particular
+ * is the one people actually go looking for — but three pages in a footer are
+ * three dead ends unless each one can reach the other two.
+ *
+ * So the panel carries the siblings above the section list, with the current
+ * page marked and not a link. Same panel the contents list already sat in.
+ * -------------------------------------------------------------------------- */
+
+.legalNav {
+  padding: 30px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--color-border);
+
+  /* Sticks while the policy scrolls past. These pages are long and the whole
+     point of the contents list is to be reachable from the middle of one. */
+  position: sticky;
+  top: 110px;
+
+  &__siblings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  &__sibling {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: var(--r-full);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-light-1);
+    background: var(--color-light-2);
+
+    &:hover {
+      color: var(--color-blue-1);
+    }
+
+    /* The page you are on is a label, not a link — it is rendered as a span, so
+       this only ever styles something unclickable. */
+    &.is-current {
+      background: color-opac(blue-1, 0.08);
+      color: var(--color-blue-1);
+    }
+  }
+
+  @media (max-width: 991px) {
+    position: static;
+  }
+}

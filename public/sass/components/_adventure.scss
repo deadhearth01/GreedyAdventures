@@ -270,3 +270,19 @@
     color: var(--color-dark-1) !important;
   }
 }
+
+/* THE GEAR BAND'S CORNERS
+   `.section-bg__item -mx-20` is inset 20px from each edge rather than run
+   full-bleed, and the token comment in _variables.scss is specific about which
+   of those two things gets a radius: a full-bleed band never does, because it
+   has no visible corner to round. This one does have corners — and it was
+   sitting directly above the closing panel, which is 20px rounded, so two
+   stacked panels of the same width disagreed about whether they were cards.
+
+   Same radius as the panel below it. If this band is ever made genuinely
+   full-bleed, take this back off. */
+.adventureGearBand {
+  .section-bg__item {
+    border-radius: var(--r-lg);
+  }
+}

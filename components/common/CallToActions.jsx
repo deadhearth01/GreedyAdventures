@@ -1,3 +1,5 @@
+import NewsletterForm from "@/components/common/NewsletterForm";
+
 const CallToActions = () => {
   return (
     <section className="layout-pt-md layout-pb-md bg-dark-2">
@@ -21,23 +23,7 @@ const CallToActions = () => {
           {/* End .col */}
 
           <div className="col-auto">
-            <div className="single-field -w-410 d-flex x-gap-10 y-gap-20">
-              <div>
-                <input
-                  className="bg-white h-60"
-                  type="text"
-                  placeholder="Your Email"
-                />
-              </div>
-              {/* End email input */}
-
-              <div>
-                <button className="button -md h-60 bg-blue-1 text-white">
-                  Subscribe
-                </button>
-              </div>
-              {/* End subscribe btn */}
-            </div>
+            <NewsletterForm />
           </div>
           {/* End .col */}
         </div>

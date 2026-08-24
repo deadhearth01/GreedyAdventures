@@ -70,7 +70,7 @@ const content = {
       {
         id: 1,
         label: "Privacy",
-        href: "/terms"
+        href: "/privacy"
       },
       {
         id: 2,
@@ -80,7 +80,7 @@ const content = {
       {
         id: 3,
         label: "Cancellations",
-        href: "/terms"
+        href: "/cancellations"
       }
     ]
   },

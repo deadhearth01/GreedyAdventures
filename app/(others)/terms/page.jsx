@@ -1,13 +1,15 @@
 import CallToActions from "@/components/common/CallToActions";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
-import TermsConent from "@/components/common/TermsConent";
+import LegalContent from "@/components/common/LegalContent";
+import { LEGAL_PAGES } from "@/lib/legal";
 import PageHero from "@/components/common/PageHero";
 
+import { terms } from "@/data/catalog/pages";
+
 export const metadata = {
-  title: "Terms and conditions | Greedy Adventures",
-  description:
-    "Booking and payment, cancellations and weather, and the requirements for jumping with us.",
+  title: terms.seo_title,
+  description: terms.seo_description,
 };
 
 const Terms = () => {
@@ -31,9 +33,11 @@ const Terms = () => {
 
       <section className="layout-pt-lg layout-pb-lg">
         <div className="container">
-          <div className="tabs js-tabs">
-            <TermsConent />
-          </div>
+          <LegalContent
+            sections={terms.blocks.find((b) => b.type === "prose")?.sections ?? []}
+            siblings={LEGAL_PAGES}
+            current="/terms"
+          />
         </div>
       </section>
       {/* End terms section */}

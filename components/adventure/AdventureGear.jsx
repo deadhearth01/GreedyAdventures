@@ -16,7 +16,7 @@ const AdventureGear = ({ heading, intro, items = [] }) => {
   if (items.length === 0) return null;
 
   return (
-    <section className="section-bg layout-pt-lg layout-pb-lg">
+    <section className="section-bg adventureGearBand layout-pt-lg layout-pb-lg">
       <div className="section-bg__item -mx-20 bg-light-2" />
 
       <div className="container">
