@@ -1167,3 +1167,37 @@
     color: var(--color-light-1);
   }
 }
+
+/* -----------------------------------------------------------------------------
+ * THE BOOKING PANEL ON A PHONE
+ *
+ * On a desktop this is a 360px card pinned beside a wide column of detail, and
+ * left-aligning it is right — it lines up with the text it sits next to.
+ *
+ * On a phone there is nothing beside it. It becomes a full-width panel with a
+ * price, a duration, a full-width button and two short lines, and left-aligned
+ * that reads as a fragment of a wider layout: three short strings hugging the
+ * left edge of a 366px box with most of the width empty to their right.
+ *
+ * Centred, the panel reads as its own object — which on a phone is exactly what
+ * it is, and what everything around it (the section headings, the intro, the
+ * gear cards) already does.
+ *
+ * The "things included" disclosure at the foot centres with them; it is a link
+ * in a row with an icon, so the row itself has to be told, not just the text.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+  .js-pin-content {
+    .px-30.py-30 {
+      text-align: center;
+      padding-inline: 20px !important;
+    }
+
+    /* The price line is "From" and the figure in one flow, so centring the
+       block centres the pair together rather than stacking them. */
+    .detailDisclosure {
+      justify-content: center;
+    }
+  }
+}

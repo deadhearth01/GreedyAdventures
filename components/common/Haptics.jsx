@@ -34,33 +34,31 @@ import { useWebHaptics } from "web-haptics/react";
  * and a device without a motor loses a nicety, not a feature.
  * -------------------------------------------------------------------------- */
 
-/* Ordered: the first match wins, so the specific things are listed before the
-   general ones. A carousel arrow is also a `.button`, and it should feel like
-   an arrow. */
+/* WHAT COUNTS AS TAPPABLE
+   Broad on purpose. The first version listed component classes, which meant a
+   plain <a> in a paragraph, a <summary>, a checkbox in the filter sidebar and
+   any button the template renders without a `.button` class all felt dead while
+   the ones beside them did not — worse than no feedback, because it reads as
+   half-broken rather than absent.
+
+   Anything a person can press gets an answer now. Weight is still chosen by
+   what the control does; the fallback for "interactive but unrecognised" is a
+   light tick rather than nothing. */
 const WEIGHTS = [
   ["selection", [
     ".sectionHead__arrow",
     ".swiper-pagination-bullet",
     ".dropdown-menu button",
     ".blogFilters__pill",
-    ".sidebar input[type='checkbox']",
     ".sidebar label",
+    ".sidebar input",
+    "input[type='checkbox']",
+    "input[type='radio']",
+    "label",
     ".termsNav__link",
     ".legalNav__sibling",
-  ]],
-  ["light", [
-    ".slick_arrow",
-    ".listingSearch__clear",
-    ".js-country-prev", ".js-country-next",
-    ".js-tour-prev_active", ".js-tour-next_active",
-    ".js-course-prev", ".js-course-next",
-    ".js-tour-type-prev", ".js-tour-type-next",
-    "[data-bs-dismiss]",
-    ".header__menuToggle",
-    ".ps-menu-button",
-    ".accordion__button",
-    ".reviewCard--interactive",
-    ".scrollTop",
+    "summary",
+    "[role='tab']",
   ]],
   ["medium", [
     ".button",
@@ -68,35 +66,54 @@ const WEIGHTS = [
     ".citiesCard",
     ".tourTypeCard",
     ".blogCard",
-    ".igReel",
     ".postCard",
+    ".igReel",
+    ".listingResult",
+    ".gearCard",
     "a[href^='https://wa.me']",
     "a[href^='tel:']",
     "a[href^='mailto:']",
+    "button[type='submit']",
+  ]],
+  /* Everything else that can be pressed. Last, so the specific rules above win
+     — a carousel arrow is also a <button> and should feel like an arrow. */
+  ["light", [
+    "a[href]",
+    "button",
+    "[role='button']",
+    "[data-bs-toggle]",
+    "[data-bs-dismiss]",
+    ".ps-menu-button",
+    ".slick_arrow",
+    ".scrollTop",
+    "input[type='search']",
+    "select",
   ]],
 ];
 
 const Haptics = () => {
-  const { trigger, isSupported } = useWebHaptics();
+  const { trigger } = useWebHaptics();
 
   useEffect(() => {
-    if (!isSupported) return;
-
-    /* Someone who has asked the system to reduce motion has usually asked for
-       less of everything physical. Respecting it here costs nothing. */
+    /* NOT gated on `isSupported` at mount.
+       The library resolves it once, from `typeof navigator.vibrate`, and a
+       false there used to make this whole effect return early — so the
+       listener was never attached at all. Attaching it regardless costs one
+       passive listener; `trigger` is a no-op where there is no motor, which is
+       the correct behaviour anyway. */
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    /* pointerdown, not click: the tick should land when the finger goes down,
-       which is when the person expects the response. On click it arrives after
-       the browser has resolved the tap and reads as lag. */
+    /* A mouse has no hand to talk to. `hover: none` is the query that means
+       "this device has no pointer", which is the honest test — rather than
+       inspecting pointerType per event and guessing. */
+    const touchOnly = window.matchMedia("(hover: none), (pointer: coarse)");
+
     const onPointerDown = (event) => {
-      if (event.pointerType === "mouse") return;
+      if (!touchOnly.matches) return;
 
       const target = event.target;
       if (!(target instanceof Element)) return;
 
-      /* Nothing for a disabled control — it did not do anything, and telling
-         the hand otherwise is a small lie. */
       if (target.closest("[disabled], [aria-disabled='true']")) return;
 
       for (const [weight, selectors] of WEIGHTS) {
@@ -109,7 +126,7 @@ const Haptics = () => {
 
     document.addEventListener("pointerdown", onPointerDown, { passive: true });
     return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, [isSupported, trigger]);
+  }, [trigger]);
 
   return null;
 };
