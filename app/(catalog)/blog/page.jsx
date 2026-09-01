@@ -15,14 +15,17 @@ import BlogIndex from "@/components/blog/BlogIndex";
 import { site } from "@/data/catalog";
 import { pageHeadings } from "@/data/catalog/navigation";
 import { buildHref, getBlogPosts } from "@/lib/catalog";
+import { pageMeta } from "@/lib/seo";
 
 const heading = pageHeadings.blog;
 
-export const metadata = {
-  title: `${heading.title} | ${site.brand.title_suffix}`,
+export const metadata = pageMeta({
+  title: heading.title,
   description:
     "Guides, costs and destination breakdowns from the Greedy Adventures instructors.",
-};
+  path: "/blog",
+  image: "/img/blog/hero-1200.jpg",
+});
 
 const BlogIndexPage = () => {
   /* Featured first, then newest. The lead slot on the page is whatever comes
@@ -37,7 +40,6 @@ const BlogIndexPage = () => {
 
   return (
     <>
-      <div className="header-margin" />
       <SiteHeader />
 
       {/* The hero. A blog that opens on a centred heading and a row of cards

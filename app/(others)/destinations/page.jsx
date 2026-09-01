@@ -33,6 +33,7 @@ import PageHero from "@/components/common/PageHero";
 
 import { img } from "@/data/catalog/_helpers";
 import { pageHeadings } from "@/data/catalog/navigation";
+import { pageMeta } from "@/lib/seo";
 import {
   buildHref,
   getCountries,
@@ -42,11 +43,13 @@ import {
 
 const heading = pageHeadings.destinations;
 
-export const metadata = {
-  title: "Dropzones and destinations | Greedy Adventures",
+export const metadata = pageMeta({
+  title: "Dropzones and destinations",
   description:
     "Every dropzone, mountain and dive site we run from — what flies at each one, and when to go.",
-};
+  path: "/destinations",
+  image: "/img/client/dropzone-1200.jpg",
+});
 
 const Destinations = () => {
   /* Countries in catalogue order, each with the destinations that belong to it.
@@ -63,7 +66,6 @@ const Destinations = () => {
 
   return (
     <>
-      <div className="header-margin" />
       <SiteHeader />
 
       <PageHero

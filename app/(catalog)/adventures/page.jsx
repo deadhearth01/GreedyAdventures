@@ -11,21 +11,22 @@ import { site } from "@/data/catalog";
 import { pageHeadings } from "@/data/catalog/navigation";
 import { img } from "@/data/catalog/_helpers";
 import { STATUS, buildHref, getAdventures } from "@/lib/catalog";
+import { pageMeta } from "@/lib/seo";
 
 const heading = pageHeadings.adventures;
 
-export const metadata = {
-  title: `${heading.title} | ${site.brand.title_suffix}`,
+export const metadata = pageMeta({
+  title: heading.title,
   description:
     "Skydiving today, with paragliding, scuba and snowboarding on the way.",
-};
+  path: "/adventures",
+});
 
 const AdventuresIndex = () => {
   const adventures = getAdventures();
 
   return (
     <>
-      <div className="header-margin" />
       <SiteHeader />
 
       {/* Four pictures rather than one.

@@ -34,6 +34,7 @@ import BlockGuide from "@/components/block/BlockGuide";
 import Testimonial from "@/components/home/home-5/Testimonial";
 import Blog3 from "@/components/blog/Blog3";
 import ScrollerNav from "@/components/common/ScrollerNav";
+import HandIcon from "@/components/icons/HandIcon";
 
 import { site } from "@/data/catalog";
 import {
@@ -43,6 +44,7 @@ import {
   whyChooseUs,
 } from "@/data/catalog/homepage";
 import { img } from "@/data/catalog/_helpers";
+import { pageMeta } from "@/lib/seo";
 import {
   STATUS,
   buildHref,
@@ -59,10 +61,14 @@ import {
   toTourView,
 } from "@/lib/catalog";
 
-export const metadata = {
+/* The homepage is served from app/page.jsx, which renders this component.
+   Canonical points at "/" from both, so the two paths are never counted as two
+   pages with the same content. */
+export const metadata = pageMeta({
   title: `${site.brand.name} — ${site.brand.tagline}`,
   description: site.brand.description,
-};
+  path: "/",
+});
 
 /**
  * Carousel controls — arrows and dots.
@@ -110,11 +116,16 @@ const CarouselNav = ({ prev, next, pag }) => (
  * `prev` and `next` are class names rather than refs because that is the
  * contract Swiper's navigation option already uses throughout this file.
  */
-const SectionHead = ({ section, prev, next, scroller }) => (
+const SectionHead = ({ section, prev, next, scroller, icon }) => (
   <div className="row y-gap-20 justify-between items-end sectionHead">
     <div className="col-auto">
       <div className="sectionTitle -md">
-        <h2 className="sectionTitle__title">{section.title}</h2>
+        <h2 className="sectionTitle__title">
+          {icon && (
+            <HandIcon name={icon} size={30} className="sectionTitle__icon" />
+          )}
+          <span>{section.title}</span>
+        </h2>
         <p className="sectionTitle__text mt-5 sm:mt-0">{section.subtitle}</p>
       </div>
     </div>
@@ -243,6 +254,7 @@ const Home = () => {
           <div className="container">
             <SectionHead
               section={sections.featured_adventures}
+              icon="compass"
               prev="js-tour-type-prev"
               next="js-tour-type-next"
             />
@@ -261,6 +273,7 @@ const Home = () => {
           <div className="container">
             <SectionHead
               section={sections.countries}
+              icon="worldMap"
               prev="js-country-prev"
               next="js-country-next"
             />
@@ -282,6 +295,7 @@ const Home = () => {
           <div className="container">
             <SectionHead
               section={sections.featured_experiences}
+              icon="parachute"
               prev="js-tour-prev_active"
               next="js-tour-next_active"
             />
@@ -342,6 +356,7 @@ const Home = () => {
           <div className="container">
             <SectionHead
               section={sections.learn}
+              icon="diploma"
               prev="js-course-prev"
               next="js-course-next"
             />
@@ -367,7 +382,7 @@ const Home = () => {
       {sections.shop && products.length > 0 && (
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
-            <SectionHead section={sections.shop} scroller="shopRow" />
+            <SectionHead section={sections.shop} icon="tshirt" scroller="shopRow" />
             <div className="row y-gap-30 pt-40 mobileScroller" id="shopRow">
               {products.slice(0, sections.shop.limit).map((product) => (
                 <div className="col-lg-3 col-sm-6" key={product.id}>
@@ -398,7 +413,7 @@ const Home = () => {
       {sections.blog && posts.length > 0 && (
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
-            <SectionHead section={sections.blog} scroller="guidesRow" />
+            <SectionHead section={sections.blog} icon="openBook" scroller="guidesRow" />
             <div className="row y-gap-30 pt-40 mobileScroller" id="guidesRow">
               <Blog3 items={posts} limit={sections.blog.limit} />
             </div>
@@ -415,7 +430,14 @@ const Home = () => {
               <div className="row justify-center text-center">
                 <div className="col-auto">
                   <div className="sectionTitle -md">
-                    <h2 className="sectionTitle__title">{sections.trust.title}</h2>
+                    <h2 className="sectionTitle__title -centred">
+                      <HandIcon
+                        name="shield"
+                        size={30}
+                        className="sectionTitle__icon"
+                      />
+                      <span>{sections.trust.title}</span>
+                    </h2>
                     <p className="sectionTitle__text mt-5 sm:mt-0">
                       {sections.trust.subtitle}
                     </p>
@@ -438,7 +460,14 @@ const Home = () => {
               <div className="row justify-center text-center">
                 <div className="col-auto">
                   <div className="sectionTitle -md">
-                    <h2 className="sectionTitle__title">What our jumpers say</h2>
+                    <h2 className="sectionTitle__title -centred">
+                      <HandIcon
+                        name="quote"
+                        size={28}
+                        className="sectionTitle__icon"
+                      />
+                      <span>What our jumpers say</span>
+                    </h2>
                     <p className="sectionTitle__text mt-5 sm:mt-0">
                       First-timers and students, after they landed
                     </p>

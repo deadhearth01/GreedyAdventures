@@ -13,6 +13,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import CallToActions from "@/components/common/CallToActions";
+import PageHero from "@/components/common/PageHero";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Blog3 from "@/components/blog/Blog3";
@@ -28,6 +29,7 @@ import {
   getPostsByAdventure,
 } from "@/lib/catalog";
 import { waLink } from "@/lib/whatsapp";
+import { pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return allTokens("adventure").map((token) => ({ token }));
@@ -38,10 +40,12 @@ export async function generateMetadata(props) {
   const adventure = findByToken(token, "adventure");
   if (!adventure) return {};
 
-  return {
-    title: `Learn ${adventure.name} | ${site.brand.title_suffix}`,
+  return pageMeta({
+    title: `Learn ${adventure.name}`,
     description: `${adventure.name} courses with Greedy Adventures.`,
-  };
+    path: `/learn/${adventure.slug}-a${adventure.id}`,
+    image: `/img/adventures/${adventure.slug}-hero-1200.jpg`,
+  });
 }
 
 const LearnAdventure = async (props) => {
@@ -63,47 +67,28 @@ const LearnAdventure = async (props) => {
 
   return (
     <>
-      <div className="header-margin" />
       <SiteHeader />
 
       {/* The adventure's own photograph, same treatment as its /adventures page.
-          This was the last route still opening on a grey band — and it is the
-          page someone lands on having decided to learn this sport, which is the
-          least appropriate place on the site for a heading with nothing behind
-          it. */}
-      <section className="listingHero listingHero--adventure">
-        <picture>
-          <source
-            type="image/webp"
-            srcSet={`/img/adventures/${adventure.slug}-hero.webp`}
-          />
-          <img
-            src={`/img/adventures/${adventure.slug}-hero.jpg`}
-            alt=""
-            className="listingHero__image"
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="listingHero__scrim" />
-
-        <div className="container">
-          <div className="listingHero__copy">
-            <div className="listingHero__crumbs">
-              <Link href="/">Home</Link>
-              <span className="listingHero__sep">&rsaquo;</span>
-              <Link href="/learn">Learn</Link>
-              <span className="listingHero__sep">&rsaquo;</span>
-              <span>{adventure.name}</span>
-            </div>
-            <h1 className="listingHero__title">Learn {adventure.name}</h1>
-            <p className="listingHero__subtitle">
-              {courses.length > 0
-                ? `${courses.length} ${courses.length === 1 ? "course" : "courses"} — ${adventure.tagline}`
-                : adventure.tagline}
-            </p>
-          </div>
-        </div>
-      </section>
+          This was the last route still writing its own hero markup, which is
+          precisely how the six openings this component was built to unify drift
+          apart again — it kept the crumb inside the image and the old bottom-
+          anchored copy while every other page moved to the immersive opening. */}
+      <PageHero
+        title={`Learn ${adventure.name}`}
+        subtitle={
+          courses.length > 0
+            ? `${courses.length} ${courses.length === 1 ? "course" : "courses"} — ${adventure.tagline}`
+            : adventure.tagline
+        }
+        image={`/img/adventures/${adventure.slug}-hero`}
+        variant="adventure"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Learn", href: "/learn" },
+          { label: adventure.name },
+        ]}
+      />
 
       <section className="layout-pt-md layout-pb-lg">
         <div className="container">

@@ -10,23 +10,63 @@
  * The highlights are the emotional half of the pitch and the inclusions are the
  * factual half. Keeping them apart lets someone skim the reasons to want this
  * without wading through what is in the box.
+ *
+ * STACKED, NOT SIDE BY SIDE.
+ * These were two columns — the paragraph on the left, the highlights on the
+ * right. Two things were wrong with that and only one of them was fixable by
+ * changing the split:
+ *
+ *   The columns are different lengths and always will be. The overview is one
+ *   paragraph and the highlights are four one-line bullets, so whichever is
+ *   shorter leaves a block of empty page beside it — and because the row
+ *   stretches, that hole is inside the section rather than after it.
+ *
+ *   Side by side, the highlights read as an aside. They are not: they are the
+ *   argument for this package over the two next to it, and they are the part of
+ *   the section most likely to be the reason someone books. Underneath the
+ *   paragraph, at full width, they are the thing you arrive at rather than the
+ *   thing in the margin.
+ *
+ * Full width also lets each bullet sit on one line instead of wrapping in a
+ * 600px column, which is what turns four bullets into eight lines of text.
  * -------------------------------------------------------------------------- */
 
+import HandIcon from "@/components/icons/HandIcon";
+import { pointIcon } from "@/lib/pointIcon";
+
 const Overview = ({ tour }) => (
-  <div className="row x-gap-40 y-gap-30">
+  <div className="row y-gap-40">
     {tour?.overview && (
-      <div className="col-lg-7">
-        <p className="text-dark-1 text-15 lh-19">{tour.overview}</p>
+      <div className="col-12">
+        {/* A measure, not the full 1296px of the container. Prose set edge to
+            edge on a wide screen runs to about 180 characters a line, which is
+            three times what anyone reads comfortably — the eye loses the start
+            of the next line. The bullets below are short and take the full
+            width; only the paragraph needs holding back. */}
+        <p className="detailProse">{tour.overview}</p>
       </div>
     )}
 
     {tour?.highlights?.length > 0 && (
-      <div className="col-lg-5">
-        <h4 className="text-16 fw-500 mb-15">Why people pick this one</h4>
-        <ul className="factList">
+      <div className="col-12">
+        {/* The sub-headings on this page carry a mark for the same reason the
+            section headings do — see the note on Section in _DetailPage. This
+            one is a thumbs-up because the list under it is the only part of the
+            page written as opinion rather than fact. */}
+        <h4 className="subHead">
+          <HandIcon name="thumbsUp" size={24} className="subHead__icon" />
+          <span>Why people pick this one</span>
+        </h4>
+        <ul className="factList factList--tree">
           {tour.highlights.map((item) => (
             <li className="factList__row" key={item}>
-              <i className="icon-check text-10 factList__tick" />
+              <span className="factList__mark">
+                <HandIcon
+                  name={pointIcon(item) || "solidCheck"}
+                  size={pointIcon(item) ? 24 : 14}
+                  className={pointIcon(item) ? undefined : "factList__tick"}
+                />
+              </span>
               <span>{item}</span>
             </li>
           ))}

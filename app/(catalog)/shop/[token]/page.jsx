@@ -14,8 +14,16 @@ import SiteFooter from "@/components/layout/SiteFooter";
 
 import { site } from "@/data/catalog";
 import { formatPrice, img } from "@/data/catalog/_helpers";
-import { allTokens, displayPrice, findByToken, hasPriceRange } from "@/lib/catalog";
+import {
+  allTokens,
+  buildHref,
+  displayPrice,
+  findByToken,
+  hasPriceRange,
+} from "@/lib/catalog";
 import { waLink } from "@/lib/whatsapp";
+import JsonLd from "@/components/common/JsonLd";
+import { breadcrumbLd, pageMeta, productLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return allTokens("shop_product").map((token) => ({ token }));
@@ -25,10 +33,13 @@ export async function generateMetadata(props) {
   const { token } = await props.params;
   const product = findByToken(token, "shop_product");
   if (!product) return {};
-  return {
-    title: `${product.seo_title || product.title} | ${site.brand.title_suffix}`,
+  return pageMeta({
+    title: product.seo_title || product.title,
     description: product.seo_description,
-  };
+    path: buildHref("shop_product", product),
+    image: img(product.images_json?.[0]?.file, "square"),
+    type: "article",
+  });
 }
 
 const ShopProduct = async (props) => {
@@ -40,6 +51,34 @@ const ShopProduct = async (props) => {
 
   return (
     <>
+      {/* A shop item is a Product with a price, which is exactly the shape
+          schema.org was designed for. `displayPrice` returns a formatted
+          string with a symbol in it, so the offer is built from the raw
+          `product.price` and the site's display currency instead — the same
+          pair the listing card prints. */}
+      <JsonLd
+        data={[
+          productLd({
+            tour: {
+              title: product.title,
+              subtitle: product.subtitle || product.short_description,
+              overview: product.description,
+              price: product.price,
+              rating: null,
+            },
+            path: buildHref("shop_product", product),
+            images: (product.images_json || [])
+              .map((i) => img(i.file, "square"))
+              .filter(Boolean),
+          }),
+          breadcrumbLd([
+            { label: "Home", href: "/" },
+            { label: "Shop", href: "/shop" },
+            { label: product.title },
+          ]),
+        ]}
+      />
+
       <div className="header-margin" />
       <SiteHeader />
 

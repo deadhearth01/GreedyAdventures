@@ -681,6 +681,81 @@
     font-size: var(--t-h1);
   }
 
+  /* ---------------------------------------------------------------------------
+   * THE IMMERSIVE HERO ON A PHONE
+   *
+   * Everything above compressed the phone hero to ~300px, and the reasoning
+   * still holds for a hero that is a band inside the layout: 490px of picture
+   * before a word of content is most of the screen spent on nothing.
+   *
+   * It does not hold for a hero that IS the opening. The client's reference
+   * gives roughly 64% of a 393x852 screen to the photograph, and it works
+   * because the picture is the content there — the page is not delayed by it,
+   * the page starts with it. Compressing this one back to 300px would leave
+   * the header floating in the top 84px of a 300px band, which is the strip
+   * problem the desktop rule already avoids.
+   *
+   * So: taller than a listing band, shorter than the reference, with a floor so
+   * a landscape phone does not flatten it to a letterbox.
+   *
+   * Three deliberate differences from the desktop version, all from the
+   * client's mobile reference rather than invented:
+   *
+   *   The title is left-aligned and low, not centred. Centred type in a narrow
+   *   column wraps to three or four ragged lines that no longer read as one
+   *   title; left-aligned and bottom-anchored gives it an edge to sit on.
+   *
+   *   The subtitle is gone. Asked for directly — "only heading no description".
+   *   It is a phone: the sentence under the title costs three lines of a screen
+   *   that has already spent half of itself on a photograph, and the page's
+   *   first real paragraph is one scroll away.
+   *
+   *   The button a page passes as children stays. /become-expert's "Get in
+   *   touch" is an action, not description, and it is the reason someone opened
+   *   that page.
+   * ------------------------------------------------------------------------ */
+  .listingHero--immersive,
+  .listingHero--immersive.listingHero--adventure {
+    min-height: clamp(360px, 56svh, 520px);
+    align-items: flex-end;
+    text-align: left;
+  }
+
+  .listingHero--immersive .listingHero__copy {
+    max-width: none;
+    margin: 0;
+    padding-bottom: clamp(26px, 6vw, 44px);
+  }
+
+  .listingHero--immersive .listingHero__title,
+  .listingHero--immersive.listingHero--adventure .listingHero__title {
+    /* Its own ramp rather than --t-display or --t-h1. Both of those are tuned
+       for a title with a whole desktop column to run across; at 393px they set
+       "Adventure trips in India" at a size that breaks it over three lines. */
+    font-size: clamp(30px, 8.5vw, 44px);
+  }
+
+  .listingHero--immersive .listingHero__subtitle {
+    display: none;
+  }
+
+  .listingHero--immersive .button {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* The bottom half of the frame carries the title now, so the veil weights
+     toward the foot rather than sitting evenly — the same reasoning as the
+     desktop rule, inverted because the copy moved. */
+  .listingHero--immersive .listingHero__scrim {
+    background: linear-gradient(
+      to top,
+      rgba(5, 16, 54, 0.72) 0%,
+      rgba(5, 16, 54, 0.34) 52%,
+      rgba(5, 16, 54, 0.18) 100%
+    );
+  }
+
   /* The plain variant has no photograph, so it is padding rather than height —
      bringing it closer to the others without inventing an image for it. */
   .listingHero--plain {
@@ -1199,5 +1274,57 @@
     .detailDisclosure {
       justify-content: center;
     }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * THE BREADCRUMB BAND ON A PHONE
+ *
+ * A three-level trail — house > Adventures > Snowboarding — is about 210px, so
+ * it fits at 390 and stops fitting the moment a destination name is long. It
+ * scrolls sideways rather than wrapping to a second line: a wrapped trail reads
+ * as two separate rows of links and doubles the height of a band whose whole
+ * job is to be a thin strip.
+ *
+ * `justify-content` has to become flex-start when it scrolls. Centred content
+ * inside an overflowing flex row is the well-known case where the first item is
+ * pushed off the left edge and cannot be scrolled back to.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .pageCrumbs__list {
+    flex-wrap: nowrap;
+    /* Centred, as the reference has it — a two- or three-step trail fits at
+       390px with room to spare. `safe` is the guard for the day it does not:
+       centred content in an overflowing flex row pushes its first item off the
+       left edge with no way to scroll back to it, and `safe` falls back to
+       flex-start exactly in that case. The plain `center` above it is the
+       fallback for a browser that does not know the keyword — an unsupported
+       value drops the whole declaration, not just the keyword. */
+    justify-content: center;
+    justify-content: safe center;
+    overflow-x: auto;
+    padding: 10px 0;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pageCrumbs__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pageCrumbs__item {
+    flex: 0 0 auto;
+  }
+
+  .pageCrumbs__link,
+  .pageCrumbs__current {
+    font-size: 13px;
+    /* Tall enough to be a target without making the band taller — the negative
+       margin gives the padding back to the layout. */
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-top: -6px;
+    margin-bottom: -6px;
   }
 }

@@ -346,6 +346,217 @@
 }
 
 /* -----------------------------------------------------------------------------
+ * THE IMMERSIVE HERO
+ *
+ * The client's reference is weroad.com and the difference from what we had is
+ * structural. Before: a white header bar, then a photograph in a band, then the
+ * page. The image was a component inside the layout, and the layout announced
+ * itself first.
+ *
+ * Now the photograph starts at the top of the viewport and the header floats on
+ * it, so the page opens on the picture. Everything in this block exists to make
+ * that survivable:
+ *
+ *   `padding-top: var(--header-h)` keeps the title clear of a bar that no
+ *   longer takes up any space of its own. --header-h is measured from the real
+ *   element by components/common/HeaderHeight, so this stays right when the bar
+ *   changes height at 767px rather than being 90px everywhere and wrong below
+ *   that.
+ *
+ *   `__topScrim` is the header's ground. A nav is white type over a photograph
+ *   we do not control — the paragliding hero is pale sky at exactly the height
+ *   the menu sits, which is unreadable with no help. The gradient is heaviest
+ *   at the top edge and gone before the title, so it darkens the bar without
+ *   greying the picture.
+ *
+ *   The bottom scrim is much lighter than the old one. The old hero put its
+ *   text at the bottom, so it needed a heavy foot; this one centres the title
+ *   over the middle of the frame, so it needs an even veil instead.
+ *
+ * The header's own colours are keyed off this class — see header.scss. That is
+ * why the hero must be the header's immediate next sibling and why these pages
+ * no longer render `.header-margin`.
+ * -------------------------------------------------------------------------- */
+
+.listingHero--immersive {
+  /* Taller than the old listing hero. A picture that opens the page has to be
+     a picture; at 340px, with the header floating in the top 90 of it, what is
+     left is a strip. */
+  min-height: clamp(440px, 64vh, 660px);
+  align-items: center;
+  padding-top: var(--header-h);
+  text-align: center;
+
+  .listingHero__copy {
+    max-width: 880px;
+    margin: 0 auto;
+    /* Centred vertically, so there is nothing to hold off the bottom edge. */
+    padding-bottom: 0;
+  }
+
+  .listingHero__title {
+    font-size: var(--t-display);
+    /* The reference sets its hero title heavier than its body headings, and it
+       is the one place on the site where that reads as confidence rather than
+       shouting: nothing else is competing with it. */
+    text-wrap: balance;
+  }
+
+  .listingHero__subtitle {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* The type sits in the middle of the frame now, which is the part of a
+     photograph we have least control over — the /learn hero puts the subtitle
+     directly across a skier's back and a spray of white snow. The bottom scrim
+     is deliberately light here (see above), so the words carry their own edge
+     instead. A shadow, not a panel: it costs nothing when the ground is already
+     dark and saves the line when it is not. */
+  .listingHero__title,
+  .listingHero__subtitle {
+    text-shadow: 0 2px 24px rgba(5, 16, 54, 0.5);
+  }
+
+  /* An even veil rather than a foot. See the note above. */
+  .listingHero__scrim {
+    background: linear-gradient(
+      to top,
+      rgba(5, 16, 54, 0.5) 0%,
+      rgba(5, 16, 54, 0.28) 40%,
+      rgba(5, 16, 54, 0.22) 100%
+    );
+  }
+
+  .listingHero__topScrim {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    /* The bar plus enough beyond it that the gradient has somewhere to fade.
+       Ending it at the bar's own height puts a visible horizontal edge across
+       the photograph. */
+    height: calc(var(--header-h) + 120px);
+    /* HEAVY WHERE THE TYPE IS, AND ONLY THERE.
+       The first pass ran 0.66 → 0 across the whole strip, which meant the menu
+       — which sits in the middle of the bar, not at its top edge — was reading
+       against about 0.45. Over the trips hero, which is bright turquoise water
+       at exactly that height, that is not enough and the nav "mixed into the
+       photo".
+
+       So the gradient now holds near-full strength through the bar's own height
+       and does all its fading below it. Same visual weight on the photograph
+       overall, concentrated where it is doing work. The stops are in terms of
+       --header-h rather than percentages, so it stays aligned to the bar at the
+       height the bar actually is. */
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 16, 54, 0.78) 0%,
+      rgba(5, 16, 54, 0.62) calc(var(--header-h) * 0.7),
+      rgba(5, 16, 54, 0.34) var(--header-h),
+      rgba(5, 16, 54, 0) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* The collage's four hard-edged crops are busier behind centred type than one
+     photograph is, so it keeps a heavier veil. */
+  &.listingHero--collage .listingHero__scrim {
+    background: linear-gradient(
+      to top,
+      rgba(5, 16, 54, 0.66) 0%,
+      rgba(5, 16, 54, 0.46) 44%,
+      rgba(5, 16, 54, 0.4) 100%
+    );
+  }
+
+  /* Anything the page passes as children — /become-expert's "Get in touch" —
+     centres with the rest rather than hanging off the left edge. */
+  .button {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * THE BREADCRUMB BAND
+ *
+ * Out of the hero and under it, on white.
+ *
+ * Inside the hero it was 13px of 75%-opacity white over a photograph, which is
+ * the least legible thing the site rendered — and it was competing with the one
+ * element the hero exists to show. A trail is navigation, not atmosphere: it
+ * wants contrast and a hit area, and it gets both here for free.
+ *
+ * The first crumb is a house glyph rather than the word "Home", which is what
+ * keeps a three-level trail on one line at 390px.
+ * -------------------------------------------------------------------------- */
+
+.pageCrumbs {
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    padding: 14px 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+  }
+
+  &__link,
+  &__current {
+    display: inline-flex;
+    align-items: center;
+    /* The hit area, rather than a bigger font. 14px is the right size for a
+       trail; 18px tall is not the right target. */
+    padding: 6px 4px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  &__link {
+    color: var(--color-light-1);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      color: var(--color-dark-1);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__current {
+    color: var(--color-dark-1);
+    font-weight: 500;
+  }
+
+  &__home {
+    display: block;
+  }
+
+  &__sep {
+    padding: 0 6px;
+    color: var(--color-light-1);
+    opacity: 0.7;
+    /* Decoration between two things that both want to be tappable — a chevron
+       with a hit area of its own eats the gap between them. */
+    pointer-events: none;
+  }
+}
+
+
+/* -----------------------------------------------------------------------------
  * A BLOG ARTICLE
  *
  * The article HTML is exported from the client's CMS and carries h2, h3, p,

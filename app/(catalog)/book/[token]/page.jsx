@@ -10,6 +10,7 @@ import { notFound } from "next/navigation";
 import ListingPage from "../../_ListingPage";
 import { site } from "@/data/catalog";
 import { emptyStates } from "@/data/catalog/filters";
+import { pageMeta } from "@/lib/seo";
 import {
   buildBookHref,
   buildHref,
@@ -43,10 +44,12 @@ export async function generateMetadata(props) {
   if (!adventure) return {};
 
   const where = country ? ` in ${country.name}` : "";
-  return {
-    title: `${adventure.name}${where} | ${site.brand.title_suffix}`,
+  return pageMeta({
+    title: `${adventure.name}${where}`,
     description: `Book ${adventure.name.toLowerCase()}${where} with Greedy Adventures.`,
-  };
+    path: `/book/${token}`,
+    image: `/img/adventures/${adventure.slug}-hero-1200.jpg`,
+  });
 }
 
 const BookPage = async (props) => {

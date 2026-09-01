@@ -63,8 +63,21 @@ const Header1 = () => {
           <div className="row justify-between items-center">
             <div className="col-auto mobile-col">
               <div className="d-flex items-center">
-                <Link href="/" className="header-logo mr-20">
-                  <img src={site.brand.logo_dark} alt={site.brand.name} />
+                {/* TWO MARKS, ONE SHOWN.
+                    The template stacks a light and a dark logo and fades
+                    between them; both slots used to hold the dark file, which
+                    made the mechanism dead weight. It is needed now: every page
+                    but the homepage opens with this bar floating on a
+                    photograph, where the dark mark is unreadable.
+
+                    `is-logo-dark` is on by default so the dark mark wins
+                    everywhere — a scrolled bar, a white page, the open drawer.
+                    header.scss undoes it in the one state that wants the light
+                    one. Doing it this way round means a page that is not
+                    immersive can never accidentally show a white logo on
+                    white. */}
+                <Link href="/" className="header-logo is-logo-dark mr-20">
+                  <img src={site.brand.logo_light} alt={site.brand.name} />
                   <img src={site.brand.logo_dark} alt="" aria-hidden />
                 </Link>
                 {/* End logo */}

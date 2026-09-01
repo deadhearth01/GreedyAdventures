@@ -75,7 +75,19 @@ const NewsletterForm = () => {
   return (
     <form className="newsletter" onSubmit={onSubmit} noValidate>
       <div className="single-field -w-410 d-flex x-gap-10 y-gap-20">
-        <div>
+        {/* The flag is on this wrapper as well as on the input itself.
+            Password-manager extensions do two different things to an email
+            field, and `suppressHydrationWarning` on the input only covers the
+            first: they add attributes to the <input> (data-sharkid, and so on)
+            AND they insert a sibling element next to it for their own button —
+            <shark-icon-container> in the report we saw. An extra child is a
+            mismatch on the PARENT, which is why the warning kept pointing at
+            this div and not at the input two lines below.
+
+            Nothing here is wrong. The markup React rendered and the markup
+            React found differ because software outside the app edited the page
+            before hydration, which is exactly the case this flag exists for. */}
+        <div suppressHydrationWarning>
           <label className="sr-only" htmlFor="newsletter-email">
             Your email address
           </label>

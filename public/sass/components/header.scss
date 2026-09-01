@@ -859,3 +859,137 @@
     display: none !important;
   }
 }
+
+/* =============================================================================
+ * THE BAR OVER A PHOTOGRAPH
+ * =============================================================================
+ * Every page except the homepage now opens on a full-bleed image with the
+ * header floating on it — see components/common/PageHero. That means the bar
+ * has two appearances rather than one, and which it wears is decided by what is
+ * behind it, not by which page it is on:
+ *
+ *   over the image   transparent, white marks, a white pill
+ *   scrolled past it the white bar it has always been, dark marks
+ *
+ * `:has(+ .listingHero--immersive)` is the whole mechanism. The hero is the
+ * header's immediate next sibling in every page that renders one, so the header
+ * can ask "is there a photograph directly beneath me?" and answer it in CSS.
+ * No prop threaded through fifteen pages, no context, no JS, and no page can
+ * forget to pass it — a page either has an immersive hero or it does not, and
+ * the bar follows automatically.
+ *
+ * The `:not(.-header-5-sticky)` guard is what makes it revert. That class is
+ * added by the component at 10px of scroll, at which point the bar has its own
+ * white ground and the light marks would be white-on-white — the exact bug this
+ * file already documents for the Book a Jump button.
+ *
+ * `:not(.is-menu-opened)` is the same reasoning for the drawer: opening it
+ * forces the bar white, so the marks have to come back to dark with it.
+ * ========================================================================== */
+
+$over-hero: ".header.-type-5:has(+ .listingHero--immersive):not(.-header-5-sticky):not(.is-menu-opened)";
+
+#{$over-hero} {
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+  /* The blur belongs to the translucent white bar below 1199px. Over a
+     photograph there is nothing to frost — it just softens the picture. */
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+
+  /* THE LOGO SWAPS RATHER THAN INVERTS
+     The template already ships the two-image mechanism for this: both marks are
+     stacked and one is faded out. The markup carries `is-logo-dark` so the dark
+     mark is the default everywhere; this is the one place that undoes it. A CSS
+     filter would have been fewer lines and wrong — `invert()` on a two-colour
+     logo does not give you the light version of it, it gives you the negative. */
+  .header-logo {
+    img:nth-child(1) {
+      opacity: 1;
+    }
+
+    img:nth-child(2) {
+      opacity: 0;
+    }
+  }
+
+  /* The menu. `.text-dark-1` is set in the markup as a utility, and utilities
+     in this template are not !important, so a specific enough selector wins
+     without one. */
+  .header-menu .menu__nav > li > a,
+  .header-menu .menu__nav > li > a span,
+  .header-menu .menu__nav > li > a i {
+    color: var(--color-white);
+  }
+
+  /* The current page's mark and the hover mark both draw in `currentColor`, so
+     they follow the rule above with nothing else to do. The active item is the
+     one exception: it is blue, which over a dark photograph is close to
+     invisible. It goes white and keeps its underline to say "you are here". */
+  .header-menu .menu__nav > li.current > a {
+    color: var(--color-white);
+  }
+
+  /* Nothing is drawn behind the type, so the type needs its own edge. A soft
+     shadow rather than a panel: it survives a pale sky — which is exactly what
+     the paragliding hero puts behind the menu — without putting a grey box in
+     the middle of the photograph. */
+  .header-menu .menu__nav > li > a,
+  .header__menuToggle {
+    text-shadow: 0 1px 12px rgba(5, 16, 54, 0.45);
+  }
+
+  /* The logo is an <img>, and text-shadow does nothing to one. drop-shadow
+     follows the glyph edges of the SVG rather than boxing it, which is the
+     whole reason to reach for a filter here. */
+  .header-logo img {
+    filter: drop-shadow(0 1px 12px rgba(5, 16, 54, 0.45));
+  }
+
+  /* The primary action. Dark-on-photograph is a gamble — the dropzone and
+     Gulmarg heroes are both dark at the top right — so it inverts to the pill
+     the reference uses: white ground, dark type, legible over anything. */
+  .header__buttons > *:nth-child(1) {
+    color: var(--color-dark-1) !important;
+    background-color: var(--color-white) !important;
+    border-color: var(--color-white) !important;
+
+    &:hover {
+      color: var(--color-white) !important;
+      background-color: var(--color-blue-1) !important;
+      border-color: var(--color-blue-1) !important;
+    }
+  }
+
+  /* The burger. Its resting border is --color-border, a light grey drawn for a
+     white bar; over a photograph it reads as a smudge. */
+  .header__menuToggle {
+    color: var(--color-white);
+    border-color: rgba(255, 255, 255, 0.5);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+  }
+}
+
+/* The dropdown panels keep their own white ground and dark type in both states
+   — they are surfaces, not marks on the bar — so nothing above may leak into
+   them. Written as a separate rule rather than a :not() inside each selector
+   because the panels are several levels down and the guard would have to be
+   repeated on every one. */
+#{$over-hero} .header-menu .subnav a,
+#{$over-hero} .header-menu .mega a {
+  color: var(--color-dark-1);
+  text-shadow: none;
+}
+
+/* -----------------------------------------------------------------------------
+ * WITHOUT :has()
+ *
+ * Every browser that matters supports it (Chrome 105, Safari 15.4, Firefox
+ * 121). A browser that does not simply drops the block above and gets the bar
+ * exactly as it was before this change — a white header over the picture. That
+ * is a worse opening, not a broken page, and it needs no fallback code.
+ * -------------------------------------------------------------------------- */

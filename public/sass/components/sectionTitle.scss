@@ -1,5 +1,47 @@
+/* -----------------------------------------------------------------------------
+ * SECTION HEADINGS
+ *
+ * Every band on the homepage now opens with a hand-drawn mark beside its title,
+ * the way the featured-trips band already did. The client asked for it there
+ * first and then for the rest, and the reason it worked in that one place is
+ * the reason it works everywhere: the homepage is nine bands of a heading, a
+ * subtitle and a row of cards, and from a thumb's distance those nine openings
+ * are indistinguishable. A glyph is the cheapest way to tell someone which part
+ * of the page they have scrolled to without making the type bigger or adding a
+ * rule above it.
+ *
+ * The title becomes a flex row to hold it, which is why the label is wrapped in
+ * a <span> at every call site — a bare text node in a flex container becomes an
+ * anonymous box and cannot be aligned against the mark.
+ * -------------------------------------------------------------------------- */
+
 .sectionTitle {
-  &__title {
+  /* SCOPED TO HEADINGS THAT ACTUALLY HAVE A MARK.
+     `.sectionTitle__title` is used by roughly fifty headings across the
+     template's own pages, most of which are plain text and some of which carry
+     a <br> to control where the line breaks. Turning every one of them into a
+     flex container would make each of those a separate flex item on its own
+     line. `:has()` limits the change to the headings this feature touches. */
+  &__title:has(.sectionTitle__icon) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    /* Centred bands — Trust and Support, and the testimonials — sit inside a
+       `justify-center` row, which centres the block but not what is inside it.
+       Without this the mark and the title hug the left edge of a box that is
+       itself centred, which reads as almost-centred and is worse than either. */
+    &.-centred {
+      justify-content: center;
+    }
+  }
+
+  /* Blue rather than the heading's ink, for the same reason as the product
+     page's section marks: two shapes in the same near-black read as one heavy
+     blob and stop working as a landmark. */
+  &__icon {
+    flex: 0 0 auto;
+    color: var(--color-blue-1);
   }
 
   &__text {}
@@ -22,5 +64,37 @@
         font-size: var(--text-40);
       }
     }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * ON A PHONE
+ *
+ * The mark is drawn at 30px, which is right beside a 30px heading and wrong
+ * beside a 26px one — and wronger still beside a heading that has wrapped to
+ * two lines, where a 30px glyph vertically centred against a 60px block floats
+ * in the middle of nothing.
+ *
+ * Smaller, and pinned to the first line rather than centred on the whole
+ * heading, so it always sits beside the first word.
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .sectionTitle__title:has(.sectionTitle__icon) {
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .sectionTitle__icon {
+    /* !important because HandIcon sets width and height as attributes on the
+       <svg> to reserve the box before paint — the artwork is hand-drawn and
+       every icon has its own aspect ratio, so it cannot be left to the browser.
+       An attribute is not a style, so a plain rule would win anyway; the
+       important is here because the utility layer this template ships also
+       touches svg sizing and loads later. */
+    height: 22px !important;
+    width: auto !important;
+    /* Optically on the cap-height of the first line rather than its box. */
+    margin-top: 2px;
   }
 }

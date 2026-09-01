@@ -1,4 +1,5 @@
 import HandIcon from "@/components/icons/HandIcon";
+import { pointIcon } from "@/lib/pointIcon";
 
 /* -----------------------------------------------------------------------------
  * What you get, and what you don't.
@@ -22,11 +23,32 @@ const IncludedList = ({ included = [], excluded = [], note }) => {
       <div className="row x-gap-40 y-gap-30">
         {included.length > 0 && (
           <div className="col-md-6">
-            <h4 className="text-16 fw-500 mb-15">In the price</h4>
-            <ul className="factList">
+            {/* THE MARKS ARE FROM THE SAME HAND AS THE ARTWORK.
+                These were the template's icon font — a geometric tick and a
+                geometric ✕ — sitting in a page whose every other mark is drawn
+                by hand. At 10px nobody consciously notices the mismatch; what
+                they notice is that the page does not quite hold together. */}
+            <h4 className="subHead">
+              <HandIcon
+                name="solidCheck"
+                size={24}
+                className="subHead__icon subHead__icon--green"
+              />
+              <span>In the price</span>
+            </h4>
+            <ul className="factList factList--tree">
               {included.map((item) => (
                 <li className="factList__row" key={item}>
-                  <i className="icon-check text-10 factList__tick" />
+                  {/* The mark says what the line is about — see lib/pointIcon.
+                      A tick when nothing matches, which is what every line had
+                      before this, so an unmatched sentence loses nothing. */}
+                  <span className="factList__mark">
+                    <HandIcon
+                      name={pointIcon(item) || "solidCheck"}
+                      size={pointIcon(item) ? 24 : 14}
+                      className={pointIcon(item) ? undefined : "factList__tick"}
+                    />
+                  </span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -36,11 +58,30 @@ const IncludedList = ({ included = [], excluded = [], note }) => {
 
         {excluded.length > 0 && (
           <div className="col-md-6">
-            <h4 className="text-16 fw-500 mb-15">Not included</h4>
-            <ul className="factList factList--muted">
+            <h4 className="subHead">
+              <HandIcon
+                name="solidCross"
+                size={24}
+                className="subHead__icon subHead__icon--muted"
+              />
+              <span>Not included</span>
+            </h4>
+            <ul className="factList factList--tree factList--muted">
               {excluded.map((item) => (
                 <li className="factList__row" key={item}>
-                  <i className="icon-close text-10 factList__cross" />
+                  {/* Same marks as the column beside it, greyed by
+                      `factList--muted`. Using a different icon set here would
+                      say the two lists are about different things; they are
+                      about the same things, on opposite sides of the price. */}
+                  <span className="factList__mark">
+                    <HandIcon
+                      name={pointIcon(item) || "solidCross"}
+                      size={pointIcon(item) ? 24 : 14}
+                      className={
+                        pointIcon(item) ? undefined : "factList__cross"
+                      }
+                    />
+                  </span>
                   <span>{item}</span>
                 </li>
               ))}

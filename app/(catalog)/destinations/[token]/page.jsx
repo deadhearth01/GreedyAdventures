@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import ListingPage from "../../_ListingPage";
 import { site } from "@/data/catalog";
 import { emptyStates } from "@/data/catalog/filters";
+import { pageMeta } from "@/lib/seo";
 import {
   allTokens,
   buildHref,
@@ -22,10 +23,11 @@ export async function generateMetadata(props) {
   const { token } = await props.params;
   const destination = findByToken(token, "destination");
   if (!destination) return {};
-  return {
-    title: `${destination.seo_title || destination.name} | ${site.brand.title_suffix}`,
+  return pageMeta({
+    title: destination.seo_title || destination.name,
     description: destination.seo_description,
-  };
+    path: `/destinations/${token}`,
+  });
 }
 
 const DestinationPage = async (props) => {

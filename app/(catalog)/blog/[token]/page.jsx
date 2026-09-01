@@ -17,6 +17,8 @@ import RelatedBlog from "@/components/blog/blog-details/RelatedBlog";
 import { site } from "@/data/catalog";
 import { img } from "@/data/catalog/_helpers";
 import { allTokens, buildHref, findByToken, getBlogPosts } from "@/lib/catalog";
+import JsonLd from "@/components/common/JsonLd";
+import { articleLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 
 /* Same figure as the index — roughly 200 words a minute over the rendered
    text. Derived rather than stored so an edit cannot leave it lying. */
@@ -33,11 +35,13 @@ export async function generateMetadata(props) {
   const { token } = await props.params;
   const post = findByToken(token, "blog_post");
   if (!post) return {};
-  return {
-    title: `${post.seo_title || post.title} | ${site.brand.title_suffix}`,
+  return pageMeta({
+    title: post.seo_title || post.title,
     description: post.seo_description,
-    openGraph: { images: [img(post.cover_image?.file)] },
-  };
+    path: buildHref("blog_post", post),
+    image: img(post.cover_image?.file),
+    type: "article",
+  });
 }
 
 const BlogPost = async (props) => {
@@ -64,6 +68,28 @@ const BlogPost = async (props) => {
 
   return (
     <>
+      {/* The article as data. A guide is the kind of page an answer engine
+          quotes from, and BlogPosting is what tells it who wrote this, when,
+          and that it is an article rather than a product listing.
+
+          This page writes its own hero rather than using PageHero, so the
+          trail is emitted here — the same three crumbs the header renders
+          just below, built from the same values. */}
+      <JsonLd
+        data={[
+          articleLd({
+            post,
+            path: buildHref("blog_post", post),
+            image: img(post.cover_image?.file),
+          }),
+          breadcrumbLd([
+            { label: "Home", href: "/" },
+            { label: "Blog", href: "/blog" },
+            { label: post.title },
+          ]),
+        ]}
+      />
+
       <div className="header-margin" />
       <SiteHeader />
 

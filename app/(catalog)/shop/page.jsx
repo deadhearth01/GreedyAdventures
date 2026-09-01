@@ -20,20 +20,22 @@ import { emptyStates } from "@/data/catalog/filters";
 import { img } from "@/data/catalog/_helpers";
 import { buildHref, displayPrice, getShopProducts, hasPriceRange } from "@/lib/catalog";
 import { waLink } from "@/lib/whatsapp";
+import { pageMeta } from "@/lib/seo";
 
 const heading = pageHeadings.shop;
 
-export const metadata = {
-  title: `${heading.title} | ${site.brand.title_suffix}`,
+export const metadata = pageMeta({
+  title: heading.title,
   description: "Gear, logbooks and Greedy Adventures merchandise.",
-};
+  path: "/shop",
+  image: "/img/shop/hero-1200.jpg",
+});
 
 const Shop = () => {
   const products = getShopProducts();
 
   return (
     <>
-      <div className="header-margin" />
       <SiteHeader />
 
       {/* The kit flat-lay the client shot for this page.

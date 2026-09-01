@@ -41,12 +41,15 @@ import HandIcon from "@/components/icons/HandIcon";
 
 import { site } from "@/data/catalog";
 import { waLink, mailLink } from "@/lib/whatsapp";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Contact | Greedy Adventures",
+export const metadata = pageMeta({
+  title: "Contact",
   description:
     "Talk to the crew on WhatsApp, phone or email — we reply within the hour.",
-};
+  path: "/contact",
+  image: "/img/client/first-chat-1200.jpg",
+});
 
 /* WhatsApp first: it is the channel the business answers on, and the one the
    hero promises. `note` is the honest expectation for each — a phone number
@@ -78,7 +81,6 @@ const CHANNELS = [
 
 const Contact = () => (
   <>
-    <div className="header-margin" />
     <SiteHeader />
 
     <PageHero

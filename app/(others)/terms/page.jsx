@@ -6,11 +6,13 @@ import { LEGAL_PAGES } from "@/lib/legal";
 import PageHero from "@/components/common/PageHero";
 
 import { terms } from "@/data/catalog/pages";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: terms.seo_title,
   description: terms.seo_description,
-};
+  path: "/terms",
+});
 
 const Terms = () => {
   return (

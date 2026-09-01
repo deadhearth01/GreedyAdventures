@@ -440,7 +440,7 @@ export const gear = [
     id: 2,
     adventure_id: 1,
     sort_order: 1,
-    icon: "shield",
+    icon: "backpack",
     title: "Harness and container",
     body: "The tandem harness attaches at four points and is tightened by the instructor before you walk to the aircraft, then again in it."
   },
@@ -448,7 +448,7 @@ export const gear = [
     id: 3,
     adventure_id: 1,
     sort_order: 2,
-    icon: "level",
+    icon: "timer",
     title: "Altimeter",
     body: "Worn on the wrist. On a tandem the instructor flies the jump, but you will be shown how to read it."
   },
@@ -472,7 +472,7 @@ export const gear = [
     id: 6,
     adventure_id: 2,
     sort_order: 1,
-    icon: "shield",
+    icon: "backpack",
     title: "Harness and reserve",
     body: "You sit in a padded harness clipped to the pilot's. A reserve parachute is mounted between you and has never needed to be used on our flights."
   },
@@ -480,7 +480,7 @@ export const gear = [
     id: 7,
     adventure_id: 2,
     sort_order: 2,
-    icon: "health",
+    icon: "shield",
     title: "Helmet",
     body: "Worn from launch to landing. Provided."
   },
@@ -504,7 +504,7 @@ export const gear = [
     id: 10,
     adventure_id: 3,
     sort_order: 1,
-    icon: "shield",
+    icon: "backpack",
     title: "BCD and tank",
     body: "The buoyancy jacket the tank clips into. Learning to control your depth with breath rather than the inflator is most of what the course teaches."
   },
@@ -512,7 +512,7 @@ export const gear = [
     id: 11,
     adventure_id: 3,
     sort_order: 2,
-    icon: "level",
+    icon: "timer",
     title: "Gauges and computer",
     body: "Depth, remaining air, and no-decompression time. Checking them on a rhythm is a habit built during the course."
   },
@@ -520,7 +520,7 @@ export const gear = [
     id: 12,
     adventure_id: 3,
     sort_order: 3,
-    icon: "health",
+    icon: "divingMask",
     title: "Mask, fins, wetsuit",
     body: "All provided. Bring your own mask if you have one that fits — it is the single piece worth owning."
   },
@@ -536,7 +536,7 @@ export const gear = [
     id: 14,
     adventure_id: 4,
     sort_order: 1,
-    icon: "health",
+    icon: "shield",
     title: "Helmet and wrist guards",
     body: "Both included, both worth wearing. Wrists are the injury beginners actually get, because the instinct is to put a hand down."
   },
@@ -544,7 +544,7 @@ export const gear = [
     id: 15,
     adventure_id: 4,
     sort_order: 2,
-    icon: "cloudy",
+    icon: "tshirt",
     title: "Layers and goggles",
     body: "Gulmarg is cold and bright at altitude. Goggles are provided; bring thermals and gloves you trust."
   },

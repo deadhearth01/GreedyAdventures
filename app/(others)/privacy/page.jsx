@@ -6,11 +6,13 @@ import PageHero from "@/components/common/PageHero";
 import { LEGAL_PAGES } from "@/lib/legal";
 
 import { privacy as page } from "@/data/catalog/pages";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: page.seo_title,
   description: page.seo_description,
-};
+  path: "/privacy",
+});
 
 /* /privacy — what we collect and how to have it removed.
  *

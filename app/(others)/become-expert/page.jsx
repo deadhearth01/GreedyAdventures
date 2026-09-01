@@ -6,19 +6,21 @@ import Block2 from "@/components/about/Block2";
 import Faq from "@/components/faq/Faq";
 import Link from "next/link";
 import PageHero from "@/components/common/PageHero";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Work with us | Greedy Adventures",
+export const metadata = pageMeta({
+  title: "Work with us",
   description:
     "Instructors, camera flyers and riggers — we are always hiring.",
-};
+  path: "/become-expert",
+  image: "/img/client/ground-school-1200.jpg",
+});
 
 const BecomeExpert = () => {
   return (
     <>
       {/* End Page Title */}
 
-      <div className="header-margin"></div>
       {/* header top margin */}
 
       <SiteHeader />

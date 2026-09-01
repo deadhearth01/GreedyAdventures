@@ -21,14 +21,17 @@ import { pageHeadings } from "@/data/catalog/navigation";
 import { formatDateRange, upcomingDepartures } from "@/data/catalog/_helpers";
 import { buildHref, getTrips } from "@/lib/catalog";
 import { waLink } from "@/lib/whatsapp";
+import { pageMeta } from "@/lib/seo";
 
 const heading = pageHeadings["adventure-trips"];
 
-export const metadata = {
-  title: `${heading.title} | ${site.brand.title_suffix}`,
+export const metadata = pageMeta({
+  title: heading.title,
   description:
     "Multi-day skydiving camps and boogies with Greedy Adventures, with fixed departure dates.",
-};
+  path: "/adventure-trips",
+  image: "/img/adventures/trips-hero-1200.jpg",
+});
 
 /** "14–21 Nov 2026 · 12 seats left", or a fallback when nothing is scheduled. */
 const departureMeta = (trip) => {
@@ -43,7 +46,6 @@ const AdventureTrips = () => {
 
   return (
     <>
-      <div className="header-margin" />
       <SiteHeader />
 
       {/* The page sells a week away rather than a single booking, so it opens

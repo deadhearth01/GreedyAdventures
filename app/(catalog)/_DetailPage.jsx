@@ -48,6 +48,8 @@ import IncludedList from "@/components/tour-single/IncludedList";
 import ImportantInfo from "@/components/tour-single/ImportantInfo";
 import Itinerary from "@/components/tour-single/itinerary";
 import HandIcon from "@/components/icons/HandIcon";
+import JsonLd from "@/components/common/JsonLd";
+import { breadcrumbLd, faqLd, productLd } from "@/lib/seo";
 import Faq from "@/components/faq/Faq";
 
 import { generalFaqs } from "@/data/catalog/faqs";
@@ -69,11 +71,31 @@ const Stars = ({ average }) => (
   </div>
 );
 
-/** One section heading, so every section on the page is spaced and sized alike. */
-const Section = ({ id, title, children, className = "" }) => (
+/* -----------------------------------------------------------------------------
+ * One section heading, so every section on the page is spaced and sized alike.
+ *
+ * Each now carries a hand-drawn mark from the koboyo set. This is not
+ * decoration: a product page is seven headings of near-identical length in
+ * near-identical type, and someone scrolling it for one specific answer — what
+ * does it cost, what do I bring, can I do it with a bad knee — has nothing to
+ * aim at but the words. A glyph is recognisable at a glance and at speed, which
+ * is exactly the condition a heading on a long page is read under.
+ *
+ * The mark is decorative to a screen reader (`aria-hidden`, no title), because
+ * the heading text beside it already says the same thing and announcing
+ * "calendar, Upcoming departures" is noise.
+ * -------------------------------------------------------------------------- */
+const Section = ({ id, title, icon, children, className = "" }) => (
   <section id={id} className={`detailSection ${className}`}>
     <div className="container">
-      {title && <h2 className="detailSection__title">{title}</h2>}
+      {title && (
+        <h2 className="detailSection__title">
+          {icon && (
+            <HandIcon name={icon} size={30} className="detailSection__icon" />
+          )}
+          <span>{title}</span>
+        </h2>
+      )}
       {children}
     </div>
   </section>
@@ -100,6 +122,31 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
 
   return (
     <>
+      {/* THE PAGE, AS DATA.
+          A product page is the one place on this site where an answer engine
+          can be genuinely useful — "what does a tandem at Pattaya cost, and
+          what is included" is a question with an exact answer, and without
+          this it has to be guessed at from prose. Three blocks:
+
+            Product + Offer   the price, the currency and who sells it
+            FAQPage           the questions already on the page, as Q&A pairs
+            BreadcrumbList    from the same array the crumb bar renders
+
+          This page does not use PageHero, so the trail is emitted here; every
+          page that does gets it from the component instead. Each builder
+          returns null when it has nothing real to describe. */}
+      <JsonLd
+        data={[
+          productLd({
+            tour,
+            path: tour.href,
+            images: (tour.images || []).map((i) => i.src).filter(Boolean),
+          }),
+          faqLd(tour.faqs?.length ? tour.faqs : generalFaqs),
+          breadcrumbLd(breadcrumbs),
+        ]}
+      />
+
       <div className="header-margin" />
       <SiteHeader />
 
@@ -183,7 +230,7 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
 
       {/* Departure dates — trips only. */}
       {tour.departures?.length > 0 && (
-        <Section id="departures" title="Upcoming departures">
+        <Section id="departures" title="Upcoming departures" icon="calendar">
           <div className="row y-gap-20">
             {tour.departures.map((departure) => (
               <div className="col-md-4" key={departure.id}>
@@ -206,12 +253,16 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
         </Section>
       )}
 
-      <Section id="overview" title={isCourse ? "About this course" : "About this jump"}>
+      <Section
+        id="overview"
+        title={isCourse ? "About this course" : "About this jump"}
+        icon={isCourse ? "openBook" : "parachute"}
+      >
         <Overview tour={tour} />
       </Section>
 
       {hasIncluded && (
-        <Section id="included" title="What's included">
+        <Section id="included" title="What's included" icon="checklist">
           <IncludedList
             included={tour.included}
             excluded={tour.excluded}
@@ -224,6 +275,7 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
         <Section
           id="itinerary"
           title={isCourse ? "How the course runs" : "How the day runs"}
+          icon="timer"
         >
           <Itinerary steps={tour.steps} />
         </Section>
@@ -232,7 +284,7 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
       {/* Requirements — courses list entry conditions separately from the
           general advice below. */}
       {tour.requirements?.length > 0 && (
-        <Section id="requirements" title="Before you start">
+        <Section id="requirements" title="Before you start" icon="level">
           <div className="infoPanel">
             <div className="infoPanel__head">
               <HandIcon name="clipboard" size={26} className="infoPanel__icon" />
@@ -251,12 +303,12 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
       )}
 
       {hasInfo && (
-        <Section id="know" title="Know before you go">
+        <Section id="know" title="Know before you go" icon="caution">
           <ImportantInfo tour={tour} sectionTitle="Know before you go" />
         </Section>
       )}
 
-      <Section id="faqs" title="Questions people ask">
+      <Section id="faqs" title="Questions people ask" icon="message">
         <div className="row y-gap-20">
           <div className="col-lg-10">
             <div className="accordion -simple row y-gap-20 js-accordion" id="tourFaq">

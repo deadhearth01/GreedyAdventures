@@ -208,44 +208,63 @@
 /* -----------------------------------------------------------------------------
  * THE EQUIPMENT CARDS
  *
- * Deliberately quiet: no border, no shadow, no hover. They sit on the light
- * band and are read, not clicked. Giving them card affordances would suggest
- * they go somewhere.
+ * These were four columns of centred text on a light band — no box, no border,
+ * nothing holding each item together. The reasoning was that they are read
+ * rather than clicked, so they should carry no card affordances. That was right
+ * about the affordance and wrong about the container: without one, four
+ * descriptions of unequal length sitting side by side have no edges, so they
+ * read as one block of prose with subheadings dropped into it, and the columns
+ * end at four different heights with nothing to explain why.
+ *
+ * A panel fixes that without pretending to be clickable — the same recipe the
+ * product page's `.infoPanel` already uses (white, one hairline, --r-md), which
+ * is also why it does not read as new furniture: the site already has this
+ * object. `height: 100%` on the card plus the row's own stretch makes the four
+ * bottoms line up regardless of how much any one of them says.
+ *
+ * The icon moves into a tinted square beside the title rather than sitting
+ * alone above it. Stacked, a 38px mark on its own line pushed the title a third
+ * of the way down a card whose whole content is three lines.
  * -------------------------------------------------------------------------- */
 
 .gearCard {
   height: 100%;
+  padding: clamp(16px, 1.6vw, 20px);
+  border: 1px solid var(--color-border);
+  /* --r-md, the card corner used everywhere else on the site. The client asked
+     for one radius across the build and this is card-sized furniture. */
+  border-radius: var(--r-md);
+  background: var(--color-white);
 
-  /* Centred on a phone. The section's heading and its intro are centred, and
-     the cards under them were left-aligned — so the block had two alignments
-     arguing with each other down a 390px column. Two-up at this size, which
-     also stops four single-file cards running for most of a screen. */
-  @media (max-width: 767px) {
-    text-align: center;
-
-    &__icon {
-      margin-inline: auto;
-    }
-
-    &__title {
-      font-size: 15px;
-    }
-
-    &__text {
-      font-size: 13px;
-    }
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
-  &__icon {
-    display: block;
-    margin-bottom: 16px;
+  /* A tile rather than a bare glyph. On a white panel a thin blue line drawing
+     at 26px has nothing to sit against; the tinted square gives it a footprint
+     the same weight as the title beside it, and makes the four cards scan as a
+     set from a distance where the drawings are no longer legible. */
+  &__badge {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-sm);
+    /* color-opac rather than a --color-blue-1-05 token, because there is no
+       such token — the 5% blue in this build is a function, and the utility
+       class `.bg-blue-1-05` is generated from the same call. */
+    background: color-opac(blue-1, 0.07);
     color: var(--color-blue-1);
   }
 
   &__title {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
     line-height: 1.3;
     letter-spacing: var(--tracking-heading);
@@ -253,10 +272,30 @@
   }
 
   &__text {
-    margin: 8px 0 0;
-    font-size: 15px;
+    margin: 12px 0 0;
+    font-size: 14px;
     line-height: 1.6;
     color: var(--color-light-1);
+  }
+
+  /* Left-aligned on a phone, against the section heading above it which stays
+     centred. That looks like a contradiction and is not: a centred heading over
+     left-aligned body copy is the normal shape for a section. What was actually
+     wrong before was centred *body copy* — three sentences centred in a 165px
+     column give every line a different start point, which is the slowest thing
+     to read on a phone. */
+  @media (max-width: 767px) {
+    text-align: left;
+
+    &__badge {
+      width: 40px;
+      height: 40px;
+    }
+
+    &__text {
+      font-size: 14px;
+      margin-top: 10px;
+    }
   }
 }
 

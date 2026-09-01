@@ -5,19 +5,20 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import HelpSearchBlock from "@/components/block/HelpSearchBlock";
 import HelpBlock from "@/components/block/HelpBlock";
 import PageHero from "@/components/common/PageHero";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Help centre | Greedy Adventures",
+export const metadata = pageMeta({
+  title: "Help centre",
   description:
     "Booking, safety, weather and course questions — answered.",
-};
+  path: "/help-center",
+});
 
 const HelpCenter = () => {
   return (
     <>
       {/* End Page Title */}
 
-      <div className="header-margin"></div>
       {/* header top margin */}
 
       <SiteHeader />

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import DetailPage from "../../_DetailPage";
 import { site } from "@/data/catalog";
 import { allTokens, buildHref, getTourViewByToken } from "@/lib/catalog";
+import { pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return allTokens("experience").map((token) => ({ token }));
@@ -12,11 +13,16 @@ export async function generateMetadata(props) {
   const { token } = await props.params;
   const tour = getTourViewByToken(token, "experience");
   if (!tour) return {};
-  return {
-    title: `${tour.seoTitle || tour.title} | ${site.brand.title_suffix}`,
+  return pageMeta({
+    title: tour.seoTitle || tour.title,
     description: tour.seoDescription,
-    openGraph: { images: tour.images.slice(0, 1).map((i) => i.src) },
-  };
+    /* `tour.href` rather than a rebuilt path — it is the URL the rest of the
+       site links to, so the canonical can never point somewhere the links do
+       not. This was the one page type with no canonical at all. */
+    path: tour.href,
+    image: tour.images?.[0]?.src,
+    type: "article",
+  });
 }
 
 const ExperiencePage = async (props) => {

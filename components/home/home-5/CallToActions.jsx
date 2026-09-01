@@ -5,6 +5,7 @@
 
 import Link from "next/link";
 
+import HandIcon from "@/components/icons/HandIcon";
 import { closingCta } from "@/data/catalog/homepage";
 import { resolveHref, isExternal } from "@/lib/whatsapp";
 
@@ -39,7 +40,17 @@ const CallToActions = () => {
         <div className="row y-gap-20 justify-between items-end">
           <div className="col-auto">
             <div className="sectionTitle -md">
-              <h2 className="sectionTitle__title">{closingCta.title}</h2>
+              <h2 className="sectionTitle__title -centred">
+                {/* Every other band on this page opens with a mark; the closing
+                    one was the last without. A message bubble because the whole
+                    band is one thing — start a conversation on WhatsApp. */}
+                <HandIcon
+                  name="message"
+                  size={30}
+                  className="sectionTitle__icon"
+                />
+                <span>{closingCta.title}</span>
+              </h2>
               <p className="text-dark-1 sectionTitle__text mt-5 sm:mt-0">
                 {closingCta.subtitle}
               </p>

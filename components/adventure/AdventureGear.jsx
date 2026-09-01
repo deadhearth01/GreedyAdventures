@@ -33,10 +33,20 @@ const AdventureGear = ({ heading, intro, items = [] }) => {
 
         <div className="row y-gap-30 pt-50">
           {items.map((item) => (
-            <div className="col-lg-3 col-6" key={item.id}>
+            /* ONE PER ROW ON A PHONE, NOT TWO.
+               `col-6` gave each card about 165px of usable width, and the body
+               copy here is two or three sentences of real explanation — at that
+               width it set to four or five words a line, centred, with the two
+               columns ending at different heights. That is the "too much text"
+               shape. Full width turns each one into three tidy lines. */
+            <div className="col-lg-3 col-md-6 col-12" key={item.id}>
               <div className="gearCard">
-                <HandIcon name={item.icon} size={38} className="gearCard__icon" />
-                <h3 className="gearCard__title">{item.title}</h3>
+                <div className="gearCard__head">
+                  <span className="gearCard__badge">
+                    <HandIcon name={item.icon} size={26} />
+                  </span>
+                  <h3 className="gearCard__title">{item.title}</h3>
+                </div>
                 <p className="gearCard__text">{item.body}</p>
               </div>
             </div>

@@ -29,12 +29,15 @@ import {
   isBookable,
 } from "@/lib/catalog";
 import { waLink } from "@/lib/whatsapp";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: `${pageHeadings.learn.title} | ${site.brand.title_suffix}`,
+export const metadata = pageMeta({
+  title: pageHeadings.learn.title,
   description:
     "AFF and A-Licence courses, coaching, canopy, formation and wingsuit training with Greedy Adventures.",
-};
+  path: "/learn",
+  image: "/img/adventures/learn-hero-1200.jpg",
+});
 
 const heading = pageHeadings.learn;
 
@@ -66,7 +69,6 @@ const Learn = () => {
 
   return (
     <>
-      <div className="header-margin" />
       <SiteHeader />
 
       {/* Same hero treatment as the trips and book pages. The crumb, the

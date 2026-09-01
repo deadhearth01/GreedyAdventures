@@ -6,18 +6,25 @@ import WhyChoose from "@/components/block/BlockGuide";
 import Block1 from "@/components/about/Block1";
 import Counter from "@/components/counter/Counter";
 import InstagramWall from "@/components/social/InstagramWall";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "About || Greedy Adventures - Skydiving Experiences",
-  description: "Greedy Adventures - Skydiving Experiences",
-};
+/* The title was "About || Greedy Adventures - Skydiving Experiences" — a
+   double pipe from the template, and a suffix describing one of the four sports
+   this company now sells. The description was the brand tagline repeated, which
+   tells a search result nothing the title has not already said. */
+export const metadata = pageMeta({
+  title: "About us",
+  description:
+    "The crew behind every jump, flight, dive and descent we run — instructors, camera flyers and guides across Thailand, India and Nepal.",
+  path: "/about",
+  image: "/img/client/about-hero-1200.jpg",
+});
 
 const About = () => {
   return (
     <>
       {/* End Page Title */}
 
-      <div className="header-margin"></div>
       {/* header top margin */}
 
       <SiteHeader />

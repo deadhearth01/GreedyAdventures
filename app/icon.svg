@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Greedy Adventures">
+  <!--
+    THE FAVICON: ONE LETTER.
+    It was the full "GREEDY ADVENTURES" wordmark, which at 16x16 — the size a
+    browser tab actually paints — is two lines of type roughly a pixel tall
+    each. A tab icon has to be identifiable at 16px in a row of twenty other
+    tabs, and nothing with words in it ever is. A single letter on the brand
+    ground is legible at every size a favicon is asked for.
+
+    SVG rather than .ico so it is one file that stays sharp on any display, and
+    named `icon.svg` in app/ so Next wires the <link> itself.
+  -->
+  <rect width="64" height="64" rx="14" fill="#051036"/>
+  <text
+    x="32" y="45"
+    text-anchor="middle"
+    fill="#ffffff"
+    font-family="Jost, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-size="42"
+    font-weight="700"
+    letter-spacing="-1"
+  >G</text>
+</svg>

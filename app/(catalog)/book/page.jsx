@@ -2,14 +2,17 @@ import ListingPage from "../_ListingPage";
 import { site } from "@/data/catalog";
 import { pageHeadings } from "@/data/catalog/navigation";
 import { getCourses, getExperiences, getTrips, toTourView } from "@/lib/catalog";
+import { pageMeta } from "@/lib/seo";
 
 const heading = pageHeadings.book;
 
-export const metadata = {
-  title: `${heading.title} | ${site.brand.title_suffix}`,
+export const metadata = pageMeta({
+  title: heading.title,
   description:
     "Every bookable jump with Greedy Adventures — tandem, group and coaching, across all our dropzones.",
-};
+  path: "/book",
+  image: "/img/adventures/book-hero-1200.jpg",
+});
 
 const BookIndex = () => {
   // Everything bookable, in one place: jumps, courses and trips. The filter

@@ -11,6 +11,7 @@ import ListingPage from "../../_ListingPage";
 import { site } from "@/data/catalog";
 import { emptyStates } from "@/data/catalog/filters";
 import { allTokens, findByToken, getProductsByCountry, toTourView } from "@/lib/catalog";
+import { pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return allTokens("country").map((token) => ({ token }));
@@ -20,10 +21,11 @@ export async function generateMetadata(props) {
   const { token } = await props.params;
   const country = findByToken(token, "country");
   if (!country) return {};
-  return {
-    title: `${country.seo_title || country.name} | ${site.brand.title_suffix}`,
+  return pageMeta({
+    title: country.seo_title || country.name,
     description: country.seo_description,
-  };
+    path: `/countries/${token}`,
+  });
 }
 
 const CountryPage = async (props) => {

@@ -60,6 +60,7 @@ import {
   getExperiencesByAdventure,
   getPostsByAdventure,
 } from "@/lib/catalog";
+import { pageMeta } from "@/lib/seo";
 import { waLink } from "@/lib/whatsapp";
 
 export function generateStaticParams() {
@@ -70,10 +71,12 @@ export async function generateMetadata(props) {
   const { token } = await props.params;
   const adventure = findByToken(token, "adventure");
   if (!adventure) return {};
-  return {
-    title: `${adventure.seo_title || adventure.name} | ${site.brand.title_suffix}`,
+  return pageMeta({
+    title: adventure.seo_title || adventure.name,
     description: adventure.seo_description,
-  };
+    path: buildHref("adventure", adventure),
+    image: `/img/adventures/${adventure.slug}-hero-1200.jpg`,
+  });
 }
 
 /** Rows of a child table belonging to this adventure, in their stored order. */
@@ -145,7 +148,6 @@ const AdventurePage = async (props) => {
 
   return (
     <>
-      <div className="header-margin" />
       <SiteHeader />
 
       <PageHero

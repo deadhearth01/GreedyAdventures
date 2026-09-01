@@ -21,6 +21,9 @@
   padding-top: clamp(36px, 5vw, 64px);
 
   &__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-family: var(--font-heading);
     font-size: clamp(20px, 2.2vw, 24px);
     font-weight: 700;
@@ -28,7 +31,184 @@
     color: var(--color-dark-1);
     margin-bottom: 24px;
   }
+
+  /* Blue, not the heading's ink. Two marks in the same near-black as the words
+     beside them reads as one heavy blob at a glance, which defeats the point of
+     putting a mark there — the eye needs the glyph to separate from the text to
+     use it as a landmark. Blue is the site's accent and already means
+     "navigable" everywhere else on the page. */
+  &__icon {
+    flex: 0 0 auto;
+    color: var(--color-blue-1);
+  }
 }
+
+/* -----------------------------------------------------------------------------
+ * BODY PROSE ON A PRODUCT PAGE
+ *
+ * The overview paragraph, now that it runs the full width of the section rather
+ * than sitting in a half-width column. `max-width` in `ch` rather than pixels
+ * because the constraint is a number of characters per line, not a distance —
+ * 78ch holds the line at the length the eye can return from without losing its
+ * place, and it stays right if the type size ever changes.
+ * -------------------------------------------------------------------------- */
+
+.detailProse {
+  max-width: 78ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-dark-1);
+}
+
+/* -----------------------------------------------------------------------------
+ * SUB-HEADINGS INSIDE A SECTION
+ *
+ * "Why people pick this one", "In the price", "Not included" — the second level
+ * of the product page. They were `text-16 fw-500` utility classes written out
+ * three times, which is how the three of them ended up looking like body copy
+ * in bold rather than like headings.
+ *
+ * One class, so a fourth inherits the decision. The mark takes its colour from
+ * the meaning of the list under it rather than the accent: green for what you
+ * get, grey for what you do not. That is the one place on this page where
+ * colour is carrying information, so it is worth spending.
+ * -------------------------------------------------------------------------- */
+
+.subHead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 16px;
+  font-family: var(--font-heading);
+  /* 17, up from 16. These are headings over a list of their own and they were
+     within a point of the 15px body copy beneath them, which is not a
+     difference anyone reads as hierarchy. */
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-dark-1);
+
+  /* A FIXED GUTTER, NOT `auto`.
+     The tree rail below drops from the centre of this icon, and `flex: 0 0
+     auto` means the centre moves with whichever drawing is in the slot — a
+     boat would put it at 16px and a passport at 10. 22px fixes it at 11 for
+     every heading, which is the only reason the rail can be one number. */
+  &__icon {
+    flex: 0 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-blue-1);
+
+    &--green {
+      color: var(--color-green-2);
+    }
+
+    &--muted {
+      color: var(--color-light-1);
+    }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * THE TREE RAIL
+ *
+ * A file-tree elbow from each sub-heading down into the lines underneath it.
+ *
+ * The problem it solves is real and was visible the moment the per-line marks
+ * went in: the page now has three levels of heading in the same column —
+ * "What's included", then "In the price", then six lines — and once every line
+ * carries its own drawing, the marks all read as the same rank. Which heading
+ * owns which lines stops being obvious, and on a phone, where the two columns
+ * stack, "Not included" ends up directly beneath the last included item with
+ * nothing to say the list has changed hands.
+ *
+ * A rail says it structurally rather than by spacing, and it survives being
+ * scrolled past at speed. It is drawn in --color-border, one pixel: it is a
+ * guide, and a guide that competes with the content it is guiding has failed.
+ *
+ * The geometry, which is all one number: the sub-heading's icon sits in a fixed
+ * 22px gutter, so its centre is at x=11. The rail is at x=11. The list is
+ * indented 26px, so `left: -15px` inside a row lands the rail back on 11.
+ *
+ * The last row's rail stops at its own elbow, which is what turns a "|" into an
+ * "L" and marks the end of the group — the whole point of the shape.
+ * -------------------------------------------------------------------------- */
+
+/* `.factList.factList--tree`, both classes. `.factList` sets `padding: 0` and
+   is defined further down this file, so a single-class modifier here loses the
+   tie on source order and the indent silently did nothing — which put the rail
+   at x=-15 of the container, off the left edge of the screen. */
+/* NO MULTI-COLUMN ON A TREE LIST.
+   The obvious move once the highlights went full width was to flow them into
+   two columns so four short bullets do not leave two thirds of the row empty.
+   It does not work here, and the reason is structural rather than cosmetic: the
+   rail is a trunk with one heading at the top of it, and CSS columns draw it
+   twice — the second copy starting in the middle of the page under nothing at
+   all. A tree with two trunks and one root is not a tree.
+
+   So the list stays single-column. The white to the right of four short lines
+   is the honest shape of four short lines, and it costs nothing; a second rail
+   hanging off no heading costs the reader a moment working out what it means.
+
+   Should this ever need columns, the rail has to go with them. */
+
+.factList.factList--tree {
+  padding-left: 26px;
+
+  /* The 34px gutter on `__mark` is the space between mark and sentence; the
+     row's own gap would be added on top of it. */
+  .factList__row {
+    gap: 0;
+  }
+
+  .factList__row {
+    position: relative;
+  }
+
+  /* The vertical. Runs the full height of the row, so consecutive rows join
+     into one continuous line. */
+  .factList__row::before {
+    content: "";
+    position: absolute;
+    left: -15px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--color-border);
+  }
+
+  /* The elbow, level with the first line of the sentence — the same 24px the
+     mark's gutter is centred on, so the rail meets the drawing rather than
+     the text. */
+  .factList__row::after {
+    content: "";
+    position: absolute;
+    left: -15px;
+    top: 19px;
+    width: 10px;
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  /* └ rather than ├ on the last row. */
+  .factList__row:last-child::before {
+    bottom: auto;
+    height: 19px;
+  }
+
+  /* The rail runs up into the sub-heading's margin so the group reads as one
+     tree hanging off the heading, rather than as a heading with an unattached
+     rail underneath it. 18px is that margin — the heading sits directly above,
+     with nothing between them to collide with. */
+  .factList__row:first-child::before {
+    top: -18px;
+  }
+}
+
+/* On the excluded column the rail is the same rail — it is structure, not
+   emphasis, so it does not get muted with the text. */
 
 /* -----------------------------------------------------------------------------
  * The seam where the page ends
@@ -43,9 +223,16 @@
  * (64 top + 64 bottom between neighbours), and putting a blanket margin on the
  * newsletter band would double-space the listing pages, whose own
  * `layout-pb-lg` already leaves 88px there.
+ *
+ * `:not(.detailSection)` is the whole point and was missing. Every section on
+ * this page IS a `.detailSection` and every `.detailSection` is a `<section>`,
+ * so `.detailSection + section` matched every consecutive pair on the page —
+ * which is precisely the doubling the paragraph above says it is avoiding. The
+ * result was 128px between neighbouring sections instead of 64: the
+ * "too much empty space" between the overview and what's-included.
  * -------------------------------------------------------------------------- */
 
-.detailSection + section {
+.detailSection + section:not(.detailSection) {
   margin-top: clamp(36px, 5vw, 64px);
 }
 
@@ -139,24 +326,80 @@
   &__row {
     display: flex;
     align-items: flex-start;
+    /* The default gap is for the small marks — the 5px dot in a requirements
+       panel and the bare tick in a list that matched no icon. Tree lists
+       override it to 0 below, because there the mark's own 34px gutter is
+       already the space and a gap on top of it would start the text 44px in.
+
+       Setting `gap: 0` here unconditionally was a real regression: the
+       requirements and know-before-you-go panels use `__dot`, which has no
+       gutter of its own, so every bullet in them ended up touching its
+       sentence. */
     gap: 10px;
-    padding: 5px 0;
+    /* Roomier than the 5px it was. The rows carry a 20px drawing now rather
+       than a 13px tick, and at 5px the marks of two consecutive lines nearly
+       touch — which turns a list into a texture. */
+    padding: 7px 0;
     font-size: 15px;
     line-height: 1.5;
     color: var(--color-dark-1);
   }
 
+  /* An <svg> is inline by default, which means it sits on the text baseline and
+     reserves a descender's worth of space under itself — so a mark set to line
+     up with the first line of an item drifted a couple of pixels low and the
+     row grew. `display: block` takes it out of inline flow and lets the
+     margin do the alignment exactly. */
   &__tick {
+    display: block;
     color: var(--color-green-2);
-    flex-shrink: 0;
-    margin-top: 6px;
   }
 
   /* Muted, not red. These are things to plan for, not things going wrong. */
   &__cross {
+    display: block;
     color: var(--color-light-1);
-    flex-shrink: 0;
-    margin-top: 6px;
+  }
+
+  /* THE PER-POINT MARK — see lib/pointIcon.
+     Bigger than the tick it replaces because it has to be identifiable, not
+     just present: a tick reads at 13px because everyone already knows the
+     shape, whereas a bed, a plate and a passport have to be told apart. 20px
+     in a fixed 22px gutter, so a wide mark and a tall one leave the sentences
+     starting on the same x — HandIcon fits each icon inside a square, but a
+     square is not the same as a column. */
+  &__mark {
+    /* A GUTTER, NOT A SIZED ICON.
+       The first version put `flex: 0 0 22px` on the <svg> itself. An SVG takes
+       its used width from CSS and its used height from the height attribute, so
+       forcing the width to 22 while the attribute said 16 stretched the drawing
+       sideways — every wide mark came out both distorted and, because the
+       stretch is a scale, softer. That is the "blurred" report.
+
+       A wrapper fixes it: the span is the fixed-width column, the icon inside
+       keeps the exact dimensions HandIcon computed for it, and centring happens
+       in the span. 34px because the widest mark in the set (a boat, 33px at
+       size 24) has to fit without pushing its sentence right — which is the
+       other half of the report: every line has to start on the same x or the
+       list stops reading as a column. */
+    flex: 0 0 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* Aligned to the first line of the sentence, not the middle of a wrapped
+       one. `align-items: flex-start` on the row plus a fixed height here is
+       what pins it there.
+
+       28, not the 24 of the row's line box, and pulled back 2px to keep the
+       centres together. These are hand-drawn at genuinely different aspect
+       ratios, so at the same optical size the tallest mark is 29px and the
+       widest is 18 — a 24px gutter is one the tall ones visibly hang out of,
+       top and bottom, which reads as four marks that failed to line up even
+       though their centres are within a pixel of each other. A gutter taller
+       than every mark it holds means the band they sit in is constant. */
+    height: 28px;
+    margin-top: -2px;
+    color: var(--color-blue-1);
   }
 
   &__dot {
@@ -170,6 +413,15 @@
 
   &--muted &__row {
     color: var(--color-light-1);
+  }
+
+  /* The excluded column uses the same marks as the included one, greyed. Two
+     different icon sets would say the two lists are about different things;
+     they are about the same things on opposite sides of the price, and the
+     colour is what carries the difference. */
+  &--muted &__mark {
+    color: var(--color-light-1);
+    opacity: 0.8;
   }
 }
 
