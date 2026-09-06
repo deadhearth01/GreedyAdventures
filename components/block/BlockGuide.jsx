@@ -9,9 +9,20 @@
 import HandIcon from "@/components/icons/HandIcon";
 import { whyChooseUs } from "@/data/catalog/homepage";
 
+/* NO ENTRANCE ANIMATION ON THIS ONE.
+   These six blocks carried `data-aos="fade"` with a 100ms-per-block stagger, so
+   the last of them arrived 600ms after the first — and AOS starts every one of
+   them at opacity 0 and only reveals them once its observer fires. On a phone,
+   where Lenis drives the scroll and AOS's own listener can lag a frame or two
+   behind it, the band was reported as simply not loading: you scrolled to
+   "Trust and support" and got a heading over an empty half-screen.
+
+   An entrance is worth that risk on something decorative. This is the section
+   that answers "who is flying me and what happens if I have to cancel" — the
+   copy people go looking for. It renders with the page. */
 const BlockGuide = ({ items = whyChooseUs.reasons }) => (
   <>
-    {items.map((item, i) => (
+    {items.map((item) => (
       <div
         /* col-4 rather than col-sm-6: below 576 these were one per row, so the
            six blocks of the trust section became six full-width rows and the
@@ -20,8 +31,6 @@ const BlockGuide = ({ items = whyChooseUs.reasons }) => (
            comes down to suit the narrower column. */
         className="col-lg-4 col-4 blockGuide__col"
         key={item.id}
-        data-aos="fade"
-        data-aos-delay={(i + 1) * 100}
       >
         <div className="text-center blockGuide__item">
           <HandIcon

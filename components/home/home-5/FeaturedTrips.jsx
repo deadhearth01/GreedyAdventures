@@ -334,10 +334,12 @@ const FeaturedTrips = ({ trips = [], heading, subtitle, cta }) => {
             {subtitle && <p className="tripsBand__subtitle">{subtitle}</p>}
           </div>
 
-          {/* Same arrows as every other section on the page. The rail is a
-              plain scroll row, so ScrollerNav moves it — see that component. */}
+          {/* Same arrows as every other section on the page, and in the same
+              order — arrows first, then the link off the page. `always`
+              because this rail scrolls at every width, unlike the shop and
+              guides rows which are a static grid on a desktop. */}
           <div className="tripsBand__actions">
-            <ScrollerNav targetId="tripsRail" />
+            <ScrollerNav targetId="tripsRail" always />
             {cta?.href && (
             <Link href={cta.href} className="tripsBand__cta">
               {cta.label}

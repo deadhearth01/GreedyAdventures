@@ -17,7 +17,6 @@ const Tours2 = ({
   // be overridable or they would drive each other.
   navPrev = ".js-tour-prev_active",
   navNext = ".js-tour-next_active",
-  pagEl = ".js-tour-pag_active",
 }) => {
   const cardSwipers = useRef({});
   const toursData = items?.length ? items : defaultTours;
@@ -26,10 +25,9 @@ const Tours2 = ({
   return (
     <>
       <Swiper
-        modules={[Pagination, Navigation]}
+        modules={[Navigation]}
         onSwiper={(swiper) => (outerSwiperRef.current = swiper)}
         navigation={{ prevEl: navPrev, nextEl: navNext }}
-        pagination={{ el: pagEl, clickable: true }}
         /* See TourCategories: no base slidesPerView meant one full-width card
            per phone screen and no sign the row continued. */
         slidesPerView={1.7}
@@ -47,8 +45,6 @@ const Tours2 = ({
             {/* Hovering the card cycles its photos; leaving stops it. Before
                 this most people only ever saw the first image of a package. */}
             <div
-              data-aos="fade"
-              data-aos-delay={item?.delayAnimation}
               onMouseEnter={() => cardSwipers.current[item.id]?.autoplay?.start()}
               onMouseLeave={() => {
                 const sw = cardSwipers.current[item.id];

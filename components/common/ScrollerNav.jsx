@@ -20,7 +20,16 @@ import { useEffect, useRef, useState } from "react";
  * always live tell you the row continues when it does not.
  * -------------------------------------------------------------------------- */
 
-const ScrollerNav = ({ targetId }) => {
+/**
+ * @param {boolean} props.always  show the arrows at every width.
+ *
+ * The default is phone-only, because the two rows this was written for — the
+ * shop strip and the guides — are a plain Bootstrap grid above 992px and only
+ * become a scroll-snap row below it (see .mobileScroller). Arrows next to a
+ * static grid are two buttons that scroll nothing. The trips rail is a real
+ * scroller at every width, so it passes `always`.
+ */
+const ScrollerNav = ({ targetId, always = false }) => {
   const [state, setState] = useState({ atStart: true, atEnd: false });
   const raf = useRef(0);
 
@@ -69,7 +78,11 @@ const ScrollerNav = ({ targetId }) => {
   };
 
   return (
-    <div className="sectionHead__nav">
+    <div
+      className={
+        always ? "sectionHead__nav sectionHead__nav--always" : "sectionHead__nav"
+      }
+    >
       <button
         type="button"
         className="sectionHead__arrow"

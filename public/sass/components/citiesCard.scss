@@ -78,53 +78,11 @@
       transition: opacity var(--dur-base) var(--ease-out);
     }
 
-    &__top {
-      opacity: 0;
-      transform: translateY(-6px);
-      transition: opacity var(--dur-base) var(--ease-out),
-        transform var(--dur-base) var(--ease-settle);
-    }
-
-    /* THE NAME SITS ON THE CARD, THE BUTTON ARRIVES
-       Two things were wrong with the original. The whole content box faded in
-       on hover, name included, so a grid of these read as a wall of unlabelled
-       photographs — you had to point at a card to find out which country it
-       was. Then, once the name was made permanent, the button still held its
-       60px of layout while invisible, which left the name floating in the
-       lower third with an empty gap under it.
-
-       So the button collapses rather than merely fading: no height at rest, its
-       full height on hover. Because the content box is `justify-between` over
-       the whole card, that puts the name hard at the bottom edge when nothing
-       is hovered, and lifts it as the button grows in underneath — the name
-       rises to sit above the button instead of the button appearing beside it.
-
-       `max-height` rather than `height` because the button's height is known
-       and fixed (`h-60`); this is the one case where a max-height transition is
-       not a guess. */
-    &__bottom {
-      .button {
-        max-height: 0;
-        opacity: 0;
-        overflow: hidden;
-        transform: translateY(10px);
-        transition: max-height var(--dur-base) var(--ease-settle),
-          transform var(--dur-base) var(--ease-settle),
-          opacity var(--dur-base) var(--ease-out);
-      }
-
-      /* The gap between the name and the button belongs to the hover state, so
-         it closes with it — otherwise the name sits 20px off the bottom edge
-         at rest, hanging over nothing.
-
-         `!important` is not a preference here: the markup carries `.mb-20`,
-         and every spacing utility in this template is declared `!important`.
-         A rule without it loses regardless of specificity. */
-      h3,
-      h4 {
-        margin-bottom: 0 !important;
-        transition: margin-bottom var(--dur-base) var(--ease-settle);
-      }
+    /* The count under the name. Slightly quieter than the name itself, and
+       permanent — see the note in Locations.jsx for why it stopped being a
+       hover reveal. */
+    &__count {
+      opacity: 0.85;
     }
   }
 
@@ -140,27 +98,6 @@
         transform: scale(1.06);
       }
 
-      &__top {
-        opacity: 1;
-        transform: translateY(0);
-        transition-duration: var(--dur-fast);
-      }
-
-      &__bottom {
-        .button {
-          max-height: 60px;
-          opacity: 1;
-          transform: translateY(0);
-          transition-duration: var(--dur-fast);
-        }
-
-        h3,
-        h4 {
-          margin-bottom: 20px !important;
-          transition-duration: var(--dur-fast);
-        }
-      }
-
       &__bg {
         opacity: 1;
         transition-duration: var(--dur-fast);
@@ -168,34 +105,9 @@
     }
   }
 
-  /* THE TOUCH STATE IS THE CARD'S ONLY STATE
-     Everything above is a pointer affordance, and a touch screen never enters
-     it — so without this the card would sit in its rest state forever and the
-     button would be unreachable.
-
-     The name and the button show. The season line at the top does not: it is
-     the least useful of the three, and on a 210px card three stacked elements
-     over a photograph is a crowded card rather than an informative one. Order
-     of value on a small screen is where it goes, then how to get there; when it
-     is a good time to go is a detail for the page itself. */
-  @media (hover: none) {
-    .citiesCard__top {
-      opacity: 0;
-    }
-
-    .citiesCard__bottom {
-      .button {
-        max-height: 60px;
-        opacity: 1;
-        transform: none;
-      }
-
-      h3,
-      h4 {
-        margin-bottom: 20px !important;
-      }
-    }
-  }
+  /* No touch-screen block any more. It existed to force on the elements that
+     were hidden until hover — and nothing on this card is hidden until hover.
+     A phone and a desktop now show the same card. */
 }
 
 .citiesCard.-type-2 {

@@ -25,7 +25,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
 
 /* Callers hand images over in two shapes and both are legitimate: /book passes
    the bare URLs it already had on `slideImg`, while a card built from the
@@ -121,9 +121,21 @@ const CardImageSlider = ({
       onMouseEnter={selfHover ? start : undefined}
       onMouseLeave={selfHover ? stop : undefined}
     >
+      {/* NO PAGINATION DOTS.
+          Swiper's default pagination renders inside the slider and stays lit at
+          every width, so a card on /learn or /adventure-trips carried a strip
+          of white bars across the bottom of its photograph that the identical
+          card on the homepage does not have — the homepage carousel hands its
+          pagination an element outside the picture. That strip was the visible
+          difference between the two cards, and the client read it as the pages
+          using a different card. They use the same one now.
+
+          The photographs still cycle: on a pointer while the card is hovered,
+          and on a touch screen while the card is the one on screen (see the
+          observer above). */}
       <Swiper
         className="cardImage-slider"
-        modules={[Pagination, Autoplay]}
+        modules={[Autoplay]}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
           // Off until the pointer is over the card.
@@ -133,7 +145,6 @@ const CardImageSlider = ({
         autoplay={{ delay: 1200, disableOnInteraction: false }}
         /* Looping a single slide makes Swiper clone it and warn. */
         loop={many}
-        pagination={{ clickable: true }}
       >
         {slides.map((slide, i) => (
           <SwiperSlide key={`${slide.src}-${i}`}>

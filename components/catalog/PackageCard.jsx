@@ -41,7 +41,18 @@ const PackageCard = ({ item, href, meta, badge, type = "course" }) => {
   const images = toSlides(item.images_json, "square");
 
   return (
-    <div className="col-lg-4 col-md-6">
+    /* FOUR ACROSS, NOT THREE.
+       This was `col-lg-4`, which put three cards in a 1146px container and made
+       each one 362px wide — a card half again the size of the same card on the
+       homepage, where the carousel shows four. The client's note was that the
+       listing pages "look so big and take more space"; that is the arithmetic
+       behind it. A seven-course page also ran to three rows with two empty
+       slots on the last, where four across leaves one.
+
+       col-xl rather than col-lg for the four-up step: below 1200px a 4-up row
+       gives 250px columns, which is where the two-line course titles start
+       breaking badly. */
+    <div className="col-xl-3 col-lg-4 col-md-6">
       {/* SAME CARD AS THE HOMEPAGE, NOT A SECOND ONE
           This used to be `productCard rounded-4 border-light overflow-hidden`
           with a 3:2 photograph running flush to a 1px border. The homepage

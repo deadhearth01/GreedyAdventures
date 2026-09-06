@@ -12,7 +12,7 @@ import AdventureTransition from "@/components/common/AdventureTransition";
 
 import HandIcon from "@/components/icons/HandIcon";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import { Navigation } from "swiper/modules";
 
 const TourCategories = ({ adventures = [] }) => (
   <Swiper
@@ -20,9 +20,8 @@ const TourCategories = ({ adventures = [] }) => (
        its own box, see .tourTypeSlider in productCard.scss. */
     className="tourTypeSlider"
     spaceBetween={30}
-    modules={[Navigation, Pagination]}
+    modules={[Navigation]}
     navigation={{ nextEl: ".js-tour-type-next", prevEl: ".js-tour-type-prev" }}
-    pagination={{ el: ".js-tour-type-pag", clickable: true }}
     /* THE PEEK.
        There was no base slidesPerView, so below 500px Swiper fell back to 1 and
        every card was the full width of the phone — desktop-sized cards on a
@@ -42,7 +41,7 @@ const TourCategories = ({ adventures = [] }) => (
       <SwiperSlide key={adventure.id} className="h-auto">
         {/* h-full down this chain is what makes every card in the row end at the
             same height — a swiper slide sizes to its own content otherwise. */}
-        <div data-aos="fade" data-aos-delay={i * 100} className="h-full">
+        <div className="h-full">
           {/* The click gets a beat of its own — the adventure's mark comes
               forward while the next page loads underneath. See
               components/common/AdventureTransition. */}

@@ -30,12 +30,28 @@
     gap: 12px;
   }
 
-  /* Desktop already says "scrollable" by showing the row continue past the
-     edge, and CarouselNav sits under the heading there. This pair is only for
-     the width where neither of those is true. */
+  /* ONE PAIR OF ARROWS, AND ONLY WHERE THEY DO SOMETHING.
+     There used to be two pairs: this one below 992px, and a separate row of
+     arrows-and-dots (CarouselNav) under the heading on a desktop. Two controls
+     doing one job is what made the section heads measure differently on each
+     side of that breakpoint, and the desktop row cost ~44px of its own height
+     on top. That row is gone.
+
+     The default is still phone-only, because two of the rows that use this —
+     the shop strip and the guides — are a plain Bootstrap grid above 992px and
+     only become a scroll-snap row below it (see .mobileScroller). Drawing
+     arrows next to a static grid gives you two buttons that scroll nothing.
+
+     `--always` is the opt-in for the Swiper carousels, and the page only adds
+     it when the section is rendering more cards than a desktop row can hold.
+     See SectionHead in app/(homes)/home_5/page.jsx. */
   &__nav {
     display: none;
     gap: 8px;
+  }
+
+  &__nav--always {
+    display: flex;
   }
 
   &__arrow {
@@ -72,6 +88,8 @@
   }
 
   @media (max-width: 991px) {
+    /* A phone shows one card and a peek of the next however few cards there
+       are, so every row that can scroll gets its arrows here. */
     &__nav {
       display: flex;
     }
@@ -91,28 +109,10 @@
       justify-content: space-between;
     }
 
-    /* Some heads have no "see all" link — the trips count and the shop count
-       are statements, not links. With one child, space-between has nothing to
-       push against and leaves the arrows at the left of a full-width row, which
-       measured 282px short of where every other section puts them. Pushed to
-       the end explicitly. */
-    &__actions > .sectionHead__nav:only-child {
-      margin-left: auto;
-    }
-
     > .col-auto:last-child {
       flex: 0 0 100%;
       width: 100%;
     }
-  }
-}
-
-/* The desktop carousel controls, under the heading. They and the section-head
-   arrows do the same job, so only one of them is ever on screen: this pair
-   below 992px, where the section head shows its own. */
-@media (max-width: 991px) {
-  .sectionHead + .d-flex.x-gap-15 {
-    display: none !important;
   }
 }
 

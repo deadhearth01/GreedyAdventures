@@ -27,7 +27,7 @@ import Tours2 from "@/components/tours/Tours2";
 import Tours3 from "@/components/tours/Tours3";
 import TourCategories from "@/components/home/home-5/TourCategories";
 import Locations from "@/components/home/home-5/Locations";
-import CallToActions from "@/components/home/home-5/CallToActions";
+import Newsletter from "@/components/common/CallToActions";
 import FeaturedTrips from "@/components/home/home-5/FeaturedTrips";
 import Counter3 from "@/components/counter/Counter3";
 import BlockGuide from "@/components/block/BlockGuide";
@@ -71,52 +71,35 @@ export const metadata = pageMeta({
 });
 
 /**
- * Carousel controls — arrows and dots.
+ * Section heading, its "more" link, and the carousel's two arrows.
  *
- * The template placed these hard right, which drifted them toward the artwork
- * on wide screens. They sit under the heading on the left now, which also puts
- * them next to the first card they actually move.
- */
-const CarouselNav = ({ prev, next, pag }) => (
-  // Each control is wrapped in col-auto, as the template does elsewhere.
-  // Without it the dots element grows to fill the row and shoves the right
-  // arrow to the far edge of the container.
-  <div className="d-flex x-gap-15 items-center pt-20">
-    <div className="col-auto">
-      <button
-        className={`d-flex items-center text-24 arrow-left-hover ${prev}`}
-        aria-label="Previous"
-      >
-        <i className="icon icon-arrow-left" />
-      </button>
-    </div>
-    <div className="col-auto">
-      <div className={`pagination -dots text-border ${pag}`} />
-    </div>
-    <div className="col-auto">
-      <button
-        className={`d-flex items-center text-24 arrow-right-hover ${next}`}
-        aria-label="Next"
-      >
-        <i className="icon icon-arrow-right" />
-      </button>
-    </div>
-  </div>
-);
-
-/**
- * Section heading, its "more" link, and — on a phone — a pair of arrows.
+ * ONE SET OF ARROWS, IN ONE PLACE.
+ * There used to be two: this pair, shown only below 992px, and a separate
+ * CarouselNav row of arrows-and-dots that sat under the heading on a desktop.
+ * Two controls doing one job meant the section head measured differently on
+ * each side of 992px, and the desktop row added ~44px of its own height — which
+ * is why "Where we go" sat 84px clear of its cards while every other section
+ * sat 40px clear. This pair is the only control now, and it comes before the
+ * section's link: the arrows move this page, the link leaves it, so they read
+ * left to right in order of how far they take you.
  *
- * The arrows are mobile-only and deliberate. On a desktop a carousel shows four
- * cards at once and the row visibly continues past the edge, so it reads as
- * scrollable without being told. On a phone it shows one and a bit, which reads
- * as a single card that happens to be cut off. `sectionHead__nav` is hidden
- * above 991px; the desktop equivalent is CarouselNav, further down the page.
+ * WHEN THE ARROWS APPEAR
+ * `count` is how many cards the section is about to render, and a desktop shows
+ * four of them. Four or fewer means the row does not move, and two arrows that
+ * cannot move anything are a control that lies about the page — so above 992px
+ * they are only drawn when `count` is greater than four. A phone shows one card
+ * and a peek of the next whatever the count is, so there they always appear.
+ * `sectionHead__nav--always` is what carries that distinction to the
+ * stylesheet.
  *
  * `prev` and `next` are class names rather than refs because that is the
  * contract Swiper's navigation option already uses throughout this file.
  */
-const SectionHead = ({ section, prev, next, scroller, icon }) => (
+/* A desktop carousel shows four cards. Anything at or under that fills the row
+   with nothing left over to scroll to. */
+const CARDS_PER_ROW = 4;
+
+const SectionHead = ({ section, prev, next, scroller, icon, count = 0 }) => (
   <div className="row y-gap-20 justify-between items-end sectionHead">
     <div className="col-auto">
       <div className="sectionTitle -md">
@@ -133,21 +116,19 @@ const SectionHead = ({ section, prev, next, scroller, icon }) => (
     {(section.cta || prev || scroller) && (
       <div className="col-auto">
         <div className="sectionHead__actions">
-          {section.cta && (
-            <Link
-              href={section.cta.href}
-              className="button -md -blue-1 bg-blue-1-05 text-blue-1"
-            >
-              {section.cta.label} <div className="icon-arrow-top-right ml-15" />
-            </Link>
-          )}
-
           {/* A plain scroll row rather than a Swiper — its arrows have to move
-              the element themselves. See ScrollerNav. */}
+              the element themselves, and the row is only a scroller below
+              992px, so ScrollerNav stays phone-only. See ScrollerNav. */}
           {scroller && <ScrollerNav targetId={scroller} />}
 
           {prev && (
-            <div className="sectionHead__nav">
+            <div
+              className={
+                count > CARDS_PER_ROW
+                  ? "sectionHead__nav sectionHead__nav--always"
+                  : "sectionHead__nav"
+              }
+            >
               <button
                 type="button"
                 className={`sectionHead__arrow ${prev}`}
@@ -163,6 +144,15 @@ const SectionHead = ({ section, prev, next, scroller, icon }) => (
                 <i className="icon icon-arrow-right" />
               </button>
             </div>
+          )}
+
+          {section.cta && (
+            <Link
+              href={section.cta.href}
+              className="button -md -blue-1 bg-blue-1-05 text-blue-1"
+            >
+              {section.cta.label} <div className="icon-arrow-top-right ml-15" />
+            </Link>
           )}
         </div>
       </div>
@@ -250,13 +240,14 @@ const Home = () => {
 
       {/* 2. Featured adventures */}
       {sections.featured_adventures && adventures.length > 0 && (
-        <section className="layout-pt-lg layout-pb-md">
+        <section className="layout-pt-md layout-pb-md">
           <div className="container">
             <SectionHead
               section={sections.featured_adventures}
               icon="compass"
               prev="js-tour-type-prev"
               next="js-tour-type-next"
+              count={adventures.slice(0, sections.featured_adventures.limit).length}
             />
             <div className="relative overflow-hidden pt-40 sm:pt-20">
               <TourCategories
@@ -276,11 +267,7 @@ const Home = () => {
               icon="worldMap"
               prev="js-country-prev"
               next="js-country-next"
-            />
-            <CarouselNav
-              prev="js-country-prev"
-              next="js-country-next"
-              pag="js-country-pag"
+              count={countries.length}
             />
             <div className="relative overflow-hidden pt-40 sm:pt-20">
               <Locations countries={countries} />
@@ -298,11 +285,12 @@ const Home = () => {
               icon="parachute"
               prev="js-tour-prev_active"
               next="js-tour-next_active"
-            />
-            <CarouselNav
-              prev="js-tour-prev_active"
-              next="js-tour-next_active"
-              pag="js-tour-pag_active"
+              count={
+                featuredExperiences.slice(
+                  0,
+                  sections.featured_experiences.limit
+                ).length
+              }
             />
             <div className="row y-gap-30 pt-40 sm:pt-20 item_gap-x30">
               <Tours2 items={featuredExperiences.slice(0, sections.featured_experiences.limit)} />
@@ -338,7 +326,7 @@ const Home = () => {
 
       {/* The numbers strip */}
       {stats.enabled && (
-        <section className="layout-pt-md layout-pb-lg">
+        <section className="layout-pt-md layout-pb-md">
           <div className="container">
             {/* y-gap because these wrap to two rows of two on a phone and the
                 base .row has no vertical gutter — the second pair sat directly
@@ -359,18 +347,18 @@ const Home = () => {
               icon="diploma"
               prev="js-course-prev"
               next="js-course-next"
+              count={courses.slice(0, sections.learn.limit).length}
             />
             <div className="row y-gap-30 pt-40 sm:pt-20 item_gap-x30">
               <Tours2
                 items={courses.slice(0, sections.learn.limit)}
                 navPrev=".js-course-prev"
                 navNext=".js-course-next"
-                pagEl=".js-course-pag"
               />
             </div>
 
             {sections.learn.show_beginner_guides && guides.length > 0 && (
-              <div className="row y-gap-30 pt-40">
+              <div className="row y-gap-30 pt-40 sm:pt-20">
                 <Blog3 items={guides} limit={sections.learn.beginner_guides_limit} />
               </div>
             )}
@@ -383,7 +371,7 @@ const Home = () => {
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
             <SectionHead section={sections.shop} icon="tshirt" scroller="shopRow" />
-            <div className="row y-gap-30 pt-40 mobileScroller" id="shopRow">
+            <div className="row y-gap-30 pt-40 sm:pt-20 mobileScroller" id="shopRow">
               {products.slice(0, sections.shop.limit).map((product) => (
                 <div className="col-lg-3 col-sm-6" key={product.id}>
                   <Link href={buildHref("shop_product", product)} className="d-block">
@@ -414,7 +402,7 @@ const Home = () => {
         <section className="layout-pt-md layout-pb-md">
           <div className="container">
             <SectionHead section={sections.blog} icon="openBook" scroller="guidesRow" />
-            <div className="row y-gap-30 pt-40 mobileScroller" id="guidesRow">
+            <div className="row y-gap-30 pt-40 sm:pt-20 mobileScroller" id="guidesRow">
               <Blog3 items={posts} limit={sections.blog.limit} />
             </div>
           </div>
@@ -425,7 +413,7 @@ const Home = () => {
           change, then the testimonials and the contact CTA below. */}
       {sections.trust && (
         <>
-          <section className="layout-pt-lg layout-pb-md bg-blue-1-05">
+          <section className="layout-pt-md layout-pb-md bg-blue-1-05">
             <div className="container">
               <div className="row justify-center text-center">
                 <div className="col-auto">
@@ -445,17 +433,17 @@ const Home = () => {
                 </div>
               </div>
 
-              <div className="row y-gap-30 pt-50">
+              <div className="row y-gap-30 pt-40 sm:pt-20">
                 <BlockGuide items={whyChooseUs.reasons} />
               </div>
 
-              <div className="row y-gap-30 pt-50 border-top-light mt-50">
+              <div className="row y-gap-30 pt-40 sm:pt-20 border-top-light mt-40">
                 <BlockGuide items={supportNotes} />
               </div>
             </div>
           </section>
 
-          <section className="layout-pt-lg layout-pb-md">
+          <section className="layout-pt-md layout-pb-md">
             <div className="container">
               <div className="row justify-center text-center">
                 <div className="col-auto">
@@ -466,17 +454,17 @@ const Home = () => {
                         size={28}
                         className="sectionTitle__icon"
                       />
-                      <span>What our jumpers say</span>
+                      <span>What our travellers say</span>
                     </h2>
                     <p className="sectionTitle__text mt-5 sm:mt-0">
-                      First-timers and students, after they landed
+                      First-timers and regulars, in their own words
                     </p>
                   </div>
                 </div>
               </div>
               {/* Full width now — the reviews are a row of cards rather than
                   one centred quote paged through with arrows. */}
-              <div className="pt-50 md:pt-30">
+              <div className="pt-40 sm:pt-20">
                 <Testimonial />
               </div>
             </div>
@@ -484,7 +472,17 @@ const Home = () => {
         </>
       )}
 
-      <CallToActions />
+      {/* The newsletter band closed every page on the site except this one, so
+          the homepage was the one page you could read end to end without ever
+          being offered the mailing list. It now closes this page too — in the
+          slot the "Ready when you are" WhatsApp band used to hold, which the
+          client asked to drop. The WhatsApp route is still on every product
+          page and in the header, so nothing was lost by removing it here.
+
+          The component itself is left in place at
+          components/home/home-5/CallToActions.jsx, unrendered. */}
+      <Newsletter />
+
       <SiteFooter />
     </>
   );

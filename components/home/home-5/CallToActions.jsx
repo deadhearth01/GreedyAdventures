@@ -35,12 +35,22 @@ const CallToActions = () => {
   if (closingCta.enabled === false) return null;
 
   return (
-    <section className="layout-pt-md layout-pb-lg closingCta">
+    <section className="layout-pt-md layout-pb-md closingCta">
       <div className="container">
         <div className="row y-gap-20 justify-between items-end">
           <div className="col-auto">
             <div className="sectionTitle -md">
-              <h2 className="sectionTitle__title -centred">
+              {/* NOT `-centred`.
+                  That modifier centres the icon and the words inside the h2's
+                  own box. This band is not a centred band — the row is
+                  `justify-between`, so the heading block is left-aligned and
+                  the buttons sit at the right. The heading was therefore
+                  centring itself over a left-aligned paragraph: on a desktop it
+                  floated ~90px right of the sentence beneath it, and on a phone,
+                  where the two stack full width, the mismatch was the whole
+                  block. The centred version of this treatment is the trust and
+                  testimonial band, where the wrapper is `text-center` too. */}
+              <h2 className="sectionTitle__title">
                 {/* Every other band on this page opens with a mark; the closing
                     one was the last without. A message bubble because the whole
                     band is one thing — start a conversation on WhatsApp. */}

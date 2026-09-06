@@ -31,9 +31,25 @@
      the same number as the card height. */
   --reel-h: calc(var(--card-h) + ((1 - var(--collapse)) * 180px));
 
-  padding-top: var(--section-gap-sm);
-  padding-bottom: var(--section-gap-sm);
+  /* The same 64px every other band on the homepage uses (`layout-pt-md` /
+     `layout-pb-md`), not this band's own 56px. It was the one section on the
+     page that opened and closed on a different measure, which is what the
+     client was pointing at when they asked for one spacing throughout. The
+     steps down match the layout utilities exactly — see
+     public/sass/utilities/_spacing.scss. */
+  padding-top: 64px;
+  padding-bottom: 64px;
   overflow: hidden;
+
+  @include media-below(md) {
+    padding-top: 52px;
+    padding-bottom: 52px;
+  }
+
+  @include media-below(sm) {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
 
   &__head {
     display: flex;
