@@ -214,16 +214,10 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
       </section>
 
       {/* The photographs get the full container, and the price and the booking
-          button follow as a bar underneath. `galleryPhotos` tops the product's
-          own two or three pictures up to five from its siblings at the same
-          dropzone — see the note on that function. */}
+          button follow further down. `galleryPhotos` tops the product's own two
+          or three pictures up to five from its siblings at the same dropzone —
+          see the note on that function. */}
       <TourGallery tour={tour} photos={galleryPhotos(tour)} />
-
-      <section className="pt-30">
-        <div className="container">
-          <SidebarRight tour={tour} />
-        </div>
-      </section>
 
       {/* THE FACTS. First, and before any prose — this is what people came to
           check, and it is the cheapest thing on the page to read. */}
@@ -234,6 +228,17 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
           </div>
         </section>
       )}
+
+      {/* The price sits under the facts, not over them. The facts answer "is
+          this the right thing" — how long, what altitude, what level, can I
+          cancel — and the price answers "will I book it". Asking for the
+          booking before the reader has the first answer is the wrong order,
+          and it is the order the client read back off the page. */}
+      <section className="pt-30">
+        <div className="container">
+          <SidebarRight tour={tour} />
+        </div>
+      </section>
 
       <SectionNav sections={navSections} />
 

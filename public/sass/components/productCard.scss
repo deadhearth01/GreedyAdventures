@@ -612,7 +612,8 @@
  * the carousel by letting off-screen slides show.
  * -------------------------------------------------------------------------- */
 
-.swiper.tourTypeSlider {
+.swiper.tourTypeSlider,
+.swiper.citiesSlider {
   padding-top: 16px;
   margin-top: -16px;
   /* The shadow and lift also need a little room underneath. */

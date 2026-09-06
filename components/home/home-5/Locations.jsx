@@ -14,6 +14,10 @@ import { Navigation } from "swiper/modules";
 
 const Locations = ({ countries = [] }) => (
   <Swiper
+    /* The class is what gives the card's 4px hover lift somewhere to go —
+       Swiper clips its own box, so without it the top edge of a lifted card is
+       sliced off. See .swiper.citiesSlider. */
+    className="citiesSlider"
     spaceBetween={30}
     modules={[Navigation]}
     navigation={{ prevEl: ".js-country-prev", nextEl: ".js-country-next" }}

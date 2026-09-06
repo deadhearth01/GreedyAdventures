@@ -660,20 +660,332 @@
    introduction rather than as the first paragraph. */
 .articleStandfirst {
   max-width: 720px;
-  margin: clamp(32px, 5vw, 52px) auto 0;
+  /* Left, not centred. It used to sit in a centred single-column page, where
+     `auto` put it under the prose; in the two-column layout the same `auto`
+     pushed it 100px right of the paragraph it introduces. */
+  margin: clamp(16px, 2vw, 22px) 0 0;
   font-size: clamp(17px, 1.9vw, 20px);
   line-height: 1.6;
   color: var(--color-light-1);
 }
 
+/* -----------------------------------------------------------------------------
+ * THE ARTICLE AND ITS RAIL
+ *
+ * Two columns: the prose, and a sticky rail holding the contents, the byline,
+ * the share links and one route on. See the note in the page component for why
+ * the article stopped being a single centred column.
+ *
+ * The measure still belongs to the prose, not to the grid — 780px of 17px text
+ * is a ~75-character line, which is the width prose has been set in since long
+ * before screens. The column around it is wider than that on purpose, so the
+ * standfirst, the tables and the full-bleed figures in the CMS output have room
+ * the paragraphs do not need.
+ * -------------------------------------------------------------------------- */
+
+/* The opening: chip, headline, standfirst. On white, above the two columns,
+   left-aligned with the rail below it. */
+.articleHead {
+  max-width: 760px;
+  padding-top: clamp(28px, 4vw, 48px);
+
+  &__crumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--color-light-1);
+
+    a:hover {
+      color: var(--color-dark-1);
+    }
+  }
+
+  &__sep {
+    opacity: 0.55;
+  }
+
+  &__chip {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 5px 14px;
+    border-radius: var(--r-full);
+    background: color-opac(blue-1, 0.07);
+    color: var(--color-blue-1);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 18px 0 0;
+    font-family: var(--font-heading);
+    font-size: clamp(30px, 4.2vw, 46px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-dark-1);
+  }
+}
+
+.articleLayout {
+  display: grid;
+  /* The rail leads. It is the article's map and its byline, and in the layout
+     the client picked it sits to the left of the text, not to the right of
+     it. */
+  /* The measure is the column, not something inside it. Capping the prose at
+     780px inside a 1080px column left the cover photograph and the CMS's
+     tables running wider than the paragraphs under them, which read as a
+     mistake rather than as a full-bleed. The column is the measure now and
+     everything in it lines up; the space to the right of it is deliberate, and
+     it is what the reference layout does too. */
+  grid-template-columns: 240px minmax(0, 780px);
+  gap: clamp(32px, 5vw, 64px);
+  justify-content: start;
+  align-items: start;
+  padding-top: clamp(28px, 4vw, 44px);
+  padding-bottom: clamp(48px, 7vw, 88px);
+
+  &__body {
+    min-width: 0;
+  }
+
+  &__rail {
+    /* NO INNER SCROLLBAR.
+       This had `max-height` and `overflow-y: auto`, which gave the rail a
+       scrollbar of its own inside the page's — two bars side by side, and the
+       wheel doing different things depending on which pixel the pointer was
+       over. The contents list is top-level sections only now (see ArticleToc),
+       so the rail fits the window and has nothing to scroll. */
+    position: sticky;
+    top: calc(var(--header-h, 90px) + 24px);
+  }
+}
+
+/* The cover photograph, at the top of the article column rather than behind
+   the headline. */
+.articleCover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  /* Same viewport cap as the inline images. On a short laptop window a 3:2
+     cover at the full measure is most of the screen on its own. */
+  max-height: 70vh;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
 .articleBody {
-  /* One measure for the whole article. Long-form text is unreadable across a
-     1300px container — the eye loses the line on the way back. 720px puts a
-     line at roughly 75 characters, which is the range prose has been set in
-     since long before screens. */
-  max-width: 720px;
-  margin: 0 auto;
-  padding: clamp(28px, 4vw, 44px) 0 clamp(48px, 7vw, 88px);
+  max-width: 780px;
+}
+
+.articleRail {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 8px;
+
+  /* The rail's four sections all label themselves the same way: small, upper,
+     quiet. They are signposts, not headings competing with the article's. */
+  &__label {
+    margin: 0 0 12px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-light-1);
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-full);
+    flex-shrink: 0;
+  }
+
+  &__authorName {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-dark-1);
+  }
+
+  &__authorMeta {
+    font-size: 13px;
+    color: var(--color-light-1);
+  }
+
+  /* Full width of the rail, so it reads as the rail's own action rather than
+     as a button that happens to be sitting there. */
+  &__cta {
+    width: 100%;
+  }
+}
+
+/* THE CONTENTS LIST
+   A rule down the left with the current section's segment picked out — the
+   position in the article is the one thing this list says that a plain list of
+   links does not. */
+.articleToc {
+  &__list {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--color-border);
+  }
+
+  /* One element that slides between sections, rather than a border appearing
+     on one item and disappearing from another. It sits exactly over the list's
+     own rule, so the rule is never doubled or displaced. */
+  &__marker {
+    position: absolute;
+    left: -1px;
+    top: 0;
+    width: 2px;
+    height: 0;
+    opacity: 0;
+    border-radius: 2px;
+    background: var(--color-blue-1);
+    transition: transform var(--dur-base) var(--ease-settle),
+      height var(--dur-base) var(--ease-settle),
+      opacity var(--dur-fast) var(--ease-out);
+    pointer-events: none;
+  }
+
+  &__item {
+    &--sub .articleToc__link {
+      padding-left: 26px;
+      font-size: 13px;
+    }
+
+    &.is-active .articleToc__link {
+      color: var(--color-dark-1);
+      font-weight: 500;
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: 7px 0 7px 14px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--color-light-1);
+    /* A section title is a sentence, and at 220px wide it wraps. Without this
+       a long unbroken word — a URL, a hyphen-free compound — pushes the rail
+       wider than its column and the whole page grows a horizontal scrollbar. */
+    overflow-wrap: anywhere;
+    transition: color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      color: var(--color-dark-1);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .articleToc__marker {
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+}
+
+.articleShare {
+  &__row {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--r-full);
+    background: var(--color-white);
+    color: var(--color-dark-1);
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--color-blue-1);
+      color: var(--color-blue-1);
+    }
+  }
+
+  &__status {
+    display: block;
+    margin-top: 8px;
+    min-height: 18px;
+    font-size: 13px;
+    color: var(--color-light-1);
+  }
+}
+
+.articleTags {
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: 28px;
+  border-top: 1px solid var(--color-border);
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__tag {
+    display: inline-flex;
+    padding: 6px 16px;
+    border-radius: var(--r-full);
+    background: color-opac(blue-1, 0.05);
+    color: var(--color-blue-1);
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: capitalize;
+
+    &:hover {
+      background: var(--color-blue-1);
+      color: var(--color-white);
+    }
+  }
+}
+
+@include media-below(lg) {
+  .articleLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+
+    &__rail {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      /* Above the article rather than under it. A contents list is the most
+         useful thing on the page before you start reading and the least useful
+         thing after you have finished. */
+      order: -1;
+    }
+  }
+
+  .articleRail {
+    gap: 24px;
+  }
+
+  .articleHead {
+    max-width: none;
+  }
 }
 
 .blog-content {
@@ -704,12 +1016,36 @@
     }
   }
 
+  /* An anchor link lands at the top of the viewport, which is behind the fixed
+     header — so every contents entry put the heading it names under the bar.
+     This is the offset the browser leaves above a scroll target. */
+  h2,
+  h3,
+  h4 {
+    scroll-margin-top: calc(var(--header-h, 90px) + 24px);
+  }
+
   h2 { font-size: clamp(24px, 2.6vw, 30px); }
   h3 { font-size: clamp(19px, 2vw, 22px); }
   h4 { font-size: 17px; }
 
   p {
     margin: 0;
+  }
+
+  /* PARAGRAPHS HAD NO SPACE BETWEEN THEM.
+     The flow rule above is `.blog-content > * + *`, which is specificity 0,1,0
+     — two universal selectors contribute nothing. `.blog-content p` is 0,1,1
+     and wins, so every `margin-top: 1.2em` the flow rule set on a paragraph was
+     being overwritten by the reset directly beneath it, and a 19,000-character
+     guide ran as one unbroken block of text.
+
+     `> * + p` is 0,1,1 as well and comes later, so it takes it back. Only
+     paragraphs need this: every other block in the CMS output — lists, figures,
+     images, headings — sets its own margin further down, and a rule broad
+     enough to catch them would flatten those instead. */
+  > * + p {
+    margin-top: 1.2em;
   }
 
   a {
@@ -741,11 +1077,20 @@
     }
   }
 
-  /* Images run to the full measure and keep their own proportions. */
+  /* Images run to the full measure and keep their own proportions — up to a
+     point. A portrait photograph at 780px wide is over a thousand pixels tall,
+     so it fills the window on its own and the reader has to scroll past a
+     picture to get back to the sentence it belongs to. Capping the height
+     against the viewport means a landscape photograph is untouched, and only
+     the ones that would take more than the screen get cropped to fit; the
+     crop is centred, which is where the subject of these photographs is. */
   img {
     display: block;
     width: 100%;
     height: auto;
+    max-height: 70vh;
+    object-fit: cover;
+    object-position: center;
     border-radius: var(--r-sm);
     margin: 1.8em 0;
   }
