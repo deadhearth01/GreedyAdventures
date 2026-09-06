@@ -850,3 +850,287 @@
   border-radius: var(--r-md);
   background: var(--color-white);
 }
+
+/* -----------------------------------------------------------------------------
+ * THE PHOTOGRAPH MOSAIC
+ *
+ * One large frame and up to four beside it. See components/tour-single/
+ * TourGallery.jsx for why, and for the rules that decide which arrangement a
+ * product gets from how many pictures it has.
+ *
+ * The container owns the aspect ratio and every tile stretches into it. That is
+ * what keeps the right-hand column exactly level with the large frame however
+ * many tiles are in it — matching heights by hand across two grids is the thing
+ * that never survives the next photograph being a different shape.
+ * -------------------------------------------------------------------------- */
+
+.tourMosaic {
+  display: grid;
+  gap: 12px;
+
+  /* ONE PROPORTION FOR EVERY FRAME.
+     Each grid cell is 3:2 and the hero is a 2x2 block of them, so no
+     photograph in the mosaic is a different shape from its neighbour. The
+     container's aspect ratio is what makes that true: it is chosen per column
+     count so that, once the 12px gaps come out of the rows, a cell lands back
+     on 3:2. At a 1146px container the 4-column case gives cells of 277 x 185
+     and a hero of 567 x 382 — 1.50 and 1.48. */
+
+  /* One photograph. No grid to speak of. */
+  &--n1 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Hero, then one tile beside it. Two 3:2 frames make a 3:1 band. */
+  &--n2 {
+    grid-template-columns: 1fr 1fr;
+    aspect-ratio: 3 / 1;
+  }
+
+  /* Hero over a 2x2 block, with two tiles stacked in the third column. */
+  &--n3 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    aspect-ratio: 2.25 / 1;
+
+    .tourMosaic__hero {
+      grid-area: 1 / 1 / 3 / 3;
+    }
+  }
+
+  /* The full arrangement: hero as a 2x2, four tiles in the 2x2 beside it. */
+  &--n5 {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    aspect-ratio: 3 / 1;
+
+    .tourMosaic__hero {
+      grid-area: 1 / 1 / 3 / 3;
+    }
+  }
+
+  /* Only the single-photograph case needs to state a shape of its own; every
+     other arrangement gets it from the container above. */
+  &--n1 &__hero,
+  &--n2 &__hero,
+  &--n2 &__cell {
+    aspect-ratio: 3 / 2;
+  }
+
+  &__tile {
+    position: relative;
+    display: block;
+    /* It is a <button>, so it arrives with the browser's chrome on it. */
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: hidden;
+    /* `rounded-4` — what every card on the site uses — is --r-sm. The
+       mosaic was on --r-md, a rounder corner than anything next to it. */
+    border-radius: var(--r-sm);
+    cursor: zoom-in;
+    /* A grid item's default `min-height: auto` refuses to shrink below its
+       content, which for an image is its intrinsic height — the tiles would
+       push the row taller than the aspect ratio asked for. */
+    min-width: 0;
+    min-height: 0;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-blue-1);
+      outline-offset: 3px;
+    }
+
+    &:hover .tourMosaic__img {
+      transform: scale(1.04);
+    }
+  }
+
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  /* The plate on the last tile. It sits over the photograph rather than
+     replacing it, so the tile is still a picture and still opens at its own
+     position in the lightbox. */
+  &__more {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    background: color-opac(dark-1, 0.55);
+    color: var(--color-white);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  &__tile:hover &__more {
+    background: color-opac(dark-1, 0.68);
+  }
+
+  &__moreCount {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  &__moreCta {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: var(--r-full);
+    background: var(--color-white);
+    color: var(--color-dark-1);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Registered with PhotoSwipe, drawn nowhere. `display: none` would be enough
+     for the eye, but PhotoSwipe reads the element's box for its open animation
+     and a display:none node has none — this keeps a real box off-screen. */
+  &__offstage {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+}
+
+/* THE PHONE ARRANGEMENT
+   Four tiles side by side inside a 393px screen would be 90px wide. So the
+   large frame takes the full width and the rest become a strip under it — still
+   every photograph on screen without a tap, which is the point of the whole
+   component, at a size you can actually see.
+
+   The tiles keep the 3:2 they have on a desktop; only the arrangement changes.
+   `grid-auto-flow: column` puts however many there are into one row without the
+   stylesheet having to know the count. */
+@include media-below(lg) {
+  .tourMosaic {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    aspect-ratio: auto;
+    gap: 10px;
+
+    &__hero,
+    &--n2 &__hero,
+    &--n3 &__hero,
+    &--n5 &__hero {
+      grid-area: auto;
+      grid-column: 1 / -1;
+      aspect-ratio: 3 / 2;
+    }
+
+    &__cell {
+      aspect-ratio: 3 / 2;
+    }
+
+    /* Two across, not four. Four tiles in a 369px row are 85px wide and 57
+       tall, which is a filmstrip rather than a photograph; two across gives
+       180 x 120 and the four of them fall into two rows under the hero. */
+    &--n3,
+    &--n5 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &__moreCount {
+      font-size: 13px;
+    }
+
+    &__moreCta {
+      display: none;
+    }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * THE BOOKING BAR
+ *
+ * Under the gallery, full width. See components/tour-single/SidebarRight.jsx
+ * for why it stopped being a column.
+ * -------------------------------------------------------------------------- */
+
+.bookingBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 24px 30px;
+
+  &__facts {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    /* Without this the facts block refuses to wrap inside the bar and pushes
+       the button off the end on a narrow laptop. */
+    min-width: 0;
+  }
+
+  &__price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  &__fact {
+    display: inline-flex;
+    align-items: center;
+    font-size: 15px;
+    color: var(--color-light-1);
+    /* The inclusions count is an anchor link; the duration is not. Same line,
+       so they have to sit on the same baseline and carry no underline until
+       one of them is hovered. */
+    text-decoration: none;
+  }
+
+  a#{&}__fact:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &__action {
+    display: flex;
+    flex-direction: column;
+    /* The reassurance line is wider than the button, so aligning the column to
+       its start left the button floating in the middle of its own block. Both
+       hug the bar's right edge instead. */
+    align-items: flex-end;
+    text-align: right;
+    flex-shrink: 0;
+  }
+}
+
+@include media-below(md) {
+  .bookingBar {
+    /* Stacked, with the button full width — it is the one thing on this bar
+       anybody taps. */
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding: 20px;
+
+    &__facts {
+      gap: 6px 20px;
+    }
+
+    &__action {
+      align-items: stretch;
+      text-align: left;
+
+      .button {
+        width: 100%;
+      }
+    }
+  }
+}

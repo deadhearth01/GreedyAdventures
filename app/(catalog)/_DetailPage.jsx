@@ -41,6 +41,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import CallToActions from "@/components/common/CallToActions";
 import TourGallery from "@/components/tour-single/TourGallery";
+import SidebarRight from "@/components/tour-single/SidebarRight";
 import FactGrid from "@/components/tour-single/FactGrid";
 import SectionNav from "@/components/tour-single/SectionNav";
 import Overview from "@/components/tour-single/Overview";
@@ -55,7 +56,7 @@ import Faq from "@/components/faq/Faq";
 import { generalFaqs } from "@/data/catalog/faqs";
 import { site } from "@/data/catalog";
 import { formatDateRange, formatPrice } from "@/data/catalog/_helpers";
-import { tourFacts } from "@/lib/catalog";
+import { galleryPhotos, tourFacts } from "@/lib/catalog";
 
 /** The star row. Half a star is not drawable in this icon font, so it rounds. */
 const Stars = ({ average }) => (
@@ -212,9 +213,17 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
         </div>
       </section>
 
-      {/* The price and the booking button live in the panel beside the gallery,
-          so they are not repeated here. */}
-      <TourGallery tour={tour} />
+      {/* The photographs get the full container, and the price and the booking
+          button follow as a bar underneath. `galleryPhotos` tops the product's
+          own two or three pictures up to five from its siblings at the same
+          dropzone — see the note on that function. */}
+      <TourGallery tour={tour} photos={galleryPhotos(tour)} />
+
+      <section className="pt-30">
+        <div className="container">
+          <SidebarRight tour={tour} />
+        </div>
+      </section>
 
       {/* THE FACTS. First, and before any prose — this is what people came to
           check, and it is the cheapest thing on the page to read. */}
