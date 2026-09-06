@@ -90,9 +90,27 @@ export default function SmoothScroll() {
     const onAnchorClick = (event) => {
       const link = event.target.closest?.('a[href^="#"]');
       if (!link) return;
-      const id = link.getAttribute("href");
-      if (!id || id === "#") return;
-      const target = document.querySelector(id);
+      const href = link.getAttribute("href");
+      if (!href || href === "#") return;
+
+      /* getElementById, not querySelector.
+         An href is a URL fragment; a querySelector argument is a CSS selector,
+         and the two are not the same language. `#2-start-with-aff` is a
+         perfectly legal fragment and an illegal selector — an id selector
+         cannot begin with a digit unescaped — so querySelector threw a
+         SyntaxError and took the whole click handler down with it. The blog
+         articles derive their heading ids from the heading text, and a heading
+         that starts with a number is ordinary editorial writing.
+
+         decodeURIComponent because a heading with a non-ASCII character is
+         percent-encoded in the href and is not in the id. */
+      let id = href.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch {
+        /* A malformed escape sequence — use the raw fragment. */
+      }
+      const target = document.getElementById(id);
       if (!target) return;
       event.preventDefault();
       lenis.scrollTo(target, { offset: -140 });
