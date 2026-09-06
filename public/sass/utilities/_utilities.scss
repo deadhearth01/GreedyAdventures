@@ -720,7 +720,13 @@ $_displays: none, inline-block, block, flex;
 }
 
 .sidebar {
-  &__item:not(.-no-border) {
+  /* The rule divides one group from the next, so the first group must not have
+     one. That used to be hand-placed with `-no-border` on whichever group the
+     markup happened to put first — which broke the moment a group above it
+     could render conditionally: the adventure filter hides itself on a listing
+     with only one adventure, and Category Types then drew a line under nothing.
+     `:first-child` asks the question the rule is actually about. */
+  &__item:not(.-no-border):not(:first-child) {
     border-top: 1px solid var(--color-border);
   }
 

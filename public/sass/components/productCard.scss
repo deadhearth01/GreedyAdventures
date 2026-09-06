@@ -479,6 +479,89 @@
 }
 
 
+/* -----------------------------------------------------------------------------
+ * A COLLAPSIBLE FILTER GROUP
+ *
+ * The heading is the control. It spans the full width of the sidebar so the
+ * whole line is the hit area rather than the six words at the left of it, and
+ * it keeps the type the static <h5> had — folding a group away should not make
+ * the panel look like a different panel.
+ * -------------------------------------------------------------------------- */
+
+.filterGroup {
+  &__heading {
+    margin: 0;
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    /* Vertical padding rather than margin: it is the button's hit area, and it
+       has to reach the divider line above the next group for the whole row to
+       be clickable. 44px tall in total at this font size. */
+    padding: 4px 0 10px;
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover .filterGroup__chevron {
+      color: var(--color-blue-1);
+    }
+
+    /* The panel is a list of controls and this is one of them — it needs a
+       focus ring as much as the checkboxes do. */
+    &:focus-visible {
+      outline: 2px solid var(--color-blue-1);
+      outline-offset: 4px;
+      border-radius: var(--r-xs, 4px);
+    }
+  }
+
+  /* Right when the group is closed, down when it is open — one glyph turned
+     90°, so the arrow never changes weight or size between the two states. */
+  &__chevron {
+    flex-shrink: 0;
+    font-size: 11px;
+    color: var(--color-light-1);
+    transition: transform var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  &__toggle[aria-expanded="true"] &__chevron {
+    transform: rotate(90deg);
+  }
+
+  &__body {
+    padding-bottom: 6px;
+  }
+
+  /* The gutter the adventure marks sit in. Fixed width and centred, so four
+     icons of four different widths all put their label at the same left
+     edge. */
+  &__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    width: 34px;
+    color: var(--color-blue-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filterGroup__chevron {
+    transition: none;
+  }
+}
+
 /* The "Show all 24 categories" link that keeps the filter panel short enough to
    fit the window without needing a scrollbar of its own. */
 .sidebar__showAll {

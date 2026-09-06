@@ -36,6 +36,13 @@ export const FilterProvider = ({ children, items }) => {
   const tours = items?.length ? items : defaultTours;
   const PRICE_MIN = Math.min(...tours.map(priceOf));
   const PRICE_MAX = Math.max(...tours.map(priceOf));
+  /* The adventure a product belongs to — skydiving, paragliding, diving,
+     snowboarding. Separate from `categories`, which is the product's own type
+     ("Tandem Skydiving", "AFF", "Camp"): the type tells you what shape of thing
+     it is, the adventure tells you which sport. /book lists all four sports
+     mixed together, and picking one out through the type list meant knowing
+     which of nineteen categories belonged to it. */
+  const [adventureNames, setAdventureNames] = useState([]);
   const [categories, setCategories] = useState([]);
   const [durations, setDurations] = useState([]);
   const [languages, setLanguages] = useState([]);
@@ -70,6 +77,8 @@ export const FilterProvider = ({ children, items }) => {
         if (!needle.split(/\s+/).every((word) => haystack.includes(word))) return false;
       }
 
+      if (adventureNames.length && !adventureNames.includes(t.adventure?.name))
+        return false;
       if (categories.length && !categories.includes(t.tourType)) return false;
       if (durations.length && !DURATIONS.some((d) => durations.includes(d.label) && d.test(t)))
         return false;
@@ -81,7 +90,7 @@ export const FilterProvider = ({ children, items }) => {
     });
     const active = SORTS.find((s) => s.label === sort);
     return active?.fn ? [...out].sort(active.fn) : out;
-  }, [tours, query, categories, durations, languages, freeCancellation, price, sort]);
+  }, [tours, query, adventureNames, categories, durations, languages, freeCancellation, price, sort]);
 
   const perPage = 5;
   const pageCount = Math.max(1, Math.ceil(results.length / perPage));
@@ -95,6 +104,8 @@ export const FilterProvider = ({ children, items }) => {
       setPage(1);
       setQuery(v);
     },
+    adventureNames,
+    toggleAdventure: toggle(adventureNames, setAdventureNames),
     categories,
     toggleCategory: toggle(categories, setCategories),
     durations,
