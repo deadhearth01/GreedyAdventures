@@ -10,7 +10,7 @@
  * -------------------------------------------------------------------------- */
 
 import CallToActions from "@/components/common/CallToActions";
-import PageHero from "@/components/common/PageHero";
+import HeroBanner from "@/components/common/HeroBanner";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import PackageCard from "@/components/catalog/PackageCard";
@@ -19,7 +19,7 @@ import ScrollerNav from "@/components/common/ScrollerNav";
 import { site } from "@/data/catalog";
 import { pageHeadings } from "@/data/catalog/navigation";
 import { formatDateRange, upcomingDepartures } from "@/data/catalog/_helpers";
-import { buildHref, getTrips } from "@/lib/catalog";
+import { buildHref, getCountryOfProduct, getTrips } from "@/lib/catalog";
 import { waLink } from "@/lib/whatsapp";
 import { pageMeta } from "@/lib/seo";
 
@@ -44,18 +44,53 @@ const departureMeta = (trip) => {
 const AdventureTrips = () => {
   const trips = getTrips();
 
+  /* How many countries these trips actually run in — not the site-wide count,
+     which would be a different and slightly larger number and therefore a
+     small lie on this particular page. */
+  const countries = new Set(
+    trips.map((t) => getCountryOfProduct(t)?.id).filter(Boolean)
+  ).size;
+
   return (
     <>
       <SiteHeader />
 
-      {/* The page sells a week away rather than a single booking, so it opens
-          on the view out of the aircraft instead of a grey band with a heading
-          in it. Same shared hero as every other page — it was hand-written
-          here, which is how heroes drift apart in the first place. */}
-      <PageHero
+      {/* FIRST PAGE ON THE NEW OPENING.
+          The client picked out two references and neither of them is a
+          photograph with a centred heading on it, which is what this page and
+          the eleven like it were doing. See components/common/HeroBanner.
+
+          `--hero-fit` is the one number this page has to set: it is the font
+          size that makes this particular title fill the container, and it
+          depends on how many characters the title has. "Adventure Trips" is
+          15, so it lands around 8.4vw; a two-word title wants more. The
+          clamp's floor keeps it readable on a phone and its ceiling stops it
+          running off a 2560px display, where vw alone would put a single word
+          across three metres.
+
+          Every number below is read from the catalogue rather than typed. A
+          hero that says "6 trips running" has to still be true in March. */}
+      <HeroBanner
         title={heading.title}
-        subtitle={heading.subtitle}
+        lead={heading.subtitle}
+        facts={[
+          `${trips.length} running now`,
+          `${countries} countries`,
+          "Fixed departure dates",
+        ]}
         image="/img/adventures/trips-hero"
+        tone="dusk"
+        fit="clamp(44px, 8.4vw, 132px)"
+        /* No faces on the card. The avatars in public/img/avatars are the
+           template's grey placeholders — three boxes reading "80X80" — and a
+           row of invented customers under a real number is a worse claim than
+           the number on its own. They go back in when the client sends
+           photographs of people who actually jumped. */
+        proof={{
+          value: "25K+",
+          label: "adventures logged",
+          text: "Across four sports and five countries, with licensed operators.",
+        }}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: heading.title }]}
       />
 

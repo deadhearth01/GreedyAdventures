@@ -887,7 +887,12 @@
  * forces the bar white, so the marks have to come back to dark with it.
  * ========================================================================== */
 
-$over-hero: ".header.-type-5:has(+ .listingHero--immersive):not(.-header-5-sticky):not(.is-menu-opened)";
+/* Two heroes qualify now: the photographic .listingHero and the display
+   .heroBanner. Both put artwork under the bar, so both want the white state —
+   and both are the header's immediate next sibling, which is what makes this
+   selector work at all. A third one added later has to join this list or it
+   will silently get dark type on a dark photograph. */
+$over-hero: ".header.-type-5:has(+ .listingHero--immersive, + .heroBanner):not(.-header-5-sticky):not(.is-menu-opened)";
 
 #{$over-hero} {
   background-color: transparent !important;

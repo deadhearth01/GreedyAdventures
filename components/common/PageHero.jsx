@@ -1,8 +1,7 @@
 import Link from "next/link";
 
-import JsonLd from "@/components/common/JsonLd";
-import { masterWidth, widthsFor } from "@/lib/heroWidths";
-import { breadcrumbLd } from "@/lib/seo";
+import PageCrumbs from "@/components/common/PageCrumbs";
+import { heroSources as sources } from "@/lib/heroSources";
 
 /* -----------------------------------------------------------------------------
  * THE WAY A PAGE OPENS
@@ -68,87 +67,6 @@ import { breadcrumbLd } from "@/lib/seo";
  * side rather than one. Only /adventures uses it, and for a reason particular
  * to that page — its subject is the set of adventures, not any one of them.
  * -------------------------------------------------------------------------- */
-
-const HAS_EXTENSION = /\.(jpe?g|png|webp|avif)$/i;
-
-/* -----------------------------------------------------------------------------
- * RESPONSIVE HERO WIDTHS
- *
- * The masters are 2400px. That is the right file for a 5K display and about
- * forty times more pixels than a 390px phone can show, and this is the one
- * image on the page that blocks first paint — the hero is the LCP element on
- * every page that has one. A phone was downloading 515KB to paint a 390px box.
- *
- * scripts/media/build-hero-widths.sh writes `-720`, `-1200` and `-1800`
- * companions beside each master in both formats. Listing them in a srcset lets
- * the browser choose before it has downloaded anything: it picks from the
- * srcset and `sizes` alone, without waiting for CSS or layout, which is exactly
- * what you want for the element the page is waiting on.
- *
- * `sizes="100vw"` because the hero is full-bleed at every width — no media
- * query needed and none is guessed at.
- *
- * A width is only offered when the file exists, which is decided by the build
- * script (it refuses to upscale) and mirrored here by WIDTHS_FOR. Listing a
- * candidate that 404s is worse than not listing it: the browser may pick it,
- * and then the hero is a blank box.
- * -------------------------------------------------------------------------- */
-/* The width list lives in lib/heroWidths because CacheWarmer needs the same
-   fact and the two must not drift — see the note in that file. */
-
-/**
- * The .jpg/.webp pair for a path, plus the srcset for each format.
- *
- * `srcSet` is null for anything that has not been through the width script —
- * a one-off illustration, or a file passed with its extension already on it.
- * The <source> then falls back to a plain src, which is what it did before.
- */
-const sources = (path) => {
-  if (HAS_EXTENSION.test(path)) {
-    return { src: path, webp: null, jpgSet: null, webpSet: null };
-  }
-
-  const widths = widthsFor(path);
-  const set = (ext) =>
-    [
-      ...widths.map((w) => `${path}-${w}.${ext} ${w}w`),
-      /* The master closes the list, at its real width, so a display wide enough
-         to want it still gets it — and never gets picked for a slot it cannot
-         fill, which is what a hardcoded 2400 here would promise for the
-         client's 1350px photographs. */
-      `${path}.${ext} ${masterWidth(path)}w`,
-    ].join(", ");
-
-  return {
-    src: `${path}.jpg`,
-    webp: `${path}.webp`,
-    jpgSet: set("jpg"),
-    webpSet: set("webp"),
-  };
-};
-
-/* A house rather than the word, for the first crumb. The trail reads
-   home > section > page, and the first step is the one nobody needs spelled
-   out — the glyph says it in a quarter of the width, which is what keeps the
-   trail on one line on a 390px screen. */
-const HomeGlyph = () => (
-  <svg
-    className="pageCrumbs__home"
-    viewBox="0 0 24 24"
-    width="15"
-    height="15"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.7"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <path d="M3 10.5 12 3l9 7.5" />
-    <path d="M5.5 9.5V20h13V9.5" />
-  </svg>
-);
 
 const PageHero = ({
   title,
@@ -254,50 +172,9 @@ const PageHero = ({
         </div>
       </section>
 
-      {/* The same trail as data. Emitted here rather than per page for the
-          reason the visible crumb is rendered here: one source, so the markup
-          and the structured data can never describe different trails. */}
-      <JsonLd data={breadcrumbLd(breadcrumbs)} />
-
-      {/* Under the image, on white. See the note at the top of this file. */}
-      {breadcrumbs.length > 0 && (
-        <nav className="pageCrumbs" aria-label="Breadcrumb">
-          <div className="container">
-            <ol className="pageCrumbs__list">
-              {breadcrumbs.map((crumb, i) => {
-                const first = i === 0;
-                const label = first ? (
-                  <>
-                    <HomeGlyph />
-                    <span className="sr-only">{crumb.label}</span>
-                  </>
-                ) : (
-                  crumb.label
-                );
-
-                return (
-                  <li className="pageCrumbs__item" key={crumb.href || crumb.label}>
-                    {crumb.href ? (
-                      <Link className="pageCrumbs__link" href={crumb.href}>
-                        {label}
-                      </Link>
-                    ) : (
-                      <span className="pageCrumbs__current" aria-current="page">
-                        {label}
-                      </span>
-                    )}
-                    {i < breadcrumbs.length - 1 && (
-                      <span className="pageCrumbs__sep" aria-hidden="true">
-                        ›
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </nav>
-      )}
+      {/* The trail, as markup and as data. Shared with HeroBanner — see
+          components/common/PageCrumbs. */}
+      <PageCrumbs items={breadcrumbs} />
     </>
   );
 };

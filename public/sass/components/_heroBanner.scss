@@ -1,0 +1,521 @@
+/* =============================================================================
+ * THE DISPLAY HERO
+ * =============================================================================
+ * See components/common/HeroBanner.jsx for what this is and why. The short
+ * version: the title is set enormous and edge to edge, the photograph's subject
+ * stands in front of it, and everything else on the hero is deliberately quiet.
+ *
+ * THE ONE MEASUREMENT THAT MATTERS
+ *
+ * The title fills the container's width. Not "is large" — fills it, the way a
+ * masthead does, which is what makes the reference read as a poster rather than
+ * as a heading on a picture. That is done with a clamp against `vw` rather than
+ * a fixed size, because the container is fluid and a fixed size only fits at
+ * one window width.
+ *
+ * The coefficient is worked out from the character count, which is why it is a
+ * variable the page can set rather than one number here: "TRIPS" at 5
+ * characters and "ADVENTURE TRIPS" at 15 want very different sizes to fill the
+ * same box. `--hero-fit` is roughly (container width / characters) expressed in
+ * vw, and each page's title sets its own.
+ * ========================================================================== */
+
+.heroBanner {
+  --hero-fit: 12vw;
+  --hero-radius: var(--r-lg);
+
+  position: relative;
+  /* No top padding and no header spacer: the artwork starts at the top of the
+     viewport and the bar floats on it. Same contract as .listingHero — the
+     header keys its white-on-image state off being the hero's previous
+     sibling. */
+  padding-bottom: 0;
+
+  &__frame {
+    position: relative;
+    overflow: hidden;
+    /* THE FULL SCREEN, which is what both references do — the hero is the
+       first screen, not a band above the first screen.
+
+       `svh` rather than `vh`: on a phone `100vh` is the viewport with the
+       browser's chrome collapsed, so a hero sized in it is taller than what you
+       can actually see on arrival and the copy at its foot starts off-screen.
+       `svh` is the height with the chrome showing, which is the state the page
+       loads in. The `vh` line above it is the fallback for anything that does
+       not know the unit. */
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: var(--color-dark-1);
+    isolation: isolate;
+  }
+
+  /* --- 1. the plate ------------------------------------------------------- */
+  &__plate {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  &__plateImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* The composition puts the sky at the top and the subject low, so when the
+       box is shorter than the image it is the sky that should survive. */
+    object-position: 50% 42%;
+  }
+
+  /* A flat tint over the whole photograph, under everything else.
+     The reference works partly because its sky is a deep even blue — white
+     display type sits on it without any help. A commissioned photograph will
+     not always be that obliging, and a hero that only reads over one particular
+     picture is a hero that breaks the first time the artwork changes. Eighteen
+     per cent is enough to hold white type over a bright horizon and little
+     enough that the photograph is still a photograph. */
+  &__plate::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: color-opac(dark-1, 0.18);
+    pointer-events: none;
+  }
+
+  /* --- 2. the title ------------------------------------------------------- */
+  &__stage {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 2;
+    /* Below the header, and clear of it. */
+    padding-top: calc(var(--header-h, 90px) + clamp(8px, 2vw, 28px));
+    pointer-events: none;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--hero-fit);
+    font-weight: 800;
+    line-height: 0.86;
+    /* Display type at this size needs the tracking pulled in or the words fall
+       apart into letters. */
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--color-white);
+    /* Not pure white over a bright sky — the reference's word sits slightly
+       back in the image rather than on top of it, and a hair of transparency
+       is what does that. */
+    opacity: 0.96;
+    text-wrap: balance;
+  }
+
+  /* --- 3. the cut-out ----------------------------------------------------- */
+  /* The subject, in front of the letters. Anchored to the bottom because that
+     is where a ridge line, a canopy or an aircraft belongs; it is allowed to
+     be wider than the frame and be cropped, which is what keeps it from
+     looking pasted on. */
+  &__cutout {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* --- 4. the veil -------------------------------------------------------- */
+  /* THE TOP SCRIM CARRIES TWO THINGS, NOT ONE.
+     The nav needs a ground — that is the dense part at the very top. The title
+     needs one too, and it extends far further down than the bar does: at this
+     size the letterforms cross whatever the photograph happens to be doing in
+     its upper half. So the gradient runs to just past the title's baseline and
+     fades out well before the copy at the foot, where the other veil takes
+     over. It sits under the cut-out, so a subject in front of the type is not
+     dimmed by it. */
+  &__topScrim {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    height: calc(var(--header-h, 90px) + 46%);
+    background: linear-gradient(
+      to bottom,
+      color-opac(dark-1, 0.66) 0%,
+      color-opac(dark-1, 0.42) calc(var(--header-h, 90px) * 1.1),
+      color-opac(dark-1, 0.28) 62%,
+      color-opac(dark-1, 0) 100%
+    );
+    pointer-events: none;
+  }
+
+  &__veil {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    height: 58%;
+    background: linear-gradient(
+      to top,
+      color-opac(dark-1, 0.92) 0%,
+      color-opac(dark-1, 0.8) 26%,
+      color-opac(dark-1, 0.38) 60%,
+      color-opac(dark-1, 0) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* A brighter artwork — a blue sky rather than a dusk — needs a heavier foot
+     or the white copy sits on nothing. */
+  &--sky &__veil {
+    background: linear-gradient(
+      to top,
+      color-opac(dark-1, 0.92) 0%,
+      color-opac(dark-1, 0.62) 40%,
+      color-opac(dark-1, 0) 100%
+    );
+  }
+
+  /* --- 5. the copy -------------------------------------------------------- */
+  &__foot {
+    position: relative;
+    z-index: 5;
+    padding-bottom: clamp(28px, 4vw, 56px);
+  }
+
+  &__footRow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  &__copy {
+    max-width: 46ch;
+    color: var(--color-white);
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: clamp(17px, 1.7vw, 22px);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  &__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__fact {
+    padding: 6px 14px;
+    border: 1px solid color-opac(white, 0.28);
+    border-radius: var(--r-full);
+    /* Glass rather than a solid chip: the artwork should still be visible
+       through it, or the row reads as UI dropped on a photograph. */
+    background: color-opac(white, 0.1);
+    backdrop-filter: blur(8px);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-white);
+  }
+
+  /* The proof card, bottom right. Real numbers only — an invented figure on
+     the opening screen of a page that sells safety training is not a design
+     decision, it is a claim. */
+  &__proof {
+    flex-shrink: 0;
+    width: 260px;
+    padding: 18px 20px;
+    border: 1px solid color-opac(white, 0.16);
+    border-radius: var(--r-sm);
+    background: color-opac(dark-1, 0.42);
+    backdrop-filter: blur(12px);
+    color: var(--color-white);
+  }
+
+  &__faces {
+    display: flex;
+    margin-bottom: 12px;
+  }
+
+  &__face {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--r-full);
+    border: 2px solid color-opac(dark-1, 0.6);
+    object-fit: cover;
+
+    & + & {
+      margin-left: -12px;
+    }
+  }
+
+  &__proofValue {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
+
+    strong {
+      font-weight: 700;
+    }
+  }
+
+  &__proofText {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: color-opac(white, 0.72);
+  }
+
+  /* The pinned annotation, from the second reference. A dot on the subject and
+     a short label beside it, naming what you are looking at. */
+  &__note {
+    position: absolute;
+    z-index: 5;
+    top: 46%;
+    right: clamp(24px, 6vw, 96px);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    max-width: 260px;
+    color: var(--color-white);
+  }
+
+  &__noteDot {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    margin-top: 5px;
+    border-radius: var(--r-full);
+    background: var(--color-white);
+    box-shadow: 0 0 0 5px color-opac(white, 0.28);
+  }
+
+  &__noteLabel {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  &__noteText {
+    margin: 5px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: color-opac(white, 0.78);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * TABLET
+ * The proof card and the pinned note are the first things to go. They are the
+ * two elements that need horizontal room they do not have, and neither carries
+ * anything the page does not say again below the fold.
+ * -------------------------------------------------------------------------- */
+@include media-below(lg) {
+  .heroBanner {
+    &__note {
+      display: none;
+    }
+
+    &__footRow {
+      gap: 24px;
+    }
+
+    &__proof {
+      width: 220px;
+      padding: 14px 16px;
+    }
+
+    &__proofText {
+      display: none;
+    }
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * PHONE
+ *
+ * The title still fills the width — that is the design, and shrinking it to a
+ * polite heading would be shipping a different one. What changes is the stack:
+ * the copy goes under the title rather than beside anything, and the proof card
+ * becomes a line rather than a box.
+ * -------------------------------------------------------------------------- */
+@include media-below(md) {
+  .heroBanner {
+    &__frame {
+      /* Full screen here too. The one concession is a ceiling: on a tall
+         phone held in portrait, a hero that is literally the whole screen
+         leaves no hint that the page continues, so it gives up a little at the
+         bottom and the first card peeks. */
+      min-height: min(100svh, 760px);
+    }
+
+    &__plateImg {
+      /* The phone crop is portrait and composed for this: subject low, sky
+         high. Holding the top of the frame keeps the title on open sky. */
+      object-position: 50% 34%;
+    }
+
+    &__title {
+      line-height: 0.9;
+    }
+
+    /* A phone's foot is more crowded than a desktop's — the lead, the facts
+       and the proof card all stack there rather than sharing a row — so the
+       veil has to hold nearly two-thirds of the frame rather than the top of
+       one line. */
+    &__veil {
+      height: 68%;
+      background: linear-gradient(
+        to top,
+        color-opac(dark-1, 0.94) 0%,
+        color-opac(dark-1, 0.86) 34%,
+        color-opac(dark-1, 0.45) 68%,
+        color-opac(dark-1, 0) 100%
+      );
+    }
+
+    &__footRow {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 18px;
+    }
+
+    &__copy {
+      max-width: none;
+    }
+
+    &__proof {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+    }
+
+    &__faces {
+      margin-bottom: 0;
+    }
+
+    &__face {
+      width: 28px;
+      height: 28px;
+    }
+
+    &__proofValue {
+      font-size: 13px;
+    }
+  }
+}
+
+/* =============================================================================
+ * THE ENTRANCE
+ * =============================================================================
+ * ON LOAD, NOT ON SCROLL. This is the one distinction that matters here.
+ *
+ * The trust band on the homepage used AOS, which starts every element at
+ * opacity 0 and only reveals it when a scroll observer fires. On a phone, with
+ * Lenis driving the scroll, that observer can lag — and the client reported the
+ * section as simply not loading. These are plain CSS animations on elements
+ * that are on screen the moment the page paints: there is nothing to observe,
+ * nothing to fire, and no state they can get stuck in.
+ *
+ * The whole sequence is under a second, and the longest single step is 560ms.
+ * An entrance longer than that stops reading as motion and starts reading as
+ * the page being slow.
+ *
+ * The stagger runs in the order you actually read the hero: the title, then the
+ * line under it, then the facts, then the card in the corner. Each step is 90ms
+ * behind the last, which is enough to be sequential and not enough to wait for.
+ * ========================================================================== */
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes heroTitleIn {
+  from {
+    opacity: 0;
+    /* The title is the largest thing on the page, so it moves the least — a
+       big object travelling as far as a small one reads as a lurch. */
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 0.96;
+    transform: none;
+  }
+}
+
+@keyframes heroPlateIn {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.heroBanner {
+  &__plateImg {
+    /* The photograph settles rather than arrives — it is never invisible, so
+       there is no version of this where the hero is blank. Slow and long,
+       because it is the background: at 1.4s it is felt rather than seen. */
+    animation: heroPlateIn 1400ms var(--ease-out) both;
+  }
+
+  &__title {
+    animation: heroTitleIn 560ms var(--ease-out) 60ms both;
+  }
+
+  &__lead {
+    animation: heroRise 520ms var(--ease-out) 150ms both;
+  }
+
+  &__facts {
+    animation: heroRise 520ms var(--ease-out) 240ms both;
+  }
+
+  &__proof {
+    animation: heroRise 520ms var(--ease-out) 330ms both;
+  }
+
+  &__note {
+    animation: heroRise 520ms var(--ease-out) 420ms both;
+  }
+}
+
+/* Everything above is decoration on content that is already there. Turned off,
+   the hero is identical — which is the test of whether an entrance was ever
+   load-bearing. */
+@media (prefers-reduced-motion: reduce) {
+  .heroBanner {
+    &__plateImg,
+    &__title,
+    &__lead,
+    &__facts,
+    &__proof,
+    &__note {
+      animation: none;
+    }
+  }
+}
