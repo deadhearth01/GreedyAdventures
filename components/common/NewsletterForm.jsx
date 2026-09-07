@@ -75,18 +75,34 @@ const NewsletterForm = () => {
   return (
     <form className="newsletter" onSubmit={onSubmit} noValidate>
       <div className="single-field -w-410 d-flex x-gap-10 y-gap-20">
-        {/* The flag is on this wrapper as well as on the input itself.
-            Password-manager extensions do two different things to an email
-            field, and `suppressHydrationWarning` on the input only covers the
-            first: they add attributes to the <input> (data-sharkid, and so on)
-            AND they insert a sibling element next to it for their own button —
-            <shark-icon-container> in the report we saw. An extra child is a
-            mismatch on the PARENT, which is why the warning kept pointing at
-            this div and not at the input two lines below.
+        {/* WHAT THIS FLAG DOES AND DOES NOT COVER — read before "fixing" it.
 
-            Nothing here is wrong. The markup React rendered and the markup
-            React found differ because software outside the app edited the page
-            before hydration, which is exactly the case this flag exists for. */}
+            Password-manager extensions do two different things to an email
+            field before React hydrates:
+
+              1. they add attributes to the <input> — data-sharkid and friends
+              2. they insert a sibling element beside it for their own button —
+                 <shark-icon-container> in the reports from this project
+
+            `suppressHydrationWarning` handles (1) and only (1). It tells React
+            to accept differing attributes and text on the node that carries it.
+            It does NOT cover an extra child element: React still has to
+            reconcile the children it rendered against the children it found,
+            and an injected node makes that fail on the PARENT — which is why
+            the warning points at this div rather than at the input below it.
+
+            So this flag being here does not silence that report, and the
+            comment that used to sit here claimed it did. It is kept because it
+            still handles (1), which is worth having.
+
+            The remaining report is dev-only and specific to the machine running
+            the extension: React classes it recoverable, re-renders the subtree
+            and carries on, and a browser without the extension never sees it
+            (verified — a clean Chrome loads this page with zero hydration
+            messages and zero injected nodes). Silencing it properly would mean
+            rendering the field client-side only, which takes the form out of
+            the server HTML for every visitor to spare one machine a warning.
+            That is the wrong trade, so it is not made. */}
         <div suppressHydrationWarning>
           <label className="sr-only" htmlFor="newsletter-email">
             Your email address
