@@ -964,23 +964,75 @@
 }
 
 @include media-below(lg) {
-  .articleLayout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+  /* THE RAIL SPLITS AROUND THE ARTICLE ON A PHONE.
+     Stacked whole, it put the share buttons and a full-width booking button
+     between the headline and the first paragraph — two things you can only
+     want once you have read the piece, sitting where the piece should start.
 
-    &__rail {
-      position: static;
-      max-height: none;
-      overflow: visible;
-      /* Above the article rather than under it. A contents list is the most
-         useful thing on the page before you start reading and the least useful
-         thing after you have finished. */
-      order: -1;
-    }
+     So the rail's parts are reordered around the body: who wrote it, when, and
+     what is in it before the article; share and the booking button after it.
+     A contents list is the most useful thing on the page before you start
+     reading and the least useful after you have finished; share is the exact
+     opposite.
+
+     `display: contents` is what makes that possible without a second copy of
+     the markup in the DOM. Order only works between siblings, and the share
+     block and the article are not siblings — the rail wraps one of them.
+     Dropping the two wrapper boxes at this width makes every block a direct
+     child of the same flex column, and then `order` can put them anywhere. */
+  .articleLayout {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
   }
 
+  .articleLayout__rail,
   .articleRail {
-    gap: 24px;
+    display: contents;
+  }
+
+  /* THE COLUMN HAS TO HOLD ITS ITEMS TO ITS OWN WIDTH.
+     The grid this replaced used `minmax(0, 1fr)`, which says explicitly that
+     the track may be narrower than its content — so a comparison table or a
+     video embed inside the article scrolled or clipped within a 369px column.
+     A flex item has no such instruction: it sizes to its content and hangs out
+     of the container, and the only reason the page did not grow a horizontal
+     scrollbar is that `main` is `overflow: clip`, which hid it. The article's
+     own wide blocks handle themselves — tables are scroll containers, images
+     are capped — but only once the column stops growing to fit them.
+
+     Listed rather than `.articleLayout > *`: `display: contents` removes the
+     boxes, not the DOM nodes, so the child combinator still matches the two
+     wrappers and not the blocks that are actually the flex items now. */
+  .articleLayout__body,
+  .articleRail__block,
+  .articleToc,
+  .articleShare,
+  .articleRail__cta {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Author and date share a class, so they keep their source order inside the
+     same step. */
+  .articleRail__block {
+    order: 1;
+  }
+
+  .articleToc {
+    order: 2;
+  }
+
+  .articleLayout__body {
+    order: 3;
+  }
+
+  .articleShare {
+    order: 4;
+  }
+
+  .articleRail__cta {
+    order: 5;
   }
 
   .articleHead {
