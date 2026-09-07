@@ -665,8 +665,11 @@
      pushed it 100px right of the paragraph it introduces. */
   margin: clamp(16px, 2vw, 22px) 0 0;
   font-size: clamp(17px, 1.9vw, 20px);
-  line-height: 1.6;
-  color: var(--color-light-1);
+  line-height: 1.5;
+  /* Quieter than the body copy but nowhere near the old #697488 — a standfirst
+     is the one paragraph everybody reads, so it cannot be the faintest thing
+     on the page. */
+  color: color-opac(dark-1, 0.78);
 }
 
 /* -----------------------------------------------------------------------------
@@ -685,6 +688,35 @@
 
 /* The opening: chip, headline, standfirst. On white, above the two columns,
    left-aligned with the rail below it. */
+/* -----------------------------------------------------------------------------
+ * THE ARTICLE'S OWN COLUMN
+ *
+ * The opening and the two-column body share one width and sit centred in the
+ * container. Left-aligned against a 1320px container they left 224px of empty
+ * page down the right-hand side — the client read that as unbalanced, and it
+ * was: the block was pinned to one edge of a box far wider than it needed.
+ *
+ * Centring is the fix rather than widening the prose. The measure is what makes
+ * long-form text readable and 780px of 17px type is already at the top of that
+ * range; the answer to leftover space is to share it between both margins, not
+ * to spend it on longer lines.
+ *
+ * The three numbers live here as variables because the head and the grid both
+ * have to agree on them — the headline's left edge and the rail's left edge are
+ * the same line, and they stop being the same line the moment one of the two
+ * has its own copy of the arithmetic.
+ * -------------------------------------------------------------------------- */
+.articleShell {
+  --article-rail: 260px;
+  --article-gap: clamp(32px, 4.5vw, 72px);
+  --article-body: 800px;
+
+  max-width: calc(
+    var(--article-rail) + var(--article-gap) + var(--article-body)
+  );
+  margin-inline: auto;
+}
+
 .articleHead {
   max-width: 760px;
   padding-top: clamp(28px, 4vw, 48px);
@@ -694,7 +726,7 @@
     align-items: center;
     gap: 8px;
     font-size: 13px;
-    color: var(--color-light-1);
+    color: color-opac(dark-1, 0.72);
 
     a:hover {
       color: var(--color-dark-1);
@@ -738,10 +770,12 @@
      780px inside a 1080px column left the cover photograph and the CMS's
      tables running wider than the paragraphs under them, which read as a
      mistake rather than as a full-bleed. The column is the measure now and
-     everything in it lines up; the space to the right of it is deliberate, and
-     it is what the reference layout does too. */
-  grid-template-columns: 240px minmax(0, 780px);
-  gap: clamp(32px, 5vw, 64px);
+     everything in it lines up.
+
+     Both tracks come from .articleShell, which is also what centres the block
+     — see the note there. */
+  grid-template-columns: var(--article-rail) minmax(0, var(--article-body));
+  gap: var(--article-gap);
   justify-content: start;
   align-items: start;
   padding-top: clamp(28px, 4vw, 44px);
@@ -790,6 +824,14 @@
 
   /* The rail's four sections all label themselves the same way: small, upper,
      quiet. They are signposts, not headings competing with the article's. */
+  /* THE QUIET INK ON THIS PAGE IS A TINT OF THE SITE'S OWN NAVY, not
+     --color-light-1. That token is #697488, a blue-grey, and against white it
+     is 4.6:1 — over the AA minimum by a hair and visibly washed next to
+     anything else on the page. Tints of --color-dark-1 stay in the same colour
+     family as the body copy, so the hierarchy reads as one voice getting
+     quieter rather than as two different greys.
+
+     0.6 for a label, 0.75 for anything anybody actually reads. */
   &__label {
     margin: 0 0 12px;
     font-family: var(--font-body);
@@ -797,7 +839,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-light-1);
+    color: color-opac(dark-1, 0.6);
   }
 
   &__author {
@@ -821,7 +863,7 @@
 
   &__authorMeta {
     font-size: 13px;
-    color: var(--color-light-1);
+    color: color-opac(dark-1, 0.75);
   }
 
   /* Full width of the rail, so it reads as the rail's own action rather than
@@ -879,7 +921,7 @@
     padding: 7px 0 7px 14px;
     font-size: 14px;
     line-height: 1.45;
-    color: var(--color-light-1);
+    color: color-opac(dark-1, 0.75);
     /* A section title is a sentence, and at 220px wide it wraps. Without this
        a long unbroken word — a URL, a hyphen-free compound — pushes the rail
        wider than its column and the whole page grows a horizontal scrollbar. */
@@ -931,7 +973,7 @@
     margin-top: 8px;
     min-height: 18px;
     font-size: 13px;
-    color: var(--color-light-1);
+    color: color-opac(dark-1, 0.75);
   }
 }
 
@@ -1042,13 +1084,18 @@
 
 .blog-content {
   font-size: 17px;
-  line-height: 1.75;
+  /* 1.55, not 1.75. At the old figure a 17px line sat 30px from the next one,
+     which on a 10,000-word guide is a column of floating sentences — the
+     client's note was that it reads loose next to a reference like
+     getyourguide, and it does. 1.55 is the range long-form body text is
+     normally set in. */
+  line-height: 1.55;
   color: var(--color-dark-1);
 
   /* Vertical rhythm: space belongs above a heading, not below it, so a heading
      sits with the text it introduces rather than floating between two blocks. */
   > * + * {
-    margin-top: 1.2em;
+    margin-top: 0.95em;
   }
 
   h2,
@@ -1058,9 +1105,9 @@
     font-weight: 700;
     letter-spacing: var(--tracking-heading);
     color: var(--color-dark-1);
-    margin-top: 2em;
-    margin-bottom: 0.6em;
-    line-height: 1.25;
+    margin-top: 1.6em;
+    margin-bottom: 0.45em;
+    line-height: 1.22;
 
     /* Nothing above the first heading to separate it from. */
     &:first-child {
@@ -1081,8 +1128,27 @@
   h3 { font-size: clamp(19px, 2vw, 22px); }
   h4 { font-size: 17px; }
 
+  /* THE ARTICLE'S INK, AND WHY IT HAS TO BE SET HERE.
+
+     public/sass/base/_base.scss carries the template's global rule:
+
+         p { margin: 0; font-size: 16px; color: var(--color-light-1); }
+
+     An element rule beats inheritance outright — not on specificity, but
+     because inheritance only ever applies where no rule matches at all. So
+     every paragraph in every article was 16px in #697488 regardless of what
+     `.blog-content` above set, and the 1.75 leading was being applied to the
+     wrong size on top of that. That is the grey the client was reading.
+
+     Body copy is the site's own ink now. It is not literally black — #051036,
+     the navy everything else on the site is set in — which is what keeps the
+     page one document rather than an article pasted into it. Against white it
+     is about 17:1, where the old grey was 4.6:1 and only just cleared the
+     minimum. */
   p {
     margin: 0;
+    font-size: inherit;
+    color: inherit;
   }
 
   /* PARAGRAPHS HAD NO SPACE BETWEEN THEM.
@@ -1116,12 +1182,12 @@
 
   ul,
   ol {
-    margin: 1.2em 0;
+    margin: 0.95em 0;
     padding-left: 1.3em;
   }
 
   li {
-    margin-bottom: 0.5em;
+    margin-bottom: 0.3em;
     padding-left: 0.25em;
 
     &::marker {

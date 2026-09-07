@@ -122,6 +122,11 @@ const BlogPost = async (props) => {
           illustrates the piece rather than decorating the page. */}
       <article className="articlePage">
         <div className="container">
+          {/* One width for the opening and the two columns under it, centred in
+              the container — see .articleShell. Without a shared wrapper the
+              headline and the rail drift apart the first time either track
+              changes. */}
+          <div className="articleShell">
           <header className="articleHead">
             <nav className="articleHead__crumbs" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
@@ -228,6 +233,7 @@ const BlogPost = async (props) => {
                 </div>
               )}
             </div>
+          </div>
           </div>
         </div>
       </article>
