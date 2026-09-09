@@ -12,6 +12,20 @@
   gap: 10px;
   margin-bottom: 36px;
 
+  &__selection {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+    margin: -12px 0 28px;
+    border-radius: var(--r-sm);
+    background: var(--color-light-2);
+    p { color: var(--color-dark-1); }
+    a { color: var(--color-blue-1); text-decoration: underline; padding: 8px 0; }
+  }
+
   &__pill {
     display: inline-flex;
     /* Baseline, not centre. Centring a 12px number against 14px text leaves it

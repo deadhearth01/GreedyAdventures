@@ -11,6 +11,7 @@ import PageHero from "@/components/common/PageHero";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import BlogIndex from "@/components/blog/BlogIndex";
+import { Suspense } from "react";
 
 import { site } from "@/data/catalog";
 import { pageHeadings } from "@/data/catalog/navigation";
@@ -42,15 +43,7 @@ const BlogIndexPage = () => {
     <>
       <SiteHeader />
 
-      {/* The hero. A blog that opens on a centred heading and a row of cards
-          looks like a list of files; a page about jumping out of aircraft can
-          afford to show one. The picture is shot from the door rather than from
-          a drone, because these are guides by people who sit there.
-
-          This was hand-written `blogHero` markup until now, which is exactly
-          why /blog was one of the two pages with no breadcrumb — the trail is
-          rendered by PageHero, so a page opening on its own markup never got
-          one. The portrait crop for phones survives the move as `imageSm`. */}
+      {/* PageHero applies the Field Notes artwork and responsive composition. */}
       <PageHero
         title={heading.title}
         subtitle={heading.subtitle}
@@ -61,7 +54,9 @@ const BlogIndexPage = () => {
 
       <section className="layout-pt-md layout-pb-lg">
         <div className="container">
-          <BlogIndex posts={posts} />
+          <Suspense fallback={<p role="status">Loading articles…</p>}>
+            <BlogIndex posts={posts} />
+          </Suspense>
         </div>
       </section>
 

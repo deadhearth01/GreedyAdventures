@@ -1,7 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { blogFilterHref, matchesBlogFilters, normalizeBlogTerm } from "@/lib/blogFilters";
 
 import HandIcon from "@/components/icons/HandIcon";
 
@@ -79,7 +81,9 @@ const PostCard = ({ post, lead = false }) => (
 );
 
 const BlogIndex = ({ posts = [] }) => {
-  const [active, setActive] = useState("all");
+  const searchParams = useSearchParams();
+  const category = searchParams.get("category") || "";
+  const tag = searchParams.get("tag") || "";
 
   /* Built from the posts themselves. A hardcoded list goes stale silently — it
      keeps offering a filter for a category with nothing in it, or misses one
@@ -97,8 +101,8 @@ const BlogIndex = ({ posts = [] }) => {
   }, [posts]);
 
   const shown = useMemo(
-    () => (active === "all" ? posts : posts.filter((p) => p.category === active)),
-    [posts, active]
+    () => posts.filter((post) => matchesBlogFilters(post, { tag, category })),
+    [posts, tag, category]
   );
 
   if (!posts.length) return null;
@@ -109,31 +113,36 @@ const BlogIndex = ({ posts = [] }) => {
   return (
     <>
       {categories.length > 1 && (
-        <div className="blogFilters" role="tablist" aria-label="Article categories">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={active === "all"}
-            className={`blogFilters__pill ${active === "all" ? "is-active" : ""}`}
-            onClick={() => setActive("all")}
+        <nav className="blogFilters" aria-label="Article categories">
+          <Link
+            href="/blog"
+            scroll={false}
+            aria-current={!category && !tag ? "page" : undefined}
+            className={`blogFilters__pill ${!category && !tag ? "is-active" : ""}`}
           >
             All articles
             <span className="blogFilters__count">{posts.length}</span>
-          </button>
+          </Link>
 
           {categories.map(({ label, count }) => (
-            <button
+            <Link
               key={label}
-              type="button"
-              role="tab"
-              aria-selected={active === label}
-              className={`blogFilters__pill ${active === label ? "is-active" : ""}`}
-              onClick={() => setActive(label)}
+              href={blogFilterHref({ category: label })}
+              scroll={false}
+              aria-current={normalizeBlogTerm(category) === normalizeBlogTerm(label) ? "page" : undefined}
+              className={`blogFilters__pill ${normalizeBlogTerm(category) === normalizeBlogTerm(label) ? "is-active" : ""}`}
             >
               {label}
               <span className="blogFilters__count">{count}</span>
-            </button>
+            </Link>
           ))}
+        </nav>
+      )}
+
+      {tag && (
+        <div className="blogFilters__selection" role="status">
+          <p>{shown.length} {shown.length === 1 ? "article" : "articles"} tagged <strong>{tag.replace(/-/g, " ")}</strong></p>
+          <Link href={blogFilterHref({ category })} scroll={false}>Clear tag <span aria-hidden="true">×</span></Link>
         </div>
       )}
 
@@ -156,10 +165,10 @@ const BlogIndex = ({ posts = [] }) => {
       {!shown.length && (
         <div className="blogEmpty">
           <HandIcon name="note" size={34} className="blogEmpty__icon" />
-          <p className="blogEmpty__text">Nothing in {active} yet.</p>
-          <button type="button" className="blogEmpty__reset" onClick={() => setActive("all")}>
+          <p className="blogEmpty__text">No articles match {tag ? `“${tag.replace(/-/g, " ")}”` : category}.</p>
+          <Link href="/blog" scroll={false} className="blogEmpty__reset">
             Show all articles
-          </button>
+          </Link>
         </div>
       )}
     </>

@@ -88,6 +88,7 @@ export default function SmoothScroll() {
     window.addEventListener("popstate", onPopState);
 
     const onAnchorClick = (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest?.('a[href^="#"]');
       if (!link) return;
       const href = link.getAttribute("href");
@@ -113,7 +114,10 @@ export default function SmoothScroll() {
       const target = document.getElementById(id);
       if (!target) return;
       event.preventDefault();
-      lenis.scrollTo(target, { offset: -140 });
+      const headerHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 90;
+      // Lenis already includes CSS scroll-margin; only supply the missing gap.
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      lenis.scrollTo(target, { offset: -Math.max(0, headerHeight + 24 - margin) });
     };
     document.addEventListener("click", onAnchorClick);
 

@@ -56,20 +56,9 @@ const ListingPage = ({
   heroVariant,
 }) => (
   <>
-    {/* NO SPACER WHEN THERE IS A PHOTOGRAPH.
-        `.header-margin` is an empty div whose only job is to push the page
-        below the fixed bar. A listing with a hero image does not want that —
-        the image starts at the top of the viewport and the bar floats on it.
-        A listing without one still does, or the title would sit underneath the
-        header. See components/common/PageHero. */}
-    {!hero && <div className="header-margin" />}
+    {/* The shared photographic hero starts behind the fixed header. */}
     <SiteHeader />
 
-    {/* The hero used to be written out twice here — once with a photograph and
-        once as a grey band — which is how the plain version drifted into using
-        `pageTitle` and `text-15` while the photographic one used the hero type.
-        Both now come from the same component; passing no `hero` picks the
-        plain variant, and the type is identical either way. */}
     <PageHero
       title={title}
       subtitle={subtitle}

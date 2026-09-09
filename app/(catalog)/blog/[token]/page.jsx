@@ -29,6 +29,7 @@ import {
 import JsonLd from "@/components/common/JsonLd";
 import { prepareArticle, readingMinutes } from "@/lib/article";
 import { articleLd, breadcrumbLd, pageMeta } from "@/lib/seo";
+import { blogFilterHref } from "@/lib/blogFilters";
 
 export function generateStaticParams() {
   return allTokens("blog_post").map((token) => ({ token }));
@@ -135,7 +136,7 @@ const BlogPost = async (props) => {
             </nav>
 
             {post.category && (
-              <span className="articleHead__chip">{post.category}</span>
+              <Link href={blogFilterHref({ category: post.category })} className="articleHead__chip">{post.category}</Link>
             )}
 
             <h1 className="articleHead__title">{post.title}</h1>
@@ -225,7 +226,7 @@ const BlogPost = async (props) => {
                   <h2 className="articleRail__label">Filed under</h2>
                   <div className="articleTags__row">
                     {post.tags.map((tag) => (
-                      <Link key={tag} href="/blog" className="articleTags__tag">
+                      <Link key={tag} href={blogFilterHref({ tag })} className="articleTags__tag">
                         {tag.replace(/-/g, " ")}
                       </Link>
                     ))}

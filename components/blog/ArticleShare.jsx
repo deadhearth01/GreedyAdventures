@@ -20,10 +20,13 @@ import { useEffect, useState } from "react";
 const ArticleShare = ({ title = "" }) => {
   const [url, setUrl] = useState("");
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
 
   useEffect(() => {
     setUrl(window.location.href.split("#")[0]);
-  }, []);
+    setCopied(false);
+    setCopyError(false);
+  }, [title]);
 
   const encoded = encodeURIComponent(url);
   const text = encodeURIComponent(title);
@@ -37,11 +40,11 @@ const ArticleShare = ({ title = "" }) => {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);
+      setCopyError(false);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      /* Clipboard access is refused in some browsers without a secure context.
-         Nothing to recover — the three share links above still work. */
+      setCopyError(true);
     }
   };
 
@@ -67,6 +70,7 @@ const ArticleShare = ({ title = "" }) => {
           type="button"
           className="articleShare__button"
           onClick={copy}
+          disabled={!url}
           aria-label="Copy link to this article"
         >
           <i className={copied ? "icon-check" : "icon-share"} />
@@ -74,7 +78,7 @@ const ArticleShare = ({ title = "" }) => {
       </div>
       {/* Announced when it changes, so the confirmation is not visual only. */}
       <span className="articleShare__status" role="status">
-        {copied ? "Link copied" : ""}
+        {copied ? "Link copied" : copyError ? "Copy unavailable. Copy the address from your browser or use a share link." : ""}
       </span>
     </div>
   );

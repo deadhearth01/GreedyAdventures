@@ -24,7 +24,6 @@ const Privacy = () => {
 
   return (
     <>
-      <div className="header-margin" />
       <SiteHeader />
 
       <PageHero

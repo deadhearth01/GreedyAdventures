@@ -24,7 +24,6 @@ const Cancellations = () => {
 
   return (
     <>
-      <div className="header-margin" />
       <SiteHeader />
 
       <PageHero

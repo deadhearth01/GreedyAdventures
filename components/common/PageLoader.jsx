@@ -82,7 +82,7 @@ const PageLoader = () => {
        still paints nothing. `complete` covers the case where it was already
        cached before this effect ran. */
     const hero = document.querySelector(
-      ".listingHero__image, .hero__media img, .listingHero__tile img"
+      ".heroBanner__plateImg, .listingHero__image, .hero__media img, .listingHero__tile img"
     );
     if (hero) {
       if (hero.complete) finish();

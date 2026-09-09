@@ -45,6 +45,9 @@ yarn-error.log*
 /public/russia-brochure.pdf
 .claude/
 
+# Local Claude conversation export; curated Codex handoff stays versionable.
+/docs/claude-context/archive/
+
 # Image and video masters. Multi-megabyte originals that exist only to be
 # re-exported from — the optimised files the site actually serves live in
 # public/ and are committed. Keeping 500 MB of PNG in git history would make

@@ -12,6 +12,7 @@ import { site } from "@/data/catalog";
 import { emptyStates } from "@/data/catalog/filters";
 import { allTokens, findByToken, getProductsByCountry, toTourView } from "@/lib/catalog";
 import { pageMeta } from "@/lib/seo";
+import { img } from "@/data/catalog/_helpers";
 
 export function generateStaticParams() {
   return allTokens("country").map((token) => ({ token }));
@@ -44,6 +45,7 @@ const CountryPage = async (props) => {
     <ListingPage
       title={`Skydiving in ${country.name}`}
       subtitle={country.intro}
+      hero={img(country.hero_image?.file)}
       items={items}
       breadcrumbs={[
         { label: "Home", href: "/" },

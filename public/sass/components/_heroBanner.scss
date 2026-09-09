@@ -1,521 +1,157 @@
-/* =============================================================================
- * THE DISPLAY HERO
- * =============================================================================
- * See components/common/HeroBanner.jsx for what this is and why. The short
- * version: the title is set enormous and edge to edge, the photograph's subject
- * stands in front of it, and everything else on the hero is deliberately quiet.
- *
- * THE ONE MEASUREMENT THAT MATTERS
- *
- * The title fills the container's width. Not "is large" — fills it, the way a
- * masthead does, which is what makes the reference read as a poster rather than
- * as a heading on a picture. That is done with a clamp against `vw` rather than
- * a fixed size, because the container is fluid and a fixed size only fits at
- * one window width.
- *
- * The coefficient is worked out from the character count, which is why it is a
- * variable the page can set rather than one number here: "TRIPS" at 5
- * characters and "ADVENTURE TRIPS" at 15 want very different sizes to fill the
- * same box. `--hero-fit` is roughly (container width / characters) expressed in
- * vw, and each page's title sets its own.
- * ========================================================================== */
-
-.heroBanner {
-  --hero-fit: 12vw;
-  --hero-radius: var(--r-lg);
-
-  position: relative;
-  /* No top padding and no header spacer: the artwork starts at the top of the
-     viewport and the bar floats on it. Same contract as .listingHero — the
-     header keys its white-on-image state off being the hero's previous
-     sibling. */
-  padding-bottom: 0;
-
-  &__frame {
+/* Shared inner-page editorial heroes. Plate and foreground
+   share geometry; neither moves independently, so the ridge always aligns. */
+.heroBanner--editorial {
+  color: var(--color-white);
+  .heroBanner__frame {
     position: relative;
-    overflow: hidden;
-    /* THE FULL SCREEN, which is what both references do — the hero is the
-       first screen, not a band above the first screen.
-
-       `svh` rather than `vh`: on a phone `100vh` is the viewport with the
-       browser's chrome collapsed, so a hero sized in it is taller than what you
-       can actually see on arrival and the copy at its foot starts off-screen.
-       `svh` is the height with the chrome showing, which is the state the page
-       loads in. The `vh` line above it is the fallback for anything that does
-       not know the unit. */
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    background: var(--color-dark-1);
     isolation: isolate;
-  }
-
-  /* --- 1. the plate ------------------------------------------------------- */
-  &__plate {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-
-  &__plateImg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* The composition puts the sky at the top and the subject low, so when the
-       box is shorter than the image it is the sky that should survive. */
-    object-position: 50% 42%;
-  }
-
-  /* A flat tint over the whole photograph, under everything else.
-     The reference works partly because its sky is a deep even blue — white
-     display type sits on it without any help. A commissioned photograph will
-     not always be that obliging, and a hero that only reads over one particular
-     picture is a hero that breaks the first time the artwork changes. Eighteen
-     per cent is enough to hold white type over a bright horizon and little
-     enough that the photograph is still a photograph. */
-  &__plate::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: color-opac(dark-1, 0.18);
-    pointer-events: none;
-  }
-
-  /* --- 2. the title ------------------------------------------------------- */
-  &__stage {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    z-index: 2;
-    /* Below the header, and clear of it. */
-    padding-top: calc(var(--header-h, 90px) + clamp(8px, 2vw, 28px));
-    pointer-events: none;
-  }
-
-  &__title {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: var(--hero-fit);
-    font-weight: 800;
-    line-height: 0.86;
-    /* Display type at this size needs the tracking pulled in or the words fall
-       apart into letters. */
-    letter-spacing: -0.03em;
-    text-transform: uppercase;
-    color: var(--color-white);
-    /* Not pure white over a bright sky — the reference's word sits slightly
-       back in the image rather than on top of it, and a hair of transparency
-       is what does that. */
-    opacity: 0.96;
-    text-wrap: balance;
-  }
-
-  /* --- 3. the cut-out ----------------------------------------------------- */
-  /* The subject, in front of the letters. Anchored to the bottom because that
-     is where a ridge line, a canopy or an aircraft belongs; it is allowed to
-     be wider than the frame and be cropped, which is what keeps it from
-     looking pasted on. */
-  &__cutout {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 3;
-    width: 100%;
-    height: auto;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  /* --- 4. the veil -------------------------------------------------------- */
-  /* THE TOP SCRIM CARRIES TWO THINGS, NOT ONE.
-     The nav needs a ground — that is the dense part at the very top. The title
-     needs one too, and it extends far further down than the bar does: at this
-     size the letterforms cross whatever the photograph happens to be doing in
-     its upper half. So the gradient runs to just past the title's baseline and
-     fades out well before the copy at the foot, where the other veil takes
-     over. It sits under the cut-out, so a subject in front of the type is not
-     dimmed by it. */
-  &__topScrim {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    z-index: 1;
-    height: calc(var(--header-h, 90px) + 46%);
-    background: linear-gradient(
-      to bottom,
-      color-opac(dark-1, 0.66) 0%,
-      color-opac(dark-1, 0.42) calc(var(--header-h, 90px) * 1.1),
-      color-opac(dark-1, 0.28) 62%,
-      color-opac(dark-1, 0) 100%
-    );
-    pointer-events: none;
-  }
-
-  &__veil {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 4;
-    height: 58%;
-    background: linear-gradient(
-      to top,
-      color-opac(dark-1, 0.92) 0%,
-      color-opac(dark-1, 0.8) 26%,
-      color-opac(dark-1, 0.38) 60%,
-      color-opac(dark-1, 0) 100%
-    );
-    pointer-events: none;
-  }
-
-  /* A brighter artwork — a blue sky rather than a dusk — needs a heavier foot
-     or the white copy sits on nothing. */
-  &--sky &__veil {
-    background: linear-gradient(
-      to top,
-      color-opac(dark-1, 0.92) 0%,
-      color-opac(dark-1, 0.62) 40%,
-      color-opac(dark-1, 0) 100%
-    );
-  }
-
-  /* --- 5. the copy -------------------------------------------------------- */
-  &__foot {
-    position: relative;
-    z-index: 5;
-    padding-bottom: clamp(28px, 4vw, 56px);
-  }
-
-  &__footRow {
+    overflow: hidden;
+    min-height: 760px;
+    height: min(960px, 100svh);
+    background: #12689c;
     display: flex;
     align-items: flex-end;
-    justify-content: space-between;
-    gap: 32px;
   }
-
-  &__copy {
-    max-width: 46ch;
-    color: var(--color-white);
-  }
-
-  &__lead {
-    margin: 0;
-    font-size: clamp(17px, 1.7vw, 22px);
-    font-weight: 500;
-    line-height: 1.4;
-  }
-
-  &__facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 10px;
-    margin: 16px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  &__fact {
-    padding: 6px 14px;
-    border: 1px solid color-opac(white, 0.28);
-    border-radius: var(--r-full);
-    /* Glass rather than a solid chip: the artwork should still be visible
-       through it, or the row reads as UI dropped on a photograph. */
-    background: color-opac(white, 0.1);
-    backdrop-filter: blur(8px);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--color-white);
-  }
-
-  /* The proof card, bottom right. Real numbers only — an invented figure on
-     the opening screen of a page that sells safety training is not a design
-     decision, it is a claim. */
-  &__proof {
-    flex-shrink: 0;
-    width: 260px;
-    padding: 18px 20px;
-    border: 1px solid color-opac(white, 0.16);
-    border-radius: var(--r-sm);
-    background: color-opac(dark-1, 0.42);
-    backdrop-filter: blur(12px);
-    color: var(--color-white);
-  }
-
-  &__faces {
-    display: flex;
-    margin-bottom: 12px;
-  }
-
-  &__face {
-    width: 34px;
-    height: 34px;
-    border-radius: var(--r-full);
-    border: 2px solid color-opac(dark-1, 0.6);
-    object-fit: cover;
-
-    & + & {
-      margin-left: -12px;
-    }
-  }
-
-  &__proofValue {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.4;
-
-    strong {
-      font-weight: 700;
-    }
-  }
-
-  &__proofText {
-    margin: 6px 0 0;
-    font-size: 13px;
-    line-height: 1.5;
-    color: color-opac(white, 0.72);
-  }
-
-  /* The pinned annotation, from the second reference. A dot on the subject and
-     a short label beside it, naming what you are looking at. */
-  &__note {
+  .heroBanner__plate, .heroBanner__foreground {
     position: absolute;
-    z-index: 5;
-    top: 46%;
-    right: clamp(24px, 6vw, 96px);
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    max-width: 260px;
-    color: var(--color-white);
+    inset: 0;
+    pointer-events: none;
+    img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
   }
-
-  &__noteDot {
-    flex-shrink: 0;
-    width: 12px;
-    height: 12px;
-    margin-top: 5px;
-    border-radius: var(--r-full);
-    background: var(--color-white);
-    box-shadow: 0 0 0 5px color-opac(white, 0.28);
+  .heroBanner__plate { z-index: 0; }
+  .heroBanner__foreground { z-index: 3; width: 100%; height: 100%; }
+  .heroBanner__topScrim {
+    position: absolute; inset: 0 0 auto; height: 170px; z-index: 1;
+    background: linear-gradient(rgba(5,16,54,.5), transparent);
+    pointer-events: none;
   }
-
-  &__noteLabel {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
+  .heroBanner__stage {
+    position: absolute; top: calc(var(--header-h, 90px) + 36px);
+    left: 0; right: 0; z-index: 2; text-align: center;
   }
-
-  &__noteText {
-    margin: 5px 0 0;
-    font-size: 13px;
-    line-height: 1.5;
-    color: color-opac(white, 0.78);
+  .heroBanner__eyebrow {
+    color: white; font-size: 11px; font-weight: 700; letter-spacing: .22em;
+    margin-bottom: 22px;
+  }
+  .heroBanner__title {
+    margin: 0; color: white; text-transform: uppercase;
+    font-family: var(--font-heading); font-size: var(--editorial-title-size, clamp(76px, 11.7vw, 180px));
+    font-weight: 800; letter-spacing: -.065em; line-height: .95;
+    text-wrap: balance; overflow-wrap: anywhere;
+  }
+  .heroBanner__titleSuffix {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .heroBanner__veil {
+    position: absolute; inset: 28% 0 0; z-index: 4; pointer-events: none;
+    background: linear-gradient(transparent 0%, rgba(5,16,34,.16) 25%, rgba(5,16,34,.85) 100%);
+  }
+  .heroBanner__foot { position: relative; z-index: 5; padding-bottom: 48px; }
+  .heroBanner__footRow { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+  .heroBanner__copy { max-width: 530px; }
+  .heroBanner__kicker { color: rgba(255,255,255,.85); font-size: 11px; font-weight: 700; letter-spacing: .16em; margin-bottom: 16px; }
+  .heroBanner__lead { color: white; font-family: var(--font-heading); font-weight: 700; font-size: clamp(36px,4vw,58px); line-height: 1.07; letter-spacing: -.045em; margin: 0; }
+  .heroBanner__description { color: rgba(255,255,255,.86); max-width: 370px; font-size: 15px; line-height: 1.6; margin: 18px 0 24px; }
+  .heroBanner__action {
+    display: inline-flex; align-items: center; gap: 32px; min-height: 54px;
+    padding: 6px 12px 6px 22px; border-radius: var(--r-sm); background: var(--color-blue-1);
+    color: white; font-size: 15px; font-weight: 700;
+    transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
+    .heroBanner__arrow { display: grid; place-items: center; width: 40px; height: 40px; color: inherit; font-size: 28px; transition: transform 250ms var(--ease-out); }
+    &:hover, &:focus-visible { background: white; color: var(--color-blue-1); box-shadow: 0 6px 22px rgba(5,16,54,.18); }
+    &:hover .heroBanner__arrow { transform: translate(3px, -3px); }
+  }
+  .heroBanner__collection {
+    width: 300px; padding: 24px; border: 1px solid rgba(255,255,255,.25);
+    border-radius: var(--r-lg); background: rgba(255,255,255,.09); backdrop-filter: blur(12px);
+    p { color: rgba(255,255,255,.86); font-size: 13px; line-height: 1.5; margin-top: 18px; }
+  }
+  .heroBanner__collectionLabel { font-size: 9px; font-weight: 700; letter-spacing: .13em; color: rgba(255,255,255,.9); }
+  .heroBanner__numbers {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; margin-top: 20px;
+    div + div { border-left: 1px solid rgba(255,255,255,.25); padding-left: 24px; }
+    strong { display: block; font-size: 34px; font-weight: 600; line-height: 1; font-family: var(--font-heading); }
+    span { display: block; margin-top: 8px; font-size: 12px; color: rgba(255,255,255,.85); }
+  }
+  .heroBanner__note {
+    position: absolute; z-index: 5; top: 43%; right: max(5vw, calc((100vw - 1280px)/2));
+    display: flex; gap: 16px; align-items: flex-start; padding: 12px; color: white;
+    strong { display: block; font-weight: 600; font-size: 15px; }
+    span span { display: block; color: rgba(255,255,255,.86); font-size: 12px; margin-top: 5px; }
+    span span span { display: inline; }
+    &:hover { color: white; text-decoration: underline; }
+  }
+  .heroBanner__noteDot { width: 9px; height: 9px; border-radius: 50%; background: white; box-shadow: 0 0 0 4px rgba(255,255,255,.25); margin-top: 6px; }
+  a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+}
+@media (max-width: 991px) {
+  .heroBanner--editorial {
+    .heroBanner__frame { min-height: 740px; }
+    .heroBanner__stage { top: calc(var(--header-h, 70px) + 54px); }
+    .heroBanner__collection { width: 250px; padding: 20px; }
+    .heroBanner__note { display: none; }
   }
 }
-
-/* -----------------------------------------------------------------------------
- * TABLET
- * The proof card and the pinned note are the first things to go. They are the
- * two elements that need horizontal room they do not have, and neither carries
- * anything the page does not say again below the fold.
- * -------------------------------------------------------------------------- */
-@include media-below(lg) {
-  .heroBanner {
-    &__note {
-      display: none;
-    }
-
-    &__footRow {
-      gap: 24px;
-    }
-
-    &__proof {
-      width: 220px;
-      padding: 14px 16px;
-    }
-
-    &__proofText {
-      display: none;
-    }
+@media (max-width: 767px) {
+  .heroBanner--editorial {
+    .heroBanner__frame { min-height: 650px; height: min(850px, 100svh); }
+    .heroBanner__plate img { object-position: var(--hero-mobile-position, 50% 50%); }
+    .heroBanner__stage { top: calc(var(--header-h, 70px) + 46px); text-align: left; }
+    .heroBanner__eyebrow { font-size: 9px; letter-spacing: .11em; margin-bottom: 16px; }
+    .heroBanner__title { font-size: clamp(32px, 11.6vw, 76px); letter-spacing: -.065em; }
+    .heroBanner__titleSuffix { position: static; display: block; width: auto; height: auto; clip-path: none; font-size: 23vw; line-height: 1; }
+    .heroBanner__foot { padding-bottom: 28px; }
+    .heroBanner__footRow { display: block; }
+    .heroBanner__copy { max-width: 330px; }
+    .heroBanner__lead { font-size: 38px; }
+    .heroBanner__description { display: none; }
+    .heroBanner__kicker { font-size: 9px; margin-bottom: 12px; }
+    .heroBanner__action { margin-top: 22px; }
+    .heroBanner__collection { width: auto; padding: 0; margin-top: 26px; border: 0; border-radius: 0; background: none; backdrop-filter: none; }
+    .heroBanner__collectionLabel, .heroBanner__collection p { display: none; }
+    .heroBanner__numbers { display: flex; gap: 24px; margin: 0; }
+    .heroBanner__numbers div { display: flex; align-items: baseline; gap: 7px; }
+    .heroBanner__numbers strong { font-size: 18px; }
+    .heroBanner__numbers span { font-size: 11px; margin: 0; }
+    .heroBanner__numbers div + div { padding-left: 24px; }
+    .heroBanner__veil { inset: 36% 0 0; background: linear-gradient(transparent, rgba(5,16,34,.94)); }
   }
 }
+.heroContentAnchor { scroll-margin-top: calc(var(--header-h, 90px) + 24px); }
+.heroBanner--compact .heroBanner__frame { height: 700px; min-height: 700px; }
+.heroBanner--editorial .heroBanner__titleLine { display: block; }
+.heroBanner--editorial .heroBanner__lead { max-width: 15ch; }
 
-/* -----------------------------------------------------------------------------
- * PHONE
- *
- * The title still fills the width — that is the design, and shrinking it to a
- * polite heading would be shipping a different one. What changes is the stack:
- * the copy goes under the title rather than beside anything, and the proof card
- * becomes a line rather than a box.
- * -------------------------------------------------------------------------- */
-@include media-below(md) {
-  .heroBanner {
-    &__frame {
-      /* Full screen here too. The one concession is a ceiling: on a tall
-         phone held in portrait, a hero that is literally the whole screen
-         leaves no hint that the page continues, so it gives up a little at the
-         bottom and the first card peeks. */
-      min-height: min(100svh, 760px);
+@media (prefers-reduced-motion: no-preference) {
+  .heroBanner--editorial {
+    --hero-reveal-duration: 500ms;
+    --hero-reveal-stagger: 40ms;
+    --hero-reveal-distance: 12px;
+    --hero-reveal-ease: cubic-bezier(.22, 1, .36, 1);
+    &.is-entering {
+      .heroBanner__eyebrow, .heroBanner__titleLine, .heroBanner__titleSuffix,
+      .heroBanner__kicker, .heroBanner__lead, .heroBanner__description,
+      .heroBanner__action, .heroBanner__collection {
+        animation: editorialTextEnter var(--hero-reveal-duration) var(--hero-reveal-ease) both;
+      }
+      .heroBanner__titleLine { animation-delay: var(--hero-reveal-stagger); }
+      .heroBanner__titleSuffix { animation-delay: calc(var(--hero-reveal-stagger) * 2); }
+      .heroBanner__kicker { animation-delay: calc(var(--hero-reveal-stagger) * 2); }
+      .heroBanner__lead { animation-delay: calc(var(--hero-reveal-stagger) * 3); }
+      .heroBanner__description { animation-delay: calc(var(--hero-reveal-stagger) * 4); }
+      .heroBanner__action { animation-delay: calc(var(--hero-reveal-stagger) * 5); }
+      .heroBanner__collection { animation-delay: calc(var(--hero-reveal-stagger) * 6); }
     }
-
-    &__plateImg {
-      /* The phone crop is portrait and composed for this: subject low, sky
-         high. Holding the top of the frame keeps the title on open sky. */
-      object-position: 50% 34%;
-    }
-
-    &__title {
-      line-height: 0.9;
-    }
-
-    /* A phone's foot is more crowded than a desktop's — the lead, the facts
-       and the proof card all stack there rather than sharing a row — so the
-       veil has to hold nearly two-thirds of the frame rather than the top of
-       one line. */
-    &__veil {
-      height: 68%;
-      background: linear-gradient(
-        to top,
-        color-opac(dark-1, 0.94) 0%,
-        color-opac(dark-1, 0.86) 34%,
-        color-opac(dark-1, 0.45) 68%,
-        color-opac(dark-1, 0) 100%
-      );
-    }
-
-    &__footRow {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 18px;
-    }
-
-    &__copy {
-      max-width: none;
-    }
-
-    &__proof {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-    }
-
-    &__faces {
-      margin-bottom: 0;
-    }
-
-    &__face {
-      width: 28px;
-      height: 28px;
-    }
-
-    &__proofValue {
-      font-size: 13px;
-    }
+  }
+  @keyframes editorialTextEnter {
+    from { opacity: 0; transform: translateY(var(--hero-reveal-distance)); filter: blur(3px); }
+    to { opacity: 1; transform: none; filter: none; }
   }
 }
-
-/* =============================================================================
- * THE ENTRANCE
- * =============================================================================
- * ON LOAD, NOT ON SCROLL. This is the one distinction that matters here.
- *
- * The trust band on the homepage used AOS, which starts every element at
- * opacity 0 and only reveals it when a scroll observer fires. On a phone, with
- * Lenis driving the scroll, that observer can lag — and the client reported the
- * section as simply not loading. These are plain CSS animations on elements
- * that are on screen the moment the page paints: there is nothing to observe,
- * nothing to fire, and no state they can get stuck in.
- *
- * The whole sequence is under a second, and the longest single step is 560ms.
- * An entrance longer than that stops reading as motion and starts reading as
- * the page being slow.
- *
- * The stagger runs in the order you actually read the hero: the title, then the
- * line under it, then the facts, then the card in the corner. Each step is 90ms
- * behind the last, which is enough to be sequential and not enough to wait for.
- * ========================================================================== */
-
-@keyframes heroRise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 20px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes heroTitleIn {
-  from {
-    opacity: 0;
-    /* The title is the largest thing on the page, so it moves the least — a
-       big object travelling as far as a small one reads as a lurch. */
-    transform: translate3d(0, 14px, 0);
-  }
-  to {
-    opacity: 0.96;
-    transform: none;
-  }
-}
-
-@keyframes heroPlateIn {
-  from {
-    transform: scale(1.06);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-.heroBanner {
-  &__plateImg {
-    /* The photograph settles rather than arrives — it is never invisible, so
-       there is no version of this where the hero is blank. Slow and long,
-       because it is the background: at 1.4s it is felt rather than seen. */
-    animation: heroPlateIn 1400ms var(--ease-out) both;
-  }
-
-  &__title {
-    animation: heroTitleIn 560ms var(--ease-out) 60ms both;
-  }
-
-  &__lead {
-    animation: heroRise 520ms var(--ease-out) 150ms both;
-  }
-
-  &__facts {
-    animation: heroRise 520ms var(--ease-out) 240ms both;
-  }
-
-  &__proof {
-    animation: heroRise 520ms var(--ease-out) 330ms both;
-  }
-
-  &__note {
-    animation: heroRise 520ms var(--ease-out) 420ms both;
-  }
-}
-
-/* Everything above is decoration on content that is already there. Turned off,
-   the hero is identical — which is the test of whether an entrance was ever
-   load-bearing. */
 @media (prefers-reduced-motion: reduce) {
-  .heroBanner {
-    &__plateImg,
-    &__title,
-    &__lead,
-    &__facts,
-    &__proof,
-    &__note {
-      animation: none;
-    }
-  }
+  .heroBanner--editorial *, .heroBanner--editorial *::before { animation: none !important; transition: none !important; }
+}
+@media (max-width: 767px) {
+  .heroBanner--compact .heroBanner__frame { height: 650px; min-height: 650px; }
+  .heroBanner--editorial .heroBanner__lead { font-size: 34px; }
 }

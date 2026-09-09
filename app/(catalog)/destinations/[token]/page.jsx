@@ -6,6 +6,7 @@ import ListingPage from "../../_ListingPage";
 import { site } from "@/data/catalog";
 import { emptyStates } from "@/data/catalog/filters";
 import { pageMeta } from "@/lib/seo";
+import { img } from "@/data/catalog/_helpers";
 import {
   allTokens,
   buildHref,
@@ -47,6 +48,7 @@ const DestinationPage = async (props) => {
     <ListingPage
       title={destination.name}
       subtitle={destination.description}
+      hero={img(destination.images_json?.[0]?.file || country?.hero_image?.file)}
       items={items}
       breadcrumbs={[
         { label: "Home", href: "/" },

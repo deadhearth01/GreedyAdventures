@@ -30,7 +30,7 @@ export const metadata = pageMeta({
   description:
     "Multi-day skydiving camps and boogies with Greedy Adventures, with fixed departure dates.",
   path: "/adventure-trips",
-  image: "/img/adventures/trips-hero-1200.jpg",
+  image: "/img/adventures/trips-editorial-v2.webp",
 });
 
 /** "14–21 Nov 2026 · 12 seats left", or a fallback when nothing is scheduled. */
@@ -55,46 +55,14 @@ const AdventureTrips = () => {
     <>
       <SiteHeader />
 
-      {/* FIRST PAGE ON THE NEW OPENING.
-          The client picked out two references and neither of them is a
-          photograph with a centred heading on it, which is what this page and
-          the eleven like it were doing. See components/common/HeroBanner.
-
-          `--hero-fit` is the one number this page has to set: it is the font
-          size that makes this particular title fill the container, and it
-          depends on how many characters the title has. "Adventure Trips" is
-          15, so it lands around 8.4vw; a two-word title wants more. The
-          clamp's floor keeps it readable on a phone and its ceiling stops it
-          running off a 2560px display, where vw alone would put a single word
-          across three metres.
-
-          Every number below is read from the catalogue rather than typed. A
-          hero that says "6 trips running" has to still be true in March. */}
       <HeroBanner
-        title={heading.title}
-        lead={heading.subtitle}
-        facts={[
-          `${trips.length} running now`,
-          `${countries} countries`,
-          "Fixed departure dates",
-        ]}
-        image="/img/adventures/trips-hero"
-        tone="dusk"
-        fit="clamp(44px, 8.4vw, 132px)"
-        /* No faces on the card. The avatars in public/img/avatars are the
-           template's grey placeholders — three boxes reading "80X80" — and a
-           row of invented customers under a real number is a worse claim than
-           the number on its own. They go back in when the client sends
-           photographs of people who actually jumped. */
-        proof={{
-          value: "25K+",
-          label: "adventures logged",
-          text: "Across four sports and five countries, with licensed operators.",
-        }}
+        tripCount={trips.length}
+        countryCount={countries}
+        adventureCount={new Set(trips.map((trip) => trip.adventure_id).filter(Boolean)).size}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: heading.title }]}
       />
 
-      <section className="layout-pt-md layout-pb-lg">
+      <section className="layout-pt-md layout-pb-lg" id="trip-collection" style={{ scrollMarginTop: "calc(var(--header-h, 90px) + 24px)" }}>
         <div className="container">
           {trips.length === 0 ? (
             <div className="text-center py-60">

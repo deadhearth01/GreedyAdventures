@@ -19,7 +19,6 @@ const Terms = () => {
     <>
       {/* End Page Title */}
 
-      <div className="header-margin"></div>
       {/* header top margin */}
 
       <SiteHeader />
