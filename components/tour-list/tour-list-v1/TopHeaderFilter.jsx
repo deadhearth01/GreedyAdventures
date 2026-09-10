@@ -52,7 +52,7 @@ const TopHeaderFilter = () => {
   }, []);
 
   const dropzoneCount = new Set(
-    (results || []).map((t) => t.location).filter(Boolean)
+    (results || []).map((t) => t.destination?.id).filter(Boolean)
   ).size;
 
   return (
@@ -62,10 +62,10 @@ const TopHeaderFilter = () => {
           <div className="text-18">
             <span className="fw-500">
               {results.length}{" "}
-              {results.length === 1 ? "experience" : "experiences"}
+              {results.length === 1 ? "option" : "options"}
             </span>{" "}
             across {dropzoneCount}{" "}
-            {dropzoneCount === 1 ? "dropzone" : "dropzones"}
+            {dropzoneCount === 1 ? "destination" : "destinations"}
           </div>
         </div>
         {/* End .col */}

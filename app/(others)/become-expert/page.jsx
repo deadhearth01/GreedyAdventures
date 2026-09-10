@@ -37,9 +37,10 @@ const BecomeExpert = () => {
         <div className="d-inline-block">
           <Link
             href="/contact"
-            className="button -md -blue-1 w-180 bg-white text-dark-1 mt-30 md:mt-20"
+            className="heroBanner__action mt-30 md:mt-20"
           >
             Get in touch
+            <span className="heroBanner__arrow" aria-hidden="true">↗</span>
           </Link>
         </div>
       </PageHero>

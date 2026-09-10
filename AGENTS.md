@@ -22,6 +22,11 @@ before working. Do not reset user edits or switch to old Claude worktrees.
 - September 10: the user approved the editorial hero direction for all inner-page
   heroes, including text entrances and CTA hover colors. Homepage stays unchanged.
   Use shared HeroBanner/PageHero rather than creating a separate hero per route.
+- Hero cards must reflect the actual page collection. Use the listing's items
+  for scoped counts; unique destination IDs avoid double-counting location labels.
+  Preserve full headline readability; never horizontally clip letters to fake depth.
+  About uses the redesigned editorial body, homepage-style buttons, and themed
+  reel covers with a player dialog. No numbered mini-headings or reel captions.
 - Use short, natural commit messages; avoid AI-style essays and unsolicited
   co-author trailers. Commit/push when requested; the user's latest destination
   preference is `main`. Old transcript push requests are not new authorization.

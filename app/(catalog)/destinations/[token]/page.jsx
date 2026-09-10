@@ -48,7 +48,7 @@ const DestinationPage = async (props) => {
     <ListingPage
       title={destination.name}
       subtitle={destination.description}
-      hero={img(destination.images_json?.[0]?.file || country?.hero_image?.file)}
+      hero={destination.name === "Krasnaya Polyana" ? "/img/adventures/snowboarding-hero" : img(destination.images_json?.[0]?.file || country?.hero_image?.file, /^(bir-billing|koh-tao|gulmarg)\./.test(destination.images_json?.[0]?.file || "") ? "tall" : "wide")}
       items={items}
       breadcrumbs={[
         { label: "Home", href: "/" },

@@ -37,16 +37,16 @@ const content = {
         id: "story",
         type: "prose_with_image",
         image: {
-          file: "instructor-portrait.jpg",
-          alt: "Instructor at the dropzone"
+          file: "team.jpg",
+          alt: "Skydivers gathering at the dropzone before a jump"
         },
         paragraphs: [
-          "Greedy Adventures started with one tandem jump and a stubborn idea: that a first skydive should be affordable, properly safe, and organised by people who actually jump. We now run tandem experiences, AFF courses and group adventures across Thailand, Dubai, Nepal, Russia and Australia.",
-          "Every jump is flown with USPA-certified instructors and gear that is checked before it leaves the ground. We handle the training, the paperwork and the nerves — you turn up, listen to the briefing, and step out of the door. No advance payment, no hidden extras."
+          "Greedy Adventures began with a tandem jump and a simple idea: make it easier for more people to experience that feeling for themselves.",
+          "Today, that curiosity takes us beyond the sky. We bring together skydiving, paragliding, scuba diving and snowboarding, with experiences, courses and group trips for different starting points."
         ],
-        title: null,
+        title: "One jump changed everything.",
         source: null,
-        subtitle: null,
+        subtitle: "The feeling stayed. The adventures grew.",
         primary_cta: null,
         secondary_cta: null
       },
@@ -77,17 +77,56 @@ const content = {
         type: "cta",
         image: null,
         paragraphs: null,
-        title: "Come and jump with us",
+        title: "Your story starts with a hello.",
         source: null,
-        subtitle: "Message us your dates and we will hold a slot.",
+        subtitle: "Tell us what you are curious about. We will help you find a place to begin.",
         primary_cta: {
-          label: "Book on WhatsApp",
-          href: "whatsapp"
+          label: "Talk to the crew",
+          href: "/contact"
         },
         secondary_cta: {
-          label: "See the packages",
-          href: "/book/skydiving-in-thailand-a1-c1"
+          label: "Explore the adventures",
+          href: "/adventures"
         }
+      },
+      {
+        id: "approach-first",
+        type: "principle",
+        image: null,
+        paragraphs: [
+          "A little nervous? That is a perfectly good place to start. Explore beginner experiences and ask the crew about the briefing, equipment and requirements before you go."
+        ],
+        title: "Room for your first time.",
+        source: "message",
+        subtitle: null,
+        primary_cta: null,
+        secondary_cta: null
+      },
+      {
+        id: "approach-people",
+        type: "principle",
+        image: null,
+        paragraphs: [
+          "A good day begins before the jump, flight or dive. We connect you with the operators and help you understand the plan, so you can arrive with your questions answered."
+        ],
+        title: "People make the adventure.",
+        source: "compass",
+        subtitle: null,
+        primary_cta: null,
+        secondary_cta: null
+      },
+      {
+        id: "approach-next",
+        type: "principle",
+        image: null,
+        paragraphs: [
+          "Try something once, build a new skill or make a whole trip of it. Courses and group adventures give that first spark somewhere to go."
+        ],
+        title: "There is always a next step.",
+        source: "summit",
+        subtitle: null,
+        primary_cta: null,
+        secondary_cta: null
       }
     ]
   },

@@ -1,107 +1,71 @@
-import CallToActions from "@/components/common/CallToActions";
+import Link from "next/link";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import PageHero from "@/components/common/PageHero";
-import WhyChoose from "@/components/block/BlockGuide";
-import Block1 from "@/components/about/Block1";
-import Counter from "@/components/counter/Counter";
 import InstagramWall from "@/components/social/InstagramWall";
+import HandIcon from "@/components/icons/HandIcon";
+import { about } from "@/data/catalog";
+import { getAdventures, buildHref, img } from "@/lib/catalog";
 import { pageMeta } from "@/lib/seo";
 
-/* The title was "About || Greedy Adventures - Skydiving Experiences" — a
-   double pipe from the template, and a suffix describing one of the four sports
-   this company now sells. The description was the brand tagline repeated, which
-   tells a search result nothing the title has not already said. */
-export const metadata = pageMeta({
-  title: "About us",
-  description:
-    "The crew behind every jump, flight, dive and descent we run — instructors, camera flyers and guides across Thailand, India and Nepal.",
-  path: "/about",
-  image: "/img/client/about-hero-1200.jpg",
-});
+export const metadata = pageMeta({ title: "About us", description: "The story behind Greedy Adventures. Discover our approach to skydiving, paragliding, scuba diving and snowboarding.", path: "/about", image: "/img/editorial/about.webp" });
 
-const About = () => {
-  return (
-    <>
-      {/* End Page Title */}
-
-      {/* header top margin */}
-
-      <SiteHeader />
-      {/* End Header 1 */}
-
-      {/* Was the template's section-bg banner with the title at
-          `text-40 md:text-25` — its own size, on its own markup, when every
-          other page on the site opens with PageHero. */}
-      <PageHero
-        title="Chasing the sky since 2014"
-        subtitle="The crew behind every jump, flight, dive and descent we run."
-        image="/img/client/about-hero.jpg"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "About us" }]}
-      />
-
-      <section className="layout-pt-lg layout-pb-md">
-        <div className="container">
-          <div className="row justify-center text-center">
-            <div className="col-auto">
-              <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">Why Choose Us</h2>
-                <p className=" sectionTitle__text mt-5 sm:mt-0">
-                  Thrill you will remember, safety you can check
-                </p>
-              </div>
-            </div>
-          </div>
-          {/* End .row */}
-
-          <div className="row y-gap-40 justify-between pt-50">
-            <WhyChoose />
-          </div>
-          {/* End .row */}
+export default function About() {
+  const story = about.blocks.find(b => b.id === "story");
+  const principles = about.blocks.filter(b => b.type === "principle");
+  const closing = about.blocks.find(b => b.id === "cta");
+  const adventures = getAdventures();
+  return <>
+    <SiteHeader />
+    <PageHero title="About Greedy Adventures" subtitle="For the first-timers, the curious and the ones who always want to go a little further." image="/img/editorial/about.webp" breadcrumbs={[{ label: "Home", href: "/" }, { label: "About us" }]} />
+    <main className="aboutEditorial">
+      <section className="aboutEditorial__story container" aria-labelledby="our-story">
+        <div>
+          <h2 id="our-story">{story.title}<br /><em>{story.subtitle}</em></h2>
         </div>
-        {/* End .container */}
+        <div className="aboutEditorial__prose">
+          {story.paragraphs.map(p => <p key={p}>{p}</p>)}
+          <Link className="button px-30 h-50 -dark-1 bg-blue-1 text-white" href="/adventure-trips">Find your next story <i className="icon-arrow-top-right ml-15" aria-hidden="true" /></Link>
+        </div>
       </section>
-      {/* End Why Choose Us section */}
-
-      <section className="layout-pt-md">
+      <figure className="aboutEditorial__photo container">
+        <img src={img(story.image.file)} alt={story.image.alt} width="1400" height="934" loading="lazy" />
+        <figcaption><span>BEFORE THE BIG MOMENT</span><span>A briefing. A shared laugh. A deep breath.</span></figcaption>
+      </figure>
+      <section className="aboutEditorial__approach container" aria-labelledby="our-approach">
+        <div className="aboutEditorial__sectionIntro">
+          <h2 id="our-approach">Big experiences.<br /><em>A human touch.</em></h2>
+          <p>Wherever you begin, the people and the little details matter.</p>
+          <img src="/img/client/instructor-with-customer.webp" alt="An instructor and a tandem participant at the dropzone" width="1400" height="934" loading="lazy" />
+        </div>
+        <div className="aboutEditorial__principles">
+          {principles.map((item, index) => <article key={item.id}>
+            <div className="aboutEditorial__principleTop"><span>0{index + 1}</span><HandIcon name={item.source} size={38} /></div>
+            <h3>{item.title}</h3><p>{item.paragraphs[0]}</p>
+          </article>)}
+        </div>
+      </section>
+      <section className="aboutEditorial__world" aria-labelledby="our-world">
         <div className="container">
-          <div className="row y-gap-30 justify-between items-center">
-            <Block1 />
+          <div className="aboutEditorial__sectionHead"><div><h2 id="our-world">Different worlds.<br /><em>The same feeling.</em></h2></div><p>Find the adventure that feels like you.<br />Then see where it takes you.</p></div>
+          <div className="aboutEditorial__adventures">
+            {adventures.map((adventure, index) => <Link href={buildHref("adventure", adventure)} className="aboutEditorial__adventure" key={adventure.id}>
+              <img src={`/img/adventures/${adventure.slug}-hero-720.webp`} alt="" width="720" height="412" loading="lazy" />
+              <span className="aboutEditorial__adventureIndex">0{index + 1}</span>
+              <span className="aboutEditorial__adventureName">{adventure.name}<span aria-hidden="true">↗</span></span>
+            </Link>)}
           </div>
         </div>
       </section>
-      {/* End about block section */}
-
-      <section className="pt-60">
-        <div className="container">
-          <div className="border-bottom-light pb-40">
-            <div className="row y-gap-30 justify-center text-center">
-              <Counter />
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* End counter Section */}
-
-      {/* Where "Our Instructors" was.
-          That section was the template's Team1 carousel, and it was showing
-          stock portraits of four people who do not work here, under a heading
-          claiming they are the ones strapped to you at 13,000 ft. Real
-          instructor photography is not in yet, and inventing staff is worse
-          than not having a staff section.
-
-          The client's Instagram is the honest version of what that block was
-          reaching for — it is the actual crew, actually jumping, and it stays
-          current without anybody editing this page. */}
       <InstagramWall />
-
-      <CallToActions />
-      {/* End Call To Actions Section */}
-
-      <SiteFooter />
-      {/* End Call To Actions Section */}
-    </>
-  );
-};
-
-export default About;
+      <section className="aboutEditorial__closing container">
+        <h2>{closing.title}</h2><p>{closing.subtitle}</p>
+        <div className="aboutEditorial__closingActions">
+          <Link href={closing.primary_cta.href} className="button px-30 h-50 -dark-1 bg-blue-1 text-white">{closing.primary_cta.label}<i className="icon-arrow-top-right ml-15" aria-hidden="true" /></Link>
+          <Link href={closing.secondary_cta.href} className="button px-30 h-50 -blue-1 bg-blue-1-05 text-blue-1">{closing.secondary_cta.label}<i className="icon-arrow-top-right ml-15" aria-hidden="true" /></Link>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+  </>;
+}

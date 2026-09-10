@@ -14,9 +14,31 @@ implementation is shared in `HeroBanner`, `PageHero`, `HeroEntrance` and
 `lib/editorialHeroes.js`. Named countries/destinations use their catalogue photos.
 Article and product detail pages retain their dedicated reading/gallery openings.
 
-Hero text enters with a short stagger on load/client navigation, respects reduced
-motion, and stays readable without JavaScript. Hero CTAs change from blue to white
-on hover/focus; the floating “A different perspective” annotation is removed.
+Hero text enters with a short upward stagger on load/client navigation, respects
+reduced motion, and stays readable without JavaScript. The photo settles gently
+on the same timeline as its foreground mask. Hero CTAs are white with dark text
+and a blue arrow tile; hover/focus swaps the button to blue and the tile to white.
+The floating “A different perspective” annotation is removed. `lib/heroDepth.js`
+composes photograph-specific masks and title positions. Close-up human subjects
+put their full headline in front on phones; never split a headline with an
+artificial horizontal clip to fake readability. Skydiving has a new spacious
+composition that allows natural overlap without hiding whole words.
+
+Contextual glass cards use `lib/heroInsights.js`. Listing cards derive their counts
+from the exact items passed to `_ListingPage`, including sport/country scopes.
+Mixed lists say “options” and count unique destination IDs, not location labels.
+Learning, blog and shop heroes use their own catalogue counts. Do not invent
+customer/review totals. Mobile cards use compact glass containers.
+
+About now uses an editorial story, client dropzone photos, three approach
+principles, adventure links, reel journal and closing invitation. Copy is in
+SQLite (`scripts/content/2026-09-10-about-story.sql`), exported to pages.js.
+The user removed the numbered mini-headings and reel captions, and requested
+homepage-style buttons in the About body. Hero buttons retain their approved
+white/blue tile style. Reels use editorial photo covers and load one Instagram
+embed only when selected, inside a native dialog with Escape, focus restoration
+and a direct Instagram fallback. The third-party player keeps its own branding;
+never stretch an iframe or claim the cover is a frame from that specific reel.
 Image provenance and page assignments: `docs/editorial-hero-artwork.md`.
 
 Blog tags/categories now use URL filters, including Back/Forward, clear and empty
@@ -25,12 +47,17 @@ exports are updated together via `scripts/content/2026-09-09-blog-aff-links.sql`
 The Claude archive remains local and ignored; only this handoff/index are shared.
 
 Validation: production build generated 138 routes; `db:verify` matched all 16
-exports exactly. Browser checks covered 19 routes at 1440, 390 and 320px without
-overflow, hero-copy overlap, missing hero images or JavaScript errors. Verified
-initial/client-navigation entrances, reduced motion, CTA color and scroll offsets,
-AFF course navigation, tag filtering/clear/Back/empty states, clipboard/share URLs
-and 22 unique internal destinations across all seven articles. Local scripts and
-screenshots are in `../.qa/editorial-review.mjs` and `../.qa/hero-*.png`.
+exports exactly. Browser checks covered 38 public hero routes at 1440×900,
+1024×768, 390×844 and 320×668 without overflow, hero-copy collision, missing
+plate/mask images or JavaScript errors. Compared six listing hero totals directly
+with the rendered list, including sport/country filters. Snowboarding is three
+options at one destination: different Gulmarg labels previously inflated the
+destination count. About layout, links, reel dialog, Escape and focus restoration
+passed at 1440, 390 and 320px. Verified initial/client-navigation entrances,
+reduced motion, CTA color and scroll offsets, AFF navigation, blog filters,
+clipboard/share URLs and 22 internal destinations across all seven articles.
+Scripts/screenshots are in `../.qa/` (`editorial-review.mjs`,
+`hero-depth-final.mjs`, `hero-counts-review.mjs`, `about-review.mjs`).
 
 ## Migration baseline (historical)
 

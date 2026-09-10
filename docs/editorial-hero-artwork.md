@@ -44,3 +44,42 @@ Use case: photorealistic-natural. Asset type: premium Greedy Adventures website 
 ## Behavior
 
 Shared type, brand colors, CTA hover and short staggered entrances connect the pages. Image choice and mobile focal positions differ by subject. Homepage and dedicated product/article detail layouts are unchanged. Generated people are anonymous illustrative subjects; the real team appears in the existing About content.
+
+## Foreground depth and September 10 refinements
+
+The built-in image generation tool produced black/white subject masks in
+`public/img/editorial/masks/` (WebP quality 90), with source PNGs preserved in
+ignored `assets/source/editorial-masks/`. CSS luminance masking reveals a second
+copy of the original photograph, avoiding a color mismatch between layers.
+Each mask is encoded to its photograph's dimensions. `lib/heroDepth.js` records
+composition, focal positions and the Learn mask's measured vertical correction.
+The plate and foreground share the same subtle scale entrance.
+
+Mask prompt template: “Produce an exact binary segmentation mask of the reference
+photograph. Fill the foreground subject in flat white, everything else flat black.
+Preserve exact framing, aspect ratio and pixel positions of subject outlines.
+No movement, cropping, invented shapes, texture or gray shading. Crisp antialiased
+silhouette for CSS luminance masking.” Subjects include mountain ridges, coastal
+headlands, people, equipment and aircraft, selected per photograph. Portrait-only
+Bir Billing, Koh Tao and Gulmarg assets use their actual `client/pt/` paths and
+matching portrait masks. Krasnaya Polyana uses illustrative snowboarding artwork
+because its first catalogue photo depicts an aircraft with a Thai flag.
+
+Skydiving uses new `editorial/skydiving.webp` and `skydiving-900.webp`, with the
+`skydiving-new.webp` mask. Original prompt: “Premium photographic website hero,
+landscape 1536x1024. Tandem skydiving pair in plausible harnesses over blue sea and
+layered white clouds, natural midday light. Pair on the right; expansive clean sky
+across the upper and left portions for typography. Realistic editorial sports
+photograph, natural anatomy, correctly attached harness, atmospheric scale.
+No text, logos, watermarks or UI.” It is illustrative, not a named destination.
+
+## About page references
+
+Design research: [Black Tomato's origin-story structure](https://www.blacktomato.com/us/about-us/)
+and [Much Better Adventures' community emphasis](https://www.muchbetteradventures.com/en-us/about/about/).
+Used for the editorial sequence and balance of narrative and photography; no
+third-party imagery or copy was copied into the site. About's body uses existing
+client dropzone photographs. Reel cards use editorial covers from that collection,
+not purported video thumbnails. The selected Instagram embed loads in a dialog.
+Mini-headings and reel captions were removed at the user's request; body buttons
+reuse the homepage's existing button classes.

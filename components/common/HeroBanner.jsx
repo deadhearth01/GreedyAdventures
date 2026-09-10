@@ -2,6 +2,7 @@ import Link from "next/link";
 import PageCrumbs from "@/components/common/PageCrumbs";
 import HeroEntrance from "@/components/common/HeroEntrance";
 import { heroSources } from "@/lib/heroSources";
+import { heroDepth } from "@/lib/heroDepth";
 
 const MOUNTAINS = "/img/adventures/trips-editorial-v2.webp";
 
@@ -11,19 +12,26 @@ export default function HeroBanner({
   kicker = "THE ADVENTURE TRIPS COLLECTION", lead = "Leave ordinary behind.",
   description = "New places. A shared adventure. Stories that stay with you long after the trip.",
   image = MOUNTAINS, imageSm, cta = { label: "Explore the trips", href: "#trip-collection" },
-  tripCount, countryCount, adventureCount, breadcrumbs = [], children,
+  tripCount, countryCount, adventureCount, insight, breadcrumbs = [], children,
   compact = false, priority = true, mobilePosition = "50% 50%",
 }) {
   const wide = heroSources(image);
   const narrow = imageSm ? heroSources(imageSm) : null;
   const mountains = image === MOUNTAINS;
+  const depth = heroDepth(image);
+  const collection = insight || (tripCount !== undefined ? {
+    label: "GO SOMEWHERE THAT MOVES YOU",
+    stats: [{ value: tripCount, label: tripCount === 1 ? "trip to discover" : "trips to discover" }, { value: countryCount, label: countryCount === 1 ? "country" : "countries" }],
+    note: `${adventureCount} adventures. Where will you begin?`,
+  } : null);
   const fit = displayTitle.length > 22 ? "clamp(42px, 5.6vw, 88px)"
     : displayTitle.length > 14 ? "clamp(48px, 7.4vw, 116px)"
     : displayTitle.length > 10 ? "clamp(56px, 9vw, 142px)" : undefined;
   return (
     <>
-      <HeroEntrance className={`heroBanner heroBanner--editorial${compact ? " heroBanner--compact" : ""}${mountains ? " heroBanner--mountains" : ""}`} style={{ "--editorial-title-size": fit, "--hero-mobile-position": mobilePosition }}>
-        <div className="heroBanner__frame">
+      {depth && <link rel="preload" as="image" href={depth.mask} />}
+      <HeroEntrance className={`heroBanner heroBanner--editorial${compact ? " heroBanner--compact" : ""}${mountains ? " heroBanner--mountains" : ""}${depth ? ` heroBanner--depth heroBanner--scene-${depth.name}` : ""}`} style={{ "--editorial-title-size": depth?.size || fit, "--hero-mobile-position": mobilePosition, "--hero-title-top": depth?.top, "--hero-mobile-title-top": depth?.mobileTop, "--hero-mobile-title-size": depth?.mobileSize, "--hero-mask-shift-y": depth?.maskShiftY }}>
+        <div className="heroBanner__frame" style={{ "--hero-position": depth?.position }}>
           <picture className="heroBanner__plate">
             {narrow && <source media="(max-width: 767px)" srcSet={narrow.webpSet || narrow.webp || narrow.jpgSet || narrow.src} sizes="100vw" />}
             {wide.webp && <source type="image/webp" srcSet={wide.webpSet || wide.webp} sizes="100vw" />}
@@ -37,6 +45,15 @@ export default function HeroBanner({
               {suffix && <span className="heroBanner__titleSuffix" aria-hidden="true"> {suffix}</span>}
             </h1>
           </div>
+          {depth && (
+            <div className="heroBanner__foreground heroBanner__maskedForeground" style={{ maskImage: `url(${depth.mask})` }} aria-hidden="true">
+              <picture>
+                {narrow && <source media="(max-width: 767px)" srcSet={narrow.webpSet || narrow.webp || narrow.jpgSet || narrow.src} sizes="100vw" />}
+                {wide.webp && <source type="image/webp" srcSet={wide.webpSet || wide.webp} sizes="100vw" />}
+                <img src={wide.src} srcSet={wide.jpgSet || undefined} sizes="100vw" alt="" decoding="async" />
+              </picture>
+            </div>
+          )}
           {mountains && (
             <svg className="heroBanner__foreground" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
               <defs><clipPath id="trips-mountain-ridge">
@@ -53,16 +70,15 @@ export default function HeroBanner({
                 <h2 className="heroBanner__lead">{lead}</h2>
                 {description && <p className="heroBanner__description">{description}</p>}
                 {cta && <Link className="heroBanner__action" href={cta.href}>{cta.label}<span className="heroBanner__arrow" aria-hidden="true">↗</span></Link>}
-                {children}
+                {children && <div className="heroBanner__extra">{children}</div>}
               </div>
-              {tripCount !== undefined && (
+              {collection && (
                 <div className="heroBanner__collection">
-                  <span className="heroBanner__collectionLabel">GO SOMEWHERE THAT MOVES YOU</span>
+                  <span className="heroBanner__collectionLabel">{collection.label}</span>
                   <div className="heroBanner__numbers">
-                    <div><strong>{tripCount}</strong><span>{tripCount === 1 ? "trip to discover" : "trips to discover"}</span></div>
-                    <div><strong>{countryCount}</strong><span>{countryCount === 1 ? "country" : "countries"}</span></div>
+                    {collection.stats.map(stat => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
                   </div>
-                  <p>{adventureCount} adventures. Where will you begin?</p>
+                  <p>{collection.note}</p>
                 </div>
               )}
             </div>

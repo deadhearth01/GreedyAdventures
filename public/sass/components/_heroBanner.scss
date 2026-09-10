@@ -4,6 +4,7 @@
   color: var(--color-white);
   .heroBanner__frame {
     position: relative;
+    container-type: size;
     isolation: isolate;
     overflow: hidden;
     min-height: 760px;
@@ -16,17 +17,17 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    img { width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-position, 50% 50%); }
   }
   .heroBanner__plate { z-index: 0; }
   .heroBanner__foreground { z-index: 3; width: 100%; height: 100%; }
   .heroBanner__topScrim {
-    position: absolute; inset: 0 0 auto; height: 170px; z-index: 1;
+    position: absolute; inset: 0 0 auto; height: 170px; z-index: 4;
     background: linear-gradient(rgba(5,16,54,.5), transparent);
     pointer-events: none;
   }
   .heroBanner__stage {
-    position: absolute; top: calc(var(--header-h, 90px) + 36px);
+    position: absolute; top: var(--hero-title-top, calc(var(--header-h, 90px) + 36px));
     left: 0; right: 0; z-index: 2; text-align: center;
   }
   .heroBanner__eyebrow {
@@ -36,7 +37,7 @@
   .heroBanner__title {
     margin: 0; color: white; text-transform: uppercase;
     font-family: var(--font-heading); font-size: var(--editorial-title-size, clamp(76px, 11.7vw, 180px));
-    font-weight: 800; letter-spacing: -.065em; line-height: .95;
+    font-weight: 800; letter-spacing: -.03em; word-spacing: .08em; line-height: 1;
     text-wrap: balance; overflow-wrap: anywhere;
   }
   .heroBanner__titleSuffix {
@@ -50,16 +51,16 @@
   .heroBanner__footRow { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
   .heroBanner__copy { max-width: 530px; }
   .heroBanner__kicker { color: rgba(255,255,255,.85); font-size: 11px; font-weight: 700; letter-spacing: .16em; margin-bottom: 16px; }
-  .heroBanner__lead { color: white; font-family: var(--font-heading); font-weight: 700; font-size: clamp(36px,4vw,58px); line-height: 1.07; letter-spacing: -.045em; margin: 0; }
+  .heroBanner__lead { color: white; font-family: var(--font-heading); font-weight: 700; font-size: clamp(36px,4vw,54px); line-height: 1.12; letter-spacing: -.025em; margin: 0; }
   .heroBanner__description { color: rgba(255,255,255,.86); max-width: 370px; font-size: 15px; line-height: 1.6; margin: 18px 0 24px; }
   .heroBanner__action {
     display: inline-flex; align-items: center; gap: 32px; min-height: 54px;
-    padding: 6px 12px 6px 22px; border-radius: var(--r-sm); background: var(--color-blue-1);
-    color: white; font-size: 15px; font-weight: 700;
+    padding: 6px 6px 6px 22px; border-radius: var(--r-sm); background: white;
+    color: var(--color-dark-1); font-size: 15px; font-weight: 700;
     transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
-    .heroBanner__arrow { display: grid; place-items: center; width: 40px; height: 40px; color: inherit; font-size: 28px; transition: transform 250ms var(--ease-out); }
-    &:hover, &:focus-visible { background: white; color: var(--color-blue-1); box-shadow: 0 6px 22px rgba(5,16,54,.18); }
-    &:hover .heroBanner__arrow { transform: translate(3px, -3px); }
+    .heroBanner__arrow { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 8px; background: var(--color-blue-1); color: white; font-size: 28px; transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out); }
+    &:hover, &:focus-visible { background: var(--color-blue-1); color: white; box-shadow: 0 6px 22px rgba(5,16,54,.18); }
+    &:hover .heroBanner__arrow, &:focus-visible .heroBanner__arrow { background: white; color: var(--color-blue-1); }
   }
   .heroBanner__collection {
     width: 300px; padding: 24px; border: 1px solid rgba(255,255,255,.25);
@@ -87,7 +88,7 @@
 @media (max-width: 991px) {
   .heroBanner--editorial {
     .heroBanner__frame { min-height: 740px; }
-    .heroBanner__stage { top: calc(var(--header-h, 70px) + 54px); }
+    .heroBanner__stage { top: var(--hero-title-top, calc(var(--header-h, 70px) + 54px)); }
     .heroBanner__collection { width: 250px; padding: 20px; }
     .heroBanner__note { display: none; }
   }
@@ -96,9 +97,10 @@
   .heroBanner--editorial {
     .heroBanner__frame { min-height: 650px; height: min(850px, 100svh); }
     .heroBanner__plate img { object-position: var(--hero-mobile-position, 50% 50%); }
-    .heroBanner__stage { top: calc(var(--header-h, 70px) + 46px); text-align: left; }
+    .heroBanner__stage { top: var(--hero-mobile-title-top, calc(var(--header-h, 70px) + 46px)); text-align: left; }
     .heroBanner__eyebrow { font-size: 9px; letter-spacing: .11em; margin-bottom: 16px; }
-    .heroBanner__title { font-size: clamp(32px, 11.6vw, 76px); letter-spacing: -.065em; }
+    .heroBanner__title { font-size: var(--hero-mobile-title-size, clamp(48px, 15vw, 76px)); letter-spacing: -.025em; }
+    &.heroBanner--mountains .heroBanner__title { font-size: clamp(32px, 11vw, 76px); }
     .heroBanner__titleSuffix { position: static; display: block; width: auto; height: auto; clip-path: none; font-size: 23vw; line-height: 1; }
     .heroBanner__foot { padding-bottom: 28px; }
     .heroBanner__footRow { display: block; }
@@ -107,13 +109,13 @@
     .heroBanner__description { display: none; }
     .heroBanner__kicker { font-size: 9px; margin-bottom: 12px; }
     .heroBanner__action { margin-top: 22px; }
-    .heroBanner__collection { width: auto; padding: 0; margin-top: 26px; border: 0; border-radius: 0; background: none; backdrop-filter: none; }
+    .heroBanner__collection { width: fit-content; max-width: 100%; padding: 14px 16px; margin-top: 22px; border-radius: var(--r-sm); }
     .heroBanner__collectionLabel, .heroBanner__collection p { display: none; }
-    .heroBanner__numbers { display: flex; gap: 24px; margin: 0; }
+    .heroBanner__numbers { display: flex; gap: 16px; margin: 0; }
     .heroBanner__numbers div { display: flex; align-items: baseline; gap: 7px; }
     .heroBanner__numbers strong { font-size: 18px; }
     .heroBanner__numbers span { font-size: 11px; margin: 0; }
-    .heroBanner__numbers div + div { padding-left: 24px; }
+    .heroBanner__numbers div + div { padding-left: 16px; }
     .heroBanner__veil { inset: 36% 0 0; background: linear-gradient(transparent, rgba(5,16,34,.94)); }
   }
 }
@@ -121,17 +123,36 @@
 .heroBanner--compact .heroBanner__frame { height: 700px; min-height: 700px; }
 .heroBanner--editorial .heroBanner__titleLine { display: block; }
 .heroBanner--editorial .heroBanner__lead { max-width: 15ch; }
+.heroBanner__maskedForeground {
+  mask-mode: luminance;
+  mask-size: cover;
+  mask-position: var(--hero-position, 50% 50%);
+  mask-repeat: no-repeat;
+  picture { display: block; width: 100%; height: 100%; }
+}
+@media (max-width: 767px) {
+  .heroBanner__maskedForeground { mask-position: var(--hero-mobile-position, 50% 50%); }
+  .heroBanner--editorial .heroBanner__maskedForeground img { object-position: var(--hero-mobile-position, 50% 50%); }
+}
+.heroBanner--scene-learn .heroBanner__kicker { display: none; }
+.heroBanner--scene-skydiving-new .heroBanner__stage { text-align: left; }
+.heroBanner--scene-nepal .heroBanner__stage, .heroBanner--scene-dubai .heroBanner__stage { z-index: 5; }
+.heroBanner--scene-terms .heroBanner__plate, .heroBanner--scene-terms .heroBanner__foreground { filter: brightness(.72); }
+.heroBanner--scene-learn .heroBanner__maskedForeground { mask-position: 50% calc(50% + var(--hero-mask-shift-y)); }
+@media (max-width: 767px) {
+  .heroBanner--scene-learn .heroBanner__maskedForeground { mask-position: 70% calc(50% + var(--hero-mask-shift-y)); }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .heroBanner--editorial {
     --hero-reveal-duration: 500ms;
     --hero-reveal-stagger: 40ms;
-    --hero-reveal-distance: 12px;
+    --hero-reveal-distance: 18px;
     --hero-reveal-ease: cubic-bezier(.22, 1, .36, 1);
     &.is-entering {
       .heroBanner__eyebrow, .heroBanner__titleLine, .heroBanner__titleSuffix,
       .heroBanner__kicker, .heroBanner__lead, .heroBanner__description,
-      .heroBanner__action, .heroBanner__collection {
+      .heroBanner__action, .heroBanner__collection, .heroBanner__extra {
         animation: editorialTextEnter var(--hero-reveal-duration) var(--hero-reveal-ease) both;
       }
       .heroBanner__titleLine { animation-delay: var(--hero-reveal-stagger); }
@@ -140,12 +161,22 @@
       .heroBanner__lead { animation-delay: calc(var(--hero-reveal-stagger) * 3); }
       .heroBanner__description { animation-delay: calc(var(--hero-reveal-stagger) * 4); }
       .heroBanner__action { animation-delay: calc(var(--hero-reveal-stagger) * 5); }
+      .heroBanner__extra { animation-delay: calc(var(--hero-reveal-stagger) * 5); }
       .heroBanner__collection { animation-delay: calc(var(--hero-reveal-stagger) * 6); }
+      // The plate and its masked copy share one timeline and transform origin.
+      .heroBanner__plate, .heroBanner__foreground {
+        animation: editorialImageEnter 1200ms var(--hero-reveal-ease) both;
+        transform-origin: 50% 50%;
+      }
     }
   }
   @keyframes editorialTextEnter {
     from { opacity: 0; transform: translateY(var(--hero-reveal-distance)); filter: blur(3px); }
     to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes editorialImageEnter {
+    from { transform: scale(1.025); }
+    to { transform: scale(1); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -154,4 +185,14 @@
 @media (max-width: 767px) {
   .heroBanner--compact .heroBanner__frame { height: 650px; min-height: 650px; }
   .heroBanner--editorial .heroBanner__lead { font-size: 34px; }
+  .heroBanner--scene-learn .heroBanner__frame { min-height: 760px; }
+  // Close-up people fill a phone crop. Put the complete headline in front
+  // on those scenes; landscapes and the spacious skydiving scene retain depth.
+  .heroBanner--scene-scuba, .heroBanner--scene-help,
+  .heroBanner--scene-nepal, .heroBanner--scene-dubai,
+  .heroBanner--scene-work, .heroBanner--scene-dropzone {
+    .heroBanner__stage { z-index: 5; }
+    .heroBanner__title { text-shadow: 0 2px 24px rgba(5,16,34,.25); }
+  }
+  .heroBanner--scene-shop .heroBanner__stage { top: 18%; }
 }
