@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useWebHaptics } from "web-haptics/react";
 
 /* -----------------------------------------------------------------------------
@@ -37,6 +37,8 @@ const LOOKS_LIKE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NewsletterForm = () => {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle"); // idle | error | done
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   /* The two outcomes of this form feel different in the hand, which is the one
      thing the delegated listener in components/common/Haptics cannot infer —
@@ -75,49 +77,16 @@ const NewsletterForm = () => {
   return (
     <form className="newsletter" onSubmit={onSubmit} noValidate>
       <div className="single-field -w-410 d-flex x-gap-10 y-gap-20">
-        {/* WHAT THIS FLAG DOES AND DOES NOT COVER — read before "fixing" it.
-
-            Password-manager extensions do two different things to an email
-            field before React hydrates:
-
-              1. they add attributes to the <input> — data-sharkid and friends
-              2. they insert a sibling element beside it for their own button —
-                 <shark-icon-container> in the reports from this project
-
-            `suppressHydrationWarning` handles (1) and only (1). It tells React
-            to accept differing attributes and text on the node that carries it.
-            It does NOT cover an extra child element: React still has to
-            reconcile the children it rendered against the children it found,
-            and an injected node makes that fail on the PARENT — which is why
-            the warning points at this div rather than at the input below it.
-
-            So this flag being here does not silence that report, and the
-            comment that used to sit here claimed it did. It is kept because it
-            still handles (1), which is worth having.
-
-            The remaining report is dev-only and specific to the machine running
-            the extension: React classes it recoverable, re-renders the subtree
-            and carries on, and a browser without the extension never sees it
-            (verified — a clean Chrome loads this page with zero hydration
-            messages and zero injected nodes). Silencing it properly would mean
-            rendering the field client-side only, which takes the form out of
-            the server HTML for every visitor to spare one machine a warning.
-            That is the wrong trade, so it is not made. */}
-        <div suppressHydrationWarning>
+        {/* Mount only the interactive input after hydration. The same-sized
+            server placeholder gives field extensions no input to decorate
+            before React reconciles it. Unlike suppressHydrationWarning, this
+            handles injected siblings such as shark-icon-container. */}
+        <div>
           <label className="sr-only" htmlFor="newsletter-email">
             Your email address
           </label>
-          <input
+          {ready ? <input
             id="newsletter-email"
-            /* Password managers and form-filler extensions inject their own
-               attributes and a sibling icon element into email fields before
-               React hydrates — data-sharkid, data-sharklabel, a
-               <shark-icon-container> — which React then reports as a hydration
-               mismatch and re-renders the tree over. The markup is not wrong;
-               something outside the app edited it. This tells React to accept
-               attribute differences on this one node, which is what the flag is
-               for. */
-            suppressHydrationWarning
             className="bg-white h-60"
             type="email"
             name="email"
@@ -132,11 +101,11 @@ const NewsletterForm = () => {
                  up while somebody types the correction is nagging. */
               if (status === "error") setStatus("idle");
             }}
-          />
+          /> : <span className="newsletter__inputPlaceholder bg-white h-60" aria-hidden="true">Your Email</span>}
         </div>
 
         <div>
-          <button type="submit" className="button -md h-60 bg-blue-1 text-white">
+          <button type="submit" disabled={!ready} className="button -md h-60 bg-blue-1 text-white">
             Subscribe
           </button>
         </div>

@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import site from "@/data/catalog/site";
 import { instagramReels } from "@/data/instagramReels";
+import ArrowUpRight from "@/components/icons/ArrowUpRight";
 
 // Editorial covers use existing client photos; the original reel plays on demand.
 const covers = ["/img/client/first-chat.webp", "/img/client/team.webp", "/img/client/instructor-with-customer.webp"];
@@ -31,7 +32,7 @@ export default function InstagramWall({ reels = instagramReels }) {
             <img src={covers[index % covers.length]} alt="" width="1400" height="934" loading="lazy" />
             <span className="reelJournal__badge"><i className="icon-instagram" aria-hidden="true" /> FROM THE CREW</span>
             <span className="reelJournal__play" aria-hidden="true">▶</span>
-            <span className="reelJournal__watch">Watch the reel<span aria-hidden="true">↗</span></span>
+            <span className="reelJournal__watch">Watch the reel<ArrowUpRight size={20} /></span>
           </button>
         </article>)}
       </div>
@@ -40,7 +41,7 @@ export default function InstagramWall({ reels = instagramReels }) {
       <div className="reelDialog__head"><h3 id="reel-dialog-title">From {handle}</h3><button onClick={close} aria-label="Close reel">×</button></div>
       {active && <>
         <div className="reelDialog__player" data-lenis-prevent><iframe src={`https://www.instagram.com/reel/${active}/embed/`} title="Greedy Adventures Instagram reel" allow="encrypted-media; picture-in-picture; fullscreen" /></div>
-        <div className="reelDialog__footer"><p>For the full reel, or if the player does not load:</p><a href={`https://www.instagram.com/reel/${active}/`} target="_blank" rel="noopener noreferrer">Watch on Instagram <span aria-hidden="true">↗</span></a></div>
+        <div className="reelDialog__footer"><p>For the full reel, or if the player does not load:</p><a href={`https://www.instagram.com/reel/${active}/`} target="_blank" rel="noopener noreferrer">Watch on Instagram <ArrowUpRight size={18} /></a></div>
       </>}
     </dialog>
   </section>;

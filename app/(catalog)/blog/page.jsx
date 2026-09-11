@@ -25,7 +25,7 @@ export const metadata = pageMeta({
   description:
     "Guides, costs and destination breakdowns from the Greedy Adventures instructors.",
   path: "/blog",
-  image: "/img/blog/hero-1200.jpg",
+  image: "/img/editorial/blog-journal.webp",
 });
 
 const BlogIndexPage = () => {

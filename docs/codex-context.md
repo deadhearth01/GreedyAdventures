@@ -7,6 +7,38 @@ at `docs/claude-context/README.md` for deeper history.
 
 ## Latest state and next work
 
+September 11 hero refresh (approved for GitHub push after verification): Adventure Trips
+now uses a four-sport photographic montage, with separate portrait artwork for
+phones. About uses an anonymous group heading to the coast; Blog uses a boat,
+camera and travel-journal scene. These generated illustrations are not client
+team photographs. Originals are ignored under `assets/source/editorial-refresh/`;
+optimized, versioned WebPs are in `public/img/editorial/`.
+
+About and Blog reserve space for fully readable headlines, without foreground
+masks. Adventure Trips uses `TripCanopy`: separate native-coordinate SVG clips
+of the desktop/phone canopy, overlapping only the lower part of the heading.
+The photo and foreground share positioning and animation; mobile uses a shorter,
+faded photo area so all four athletes fit. Do not restore the old mountain ridge.
+Learn now uses a male instructor and male beginner preparing for paragliding,
+with “Start here” positioned near the top like the other refreshed heroes.
+It has a dedicated 1024×1536 portrait WebP on phones; do not restore the soft
+900px landscape crop. `LearnHelmet` adds a small desktop helmet overlap while
+phone titles remain clear of the people.
+These are illustrative people, not actual Greedy instructors or customers.
+Other hero scenes retain their existing depth compositions. Shared entrances,
+reduced-motion support, contextual collection counts and white/blue CTA hover
+colors remain. `ArrowUpRight` is a stroked SVG replacing the Unicode arrow in
+hero CTAs, Work with us, About adventure cards and reel controls, avoiding emoji
+rendering on iPhones. Homepage remains unchanged.
+
+Verification for this refresh: desktop/tablet/390px/320px hero screenshots and
+layout checks, image loading, CTA scrolling and hover colors; About reel opening,
+closing, Escape and focus restoration; entrance/reduced-motion and Blog article,
+tag and internal-link checks. Newsletter extension injection is simulated by
+`../.qa/newsletter-hydration.mjs` and passed at 1440/390/320px. The final
+production build passed. Actual extension installations and iOS Safari were not
+automated; the injected node in the reported trace was reproduced in Chromium.
+
 September 10: the user approved the editorial Adventure Trips direction and
 requested it across the inner-page heroes, with the homepage excluded. They then
 flagged repeated artwork; main pages now use distinct, suitable images. The
@@ -183,11 +215,12 @@ original currency. Do not rely on the early frontend plan's “no conversion” 
   `p` rule overrides inherited wrapper color/font size. Latest article body is
   dark navy with 1.55 leading, and the article/rail block is centred.
 - Heading anchors can start with digits: use `getElementById`/escaped selectors.
-- Password-manager injection of `shark-icon-container` caused a recoverable
-  hydration mismatch in Claude's browser. The latest comment correctly says
-  `suppressHydrationWarning` does not suppress inserted child-element mismatches.
-  Reproduce in a clean browser before changing SSR behavior; don't assume every
-  hydration error is an extension.
+- The September 11 newsletter trace identified an injected `shark-icon-container`
+  before hydration. The input now mounts after hydration, replacing an equal-sized
+  server placeholder; label, form and button remain server-rendered. This avoids
+  the injected-sibling mismatch, which `suppressHydrationWarning` cannot cover.
+  A browser test simulates this extension mutation and checks validation. This
+  does not establish that all future hydration errors come from extensions.
 - CacheWarmer performs idle prefetch and avoids slow/metered connections. A
   generic `networkidle` wait can stall audits; wait for the actual UI readiness.
 

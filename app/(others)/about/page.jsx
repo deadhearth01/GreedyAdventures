@@ -4,11 +4,12 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import PageHero from "@/components/common/PageHero";
 import InstagramWall from "@/components/social/InstagramWall";
 import HandIcon from "@/components/icons/HandIcon";
+import ArrowUpRight from "@/components/icons/ArrowUpRight";
 import { about } from "@/data/catalog";
 import { getAdventures, buildHref, img } from "@/lib/catalog";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({ title: "About us", description: "The story behind Greedy Adventures. Discover our approach to skydiving, paragliding, scuba diving and snowboarding.", path: "/about", image: "/img/editorial/about.webp" });
+export const metadata = pageMeta({ title: "About us", description: "The story behind Greedy Adventures. Discover our approach to skydiving, paragliding, scuba diving and snowboarding.", path: "/about", image: "/img/editorial/about-people.webp" });
 
 export default function About() {
   const story = about.blocks.find(b => b.id === "story");
@@ -17,7 +18,7 @@ export default function About() {
   const adventures = getAdventures();
   return <>
     <SiteHeader />
-    <PageHero title="About Greedy Adventures" subtitle="For the first-timers, the curious and the ones who always want to go a little further." image="/img/editorial/about.webp" breadcrumbs={[{ label: "Home", href: "/" }, { label: "About us" }]} />
+    <PageHero title="About Greedy Adventures" subtitle="For the first-timers, the curious and the ones who always want to go a little further." image="/img/editorial/about-people.webp" breadcrumbs={[{ label: "Home", href: "/" }, { label: "About us" }]} />
     <main className="aboutEditorial">
       <section className="aboutEditorial__story container" aria-labelledby="our-story">
         <div>
@@ -52,7 +53,7 @@ export default function About() {
             {adventures.map((adventure, index) => <Link href={buildHref("adventure", adventure)} className="aboutEditorial__adventure" key={adventure.id}>
               <img src={`/img/adventures/${adventure.slug}-hero-720.webp`} alt="" width="720" height="412" loading="lazy" />
               <span className="aboutEditorial__adventureIndex">0{index + 1}</span>
-              <span className="aboutEditorial__adventureName">{adventure.name}<span aria-hidden="true">↗</span></span>
+              <span className="aboutEditorial__adventureName">{adventure.name}<ArrowUpRight /></span>
             </Link>)}
           </div>
         </div>

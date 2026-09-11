@@ -100,7 +100,7 @@
     .heroBanner__stage { top: var(--hero-mobile-title-top, calc(var(--header-h, 70px) + 46px)); text-align: left; }
     .heroBanner__eyebrow { font-size: 9px; letter-spacing: .11em; margin-bottom: 16px; }
     .heroBanner__title { font-size: var(--hero-mobile-title-size, clamp(48px, 15vw, 76px)); letter-spacing: -.025em; }
-    &.heroBanner--mountains .heroBanner__title { font-size: clamp(32px, 11vw, 76px); }
+    &.heroBanner--multisport .heroBanner__title { font-size: clamp(32px, 11vw, 76px); }
     .heroBanner__titleSuffix { position: static; display: block; width: auto; height: auto; clip-path: none; font-size: 23vw; line-height: 1; }
     .heroBanner__foot { padding-bottom: 28px; }
     .heroBanner__footRow { display: block; }
@@ -122,6 +122,53 @@
 .heroContentAnchor { scroll-margin-top: calc(var(--header-h, 90px) + 24px); }
 .heroBanner--compact .heroBanner__frame { height: 700px; min-height: 700px; }
 .heroBanner--editorial .heroBanner__titleLine { display: block; }
+.heroBanner--editorial .heroBanner__arrow svg { display: block; flex: none; }
+
+// Reserve sky for the headline and the middle of the frame for the subjects.
+.heroBanner--people, .heroBanner--journal, .heroBanner--lesson, .heroBanner--multisport {
+  .heroBanner__stage { z-index: 5; }
+  .heroBanner__title { letter-spacing: -.015em; }
+}
+.heroBanner--multisport {
+  .heroBanner__frame { --hero-position: 50% 0%; }
+  .heroBanner__stage {
+    z-index: 2;
+    top: max(calc(var(--header-h, 90px) + 18px), calc(max(19.86cqw, 29.78cqh) - clamp(76px, 11.7vw, 180px) + 2px));
+  }
+  .heroBanner__canopy--phone { display: none; }
+}
+.heroBanner--lesson .heroBanner__helmet { z-index: 6; }
+.heroBanner--people, .heroBanner--journal, .heroBanner--lesson {
+  .heroBanner__stage { text-align: left; top: calc(var(--header-h, 90px) + 48px); }
+  .heroBanner__title { font-size: clamp(76px, 10.5vw, 156px); }
+  .heroBanner__eyebrow { letter-spacing: .16em; }
+  .heroBanner__lead { max-width: 13ch; }
+  .heroBanner__kicker { display: none; }
+  .heroBanner__veil { background: linear-gradient(transparent 10%, rgba(5,16,34,.28) 45%, rgba(5,16,34,.88)); }
+}
+@media (max-width: 767px) {
+  .heroBanner--people, .heroBanner--journal, .heroBanner--lesson, .heroBanner--multisport {
+    .heroBanner__frame { min-height: 740px; }
+    .heroBanner__stage { top: calc(var(--header-h, 70px) + 40px); }
+    .heroBanner__eyebrow { font-size: 8px; letter-spacing: .1em; }
+    .heroBanner__title { font-size: clamp(42px, 13vw, 72px); }
+    .heroBanner__foot { padding-bottom: 24px; }
+    .heroBanner__lead { font-size: clamp(28px, 8vw, 34px); }
+    .heroBanner__collection { margin-top: 18px; }
+  }
+  .heroBanner--multisport {
+    .heroBanner__frame { background: #051022; }
+    .heroBanner__plate { bottom: 20%; mask-image: linear-gradient(black 78%, transparent); }
+    .heroBanner__stage { top: max(calc(var(--header-h, 70px) + 50px), calc(32.71cqh - 124px)); }
+    .heroBanner__canopy--wide { display: none; }
+    .heroBanner__canopy--phone { display: block; height: 80%; }
+    .heroBanner__titleSuffix { font-size: clamp(58px, 18vw, 90px); }
+    .heroBanner__kicker { display: none; }
+  }
+  .heroBanner--people .heroBanner__plate img { object-position: 78% center; }
+  .heroBanner--lesson .heroBanner__helmet { display: none; }
+  .heroBanner--journal .heroBanner__title { font-size: clamp(39px, 12vw, 66px); }
+}
 .heroBanner--editorial .heroBanner__lead { max-width: 15ch; }
 .heroBanner__maskedForeground {
   mask-mode: luminance;

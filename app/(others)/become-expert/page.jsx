@@ -6,6 +6,7 @@ import Block2 from "@/components/about/Block2";
 import Faq from "@/components/faq/Faq";
 import Link from "next/link";
 import PageHero from "@/components/common/PageHero";
+import ArrowUpRight from "@/components/icons/ArrowUpRight";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -40,7 +41,7 @@ const BecomeExpert = () => {
             className="heroBanner__action mt-30 md:mt-20"
           >
             Get in touch
-            <span className="heroBanner__arrow" aria-hidden="true">↗</span>
+            <span className="heroBanner__arrow"><ArrowUpRight size={28} /></span>
           </Link>
         </div>
       </PageHero>

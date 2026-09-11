@@ -34,9 +34,9 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: pageHeadings.learn.title,
   description:
-    "AFF and A-Licence courses, coaching, canopy, formation and wingsuit training with Greedy Adventures.",
+    "Find courses in skydiving, paragliding, scuba diving and snowboarding, from your first lesson to your next qualification.",
   path: "/learn",
-  image: "/img/adventures/learn-hero-1200.jpg",
+  image: "/img/editorial/learn-lesson.webp",
 });
 
 const heading = pageHeadings.learn;

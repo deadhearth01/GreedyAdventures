@@ -196,7 +196,7 @@
 }
 
 .single-field {
-  input {
+  input, .newsletter__inputPlaceholder {
     /* Was a hardcoded 4px, which left the field a different shape from the
        Subscribe button sitting against it and from every other rounded thing
        on the page. Same token as the button now, so the pair reads as one
@@ -218,7 +218,7 @@
   }
 
   &.-w-410 {
-    input {
+    input, .newsletter__inputPlaceholder {
       width: 410px;
 
       @include media-below(lg) {

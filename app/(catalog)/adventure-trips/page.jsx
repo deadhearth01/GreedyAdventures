@@ -28,9 +28,9 @@ const heading = pageHeadings["adventure-trips"];
 export const metadata = pageMeta({
   title: heading.title,
   description:
-    "Multi-day skydiving camps and boogies with Greedy Adventures, with fixed departure dates.",
+    "Explore skydiving, paragliding, scuba diving and snowboarding trips with Greedy Adventures.",
   path: "/adventure-trips",
-  image: "/img/adventures/trips-editorial-v2.webp",
+  image: "/img/editorial/trips-multisport.webp",
 });
 
 /** "14–21 Nov 2026 · 12 seats left", or a fallback when nothing is scheduled. */
