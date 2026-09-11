@@ -7,13 +7,19 @@ import PageHero from "@/components/common/PageHero";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 
-import { site } from "@/data/catalog";
 import { pageHeadings } from "@/data/catalog/navigation";
 import { img } from "@/data/catalog/_helpers";
 import { STATUS, buildHref, getAdventures } from "@/lib/catalog";
 import { pageMeta } from "@/lib/seo";
 
 const heading = pageHeadings.adventures;
+// Index-only photography: preserve the approved imagery on individual pages.
+const cardArt = {
+  skydiving: { alt: "Skydivers in freefall", position: "50% center" },
+  paragliding: { alt: "Paraglider launching beneath an inflated wing", position: "65% center" },
+  "scuba-diving": { alt: "Scuba diver exploring a coral reef", position: "65% center" },
+  snowboarding: { alt: "Snowboarder on a snowy mountain slope", position: "70% center" },
+};
 
 export const metadata = pageMeta({
   title: heading.title,
@@ -29,21 +35,6 @@ const AdventuresIndex = () => {
     <>
       <SiteHeader />
 
-      {/* Four pictures rather than one.
-          Every other page in the catalogue opens on a single photograph, but
-          this page is not about one adventure — it is the page whose whole job
-          is to say there are four. A single hero would have to pick one, and
-          picking one is exactly the impression the client asked us to stop
-          giving. The four square crops sit side by side so the answer to "what
-          do you do" is legible before the heading is read.
-
-          They are the card crops that were exported and then had nowhere to
-          live once the homepage photo experiment was reverted.
-
-          The collage used to be hand-written `adventuresHero` markup, which is
-          how this page ended up without a breadcrumb. It is the listing hero
-          with several images instead of one now, so the trail, the height and
-          the type all come from the same place as every other page. */}
       <PageHero
         title={heading.title}
         subtitle={heading.subtitle}
@@ -58,30 +49,30 @@ const AdventuresIndex = () => {
               <div className="col-lg-3 col-sm-6" key={adventure.id}>
                 <Link
                   href={buildHref("adventure", adventure)}
-                  className="citiesCard -type-1 d-block rounded-4"
+                  className="adventureIndexCard"
+                  aria-label={`Explore ${adventure.name}`}
                 >
-                  <div className="citiesCard__image ratio ratio-3:4">
+                  <div className="adventureIndexCard__image">
                     <img
-                      className="img-ratio js-lazy"
-                      src={img(adventure.card_image?.file, "tall")}
-                      alt={adventure.card_image?.alt || adventure.name}
+                      src={cardArt[adventure.slug] ? `/img/adventures/${adventure.slug}-card.webp` : img(adventure.card_image?.file, "tall")}
+                      alt={cardArt[adventure.slug]?.alt || adventure.card_image?.alt || adventure.name}
+                      style={{ objectPosition: cardArt[adventure.slug]?.position }}
                       loading="lazy"
                       decoding="async"
                     />
                   </div>
-                  <div className="citiesCard__content d-flex flex-column justify-between text-center pt-30 pb-20 px-20">
-                    <div className="citiesCard__bg" />
-                    <div className="citiesCard__top">
+                  <div className="adventureIndexCard__content">
+                    <div>
                       <div className="text-14 text-white">
                         {adventure.status === STATUS.COMING_SOON
                           ? "Launching soon"
                           : adventure.tagline}
                       </div>
                     </div>
-                    <div className="citiesCard__bottom">
-                      <h4 className="text-26 md:text-20 lh-13 text-white mb-20">
+                    <div>
+                      <h2 className="text-26 md:text-20 lh-13 text-white mb-20">
                         {adventure.name}
-                      </h4>
+                      </h2>
                       <span className="button col-12 h-60 -blue-1 bg-white text-dark-1">
                         {adventure.status === STATUS.COMING_SOON
                           ? "Find out more"

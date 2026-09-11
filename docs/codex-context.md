@@ -7,6 +7,27 @@ at `docs/claude-context/README.md` for deeper history.
 
 ## Latest state and next work
 
+September 11 mobile sharpness follow-up: keep Adventure Trips, Learn and the
+individual adventure/course heroes unchanged (explicit user instruction).
+About and Blog now have dedicated 1024×1536 phone photographs, encoded as WebP
+quality 88 with new `-mobile` filenames. Other main-page designs explicitly use
+their full existing image on phones instead of a forced 900px landscape or a
+small width-selected variant. Both depth layers use the same source and crop.
+`lib/editorialHeroes.js` scopes this to main pages; the generic PageHero fallback
+and individual adventure/destination designs are unchanged. Real catalogue
+photographs retain their original resolution and are not artificially upscaled.
+
+The `/adventures` index cards now use the matching `/img/adventures/*-card.webp`
+photos, with scoped `adventureIndexCard` styling. Text and a dark gradient appear
+on pointer hover or keyboard focus; touch devices show the content immediately.
+This presentation mapping does not change the catalogue or sub-adventure pages.
+Detail pages and shop products share `DetailCrumbs`: a single-line current title
+with an ellipsis, plus an expandable middle trail on phones for long breadcrumbs.
+Full labels remain accessible and structured breadcrumb data remains complete.
+Verified the 12 affected main-page heroes at 390/320px and 2× density; adventure
+cards and detail breadcrumbs at 1440/390/320px, including hover, keyboard focus,
+touch navigation and intermediate breadcrumb links. Final production build passed.
+
 September 11 hero refresh (approved for GitHub push after verification): Adventure Trips
 now uses a four-sport photographic montage, with separate portrait artwork for
 phones. About uses an anonymous group heading to the coast; Blog uses a boat,

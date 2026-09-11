@@ -1,5 +1,17 @@
 # Editorial hero artwork — September 2026
 
+## September 11 mobile sharpness update
+
+About and Blog use new 1024×1536 portrait compositions on phones:
+`about-people-mobile.webp` and `blog-journal-mobile.webp`, WebP quality 88.
+Their generated source PNGs are in ignored `assets/source/editorial-refresh/`.
+The references are the current desktop compositions, preserving the group-at-
+the-coast and boat/travel-journal themes. They remain illustrative artwork.
+Other main-page mobile heroes use the full existing master rather than a 900px
+landscape thumbnail. Desktop, Adventure Trips, Learn and individual adventure
+pages retain the previous approved artwork. The older assignments below are
+historical; see `docs/codex-context.md` and `lib/editorialHeroes.js` for current use.
+
 Generated with the built-in `image_gen` tool. Images are illustrative travel artwork, not evidence of actual staff, locations or products. Named destination pages use catalogue photography instead.
 
 Final browser assets are in `public/img/editorial/`, with a 1536px-wide WebP and a 900px companion for each scene. Source PNGs are preserved locally in ignored `assets/source/editorial-2026-09-10/`. Desktop encodes use WebP quality 82; 900px versions use 80. The trip mountain scene is in `public/img/adventures/trips-editorial-v2.webp` and its `-900.webp` companion; a clipped copy of the same plate forms the foreground.

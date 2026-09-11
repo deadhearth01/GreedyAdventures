@@ -1,0 +1,29 @@
+.detailTrail {
+  background: var(--color-light-2);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-light-1);
+  font-size: 13px;
+  &__list { display: flex; align-items: center; gap: 10px; min-height: 56px; margin: 0; padding: 0; list-style: none; }
+  &__list > li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  a:hover { color: var(--color-blue-1); }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--color-blue-1); outline-offset: 2px; }
+  &__sep { color: var(--color-light-1); }
+  &__current { flex: 1; color: var(--color-dark-1); span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+  &__list > .detailTrail__collapsed { display: none; }
+}
+@media (max-width: 767px) {
+  .detailTrail {
+    font-size: 12px;
+    &__list { gap: 8px; min-height: 52px; }
+    &__list > li { gap: 8px; flex-shrink: 0; }
+    &__list > .detailTrail__middle { display: none; }
+    &__list > .detailTrail__current { order: 3; flex-shrink: 1; }
+    &__list > .detailTrail__collapsed { display: flex; order: 2; }
+    details { position: relative; }
+    summary { display: grid; place-items: center; width: 44px; height: 44px; list-style: none; cursor: pointer; font-size: 20px; }
+    summary::-webkit-details-marker { display: none; }
+    details ul { position: absolute; z-index: 20; top: 100%; left: 0; width: max-content; max-width: 220px; margin: 0; padding: 8px 12px; list-style: none; background: white; border: 1px solid var(--color-border); border-radius: var(--r-sm); box-shadow: 0 8px 24px rgba(5,16,34,.12); }
+    details a { white-space: normal; }
+  }
+}
