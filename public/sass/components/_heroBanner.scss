@@ -54,43 +54,20 @@
   .heroBanner__lead { color: white; font-family: var(--font-heading); font-weight: 700; font-size: clamp(36px,4vw,54px); line-height: 1.12; letter-spacing: -.025em; margin: 0; }
   .heroBanner__description { color: rgba(255,255,255,.86); max-width: 370px; font-size: 15px; line-height: 1.6; margin: 18px 0 24px; }
   .heroBanner__action {
-    display: inline-flex; align-items: center; gap: 32px; min-height: 54px;
-    padding: 6px 6px 6px 22px; border-radius: var(--r-sm); background: white;
-    color: var(--color-dark-1); font-size: 15px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 14px; min-height: 48px;
+    padding: 12px 18px; border-radius: var(--r-sm); background: var(--color-blue-1);
+    color: white; font-size: 14px; font-weight: 600; line-height: 24px;
     transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
-    .heroBanner__arrow { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 8px; background: var(--color-blue-1); color: white; font-size: 28px; transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out); }
-    &:hover, &:focus-visible { background: var(--color-blue-1); color: white; box-shadow: 0 6px 22px rgba(5,16,54,.18); }
-    &:hover .heroBanner__arrow, &:focus-visible .heroBanner__arrow { background: white; color: var(--color-blue-1); }
+    .heroBanner__arrow { display: grid; place-items: center; width: 22px; height: 22px; color: currentColor; transition: transform 250ms var(--ease-out); }
+    &:hover, &:focus-visible { background: #2230af; color: white; box-shadow: 0 6px 22px rgba(5,16,54,.18); }
+    &:hover .heroBanner__arrow, &:focus-visible .heroBanner__arrow { transform: translate(2px, -2px); }
   }
-  .heroBanner__collection {
-    width: 300px; padding: 24px; border: 1px solid rgba(255,255,255,.25);
-    border-radius: var(--r-lg); background: rgba(255,255,255,.09); backdrop-filter: blur(12px);
-    p { color: rgba(255,255,255,.86); font-size: 13px; line-height: 1.5; margin-top: 18px; }
-  }
-  .heroBanner__collectionLabel { font-size: 9px; font-weight: 700; letter-spacing: .13em; color: rgba(255,255,255,.9); }
-  .heroBanner__numbers {
-    display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; margin-top: 20px;
-    div + div { border-left: 1px solid rgba(255,255,255,.25); padding-left: 24px; }
-    strong { display: block; font-size: 34px; font-weight: 600; line-height: 1; font-family: var(--font-heading); }
-    span { display: block; margin-top: 8px; font-size: 12px; color: rgba(255,255,255,.85); }
-  }
-  .heroBanner__note {
-    position: absolute; z-index: 5; top: 43%; right: max(5vw, calc((100vw - 1280px)/2));
-    display: flex; gap: 16px; align-items: flex-start; padding: 12px; color: white;
-    strong { display: block; font-weight: 600; font-size: 15px; }
-    span span { display: block; color: rgba(255,255,255,.86); font-size: 12px; margin-top: 5px; }
-    span span span { display: inline; }
-    &:hover { color: white; text-decoration: underline; }
-  }
-  .heroBanner__noteDot { width: 9px; height: 9px; border-radius: 50%; background: white; box-shadow: 0 0 0 4px rgba(255,255,255,.25); margin-top: 6px; }
   a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
 }
 @media (max-width: 991px) {
   .heroBanner--editorial {
     .heroBanner__frame { min-height: 740px; }
     .heroBanner__stage { top: var(--hero-title-top, calc(var(--header-h, 70px) + 54px)); }
-    .heroBanner__collection { width: 250px; padding: 20px; }
-    .heroBanner__note { display: none; }
   }
 }
 @media (max-width: 767px) {
@@ -109,13 +86,6 @@
     .heroBanner__description { display: none; }
     .heroBanner__kicker { font-size: 9px; margin-bottom: 12px; }
     .heroBanner__action { margin-top: 22px; }
-    .heroBanner__collection { width: fit-content; max-width: 100%; padding: 14px 16px; margin-top: 22px; border-radius: var(--r-sm); }
-    .heroBanner__collectionLabel, .heroBanner__collection p { display: none; }
-    .heroBanner__numbers { display: flex; gap: 16px; margin: 0; }
-    .heroBanner__numbers div { display: flex; align-items: baseline; gap: 7px; }
-    .heroBanner__numbers strong { font-size: 18px; }
-    .heroBanner__numbers span { font-size: 11px; margin: 0; }
-    .heroBanner__numbers div + div { padding-left: 16px; }
     .heroBanner__veil { inset: 36% 0 0; background: linear-gradient(transparent, rgba(5,16,34,.94)); }
   }
 }
@@ -154,7 +124,6 @@
     .heroBanner__title { font-size: clamp(42px, 13vw, 72px); }
     .heroBanner__foot { padding-bottom: 24px; }
     .heroBanner__lead { font-size: clamp(28px, 8vw, 34px); }
-    .heroBanner__collection { margin-top: 18px; }
   }
   .heroBanner--multisport {
     .heroBanner__frame { background: #051022; }
@@ -198,7 +167,7 @@
     &.is-entering {
       .heroBanner__eyebrow, .heroBanner__titleLine, .heroBanner__titleSuffix,
       .heroBanner__kicker, .heroBanner__lead, .heroBanner__description,
-      .heroBanner__action, .heroBanner__collection, .heroBanner__extra {
+      .heroBanner__action, .heroBanner__extra {
         animation: editorialTextEnter var(--hero-reveal-duration) var(--hero-reveal-ease) both;
       }
       .heroBanner__titleLine { animation-delay: var(--hero-reveal-stagger); }
@@ -208,7 +177,6 @@
       .heroBanner__description { animation-delay: calc(var(--hero-reveal-stagger) * 4); }
       .heroBanner__action { animation-delay: calc(var(--hero-reveal-stagger) * 5); }
       .heroBanner__extra { animation-delay: calc(var(--hero-reveal-stagger) * 5); }
-      .heroBanner__collection { animation-delay: calc(var(--hero-reveal-stagger) * 6); }
       // The plate and its masked copy share one timeline and transform origin.
       .heroBanner__plate, .heroBanner__foreground {
         animation: editorialImageEnter 1200ms var(--hero-reveal-ease) both;
@@ -241,4 +209,57 @@
     .heroBanner__title { text-shadow: 0 2px 24px rgba(5,16,34,.25); }
   }
   .heroBanner--scene-shop .heroBanner__stage { top: 18%; }
+}
+
+// Position type relative to the actual subject, not a fixed viewport percentage.
+// Plate and cutout use the same top-aligned cover geometry at both breakpoints.
+.heroBanner--flight, .heroBanner--island, .heroBanner--people, .heroBanner--journal {
+  .heroBanner__frame { --hero-position: 50% 0%; }
+  .heroBanner__stage {
+    top: calc(var(--subject-y) + var(--subject-overlap, 28px));
+    transform: translateY(-100%);
+    z-index: 2;
+    text-align: left;
+  }
+  .heroBanner__title { font-size: var(--scene-type, clamp(76px, 11.7vw, 180px)); letter-spacing: -.015em; }
+  .heroBanner__foot { padding-bottom: 48px; }
+}
+.heroBanner--flight { --subject-y: max(28.84cqw, 43.26cqh); }
+.heroBanner--island { --subject-y: max(29.56cqw, 44.34cqh); --scene-type: clamp(62px, 9vw, 142px); --subject-overlap: 40px; }
+.heroBanner--people { --subject-y: max(22.66cqw, 33.98cqh); --scene-type: clamp(76px, 12.5vw, 180px); --subject-overlap: 40px; }
+.heroBanner--journal { --subject-y: max(25.46cqw, 38.18cqh); --scene-type: clamp(76px, 12.2vw, 180px); --subject-overlap: 54px; }
+.heroBanner__subject--phone { display: none; }
+
+@media (max-width: 767px) {
+  .heroBanner--flight, .heroBanner--island, .heroBanner--people, .heroBanner--journal, .heroBanner--lesson {
+    --subject-overlap: 18px;
+    .heroBanner__frame { min-height: 740px; }
+    .heroBanner__plate img { object-position: 50% 0%; }
+    .heroBanner__stage {
+      top: calc(var(--subject-y) + var(--subject-overlap));
+      transform: translateY(-100%); z-index: 2;
+    }
+    .heroBanner__title { font-size: var(--phone-type, clamp(60px, 19vw, 84px)); }
+    .heroBanner__eyebrow { font-size: 8px; letter-spacing: .1em; }
+    .heroBanner__foot { padding-bottom: 32px; }
+    .heroBanner__lead { font-size: clamp(28px, 8vw, 34px); }
+    .heroBanner__subject--wide { display: none; }
+    .heroBanner__subject--phone { display: block; }
+  }
+  .heroBanner--flight { --subject-y: max(32.03cqw, 21.35cqh); --phone-type: clamp(40px, 12.6vw, 68px); --subject-overlap: 15px; }
+  .heroBanner--island { --subject-y: max(50.68cqw, 33.79cqh); --phone-type: clamp(50px, 16vw, 80px); }
+  .heroBanner--people { --subject-y: max(65.33cqw, 43.55cqh); }
+  .heroBanner--journal { --subject-y: max(56.84cqw, 37.89cqh); }
+  .heroBanner--lesson { --subject-y: max(48.05cqw, 32.03cqh); --phone-type: clamp(40px, 12.6vw, 68px); --subject-overlap: 15px; }
+}
+
+// A tall tablet crops the sides of a landscape. Let the type reach the subject
+// without moving the photograph or introducing a mismatched foreground crop.
+@media (min-width: 768px) and (max-width: 1199px) {
+  .heroBanner--people .heroBanner__title { font-size: 13.5vw; }
+  .heroBanner--journal .heroBanner__title { font-size: 13.7vw; }
+  .heroBanner--lesson {
+    .heroBanner__title { font-size: 12.4vw; }
+    .heroBanner__stage { top: calc(var(--header-h, 84px) + 36px); }
+  }
 }

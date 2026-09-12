@@ -4,6 +4,7 @@ import HeroEntrance from "@/components/common/HeroEntrance";
 import ArrowUpRight from "@/components/icons/ArrowUpRight";
 import TripCanopy from "@/components/common/TripCanopy";
 import LearnHelmet from "@/components/common/LearnHelmet";
+import HeroSubject from "@/components/common/HeroSubject";
 import { heroSources } from "@/lib/heroSources";
 import { heroDepth } from "@/lib/heroDepth";
 
@@ -12,10 +13,10 @@ const TRIPS = "/img/editorial/trips-multisport.webp";
 export default function HeroBanner({
   title = "Adventure trips", displayTitle = "Adventure", suffix = "trips",
   eyebrow = "OUT OF THE EVERYDAY. INTO THE WORLD.",
-  kicker = "THE ADVENTURE TRIPS COLLECTION", lead = "Leave ordinary behind.",
+  lead = "Leave ordinary behind.",
   description = "New places. A shared adventure. Stories that stay with you long after the trip.",
   image = TRIPS, imageSm, cta = { label: "Explore the trips", href: "#trip-collection" },
-  tripCount, countryCount, adventureCount, insight, breadcrumbs = [], children,
+  breadcrumbs = [], children,
   compact = false, priority = true, mobilePosition = "50% 50%", variant,
 }) {
   const wide = heroSources(image);
@@ -23,11 +24,6 @@ export default function HeroBanner({
   const narrow = mobileArt ? heroSources(mobileArt) : null;
   const composition = variant || (image === TRIPS ? "multisport" : null);
   const depth = heroDepth(image);
-  const collection = insight || (tripCount !== undefined ? {
-    label: "GO SOMEWHERE THAT MOVES YOU",
-    stats: [{ value: tripCount, label: tripCount === 1 ? "trip to discover" : "trips to discover" }, { value: countryCount, label: countryCount === 1 ? "country" : "countries" }],
-    note: `${adventureCount} adventures. Where will you begin?`,
-  } : null);
   const fit = displayTitle.length > 22 ? "clamp(42px, 5.6vw, 88px)"
     : displayTitle.length > 14 ? "clamp(48px, 7.4vw, 116px)"
     : displayTitle.length > 10 ? "clamp(56px, 9vw, 142px)" : undefined;
@@ -60,25 +56,16 @@ export default function HeroBanner({
           )}
           {composition === "multisport" && <TripCanopy />}
           {composition === "lesson" && <LearnHelmet />}
+          <HeroSubject scene={composition} />
           <div className="heroBanner__veil" aria-hidden="true" />
           <div className="heroBanner__foot container">
             <div className="heroBanner__footRow">
               <div className="heroBanner__copy">
-                <p className="heroBanner__kicker">{kicker}</p>
                 <h2 className="heroBanner__lead">{lead}</h2>
                 {description && <p className="heroBanner__description">{description}</p>}
-                {cta && <Link className="heroBanner__action" href={cta.href}>{cta.label}<span className="heroBanner__arrow"><ArrowUpRight size={28} /></span></Link>}
+                {cta && <Link className="heroBanner__action" href={cta.href}>{cta.label}<span className="heroBanner__arrow"><ArrowUpRight size={22} /></span></Link>}
                 {children && <div className="heroBanner__extra">{children}</div>}
               </div>
-              {collection && (
-                <div className="heroBanner__collection">
-                  <span className="heroBanner__collectionLabel">{collection.label}</span>
-                  <div className="heroBanner__numbers">
-                    {collection.stats.map(stat => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
-                  </div>
-                  <p>{collection.note}</p>
-                </div>
-              )}
             </div>
           </div>
         </div>

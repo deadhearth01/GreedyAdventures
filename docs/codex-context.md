@@ -7,6 +7,39 @@ at `docs/claude-context/README.md` for deeper history.
 
 ## Latest state and next work
 
+September 12 client feedback supersedes the earlier homepage exclusion and
+white/tiled hero CTA direction. The homepage opening now uses HeroBanner with
+a coastal paraglider scene; its approved body is unchanged. Shared hero number
+cards and repeated lower kickers are removed. Hero CTAs are compact 48px blue
+controls with a plain 22px SVG arrow. The header matches their size and type. Both header controls use solid soft-white
+surfaces with navy text/icons and blue hover on all backgrounds. The user rejected
+both solid blue and translucent blue/navy controls over the blue hero, so do not
+restore them.
+
+Book now has a distinct limestone-island scene. Home and Book have separate
+1536×1024 desktop and 1024×1536 phone compositions, optimized at WebP quality 88.
+HeroSubject uses native-coordinate SVG cutouts for these scenes, About's leading
+traveler, Blog's boat canopy and Learn's phone helmet. Existing About/Blog/Learn
+portrait masters are retained. Responsive title placement tracks the subject's
+actual cover geometry, with tablet type adjustments; do not replace it with a
+generic fixed top offset. Both layers share the same crop and motion. Adventure
+Trips retains its approved multisport composition; individual adventure artwork
+is unchanged. Mobile listing controls now stay hidden over the hero and beyond
+the results, so they cannot cover the hero CTA or footer.
+
+The user subsequently authorized a GitHub push after the final header review;
+use the deadhearth01 account and main branch. Artwork details are in
+`docs/editorial-hero-artwork.md`; local review scripts are `../.qa/sep12-*.mjs`.
+
+Verification: 39 public hero routes passed at 1440/1024/390/320px with no missing
+images, horizontal overflow, copy collisions or page errors. The six refreshed
+openings also passed 1920/768/375px layout checks. Screenshot comparisons confirmed
+actual foreground overlap on all six at desktop/tablet/390/320px; CTA navigation,
+hover, reduced motion and mobile Book filter visibility/open/close passed.
+Final soft-white header controls passed menu, hover and scrolled-state checks on
+six pages at 1440/390/320px. Production build passed. These are Chromium checks;
+native iOS Safari was not automated.
+
 September 11 mobile sharpness follow-up: keep Adventure Trips, Learn and the
 individual adventure/course heroes unchanged (explicit user instruction).
 About and Blog now have dedicated 1024×1536 phone photographs, encoded as WebP

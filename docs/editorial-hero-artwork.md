@@ -53,7 +53,29 @@ Use case: photorealistic-natural. Asset type: premium Greedy Adventures website 
 - Shop: premium travel still life, unbranded backpack, helmet and jacket on the right against mountains and blue sky, clear title area, no logos or text.
 - Coast: photorealistic turquoise sea and limestone island on the right, broad azure sky and uncluttered lower-left area, no text or UI.
 
-## Behavior
+## September 12: shared opening and responsive subject depth
+
+The homepage exclusion below is historical: the latest client feedback includes
+the homepage opening while preserving its body. New illustrative scenes:
+
+- `home-flight-v2.webp` / `home-flight-v2-mobile.webp`: blue/white paraglider
+  above a turquoise coast; desktop has more open sky, phone has a larger canopy.
+- `book-island-v2.webp` / `book-island-v2-mobile.webp`: limestone island and boat,
+  a new booking-page composition with a narrow peak for readable title overlap.
+
+Generated with the built-in image tool on September 12. Original PNGs are
+preserved in ignored `assets/source/hero-september12/`; browser assets are WebP
+quality 88, 1536×1024 desktop and 1024×1536 phone. These are illustrative travel
+scenes, not documentary photographs of a promised itinerary or actual customers.
+
+`HeroSubject.jsx` clips the original photograph in its native coordinates. Its
+desktop/phone paths follow the canopy/peak, About's lead traveler's head, Blog's
+boat canopy and Learn's phone helmet. Existing portrait masters on About, Blog
+and Learn are reused. CSS and SVG both use top-aligned cover geometry for the
+new clips; Learn's existing desktop helmet keeps its existing centered crop.
+The cutout and photograph animate together. Headings remain one accessible h1.
+
+## Behavior (September 10 historical baseline)
 
 Shared type, brand colors, CTA hover and short staggered entrances connect the pages. Image choice and mobile focal positions differ by subject. Homepage and dedicated product/article detail layouts are unchanged. Generated people are anonymous illustrative subjects; the real team appears in the existing About content.
 

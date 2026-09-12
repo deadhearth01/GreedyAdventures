@@ -22,7 +22,6 @@ import TourPagination from "@/components/tour-list/tour-list-v1/TourPagination";
 
 import { emptyStates } from "@/data/catalog/filters";
 import { waLink } from "@/lib/whatsapp";
-import { listingHeroInsight } from "@/lib/heroInsights";
 
 /** Shown when a listing has nothing in it — a country with no packages yet. */
 const EmptyState = ({ state }) => (
@@ -66,7 +65,6 @@ const ListingPage = ({
       image={hero}
       variant={heroVariant}
       breadcrumbs={breadcrumbs}
-      insight={listingHeroInsight(items)}
     />
 
     {items.length === 0 ? (

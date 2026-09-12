@@ -19,7 +19,7 @@ import ScrollerNav from "@/components/common/ScrollerNav";
 import { site } from "@/data/catalog";
 import { pageHeadings } from "@/data/catalog/navigation";
 import { formatDateRange, upcomingDepartures } from "@/data/catalog/_helpers";
-import { buildHref, getCountryOfProduct, getTrips } from "@/lib/catalog";
+import { buildHref, getTrips } from "@/lib/catalog";
 import { waLink } from "@/lib/whatsapp";
 import { pageMeta } from "@/lib/seo";
 
@@ -44,21 +44,11 @@ const departureMeta = (trip) => {
 const AdventureTrips = () => {
   const trips = getTrips();
 
-  /* How many countries these trips actually run in — not the site-wide count,
-     which would be a different and slightly larger number and therefore a
-     small lie on this particular page. */
-  const countries = new Set(
-    trips.map((t) => getCountryOfProduct(t)?.id).filter(Boolean)
-  ).size;
-
   return (
     <>
       <SiteHeader />
 
       <HeroBanner
-        tripCount={trips.length}
-        countryCount={countries}
-        adventureCount={new Set(trips.map((trip) => trip.adventure_id).filter(Boolean)).size}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: heading.title }]}
       />
 

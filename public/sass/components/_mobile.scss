@@ -874,6 +874,7 @@
       transform: translateY(120%);
       opacity: 0;
       pointer-events: none;
+      visibility: hidden;
     }
 
     position: fixed;

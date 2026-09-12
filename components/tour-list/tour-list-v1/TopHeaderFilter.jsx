@@ -8,13 +8,13 @@ const TopHeaderFilter = () => {
   // Counted from the results rather than the hardcoded 8 the template shipped.
   const { tours, results, sort, setSort } = useTourFilters();
 
-  /* The bottom control bar gets out of the way at the end of the list.
+  /* The bottom controls stay out of the hero and get out of the way at the end of the list.
      Once the reader has reached the footer they have finished with the results,
      and a bar fixed over the newsletter field and the footer links is covering
      content rather than offering a control. It comes back the moment they
      scroll up, because that is when sorting or filtering is on their mind
      again. */
-  const [atEnd, setAtEnd] = useState(false);
+  const [controlsHidden, setControlsHidden] = useState(true);
 
   useEffect(() => {
     let frame = 0;
@@ -34,7 +34,10 @@ const TopHeaderFilter = () => {
       const end = list.getBoundingClientRect().bottom;
       /* 24px of grace so it goes as the last card leaves rather than the
          instant its final pixel crosses. */
-      setAtEnd(end < 24);
+      const hero = document.querySelector('.heroBanner');
+      const headerHeight = document.querySelector('header')?.getBoundingClientRect().height || 84;
+      const inHero = hero && hero.getBoundingClientRect().bottom > headerHeight + 24;
+      setControlsHidden(Boolean(inHero) || end < 24);
     };
 
     const onScroll = () => {
@@ -74,7 +77,7 @@ const TopHeaderFilter = () => {
             the bottom of the screen — see .listingControls. Sort and Filter are
             the two things a reader reaches for repeatedly while working down a
             long list, and at the top they scroll away after the first result. */}
-        <div className={`col-auto listingControls${atEnd ? " is-hidden" : ""}`}>
+        <div className={`col-auto listingControls${controlsHidden ? " is-hidden" : ""}`}>
           <div className="row x-gap-20 y-gap-20">
             <div className="col-auto">
               <div className="dropdown js-dropdown">

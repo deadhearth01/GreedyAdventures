@@ -19,11 +19,14 @@ before working. Do not reset user edits or switch to old Claude worktrees.
 - Preserve the established GoTrip-based site and reusable components. The client
   expects consistent cards, typography, spacing, buttons and mobile behavior
   across the entire site. Fix shared causes and verify affected routes.
-- September 10: the user approved the editorial hero direction for all inner-page
-  heroes, including text entrances and CTA hover colors. Homepage stays unchanged.
+- September 12 supersedes the earlier homepage exclusion: the opening now uses
+  the shared editorial hero; preserve the approved homepage body. Hero CTAs are
+  compact blue controls with a plain SVG arrow. Both header controls use solid soft-white
+  surfaces with navy text/icons and a blue hover on all backgrounds.
+  The client rejected oversized white CTA blocks and unnecessary hero stat cards.
   Use shared HeroBanner/PageHero rather than creating a separate hero per route.
-- Hero cards must reflect the actual page collection. Use the listing's items
-  for scoped counts; unique destination IDs avoid double-counting location labels.
+- Hero stat cards are removed. Counts in listing content must still use the
+  listing's items and unique destination IDs, not location labels.
   Preserve full headline readability; never horizontally clip letters to fake depth.
   About uses the redesigned editorial body, homepage-style buttons, and themed
   reel covers with a player dialog. No numbered mini-headings or reel captions.

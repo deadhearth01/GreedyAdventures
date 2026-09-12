@@ -108,88 +108,9 @@
     }
   }
 
-  &.-type-5 {
-    /* THE HEADER BUTTON IS DARK AT EVERY WIDTH, SCROLLED OR NOT
-       This rule used to live only inside `media-below(md)` and inside
-       `.-header-5-sticky`, so on a desktop at the top of a page the button kept
-       the `bg-white text-blue-1` it carries in the markup. On the homepage that
-       was invisible-but-survivable, because the header sits over a dark hero
-       there. On every other page the header is white at the top — so "Book a
-       Jump" was white text-on-white until you scrolled far enough to make the
-       header sticky, which is when it suddenly appeared.
-
-       The header's ground is white in every state that matters, so the button
-       is dark in every state. The sticky block below repeats it harmlessly. */
-    .header__buttons {
-      > *:nth-child(1) {
-        color: white !important;
-        background-color: var(--color-dark-1) !important;
-        border-color: var(--color-dark-1) !important;
-
-        &:hover {
-          background-color: var(--color-blue-1) !important;
-          color: white !important;
-          border-color: var(--color-blue-1) !important;
-        }
-      }
-    }
-
-    @include media-below(md) {
-      .header__buttons {
-        > *:nth-child(1) {
-          color: white !important;
-          background-color: var(--color-dark-1) !important;
-          border-color: var(--color-dark-1) !important;
-
-          &:hover {
-            background-color: var(--color-blue-1) !important;
-            color: white !important;
-            border-color: var(--color-blue-1) !important;
-          }
-        }
-
-        > *:nth-child(2) {
-          color: var(--color-dark-1) !important;
-          border-color: var(--color-dark-1) !important;
-
-          &:hover {
-            background-color: var(--color-blue-1) !important;
-            color: white !important;
-            border-color: var(--color-blue-1) !important;
-          }
-        }
-      }
-    }
-
-    &.-header-5-sticky {
-      background-color: white !important;
-      box-shadow: 0px 10px 30px 0px #05103608;
-
-      .header__buttons {
-        > *:nth-child(1) {
-          color: white !important;
-          background-color: var(--color-dark-1) !important;
-          border-color: var(--color-dark-1) !important;
-
-          &:hover {
-            background-color: var(--color-blue-1) !important;
-            color: white !important;
-            border-color: var(--color-blue-1) !important;
-          }
-        }
-
-        > *:nth-child(2) {
-          color: var(--color-dark-1) !important;
-          border-color: var(--color-dark-1) !important;
-
-          &:hover {
-            background-color: var(--color-blue-1) !important;
-            color: white !important;
-            border-color: var(--color-blue-1) !important;
-          }
-        }
-      }
-    }
+  &.-type-5.-header-5-sticky {
+    background-color: white !important;
+    box-shadow: 0px 10px 30px 0px #05103608;
   }
 
   &.-dashboard {
@@ -863,13 +784,13 @@
 /* =============================================================================
  * THE BAR OVER A PHOTOGRAPH
  * =============================================================================
- * Every page except the homepage now opens on a full-bleed image with the
+ * The homepage and catalogue openings use a full-bleed image with the
  * header floating on it — see components/common/PageHero. That means the bar
  * has two appearances rather than one, and which it wears is decided by what is
  * behind it, not by which page it is on:
  *
- *   over the image   transparent, white marks, a white pill
- *   scrolled past it the white bar it has always been, dark marks
+ *   over the image   transparent, white marks, soft-white controls
+ *   scrolled past it white bar, dark marks, the same soft-white controls
  *
  * `:has(+ .listingHero--immersive)` is the whole mechanism. The hero is the
  * header's immediate next sibling in every page that renders one, so the header
@@ -951,32 +872,7 @@ $over-hero: ".header.-type-5:has(+ .listingHero--immersive, + .heroBanner):not(.
     filter: drop-shadow(0 1px 12px rgba(5, 16, 54, 0.45));
   }
 
-  /* The primary action. Dark-on-photograph is a gamble — the dropzone and
-     Gulmarg heroes are both dark at the top right — so it inverts to the pill
-     the reference uses: white ground, dark type, legible over anything. */
-  .header__buttons > *:nth-child(1) {
-    color: var(--color-dark-1) !important;
-    background-color: var(--color-white) !important;
-    border-color: var(--color-white) !important;
 
-    &:hover {
-      color: var(--color-white) !important;
-      background-color: var(--color-blue-1) !important;
-      border-color: var(--color-blue-1) !important;
-    }
-  }
-
-  /* The burger. Its resting border is --color-border, a light grey drawn for a
-     white bar; over a photograph it reads as a smudge. */
-  .header__menuToggle {
-    color: var(--color-white);
-    border-color: rgba(255, 255, 255, 0.5);
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.85);
-    }
-  }
 }
 
 /* The dropdown panels keep their own white ground and dark type in both states
@@ -998,3 +894,38 @@ $over-hero: ".header.-type-5:has(+ .listingHero--immersive, + .heroBanner):not(.
  * exactly as it was before this change — a white header over the picture. That
  * is a worse opening, not a broken page, and it needs no fallback code.
  * -------------------------------------------------------------------------- */
+
+// Matching solid surfaces keep both navigation controls legible on every scene.
+.header.-type-5 .header__buttons .header__primaryAction,
+.header.-type-5 .header__menuToggle {
+  height: 48px !important;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(5, 16, 54, .14) !important;
+  background-color: #f7f8fc !important;
+  color: var(--color-dark-1) !important;
+  box-shadow: 0 2px 10px rgba(5, 16, 54, .08);
+  text-shadow: none;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  &:hover, &:focus-visible {
+    background-color: var(--color-blue-1) !important;
+    color: white !important;
+    border-color: var(--color-blue-1) !important;
+  }
+  &:focus-visible { outline: 2px solid var(--color-blue-1); outline-offset: 4px; }
+}
+.header.-type-5 .header__buttons .header__primaryAction {
+  padding: 11px 18px !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  line-height: 24px;
+}
+.header.-type-5 .header__menuToggle { width: 48px; }
+@media (max-width: 479px) {
+  .header.-type-5 .header__buttons .header__primaryAction { padding-inline: 12px !important; }
+  .header.-type-5 .header-logo { margin-right: 0 !important; }
+}
+@media (max-width: 359px) {
+  .header.-type-5 .header-logo img { max-width: 88px; }
+  .header.-type-5 .header__buttons { margin-left: 0 !important; }
+  .header.-type-5 .header__buttons .header__primaryAction { padding-inline: 10px !important; font-size: 13px !important; }
+}

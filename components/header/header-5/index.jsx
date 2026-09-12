@@ -16,7 +16,7 @@ const PrimaryAction = () => {
   const { label, href } = headerActions.primary;
   const url = resolveHref(href);
   const className =
-    "button h-50 px-30 fw-500 text-14 bg-white text-blue-1 ml-20 sm:ml-0";
+    "button header__primaryAction ml-20 sm:ml-0";
 
   return isExternal(url) ? (
     <a href={url} target="_blank" rel="noopener" className={className}>
@@ -66,8 +66,7 @@ const Header1 = () => {
                 {/* TWO MARKS, ONE SHOWN.
                     The template stacks a light and a dark logo and fades
                     between them; both slots used to hold the dark file, which
-                    made the mechanism dead weight. It is needed now: every page
-                    but the homepage opens with this bar floating on a
+                    made the mechanism dead weight. It is needed now: the shared hero pages open with this bar floating on a
                     photograph, where the dark mark is unreadable.
 
                     `is-logo-dark` is on by default so the dark mark wins
