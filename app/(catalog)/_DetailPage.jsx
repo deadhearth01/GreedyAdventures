@@ -184,13 +184,16 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
               </div>
             )}
 
-            {tour.partner && (
-              <div className="col-auto">
-                <div className="text-15 text-light-1">
-                  Operated by {tour.partner.name}
-                </div>
-              </div>
-            )}
+            {/* NO OPERATOR NAME HERE.
+                It used to read "Operated by Pattaya Dropzone" beside the
+                location, which hands the reader the one piece of information
+                they need to skip us and book the dropzone direct. The place is
+                what a buyer is choosing; who we contract to run it is ours.
+
+                `tour.partner` is still resolved and still on the object — the
+                catalogue needs it internally, and the structured data names
+                Greedy Adventures as the seller either way. It is just not
+                printed. */}
           </div>
         </div>
       </section>

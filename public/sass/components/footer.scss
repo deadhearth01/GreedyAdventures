@@ -43,23 +43,6 @@
   background-color: var(--footer-blue) !important;
 }
 
-.footerBanner {
-  position: relative;
-  background: var(--footer-blue, #3242e0);
-  line-height: 0;
-
-  /* The whole picture, uncropped.
-     It was capped at 340px with object-fit: cover, which cut the flyer's wings
-     off the top and the base of the figure off the bottom — the artwork is a
-     single composition and cropping it is the one thing you cannot do to it.
-     Height follows the width, so the full 2.4:1 frame is always shown. */
-  &__image {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-}
-
 /* -----------------------------------------------------------------------------
  * Footer links underline on hover
  *

@@ -1,0 +1,420 @@
+/* =============================================================================
+ * THE BOOKING DIALOG AND ITS FORM
+ * =============================================================================
+ * Site theme throughout: the navy ink, the blue, --r-sm corners, the same
+ * 1px border and 60px control height the rest of the forms on this site use.
+ * Nothing here invents a second look for one modal.
+ * ========================================================================== */
+
+.bookingDialog {
+  width: min(760px, calc(100vw - 32px));
+  max-height: min(88svh, 900px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--color-white);
+  color: var(--color-dark-1);
+  overflow: hidden;
+  /* A dialog is in the top layer, but it still inherits from wherever its
+     element sits in the DOM — and its trigger lives inside .bookingBar__action,
+     which is `text-align: right` so the reassurance line hugs the button. That
+     right-aligned every label in the form. A modal should not take its
+     typography from whatever happened to contain the button that opened it. */
+  text-align: left;
+
+  &::backdrop {
+    background: color-opac(dark-1, 0.55);
+    backdrop-filter: blur(3px);
+  }
+
+  /* The panel scrolls, not the dialog — so the heading and the close button
+     stay put while a six-passenger form runs past the bottom of the screen. */
+  &__panel {
+    max-height: inherit;
+    overflow-y: auto;
+    padding: clamp(20px, 3vw, 32px);
+  }
+
+  &__head {
+    position: sticky;
+    top: calc(clamp(20px, 3vw, 32px) * -1);
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin: calc(clamp(20px, 3vw, 32px) * -1) calc(clamp(20px, 3vw, 32px) * -1) 0;
+    padding: clamp(20px, 3vw, 32px);
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-dark-1);
+  }
+
+  &__product {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: color-opac(dark-1, 0.7);
+  }
+
+  &__close {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--r-full);
+    background: var(--color-white);
+    color: var(--color-dark-1);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--color-blue-1);
+      color: var(--color-blue-1);
+    }
+  }
+
+  /* The India commercial terms. First thing after the heading because it is a
+     condition of the price, not a footnote to it. */
+  &__terms {
+    margin: 20px 0 0;
+    padding: 12px 16px;
+    border-radius: var(--r-sm);
+    background: color-opac(blue-1, 0.07);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-blue-1);
+  }
+
+  &__done {
+    padding: 32px 0 8px;
+    text-align: center;
+
+    .button {
+      margin-top: 20px;
+    }
+  }
+}
+
+.bookingForm {
+  &__step {
+    padding-top: 28px;
+
+    & + & {
+      margin-top: 28px;
+      border-top: 1px solid var(--color-border);
+    }
+  }
+
+  &__stepTitle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--color-dark-1);
+  }
+
+  &__stepNumber {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--r-full);
+    background: var(--color-blue-1);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  &__note {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: color-opac(dark-1, 0.7);
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-dark-1);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    &--wide {
+      grid-column: 1 / -1;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      height: 56px;
+      padding: 0 16px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--r-sm);
+      background: var(--color-white);
+      color: var(--color-dark-1);
+      font-family: var(--font-body);
+      font-size: 15px;
+      transition: border-color var(--dur-fast) var(--ease-out);
+
+      &::placeholder {
+        color: color-opac(dark-1, 0.45);
+      }
+
+      &:focus-visible {
+        outline: none;
+        border-color: var(--color-blue-1);
+        box-shadow: 0 0 0 3px color-opac(blue-1, 0.14);
+      }
+
+      &[aria-invalid="true"] {
+        border-color: var(--color-red-1, #e11d48);
+      }
+    }
+
+    textarea {
+      height: auto;
+      padding: 14px 16px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    /* Safari renders date and time inputs shorter than a text input unless the
+       height is forced onto the inner field as well. */
+    input[type="date"],
+    input[type="time"] {
+      -webkit-appearance: none;
+      appearance: none;
+      line-height: 56px;
+    }
+  }
+
+  &__label {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: color-opac(dark-1, 0.78);
+  }
+
+  /* The dialling code and the number read as one control, so they share one
+     border rather than sitting as two boxes with a gap. */
+  &__phone {
+    display: flex;
+
+    select {
+      width: auto;
+      min-width: 104px;
+      flex-shrink: 0;
+      border-radius: var(--r-sm) 0 0 var(--r-sm);
+      border-right: 0;
+      padding-right: 8px;
+      background: color-opac(dark-1, 0.03);
+    }
+
+    input {
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    }
+  }
+
+  &__error {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-red-1, #e11d48);
+  }
+
+  &__person {
+    margin: 18px 0 0;
+    padding: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--r-sm);
+
+    .bookingForm__grid {
+      margin-top: 14px;
+    }
+  }
+
+  &__personName {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-dark-1);
+  }
+
+  &__remove {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: color-opac(dark-1, 0.6);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-red-1, #e11d48);
+    }
+  }
+
+  &__add {
+    margin-top: 18px;
+    padding: 12px 20px;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--r-sm);
+    background: none;
+    color: var(--color-blue-1);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--color-blue-1);
+      background: color-opac(blue-1, 0.05);
+    }
+  }
+
+  &__foot {
+    position: sticky;
+    bottom: calc(clamp(20px, 3vw, 32px) * -1);
+    margin: 28px calc(clamp(20px, 3vw, 32px) * -1) calc(clamp(20px, 3vw, 32px) * -1);
+    padding: 18px clamp(20px, 3vw, 32px) clamp(20px, 3vw, 32px);
+    background: var(--color-white);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * THE PASSPORT UPLOAD
+ * See components/booking/PassportUpload.jsx for why this is built rather than
+ * installed.
+ * -------------------------------------------------------------------------- */
+.passportUpload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 104px;
+  padding: 18px;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--r-sm);
+  background: color-opac(dark-1, 0.02);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+
+  &:hover,
+  &.is-dragging {
+    border-color: var(--color-blue-1);
+    background: color-opac(blue-1, 0.05);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-blue-1);
+    outline-offset: 3px;
+  }
+
+  &.is-filled {
+    border-style: solid;
+    border-color: var(--color-blue-1);
+    background: color-opac(blue-1, 0.05);
+  }
+
+  &.is-invalid {
+    border-color: var(--color-red-1, #e11d48);
+  }
+
+  &__input {
+    /* Off-screen rather than display:none — a hidden input cannot be opened by
+       .click() in some browsers, and it has to stay in the tab order's reach
+       for the label association to mean anything. */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__lead {
+    font-size: 14px;
+    font-weight: 500;
+    color: color-opac(dark-1, 0.78);
+
+    span {
+      color: var(--color-blue-1);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-dark-1);
+    word-break: break-all;
+  }
+
+  &__meta {
+    font-size: 12px;
+    color: color-opac(dark-1, 0.6);
+  }
+
+  &.is-invalid &__lead {
+    color: var(--color-red-1, #e11d48);
+  }
+}
+
+@include media-below(md) {
+  .bookingDialog {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 100svh;
+    height: 100svh;
+    border-radius: 0;
+  }
+
+  .bookingForm__grid {
+    /* One column. Two 150px fields side by side on a 390px screen is how you
+       get a date picker nobody can read. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

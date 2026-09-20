@@ -7,7 +7,6 @@ import Copyright from "./Copyright";
 import FooterContent from "./FooterContent";
 import Social from "../../common/social/Social";
 import Subscribe from "./Subscribe";
-import FooterBanner from "./FooterBanner";
 
 const index = () => {
   return (
@@ -71,10 +70,6 @@ const index = () => {
         {/* End footer-copyright */}
       </div>
       {/* End container */}
-
-      {/* Outside the container on purpose — it runs the full width of the
-          screen rather than stopping at the page's gutters. */}
-      <FooterBanner />
     </footer>
   );
 };

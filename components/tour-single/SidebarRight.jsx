@@ -21,19 +21,18 @@
  * It used to list the first four inclusions and repeat the cancellation policy.
  * Both appear in full further down — the inclusions in their own section, the
  * policy in the fact row — so this shows the count and links to them instead.
+ *
+ * THE BUTTON OPENS A FORM NOW, not a chat.
+ * It was a link straight to wa.me: you arrived in WhatsApp having told us
+ * nothing, and every booking then cost the team the same six questions by
+ * hand. It opens the booking form instead, which asks them and hands the
+ * finished enquiry over. See components/booking/BookingDialog.
  * -------------------------------------------------------------------------- */
 
+import BookNowButton from "@/components/booking/BookNowButton";
 import { site } from "@/data/catalog";
-import { waLink } from "@/lib/whatsapp";
 
 const SidebarRight = ({ tour }) => {
-  const kind =
-    tour?.type === "course"
-      ? "course"
-      : tour?.type === "group_trip"
-        ? "group_trip"
-        : "experience";
-
   return (
     <div className="bookingBar rounded-4 border-light bg-white">
       <div className="bookingBar__facts">
@@ -59,19 +58,10 @@ const SidebarRight = ({ tour }) => {
       </div>
 
       <div className="bookingBar__action">
-        <a
-          href={waLink({
-            product: tour?.title,
-            price: tour?.displayPrice,
-            kind,
-          })}
-          target="_blank"
-          rel="noopener"
+        <BookNowButton
+          tour={tour}
           className="button h-50 px-30 -dark-1 bg-blue-1 text-white"
-        >
-          {site.booking.primary_cta_label}
-          <i className="icon-arrow-top-right ml-10" />
-        </a>
+        />
 
         <div className="text-13 text-light-1 mt-10">
           {site.booking.reassurance}
