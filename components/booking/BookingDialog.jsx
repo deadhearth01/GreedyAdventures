@@ -23,6 +23,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
+import FormSelect from "@/components/booking/FormSelect";
 import PassportUpload from "@/components/booking/PassportUpload";
 import {
   DIAL_CODES,
@@ -76,6 +77,24 @@ const BookingDialog = ({ tour, open, onClose }) => {
   useEffect(() => {
     if (open) dialog.current?.showModal();
     else if (dialog.current?.open) dialog.current.close();
+
+    /* `showModal()` makes the dialog modal for focus and pointer events; it
+       does not stop the page behind from scrolling, and Lenis drives that
+       scroll from its own loop so `overflow: hidden` alone would not either.
+       Both are needed, and SmoothScroll watches for this attribute. */
+    const root = document.documentElement;
+    if (open) {
+      root.setAttribute("data-scroll-locked", "");
+      root.style.overflow = "hidden";
+    } else {
+      root.removeAttribute("data-scroll-locked");
+      root.style.overflow = "";
+    }
+
+    return () => {
+      root.removeAttribute("data-scroll-locked");
+      root.style.overflow = "";
+    };
   }, [open]);
 
   /* One package means one sensible default, and a required select the reader
@@ -167,7 +186,12 @@ const BookingDialog = ({ tour, open, onClose }) => {
         if (event.target === dialog.current) onClose();
       }}
     >
-      <div className="bookingDialog__panel" id={uid} ref={panel}>
+      {/* `data-lenis-prevent` is load-bearing, not a hint. Lenis takes over the
+          wheel for the whole document, so a wheel event inside this panel was
+          scrolling the page behind the dialog and the form never moved. The
+          attribute is Lenis's own escape hatch: events originating in here are
+          left to the browser, which scrolls the panel natively. */}
+      <div className="bookingDialog__panel" id={uid} ref={panel} data-lenis-prevent>
         <header className="bookingDialog__head">
           <div>
             <h2 className="bookingDialog__title" id={`${uid}-title`}>
@@ -225,17 +249,17 @@ const BookingDialog = ({ tour, open, onClose }) => {
                 <label className="bookingForm__field">
                   <span className="bookingForm__label">WhatsApp number *</span>
                   <span className="bookingForm__phone">
-                    <select
+                    <FormSelect
                       value={request.dialCode}
-                      onChange={set("dialCode")}
-                      aria-label="Country dialling code"
-                    >
-                      {DIAL_CODES.map((entry) => (
-                        <option key={entry.code} value={entry.code}>
-                          {entry.label}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={(code) =>
+                        setRequest((current) => ({ ...current, dialCode: code }))
+                      }
+                      options={DIAL_CODES.map((entry) => ({
+                        value: entry.code,
+                        label: entry.label,
+                      }))}
+                      ariaLabel="Country dialling code"
+                    />
                     <input
                       type="tel"
                       inputMode="tel"
@@ -331,35 +355,38 @@ const BookingDialog = ({ tour, open, onClose }) => {
 
                     <label className="bookingForm__field">
                       <span className="bookingForm__label">Package *</span>
-                      <select
+                      <FormSelect
                         value={person.package}
-                        onChange={(e) => setPerson(i, "package", e.target.value)}
-                        {...field(`people.${i}.package`)}
-                      >
-                        <option value="">Select package</option>
-                        {packages.map((option) => (
-                          <option key={option.value} value={option.value}>
-                            {option.label}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={(next) => setPerson(i, "package", next)}
+                        options={packages}
+                        placeholder="Select package"
+                        invalid={Boolean(errors[`people.${i}.package`])}
+                        describedBy={
+                          errors[`people.${i}.package`]
+                            ? `${uid}-people.${i}.package-error`
+                            : undefined
+                        }
+                      />
                       <Error name={`people.${i}.package`} />
                     </label>
 
                     <label className="bookingForm__field">
                       <span className="bookingForm__label">Gender *</span>
-                      <select
+                      <FormSelect
                         value={person.gender}
-                        onChange={(e) => setPerson(i, "gender", e.target.value)}
-                        {...field(`people.${i}.gender`)}
-                      >
-                        <option value="">Select</option>
-                        {GENDERS.map((entry) => (
-                          <option key={entry} value={entry}>
-                            {entry}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={(next) => setPerson(i, "gender", next)}
+                        options={GENDERS.map((entry) => ({
+                          value: entry,
+                          label: entry,
+                        }))}
+                        placeholder="Select"
+                        invalid={Boolean(errors[`people.${i}.gender`])}
+                        describedBy={
+                          errors[`people.${i}.gender`]
+                            ? `${uid}-people.${i}.gender-error`
+                            : undefined
+                        }
+                      />
                       <Error name={`people.${i}.gender`} />
                     </label>
 
@@ -434,12 +461,15 @@ const BookingDialog = ({ tour, open, onClose }) => {
             )}
 
             <footer className="bookingForm__foot">
-              <button type="submit" className="button h-55 px-40 -dark-1 bg-blue-1 text-white col-12">
-                {copy.submit}
-              </button>
               <p className="bookingForm__note">
                 Our team will confirm availability with you on WhatsApp.
               </p>
+              <button
+                type="submit"
+                className="button h-55 px-40 -dark-1 bg-blue-1 text-white bookingForm__submit"
+              >
+                {copy.submit}
+              </button>
             </footer>
           </form>
         )}

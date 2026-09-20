@@ -76,6 +76,26 @@ export default function SmoothScroll() {
     };
     lenis.on("scroll", onScroll);
 
+    /* WHILE A MODAL IS OPEN, LENIS STANDS DOWN.
+       Lenis drives window scroll from its own loop, so `overflow: hidden` on
+       the document does not stop it — the page keeps moving behind an open
+       dialog while the reader is trying to scroll the dialog. `showModal()`
+       does not lock the background either.
+
+       The contract is one attribute on <html>, set by whatever opened the
+       modal, rather than a context threaded through every component that
+       might want one. See components/booking/BookingDialog. */
+    const syncLock = () => {
+      if (document.documentElement.hasAttribute("data-scroll-locked")) lenis.stop();
+      else lenis.start();
+    };
+    syncLock();
+    const lockWatcher = new MutationObserver(syncLock);
+    lockWatcher.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-scroll-locked"],
+    });
+
     const raf = (time) => lenis.raf(time * 1000); // GSAP ticks in seconds
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
@@ -122,6 +142,7 @@ export default function SmoothScroll() {
     document.addEventListener("click", onAnchorClick);
 
     return () => {
+      lockWatcher.disconnect();
       window.removeEventListener("popstate", onPopState);
       document.removeEventListener("click", onAnchorClick);
       gsap.ticker.remove(raf);
