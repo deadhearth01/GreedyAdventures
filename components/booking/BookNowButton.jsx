@@ -11,10 +11,18 @@
 import { useState } from "react";
 
 import BookingDialog from "@/components/booking/BookingDialog";
-import { site } from "@/data/catalog";
+import { FORM_COPY, variantFor } from "@/lib/bookingRequest";
 
 const BookNowButton = ({ tour, className = "", label }) => {
   const [open, setOpen] = useState(false);
+
+  /* NOT `site.booking.primary_cta_label`.
+     That string is "Book on WhatsApp", and it is still right for the buttons
+     that genuinely open a chat — the shop, the menu, the coming-soon notices.
+     This one opens a form, and leaving the old label on it meant the change
+     was invisible: the client clicked the same words and reported the form
+     missing. A button says what it does. */
+  const variant = variantFor(tour);
 
   return (
     <>
@@ -24,7 +32,7 @@ const BookNowButton = ({ tour, className = "", label }) => {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
       >
-        {label || site.booking.primary_cta_label}
+        {label || FORM_COPY[variant].cta}
         <i className="icon-arrow-top-right ml-10" />
       </button>
 
