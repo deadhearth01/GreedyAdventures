@@ -67,3 +67,85 @@ $slide-duration: 1.0s;
     pointer-events: auto;
   }
 }
+
+/* =============================================================================
+ * NUMBER POP-IN  —  transitions.dev
+ * =============================================================================
+ * https://transitions.dev/detail.html?t=number-pop-in
+ *
+ * Each character of a price rises, unblurs and settles, one after the next.
+ * It plays when the figure CHANGES — the reader picks another currency and the
+ * new number arrives rather than replacing the old one between frames. It does
+ * not play on first paint: sixteen prices popping in as a listing page loads
+ * is a page that looks like it is still loading.
+ *
+ * KEPT IN THE SNIPPET'S OWN NAMESPACE (`.t-*`, `--digit-*`) so it stays
+ * recognisable as the transitions.dev piece and can be retuned from those
+ * variables. The defaults point at this site's motion tokens rather than
+ * shipping a second set: --ease-settle is cubic-bezier(0.34, 1.56, 0.64, 1)
+ * against the snippet's (0.34, 1.45, 0.64, 1), and --dur-slow is already the
+ * 500ms it asks for. One motion vocabulary, not two.
+ *
+ * The CSS lives here rather than being injected by the component at import,
+ * which is what the React variant does. Everything else on this site is
+ * compiled SCSS; a runtime <style> tag would be the only one, would land after
+ * first paint, and would sit outside the cascade everything else obeys.
+ * ========================================================================== */
+
+:root {
+  --digit-dur: var(--dur-slow);
+  --digit-ease: var(--ease-settle);
+  --digit-distance: 8px;
+  --digit-blur: 2px;
+  /* Per character. The snippet uses 70ms, which is right for the three digits
+     it demonstrates; a price is up to nine characters including the symbol and
+     the separator, and 9 × 70 is a number that finishes arriving well after
+     you have stopped caring. */
+  --digit-stagger: 34ms;
+  --digit-dir-x: 0;
+  --digit-dir-y: 1;
+}
+
+@keyframes t-digit-pop-in {
+  0% {
+    transform: translate(
+      calc(var(--digit-distance) * var(--digit-dir-x)),
+      calc(var(--digit-distance) * var(--digit-dir-y))
+    );
+    opacity: 0;
+    filter: blur(var(--digit-blur));
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* `inline`, NOT the snippet's `inline-flex`.
+   A flex container blockifies its children, so every `.t-digit` became a block
+   and the price read as "฿\n1\n4\n,\n0\n0\n0" to anything asking the DOM for
+   its text. Selection survived it, innerText did not. Plain inline keeps the
+   characters in one text run, and inline-block on each is all the animation
+   needs — transform and filter do not apply to a bare inline box. */
+.t-digit-group {
+  display: inline;
+  white-space: pre;
+}
+
+.t-digit {
+  display: inline-block;
+}
+
+.t-digit-group.is-animating .t-digit {
+  animation: t-digit-pop-in var(--digit-dur) var(--digit-ease) both;
+  /* Promoted only while it is actually moving. Leaving will-change on every
+     price on the page is a compositor layer per character, permanently. */
+  will-change: transform, opacity, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-digit-group .t-digit {
+    animation: none !important;
+  }
+}
