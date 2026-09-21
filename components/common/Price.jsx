@@ -10,9 +10,10 @@
  * ₹29,930.
  *
  * WHEN THE FIGURE CHANGES, IT ARRIVES rather than being swapped between
- * frames. Each character rises, unblurs and settles a beat after the one
- * before it — the Number pop-in from transitions.dev. See the note beside the
- * keyframes in public/sass/animations/animations.scss.
+ * frames. Each DIGIT rises, unblurs and settles a beat after the one before
+ * it — the Number pop-in from transitions.dev. The currency symbol is not part
+ * of that queue: it changes as a unit, so it gets its own shorter lift. See
+ * the note beside the keyframes in public/sass/animations/animations.scss.
  *
  * THE REPLAY IS A `key`, NOT A CLASS TOGGLE. The React variant of that snippet
  * drops `.is-animating`, waits two animation frames for a reflow, and puts it
@@ -24,11 +25,12 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useCurrency } from "@/components/common/CurrencyProvider";
-import { DISPLAY_CURRENCY, priceIn } from "@/lib/currency";
+import { DISPLAY_CURRENCY, priceParts } from "@/lib/currency";
 
 const Price = ({ amount, from = DISPLAY_CURRENCY, className }) => {
   const { currency, rates } = useCurrency();
-  const text = priceIn(amount, from, currency, rates);
+  const parts = priceParts(amount, from, currency, rates);
+  const text = parts?.full || "";
 
   /* Whether this render is a change to a figure the reader has already seen,
      or the first one. Only the first sort animates. A ref rather than state
@@ -42,7 +44,7 @@ const Price = ({ amount, from = DISPLAY_CURRENCY, className }) => {
     setAnimate(true);
   }, [text]);
 
-  if (!text) return null;
+  if (!parts) return null;
 
   return (
     /* The figure changes after mount when the reader has picked another
@@ -56,7 +58,17 @@ const Price = ({ amount, from = DISPLAY_CURRENCY, className }) => {
            one character at a time — "four, zero, comma, three..." */
         aria-label={text}
       >
-        {[...text].map((character, i) => (
+        {/* THE SYMBOL IS NOT A DIGIT.
+            It changes wholesale where the digits change value, so it gets its
+            own smaller movement — a lift and a fade, no stagger and no blur —
+            and it leads rather than queueing behind itself. Running it through
+            the digit stagger made "AED " four separate characters flying in
+            one at a time, which is the currency spelling itself out. */}
+        <span className="t-symbol" aria-hidden="true">
+          {parts.symbol}
+        </span>
+
+        {[...parts.figure].map((character, i) => (
           <span
             key={i}
             className="t-digit"

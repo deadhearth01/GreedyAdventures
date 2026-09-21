@@ -149,3 +149,34 @@ $slide-duration: 1.0s;
     animation: none !important;
   }
 }
+
+/* THE SYMBOL, WHICH IS NOT A DIGIT.
+   It changes as one thing — ฿ becomes ₹ — where the digits change value, so it
+   moves as one thing: a shorter lift and fade, no stagger, no blur, and it
+   leads rather than waiting its turn. Running "AED " through the digit stagger
+   spelled the currency out one letter at a time. */
+.t-symbol {
+  display: inline-block;
+}
+
+.t-digit-group.is-animating .t-symbol {
+  animation: t-symbol-in var(--dur-base) var(--ease-out) both;
+  will-change: transform, opacity;
+}
+
+@keyframes t-symbol-in {
+  0% {
+    transform: translateY(calc(var(--digit-distance) * 0.5));
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-digit-group .t-symbol {
+    animation: none !important;
+  }
+}

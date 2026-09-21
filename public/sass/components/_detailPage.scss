@@ -1099,6 +1099,16 @@
     text-underline-offset: 3px;
   }
 
+  /* WHAT WAS FORCING THE WRAP.
+     `flex-shrink: 0` here meant the reassurance line — "No advance payment
+     needed — you pay on the day." — could never wrap, so this block held a
+     rigid ~300px and pushed the whole row onto two lines at 1280px and below.
+     The button then landed at the LEFT of the new line, which is the opposite
+     of the `text-align: right` it was asked for, and is what the client was
+     looking at.
+
+     The block shrinks now and the note wraps to two lines instead. The button
+     is the part that must not shrink, so it says so itself. */
   &__action {
     display: flex;
     flex-direction: column;
@@ -1107,7 +1117,34 @@
        hug the bar's right edge instead. */
     align-items: flex-end;
     text-align: right;
-    flex-shrink: 0;
+    min-width: 0;
+
+    .button {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+  }
+}
+
+/* When the row does wrap, the action block takes the whole of its new line so
+   the button stays at the right. Without this it sits at the LEFT of that
+   line — measured 750px from the right edge — which is the opposite of what
+   `align-items: flex-end` above is asking for. */
+@include media-below(xl) {
+  .bookingBar {
+    /* NINE PIXELS.
+       Between 992 and 1200 the container inner width is 874, the facts measure
+       704 and the button block wants 179 — so the row missed fitting by nine
+       pixels and broke onto two lines, leaving the button alone above a band
+       of white. Closing the gaps between the facts from 28 to 18 buys back
+       twenty, which clears it. */
+    &__facts {
+      gap: 18px;
+    }
+
+    &__action {
+      flex: 1 0 auto;
+    }
   }
 }
 

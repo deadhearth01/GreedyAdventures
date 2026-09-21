@@ -32,7 +32,6 @@
 import BookNowButton from "@/components/booking/BookNowButton";
 import CurrencyTag from "@/components/common/CurrencyTag";
 import Price from "@/components/common/Price";
-import { site } from "@/data/catalog";
 
 const SidebarRight = ({ tour }) => {
   return (
@@ -62,14 +61,17 @@ const SidebarRight = ({ tour }) => {
       </div>
 
       <div className="bookingBar__action">
+        {/* The reassurance line came off at the client's request. It was also
+            what forced this row onto two lines at 1280px and below: it could
+            not wrap, so this block held a rigid ~300px.
+
+            `site.booking.reassurance` is still in the catalogue, unused. Left
+            there rather than removed from the database, because the copy may
+            want to come back somewhere less load-bearing. */}
         <BookNowButton
           tour={tour}
           className="button h-50 px-30 -dark-1 bg-blue-1 text-white"
         />
-
-        <div className="text-13 text-light-1 mt-10">
-          {site.booking.reassurance}
-        </div>
       </div>
     </div>
   );
