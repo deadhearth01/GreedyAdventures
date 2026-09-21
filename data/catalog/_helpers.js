@@ -120,21 +120,41 @@ export const CURRENCY_SYMBOLS = {
  * reading, so the stored figures stay in the currency they were quoted in and
  * only the presentation changes.
  *
- * THE RATE IS A PLACEHOLDER. It is one number in one place on purpose — when
- * the client gives us the rate they actually bill at, this is the only line
- * that changes. It is listed in docs/content-to-confirm.md.
+ * THE RATES ARE REAL NOW, AND DATED.
+ *
+ * They used to be four numbers typed in by hand, and they had drifted badly:
+ * INR was set at 0.42 against an actual 0.3476, so every rupee-priced product
+ * on the site — the Bir Billing and Gulmarg ones — was displaying about 21%
+ * more than it costs. The P1 course read ฿12,600 for a ฿10,400 product.
+ *
+ * They come from data/exchangeRates.js now, which `npm run rates:update`
+ * writes from Frankfurter and a human commits. The build never touches the
+ * network; see the note at the top of scripts/fetch-rates.mjs.
+ *
+ * The fallback below is not decoration. This file is imported by the catalogue
+ * at build time, and if the generated file is ever missing — a fresh clone
+ * before the first fetch, a bad merge — silently pricing everything at zero or
+ * crashing the build are both worse than using a stale number and saying so.
  * -------------------------------------------------------------------------- */
+
+import { EXCHANGE_RATES as FETCHED, RATES_AS_OF } from "@/data/exchangeRates";
 
 export const DISPLAY_CURRENCY = "THB";
 
-/** How much one unit of each currency is worth in DISPLAY_CURRENCY. */
-export const EXCHANGE_RATES = {
+/** The last hand-set rates, kept only as a floor. See above. */
+const FALLBACK_RATES = {
   THB: 1,
-  INR: 0.42,
-  USD: 36,
-  AED: 9.8,
-  NPR: 0.26,
+  INR: 0.3476,
+  USD: 33.32,
+  AED: 9.07,
+  NPR: 0.217,
 };
+
+/** How much one unit of each currency is worth in DISPLAY_CURRENCY. */
+export const EXCHANGE_RATES = FETCHED?.THB ? FETCHED : FALLBACK_RATES;
+
+/** When those rates were published, for the staleness check in db:verify. */
+export const EXCHANGE_RATES_AS_OF = RATES_AS_OF || null;
 
 /**
  * An amount in its own currency, as an amount in the display currency.

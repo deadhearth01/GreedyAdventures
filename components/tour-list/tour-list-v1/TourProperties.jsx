@@ -1,5 +1,6 @@
 "use client";
 
+import Price from "@/components/common/Price";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
@@ -138,7 +139,7 @@ const TourProperties = () => {
 
                 <div className="text-14 text-light-1 mt-50 md:mt-20">From</div>
                 <div className="text-22 lh-12 fw-600 mt-5">
-                  {item?.priceLabel || `฿${item?.price}`}
+                  <Price amount={item?.price} from="THB" />
                 </div>
                 {/* "per jumper" on a dive course reads as a copy-paste, which
                     is what it was. */}

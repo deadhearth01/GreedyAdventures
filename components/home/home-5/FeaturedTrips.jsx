@@ -99,7 +99,9 @@ const TripCard = ({ trip }) => (
         {trip.title}
       </h4>
       <p className="productCard__meta">{trip.location}</p>
-      <CardFooter price={trip.price} />
+      {/* `trip.price` is the formatted THB string the page passes down; the
+          card needs the number so it can follow the reader's currency. */}
+      <CardFooter amount={trip.amount} from="THB" price={trip.price} />
     </div>
   </Link>
 );

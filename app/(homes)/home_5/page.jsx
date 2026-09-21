@@ -35,6 +35,7 @@ import Testimonial from "@/components/home/home-5/Testimonial";
 import Blog3 from "@/components/blog/Blog3";
 import ScrollerNav from "@/components/common/ScrollerNav";
 import HandIcon from "@/components/icons/HandIcon";
+import Price from "@/components/common/Price";
 
 import { site } from "@/data/catalog";
 import {
@@ -315,6 +316,8 @@ const Home = () => {
             duration: trip.duration,
             location: trip.destination?.name || trip.location,
             price: trip.displayPrice,
+            // The raw THB figure, so the card can re-convert it live.
+            amount: trip.price,
             seats: trip.departures?.[0]?.seats_available ?? null,
             image: trip.images?.[0]?.src,
             imageAlt: trip.images?.[0]?.alt,
@@ -387,7 +390,7 @@ const Home = () => {
                     <h4 className="text-16 fw-500 mt-15">{product.title}</h4>
                     <div className="text-15 text-light-1 mt-5">
                       {hasPriceRange(product) ? "From " : ""}
-                      {displayPrice(product)}
+                      <Price amount={product.price} from={product.currency} />
                     </div>
                   </Link>
                 </div>

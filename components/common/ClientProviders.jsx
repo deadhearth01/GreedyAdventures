@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Provider } from "react-redux";
 import { store } from "../../store/store";
 import SmoothScroll from "./SmoothScroll";
+import { CurrencyProvider } from "./CurrencyProvider";
 
 export default function ClientProviders({ children }) {
   const pathname = usePathname();
@@ -56,7 +57,9 @@ export default function ClientProviders({ children }) {
   return (
     <Provider store={store}>
       <SmoothScroll />
-      {children}
+      {/* Wraps everything, because a price can appear on any page and the
+          footer's switcher has to reach all of them. */}
+      <CurrencyProvider>{children}</CurrencyProvider>
     </Provider>
   );
 }

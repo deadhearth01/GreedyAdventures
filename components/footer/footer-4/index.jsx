@@ -5,6 +5,7 @@ import AppButton from "./AppButton";
 import ContactInfo from "./ContactInfo";
 import Copyright from "./Copyright";
 import FooterContent from "./FooterContent";
+import CurrencySwitcher from "../../common/CurrencySwitcher";
 import Social from "../../common/social/Social";
 import Subscribe from "./Subscribe";
 
@@ -36,6 +37,13 @@ const index = () => {
                 <div className="d-flex x-gap-20 items-center">
                   <Social />
                 </div>
+              </div>
+
+              {/* The global version of the control that sits beside each
+                  price. Same state, same provider — changing it here changes
+                  every price on the site. */}
+              <div className="mt-40">
+                <CurrencySwitcher />
               </div>
             </div>
             {/* End .col */}

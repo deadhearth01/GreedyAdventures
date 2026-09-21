@@ -18,7 +18,7 @@ import CardFooter from "@/components/catalog/CardFooter";
 import CardImageSlider from "@/components/catalog/CardImageSlider";
 import CardMediaChips from "@/components/catalog/CardMediaChips";
 import { toSlides } from "@/data/catalog/_helpers";
-import { displayPrice, hasPriceRange, getRatingFor } from "@/lib/catalog";
+import { hasPriceRange, getRatingFor } from "@/lib/catalog";
 
 /**
  * @param {object} props.item   an experience, course or group trip
@@ -132,7 +132,8 @@ const PackageCard = ({ item, href, meta, badge, type = "course" }) => {
 
           <CardFooter
             prefix={hasPriceRange(item) ? "From" : ""}
-            price={displayPrice(item)}
+            amount={item.price}
+            from={item.currency}
           />
         </div>
       </Link>

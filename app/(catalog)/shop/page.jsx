@@ -19,6 +19,7 @@ import { pageHeadings } from "@/data/catalog/navigation";
 import { emptyStates } from "@/data/catalog/filters";
 import { img } from "@/data/catalog/_helpers";
 import { buildHref, displayPrice, getShopProducts, hasPriceRange } from "@/lib/catalog";
+import Price from "@/components/common/Price";
 import { waLink } from "@/lib/whatsapp";
 import { pageMeta } from "@/lib/seo";
 
@@ -115,7 +116,7 @@ const Shop = () => {
                     <h4 className="text-16 fw-500 mt-15">{product.title}</h4>
                     <div className="text-15 text-light-1 mt-5">
                       {hasPriceRange(product) ? "From " : ""}
-                      {displayPrice(product)}
+                      <Price amount={product.price} from={product.currency} />
                     </div>
                     <div className="text-14 mt-5">
                       {product.stock_quantity > 0 ? "In stock" : "Sold out"}

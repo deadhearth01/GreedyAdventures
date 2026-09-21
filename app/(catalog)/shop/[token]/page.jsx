@@ -14,6 +14,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 
 import { site } from "@/data/catalog";
 import { formatPrice, img } from "@/data/catalog/_helpers";
+import Price from "@/components/common/Price";
 import {
   allTokens,
   buildHref,
@@ -111,7 +112,7 @@ const ShopProduct = async (props) => {
               <h1 className="pageTitle mt-5">{product.title}</h1>
               <div className="text-24 fw-500 mt-15">
                 {hasPriceRange(product) ? "From " : ""}
-                {displayPrice(product)}
+                <Price amount={product.price} from={product.currency} />
               </div>
               <div className="text-14 text-light-1 mt-5">
                 {inStock ? "In stock" : "Sold out"}

@@ -161,7 +161,10 @@ const Tours2 = ({
 
                   <p className="productCard__meta">{item?.location}</p>
 
-                  <CardFooter price={item.priceLabel || `฿${item.price}`} />
+                  {/* `item.price` is the THB figure toTourView already
+                      converted; `item.currency` is what it was quoted in. The
+                      canonical amount is the baht one. */}
+                  <CardFooter amount={item.price} from="THB" />
                 </div>
               </Link>
             </div>

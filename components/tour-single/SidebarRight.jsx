@@ -30,6 +30,8 @@
  * -------------------------------------------------------------------------- */
 
 import BookNowButton from "@/components/booking/BookNowButton";
+import CurrencyTag from "@/components/common/CurrencyTag";
+import Price from "@/components/common/Price";
 import { site } from "@/data/catalog";
 
 const SidebarRight = ({ tour }) => {
@@ -39,8 +41,10 @@ const SidebarRight = ({ tour }) => {
         <div className="bookingBar__price">
           <span className="text-14 text-light-1">From</span>
           <span className="text-24 fw-600 text-dark-1">
-            {tour?.displayPrice}
+            <Price amount={tour?.price} from="THB" />
           </span>
+          {/* Beside the number that prompts the question, not in the footer. */}
+          <CurrencyTag />
         </div>
 
         {tour?.duration && (

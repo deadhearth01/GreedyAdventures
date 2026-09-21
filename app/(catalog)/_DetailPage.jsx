@@ -42,6 +42,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import CallToActions from "@/components/common/CallToActions";
 import TourGallery from "@/components/tour-single/TourGallery";
 import SidebarRight from "@/components/tour-single/SidebarRight";
+import Price from "@/components/common/Price";
 import FactGrid from "@/components/tour-single/FactGrid";
 import SectionNav from "@/components/tour-single/SectionNav";
 import Overview from "@/components/tour-single/Overview";
@@ -242,7 +243,7 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
                   </div>
                   {departure.price && (
                     <div className="text-15 fw-500 mt-5">
-                      {formatPrice(departure.price, tour.currency)}
+                      <Price amount={departure.price} from={tour.currency} />
                     </div>
                   )}
                 </div>

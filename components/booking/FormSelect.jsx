@@ -37,6 +37,9 @@ const FormSelect = ({
   invalid,
   describedBy,
   ariaLabel,
+  /* The footer's currency control is the same listbox on a dark background at
+     a smaller size — a modifier, not a second component. */
+  className = "",
 }) => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -155,7 +158,7 @@ const FormSelect = ({
   };
 
   return (
-    <div className={`formSelect${open ? " is-open" : ""}`} ref={root}>
+    <div className={`formSelect ${className}${open ? " is-open" : ""}`} ref={root}>
       <button
         ref={trigger}
         type="button"

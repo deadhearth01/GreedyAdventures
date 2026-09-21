@@ -12,11 +12,27 @@
  * aligned with everything above it, pinned to the bottom of the card.
  * -------------------------------------------------------------------------- */
 
-const CardFooter = ({ price, prefix = "From", suffix }) => (
+import Price from "@/components/common/Price";
+import { DISPLAY_CURRENCY } from "@/lib/currency";
+
+/**
+ * @param {number} props.amount  the figure as stored
+ * @param {string} props.from    the currency it is stored in
+ * @param {string} props.price   a pre-formatted string, for the template's own
+ *                               demo routes which have no catalogue row behind
+ *                               them. Ignored when `amount` is given.
+ */
+const CardFooter = ({ amount, from = DISPLAY_CURRENCY, price, prefix = "From", suffix }) => (
   <div className="productCard__footer">
     <div className="productCard__price">
       {prefix && <span className="productCard__priceLabel">{prefix}</span>}
-      <span className="productCard__priceValue">{price}</span>
+      <span className="productCard__priceValue">
+        {amount === undefined || amount === null ? (
+          price
+        ) : (
+          <Price amount={amount} from={from} />
+        )}
+      </span>
       {suffix && <span className="productCard__priceLabel">{suffix}</span>}
     </div>
   </div>

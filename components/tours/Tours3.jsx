@@ -168,7 +168,8 @@ const Tours3 = ({ items }) => {
                   <p className="productCard__meta">{item?.location}</p>
 
                   <CardFooter
-                    price={item.priceLabel || `฿${item.price}`}
+                    amount={item.price}
+                    from="THB"
                   />
                 </div>
               </Link>

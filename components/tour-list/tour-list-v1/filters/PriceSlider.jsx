@@ -2,7 +2,8 @@
 
 import Slider from "rc-slider";
 import { useTourFilters } from "../FilterContext";
-import { formatPrice, DISPLAY_CURRENCY } from "@/data/catalog/_helpers";
+import { useCurrency } from "@/components/common/CurrencyProvider";
+import { DISPLAY_CURRENCY, priceIn } from "@/lib/currency";
 
 /* Was `n.toLocaleString()` with no locale, which uses whichever one the
    visitor's browser reports. On an en-IN browser that groups digits the Indian
@@ -12,16 +13,22 @@ import { formatPrice, DISPLAY_CURRENCY } from "@/data/catalog/_helpers";
 
    formatPrice pins the locale and is what every other price on the site uses,
    so the slider now reads the same as the cards it filters. */
-const money = (n) => formatPrice(n, DISPLAY_CURRENCY);
+/* THE SLIDER STILL FILTERS IN BAHT. Only the labels follow the reader's
+   currency — the values behind the handles are the canonical THB figures the
+   catalogue stores and the filter compares, so switching currency changes what
+   the range says and not which products it matches. */
 
 const PriceSlider = () => {
   const { price, setPrice, priceBounds } = useTourFilters();
+  const { currency, rates } = useCurrency();
+  const money = (n) => priceIn(n, DISPLAY_CURRENCY, currency, rates);
+
   return (
     <div className="js-price-rangeSlider">
       <div className="text-14 fw-500"></div>
 
       <div className="d-flex justify-between mb-20">
-        <div className="text-15 text-dark-1">
+        <div className="text-15 text-dark-1" suppressHydrationWarning>
           <span className="js-lower mx-1">{money(price[0])}</span>-
           <span className="js-upper mx-1">{money(price[1])}</span>
         </div>
