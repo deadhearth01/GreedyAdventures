@@ -12,7 +12,7 @@
  * never appears on a touch screen, which is most of the traffic here.
  * -------------------------------------------------------------------------- */
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 import { useCurrency } from "@/components/common/CurrencyProvider";
 import { DISPLAY_CURRENCY } from "@/lib/currency";
@@ -20,8 +20,37 @@ import { DISPLAY_CURRENCY } from "@/lib/currency";
 const CurrencyNote = () => {
   const { currency } = useCurrency();
   const [open, setOpen] = useState(false);
+  const [shift, setShift] = useState(0);
   const root = useRef(null);
+  const bubble = useRef(null);
   const uid = useId();
+
+  /* NUDGED BACK ON SCREEN, MEASURED RATHER THAN GUESSED.
+     No CSS anchor wins both edges: centred on the button it hung 59px off the
+     right of a desktop footer, and anchored right it hung 150px off the left
+     of a 390px phone — both measured. So it is anchored right and then shifted
+     by however much it actually overflows, which is the only version that is
+     correct at every width and for every position on the page.
+
+     useLayoutEffect because this reads a box and writes a transform from it;
+     doing that after paint is one frame of the bubble in the wrong place. */
+  useLayoutEffect(() => {
+    if (!open) {
+      setShift(0);
+      return;
+    }
+    const el = bubble.current;
+    if (!el) return;
+
+    const box = el.getBoundingClientRect();
+    const margin = 16;
+    let next = 0;
+    if (box.left < margin) next = margin - box.left;
+    else if (box.right > window.innerWidth - margin)
+      next = window.innerWidth - margin - box.right;
+
+    setShift((current) => (Math.abs(current - next) < 0.5 ? current : next));
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -55,7 +84,13 @@ const CurrencyNote = () => {
       </button>
 
       {open && (
-        <span className="currencyNote__bubble" id={uid} role="status">
+        <span
+          className="currencyNote__bubble"
+          id={uid}
+          role="status"
+          ref={bubble}
+          style={shift ? { transform: `translateX(${shift}px)` } : undefined}
+        >
           {converted ? (
             <>
               Converted from {DISPLAY_CURRENCY} at today&rsquo;s reference rate,

@@ -26,7 +26,11 @@ import { DISPLAY_CURRENCY, fetchLiveRates, isSupported } from "@/lib/currency";
 
 const CHOICE_KEY = "ga:currency";
 const RATES_KEY = "ga:rates";
-const MAX_AGE_MS = 12 * 60 * 60 * 1000;
+/* Thirty minutes. The primary source is a live mid-market feed, so a
+   twelve-hour cache would have defeated the point of using it — but refetching
+   on every page view would be a request per navigation for a number that moves
+   in the fourth decimal place. */
+const MAX_AGE_MS = 30 * 60 * 1000;
 
 const CurrencyContext = createContext(null);
 
@@ -67,12 +71,12 @@ export function CurrencyProvider({ children }) {
     const controller = new AbortController();
     fetchLiveRates(controller.signal)
       .then((live) => {
-        if (!live) return;
-        setRates(live);
+        if (!live?.rates) return;
+        setRates(live.rates);
         try {
           window.localStorage.setItem(
             RATES_KEY,
-            JSON.stringify({ at: Date.now(), rates: live })
+            JSON.stringify({ at: Date.now(), rates: live.rates, source: live.source })
           );
         } catch {}
       })

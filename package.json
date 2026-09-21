@@ -11,7 +11,8 @@
     "db:generate": "node scripts/db-generate.mjs",
     "db:build": "node --import ./scripts/_register.mjs scripts/db-build.mjs",
     "db:verify": "node --import ./scripts/_register.mjs scripts/db-verify.mjs",
-    "rates:update": "node scripts/fetch-rates.mjs"
+    "rates:update": "node scripts/fetch-rates.mjs",
+    "dialcodes:update": "node scripts/build-dial-codes.mjs"
   },
   "dependencies": {
     "@faker-js/faker": "^9.8.0",

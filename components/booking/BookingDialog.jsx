@@ -254,11 +254,17 @@ const BookingDialog = ({ tour, open, onClose }) => {
                       onChange={(code) =>
                         setRequest((current) => ({ ...current, dialCode: code }))
                       }
+                      /* `short` is what the 124px trigger shows — the flag
+                         and the code. `label` adds the country name, which
+                         only the open list has room for. */
                       options={DIAL_CODES.map((entry) => ({
                         value: entry.code,
                         label: entry.label,
+                        short: entry.short,
                       }))}
                       ariaLabel="Country dialling code"
+                      searchable
+                      searchPlaceholder="Search country or code"
                     />
                     <input
                       type="tel"

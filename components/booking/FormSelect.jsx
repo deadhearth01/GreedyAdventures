@@ -27,7 +27,7 @@
  * for any field in the lower half of the form.
  * -------------------------------------------------------------------------- */
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 const FormSelect = ({
   value,
@@ -40,19 +40,42 @@ const FormSelect = ({
   /* The footer's currency control is the same listbox on a dark background at
      a smaller size — a modifier, not a second component. */
   className = "",
+  /* A filter box above the list. Worth it past a couple of dozen options: the
+     dial-code list is 248 long, and scrolling to Zimbabwe is not a control. */
+  searchable = false,
+  searchPlaceholder = "Search",
 }) => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [dropUp, setDropUp] = useState(false);
 
+  const [query, setQuery] = useState("");
+
   const root = useRef(null);
   const trigger = useRef(null);
   const list = useRef(null);
+  const search = useRef(null);
   const typed = useRef({ text: "", at: 0 });
   const uid = useId();
 
+  /* Matched on `label` and on `value`, and anywhere in the string rather than
+     at the start — a dial-code label begins with a flag emoji, so a
+     startsWith match could never find "germany", and nobody searching a phone
+     prefix types the leading "+". */
+  const visible = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return options;
+    return options.filter((option) =>
+      `${option.label} ${option.value}`.toLowerCase().includes(needle)
+    );
+  }, [options, query]);
+
   const chosen = options.findIndex((option) => option.value === value);
-  const label = chosen >= 0 ? options[chosen].label : placeholder;
+  /* `short` is what the closed control shows when the full label would not
+     fit — a dial code entry reads "🇮🇳  +91  India" in the list and "🇮🇳 +91"
+     in the 116px trigger. Options without one just use their label. */
+  const label =
+    chosen >= 0 ? options[chosen].short || options[chosen].label : placeholder;
 
   /* Room below the trigger decides which way the list goes. Measured at the
      moment of opening rather than on every scroll — the panel can move under
@@ -64,6 +87,7 @@ const FormSelect = ({
       const needed = Math.min(options.length * 44 + 16, 280);
       setDropUp(window.innerHeight - box.bottom < needed && box.top > needed);
     }
+    setQuery("");
     setActive(chosen >= 0 ? chosen : 0);
     setOpen(true);
   };
@@ -74,7 +98,7 @@ const FormSelect = ({
   };
 
   const pick = (index) => {
-    const option = options[index];
+    const option = visible[index];
     if (!option) return;
     onChange(option.value);
     close();
@@ -90,10 +114,20 @@ const FormSelect = ({
     return () => document.removeEventListener("mousedown", onDown);
   }, [open]);
 
+  useEffect(() => {
+    if (open && searchable) search.current?.focus();
+  }, [open, searchable]);
+
+  /* Filtering shortens the list under the cursor, so the highlight has to come
+     back into range or Enter picks nothing. */
+  useEffect(() => {
+    setActive((current) => (current >= visible.length ? 0 : current));
+  }, [visible.length]);
+
   // Keep the active option in view when the arrows walk past the edge.
   useEffect(() => {
     if (!open || active < 0) return;
-    list.current?.children[active]?.scrollIntoView({ block: "nearest" });
+    list.current?.querySelectorAll("li")[active]?.scrollIntoView({ block: "nearest" });
   }, [open, active]);
 
   const onKeyDown = (event) => {
@@ -124,7 +158,7 @@ const FormSelect = ({
     }
     if (key === "ArrowDown") {
       event.preventDefault();
-      setActive((i) => Math.min(options.length - 1, i + 1));
+      setActive((i) => Math.min(visible.length - 1, i + 1));
       return;
     }
     if (key === "ArrowUp") {
@@ -139,18 +173,20 @@ const FormSelect = ({
     }
     if (key === "End") {
       event.preventDefault();
-      setActive(options.length - 1);
+      setActive(visible.length - 1);
       return;
     }
 
-    /* Type-ahead. Keystrokes within a second of each other build a string, so
-       "fe" reaches Female rather than stopping at whatever F matched first. */
+    /* Type-ahead, for the short lists that have no search box. Keystrokes
+       within a second of each other build a string, so "fe" reaches Female
+       rather than stopping at whatever F matched first. */
+    if (searchable) return;
     if (key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
       const now = Date.now();
       typed.current.text = now - typed.current.at > 1000 ? key : typed.current.text + key;
       typed.current.at = now;
       const needle = typed.current.text.toLowerCase();
-      const found = options.findIndex((option) =>
+      const found = visible.findIndex((option) =>
         option.label.toLowerCase().startsWith(needle)
       );
       if (found >= 0) setActive(found);
@@ -179,34 +215,51 @@ const FormSelect = ({
       </button>
 
       {open && (
-        <ul
+        <div
           ref={list}
-          id={`${uid}-list`}
-          role="listbox"
-          className={`formSelect__list${dropUp ? " formSelect__list--up" : ""}`}
-          tabIndex={-1}
+          className={`formSelect__panel${dropUp ? " formSelect__panel--up" : ""}`}
         >
-          {options.map((option, i) => (
-            <li
-              key={option.value}
-              id={`${uid}-option-${i}`}
-              role="option"
-              aria-selected={option.value === value}
-              className={`formSelect__option${i === active ? " is-active" : ""}${
-                option.value === value ? " is-chosen" : ""
-              }`}
-              /* mousedown, not click: the document listener above closes on
-                 mousedown, and a click handler would never fire. */
-              onMouseDown={(event) => {
-                event.preventDefault();
-                pick(i);
-              }}
-              onMouseEnter={() => setActive(i)}
-            >
-              {option.label}
-            </li>
-          ))}
-        </ul>
+          {searchable && (
+            <input
+              ref={search}
+              type="text"
+              className="formSelect__search"
+              placeholder={searchPlaceholder}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={onKeyDown}
+              aria-label={searchPlaceholder}
+              aria-controls={`${uid}-list`}
+              aria-activedescendant={active >= 0 ? `${uid}-option-${active}` : undefined}
+            />
+          )}
+
+          <ul id={`${uid}-list`} role="listbox" className="formSelect__list" tabIndex={-1}>
+            {visible.length === 0 && (
+              <li className="formSelect__empty">No match</li>
+            )}
+            {visible.map((option, i) => (
+              <li
+                key={option.value}
+                id={`${uid}-option-${i}`}
+                role="option"
+                aria-selected={option.value === value}
+                className={`formSelect__option${i === active ? " is-active" : ""}${
+                  option.value === value ? " is-chosen" : ""
+                }`}
+                /* mousedown, not click: the document listener above closes on
+                   mousedown, and a click handler would never fire. */
+                onMouseDown={(event) => {
+                  event.preventDefault();
+                  pick(i);
+                }}
+                onMouseEnter={() => setActive(i)}
+              >
+                {option.label}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   );

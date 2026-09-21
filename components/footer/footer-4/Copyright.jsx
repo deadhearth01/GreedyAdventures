@@ -2,13 +2,17 @@
  * The footer bar. Copyright holder, legal links and the language / currency
  * labels all come from data/catalog/site.js.
  *
- * The language and currency buttons are labels, not controls — there is no
- * translation or currency conversion in this build — so they are rendered as
- * plain text rather than as buttons that do nothing when clicked.
+ * The language label is still a label: there is no translation in this build,
+ * so it is plain text rather than a button that does nothing.
+ *
+ * The currency one is real now. It used to sit here as a static "$ THB" beside
+ * it, which is exactly where somebody looks for it — so rather than add a
+ * second control somewhere else in the footer, the label became the switch.
  * -------------------------------------------------------------------------- */
 
 import Link from "next/link";
 
+import CurrencyTag from "@/components/common/CurrencyTag";
 import { site } from "@/data/catalog";
 import { headerActions } from "@/data/catalog/navigation";
 
@@ -45,7 +49,7 @@ const Copyright = () => (
         )}
         <span className="d-flex items-center text-14 fw-500 text-white">
           <i className="icon-usd text-16 mr-10" />
-          {site.display.currency_label}
+          <CurrencyTag className="formSelect--onDark" />
         </span>
       </div>
     </div>

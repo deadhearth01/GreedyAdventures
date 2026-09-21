@@ -7,7 +7,11 @@
  * ========================================================================== */
 
 .bookingDialog {
-  width: min(760px, calc(100vw - 32px));
+  /* 760 was tight once the fields went two-up and the country list needed room
+     for a flag, a dialling code and a name on one line. 900 gives each column
+     about 400px, which is where a date picker and a "Hotel / pickup location"
+     stop feeling cramped, and still leaves margin on a 1280px laptop. */
+  width: min(900px, calc(100vw - 32px));
   max-height: min(88svh, 900px);
   padding: 0;
   border: 0;
@@ -486,17 +490,21 @@
     transform: rotate(-135deg);
   }
 
-  &__list {
+  /* The positioned box. Holds the optional search field and the scrolling
+     list, so the field stays put while the options move under it. */
+  &__panel {
     position: absolute;
-    z-index: 5;
+    /* ABOVE THE STICKY SECTION NAV.
+       At 5 it lost to `.sectionNav`, which is sticky at z-index 20 in the same
+       stacking context — the nav painted straight across the middle of an open
+       list and two of the five currencies vanished behind it. 30 clears the
+       nav and stays well under the header's 1000, which should still cover a
+       dropdown in page content. */
+    z-index: 30;
     top: calc(100% + 6px);
     right: 0;
     left: 0;
-    max-height: 264px;
-    margin: 0;
     padding: 6px;
-    overflow-y: auto;
-    list-style: none;
     border: 1px solid var(--color-border);
     border-radius: var(--r-sm);
     background: var(--color-white);
@@ -506,6 +514,42 @@
       top: auto;
       bottom: calc(100% + 6px);
     }
+  }
+
+  &__search {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 6px;
+    padding: 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--r-xs);
+    background: var(--color-white);
+    color: var(--color-dark-1);
+    font-family: var(--font-body);
+    font-size: 14px;
+
+    &::placeholder {
+      color: color-opac(dark-1, 0.45);
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: var(--color-blue-1);
+    }
+  }
+
+  &__list {
+    max-height: 246px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  &__empty {
+    padding: 14px 12px;
+    font-size: 14px;
+    color: color-opac(dark-1, 0.6);
   }
 
   &__option {
@@ -530,7 +574,7 @@
 /* The dialling code keeps its shared border with the number beside it. */
 .bookingForm__phone .formSelect {
   flex-shrink: 0;
-  width: 116px;
+  width: 124px;
 
   .formSelect__trigger {
     border-radius: var(--r-sm) 0 0 var(--r-sm);
@@ -538,11 +582,21 @@
     background: color-opac(dark-1, 0.03);
   }
 
-  /* Wide enough to show the flag and the code without wrapping, and aligned
-     to the field's left edge rather than stretched to the trigger's 116px. */
-  .formSelect__list {
+  /* The list holds every country now, so it needs room for a flag, a dialling
+     code and a name on one line — and a taller scroll box, because a 264px
+     window over 248 rows is a lot of scrolling to reach Zimbabwe. Type-ahead
+     is the real answer to that; see FormSelect. */
+  .formSelect__panel {
     right: auto;
-    min-width: 168px;
+    min-width: 300px;
+  }
+
+  .formSelect__list {
+    max-height: 300px;
+  }
+
+  .formSelect__option {
+    white-space: nowrap;
   }
 }
 
@@ -613,10 +667,10 @@
     border-width: 1.5px;
   }
 
-  .formSelect__list {
+  .formSelect__panel {
     right: auto;
     left: 0;
-    min-width: 96px;
+    min-width: 116px;
   }
 
   .formSelect__option {
@@ -626,60 +680,31 @@
   }
 }
 
-/* -----------------------------------------------------------------------------
- * IN THE FOOTER
- * On the brand blue, so the surfaces invert.
- * -------------------------------------------------------------------------- */
-.currencySwitcher {
-  &__label {
-    display: block;
-    margin-bottom: 10px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: color-opac(white, 0.7);
-  }
-
-  &__control {
-    max-width: 240px;
-  }
-
-  &__note {
-    max-width: 260px;
-    margin: 10px 0 0;
-    font-size: 12px;
-    line-height: 1.5;
-    color: color-opac(white, 0.66);
-  }
-}
-
 .formSelect--onDark {
   .formSelect__trigger {
-    height: 44px;
-    border-color: color-opac(white, 0.28);
-    background: color-opac(white, 0.08);
+    background: color-opac(white, 0.14);
     color: var(--color-white);
-    font-size: 14px;
 
     &:hover {
-      border-color: color-opac(white, 0.5);
+      background: color-opac(white, 0.24);
+      color: var(--color-white);
     }
 
     &:focus-visible {
-      border-color: var(--color-white);
-      box-shadow: 0 0 0 3px color-opac(white, 0.2);
+      box-shadow: 0 0 0 3px color-opac(white, 0.25);
     }
   }
 
   .formSelect__caret {
-    border-color: color-opac(white, 0.75);
+    border-color: color-opac(white, 0.8);
   }
 
-  /* The menu itself stays light. A dark panel on a dark footer loses its edge,
-     and this is the same list the booking form shows. */
-  .formSelect__list {
-    min-width: 240px;
+  /* The menu itself stays light — a dark panel on a dark footer loses its
+     edge, and this is the same list the rest of the site shows. It opens
+     upward here because the footer is the bottom of the page. */
+  .formSelect__panel {
+    right: 0;
+    left: auto;
   }
 }
 
@@ -729,12 +754,18 @@
   /* Anchored to the button and clamped to the viewport on a phone, where a
      260px bubble hanging off a control near the right edge would otherwise
      run off the screen. */
+  /* ANCHORED TO ITS RIGHT EDGE, NOT CENTRED.
+     Centred on the button it hung 59px off the right of a 1440px window in
+     the footer, and 37px off the LEFT of a 390px phone — measured, both. The
+     control is never near the left edge of the page, so growing leftwards from
+     the button is the one anchor that is safe at every width. */
   &__bubble {
     position: absolute;
-    z-index: 6;
+    /* Same reasoning as the listbox above. */
+    z-index: 30;
     bottom: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%);
+    right: -6px;
+    left: auto;
     width: max-content;
     max-width: min(280px, calc(100vw - 32px));
     padding: 10px 12px;

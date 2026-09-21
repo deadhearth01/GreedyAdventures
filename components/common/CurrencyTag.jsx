@@ -31,9 +31,11 @@ const CurrencyTag = ({ className = "" }) => {
         onChange={setCurrency}
         /* Just the code here. The footer control spells the names out; beside
            a price there is no room and no need. */
+        /* "฿ THB" rather than "THB" — the symbol is what the reader is
+           actually choosing between, and it is what the price will carry. */
         options={CURRENCIES.map((entry) => ({
           value: entry.code,
-          label: entry.code,
+          label: entry.label,
         }))}
         ariaLabel="Change display currency"
         className={`formSelect--tag ${className}`}
