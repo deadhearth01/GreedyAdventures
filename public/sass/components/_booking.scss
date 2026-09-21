@@ -300,32 +300,35 @@
     }
   }
 
-  /* A bar, not a slab. This was a full-width button with the note centred
-     under it, which at 760px wide is a 700px-long blue rectangle — it read as
-     a page footer that had fallen into the dialog. Note on the left, button at
-     its natural width on the right, which is where a dialog's confirm goes.
-     The shadow is what separates it from the form scrolling underneath. */
+  /* THE END OF THE FORM, NOT A BAR PINNED OVER IT.
+     It was sticky, which pinned a 50px white strip across the bottom of the
+     dialog for the whole time the form was open: it cut the field you were
+     filling in half, and the button sat in a band too short to give it any
+     room. A booking form is a thing you complete and then submit — the submit
+     belongs after the last question, and it arrives when you get there.
+
+     Centred under a hairline rule, at the button's own width rather than
+     stretched across 700px. */
   &__foot {
-    position: sticky;
-    bottom: calc(clamp(20px, 3vw, 32px) * -1);
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin: 28px calc(clamp(20px, 3vw, 32px) * -1) calc(clamp(20px, 3vw, 32px) * -1);
-    padding: 16px clamp(20px, 3vw, 32px);
-    background: var(--color-white);
+    gap: 14px;
+    margin-top: 32px;
+    padding-top: 28px;
     border-top: 1px solid var(--color-border);
-    box-shadow: 0 -10px 24px color-opac(dark-1, 0.06);
+    text-align: center;
   }
 
   &__foot &__note {
     margin: 0;
-    text-align: left;
   }
 
   &__submit {
-    flex-shrink: 0;
+    /* Wide enough that "Submit booking request" is not the only thing setting
+       the size — the India label is six characters shorter and the two should
+       not be visibly different buttons. */
+    min-width: 280px;
   }
 }
 
@@ -559,17 +562,11 @@
   }
 
   .bookingForm__foot {
-    flex-direction: column-reverse;
     align-items: stretch;
-    gap: 10px;
-    text-align: center;
-  }
-
-  .bookingForm__foot .bookingForm__note {
-    text-align: center;
   }
 
   .bookingForm__submit {
     width: 100%;
+    min-width: 0;
   }
 }

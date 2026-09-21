@@ -461,15 +461,21 @@ const BookingDialog = ({ tour, open, onClose }) => {
             )}
 
             <footer className="bookingForm__foot">
-              <p className="bookingForm__note">
-                Our team will confirm availability with you on WhatsApp.
-              </p>
               <button
                 type="submit"
-                className="button h-55 px-40 -dark-1 bg-blue-1 text-white bookingForm__submit"
+                /* h-60, not h-55. The height utilities are generated from a
+                   fixed list in _spacing.scss — 0,4,5,10,15,20,24,28,30,35,40,
+                   45,50,60,70,80,90,120 — and 55 is not in it, so `h-55`
+                   matched no rule and the button was 20px tall: the text and
+                   nothing else. That is what made it look like a thin pill.
+                   60 is what the site's other primary CTAs use. */
+                className="button h-60 px-40 -dark-1 bg-blue-1 text-white bookingForm__submit"
               >
                 {copy.submit}
               </button>
+              <p className="bookingForm__note">
+                Our team will confirm availability with you on WhatsApp.
+              </p>
             </footer>
           </form>
         )}
