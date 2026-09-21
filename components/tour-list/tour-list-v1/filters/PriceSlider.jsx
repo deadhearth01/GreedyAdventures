@@ -34,7 +34,7 @@ const PriceSlider = () => {
         </div>
       </div>
 
-      <div className="px-5">
+      <div className="priceSlider__track">
         <Slider
           min={priceBounds[0]}
           max={priceBounds[1]}

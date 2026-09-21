@@ -270,3 +270,25 @@ $slide-duration: 1.0s;
     animation: none !important;
   }
 }
+
+/* The reel dialog on /about. Same Modal opening as the booking dialog — it was
+   the one remaining surface on the site that appeared with no motion at all,
+   measured at opacity 1 and `animation: none` the instant it opened.
+
+   The dialog element itself is the panel here, unlike the booking one which
+   has an inner panel, so the animation goes on the element and not a child. */
+.reelDialog[open] {
+  --surface-scale: 0.96;
+  animation: t-surface-in var(--dur-fast) var(--ease-out) both;
+}
+
+.reelDialog[open]::backdrop {
+  animation: t-backdrop-in var(--dur-fast) var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reelDialog[open],
+  .reelDialog[open]::backdrop {
+    animation: none !important;
+  }
+}

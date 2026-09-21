@@ -6,7 +6,12 @@
     position: relative;
 
     .icon {
-      transition: all 0.2s ease-out;
+      /* Named properties on tokens, not `all 0.2s`. `all` transitions every
+         animatable property including layout ones, so the browser cannot
+         skip work it does not need to do; and a literal 0.2s is the one
+         duration on this file that the motion scale does not own. */
+      transition: transform var(--dur-fast) var(--ease-out),
+        opacity var(--dur-fast) var(--ease-out);
 
       &:nth-child(1) {
         position: absolute;
@@ -37,7 +42,7 @@
   &__content {
     overflow: hidden;
     max-height: 0;
-    transition: max-height 0.2s ease-out;
+    transition: max-height var(--dur-fast) var(--ease-out);
   }
 
   &__content__inner {
@@ -60,7 +65,7 @@
 
   &__button {
     cursor: pointer;
-    transition: 0.4s;
+    transition: color var(--dur-base) var(--ease-out);
 
     button {
       color: var(--text-dark-1);
@@ -68,18 +73,21 @@
   }
 
   &__icon {
-    transition: all 0.2s ease-out;
+    transition: transform var(--dur-fast) var(--ease-out),
+        opacity var(--dur-fast) var(--ease-out);
 
     > *:nth-child(1) {
       position: absolute;
-      transition: all 0.2s ease-out;
+      transition: transform var(--dur-fast) var(--ease-out),
+        opacity var(--dur-fast) var(--ease-out);
     }
 
     > *:nth-child(2) {
       position: relative;
       transform: rotate(-90deg);
       opacity: 0;
-      transition: all 0.2s ease-out;
+      transition: transform var(--dur-fast) var(--ease-out),
+        opacity var(--dur-fast) var(--ease-out);
     }
   }
 
@@ -101,7 +109,8 @@
 
 .accordion.-map .accordion {
   &__icon {
-    transition: all 0.2s ease-out;
+    transition: transform var(--dur-fast) var(--ease-out),
+        opacity var(--dur-fast) var(--ease-out);
   }
 
   &__item.is-active .accordion__icon {
@@ -127,7 +136,7 @@
 
   &__button {
     cursor: pointer;
-    transition: 0.4s;
+    transition: color var(--dur-base) var(--ease-out);
 
     button {
       color: var(--text-dark-1);
@@ -135,18 +144,21 @@
   }
 
   &__icon {
-    transition: all 0.2s ease-out;
+    transition: transform var(--dur-fast) var(--ease-out),
+        opacity var(--dur-fast) var(--ease-out);
 
     > *:nth-child(1) {
       position: absolute;
-      transition: all 0.2s ease-out;
+      transition: transform var(--dur-fast) var(--ease-out),
+        opacity var(--dur-fast) var(--ease-out);
     }
 
     > *:nth-child(2) {
       position: relative;
       transform: rotate(-90deg);
       opacity: 0;
-      transition: all 0.2s ease-out;
+      transition: transform var(--dur-fast) var(--ease-out),
+        opacity var(--dur-fast) var(--ease-out);
     }
   }
 

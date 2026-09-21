@@ -709,3 +709,17 @@
     transition: none !important;
   }
 }
+
+/* THE PRICE SLIDER'S HANDLES OVERHANG ITS TRACK, BY DESIGN.
+   rc-slider centres a 16px handle on each end of the rail, so 8px of each one
+   sits outside the rail's box. The markup gave it `px-5` — five pixels — which
+   was invisible until the filter groups became accordions: the grid-rows
+   technique needs `overflow: hidden` on the inner element, and that started
+   clipping the three pixels that had always been hanging over.
+
+   Eight pixels is exactly the overhang, so nothing is cut and the rail still
+   spans the full width of the group. Fixing the padding rather than lifting
+   the overflow, because the overflow is what makes the collapse work. */
+.priceSlider__track {
+  padding-inline: 8px;
+}
