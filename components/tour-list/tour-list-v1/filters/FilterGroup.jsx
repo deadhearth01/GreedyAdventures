@@ -19,6 +19,14 @@
  * shape at the same optical weight, so swapping them made the arrow jump size
  * as it turned. A rotation also animates, which is what tells you the two
  * states are the same control.
+ *
+ * IT GROWS AND SHRINKS RATHER THAN SNAPPING. The body used to be `hidden`,
+ * which is instant: the sidebar below it jumped by a few hundred pixels and
+ * you had to re-find your place. This is the Accordion expand from
+ * transitions.dev — `grid-template-rows: 0fr → 1fr` on a wrapper whose inner
+ * element clips its overflow. No JavaScript height measurement, so it is
+ * correct whatever the group contains and does not need re-measuring when a
+ * "show all 19 categories" link doubles the list.
  * -------------------------------------------------------------------------- */
 
 import { useId, useState } from "react";
@@ -28,12 +36,12 @@ const FilterGroup = ({ title, children, defaultOpen = true, className = "" }) =>
   /* useId, not a slug of the title. The sidebar is rendered twice on every
      listing page — once in the sticky desktop column and once inside the
      offcanvas panel a phone slides up — so a title-derived id would put two
-     elements with id="filterGroup-other" on the page, and `aria-controls` would
-     resolve to whichever came first for both of them. */
+     elements with id="filterGroup-other" on the page, and `aria-controls`
+     would resolve to whichever came first for both of them. */
   const bodyId = useId();
 
   return (
-    <div className={`sidebar__item filterGroup ${className}`}>
+    <div className={`sidebar__item filterGroup ${className}`} data-open={open}>
       <h5 className="filterGroup__heading">
         <button
           type="button"
@@ -50,11 +58,14 @@ const FilterGroup = ({ title, children, defaultOpen = true, className = "" }) =>
         </button>
       </h5>
 
-      {/* `hidden` rather than unmounting: a group you closed and reopened would
+      {/* Always rendered, never `hidden`: a group you closed and reopened would
           otherwise lose the state of anything inside it — CollapsibleList's own
-          "show all 19 categories" being the obvious one. */}
-      <div id={bodyId} className="filterGroup__body" hidden={!open}>
-        {children}
+          "show all 19 categories" being the obvious one — and a collapsed
+          height cannot be animated from `display: none`.
+          `inert` is what keeps a closed group out of the tab order and away
+          from a screen reader now that it is still in the layout. */}
+      <div id={bodyId} className="filterGroup__body" inert={!open || undefined}>
+        <div className="filterGroup__bodyInner">{children}</div>
       </div>
     </div>
   );

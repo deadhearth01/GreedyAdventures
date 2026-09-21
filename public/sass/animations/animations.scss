@@ -180,3 +180,93 @@ $slide-duration: 1.0s;
     animation: none !important;
   }
 }
+
+/* =============================================================================
+ * OPENINGS  —  transitions.dev, mapped onto this site's tokens
+ * =============================================================================
+ * Modal, Menu dropdown and Accordion, from the transitions.dev catalogue.
+ *
+ * The recipes ship their own scale — --modal-open-dur: 250ms, --dropdown-ease:
+ * cubic-bezier(0.22, 1, 0.36, 1) and so on. None of that is imported. This
+ * project already has a motion scale in abstracts/_variables.scss, and the
+ * note there already says what the recipes independently arrived at: "A
+ * dropdown opens in --dur-fast and closes in --dur-quick." Two scales saying
+ * the same thing in different numbers is how a site ends up with 200ms and
+ * 250ms openings side by side and nobody able to say which is correct.
+ *
+ * So these read our tokens. --ease-out is cubic-bezier(0.16, 1, 0.3, 1)
+ * against the recipes' (0.22, 1, 0.36, 1) — the same shape, ours slightly
+ * firmer.
+ *
+ * OPEN ANIMATES, CLOSE DOES NOT. Each of these surfaces unmounts on close, so
+ * animating the exit would mean holding it mounted through the transition and
+ * every consumer learning a closing state. The variables note already argues
+ * the other half: "Never bounce a close, and never delay one." A surface you
+ * have dismissed should go.
+ * ========================================================================== */
+
+@keyframes t-surface-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--surface-scale, 0.97));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* The booking dialog. Scales from the centre — it belongs to the page rather
+   than to the button that opened it. The backdrop fades on its own so the
+   page behind does not snap dark under a surface that is still arriving. */
+.bookingDialog[open] .bookingDialog__panel {
+  --surface-scale: 0.96;
+  animation: t-surface-in var(--dur-fast) var(--ease-out) both;
+}
+
+.bookingDialog[open]::backdrop {
+  animation: t-backdrop-in var(--dur-fast) var(--ease-out) both;
+}
+
+@keyframes t-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The listbox. Grows from the edge it is anchored to rather than from its
+   middle, so it reads as coming out of the control. */
+.formSelect__panel {
+  --surface-scale: 0.97;
+  transform-origin: top center;
+  animation: t-surface-in var(--dur-fast) var(--ease-out) both;
+}
+
+.formSelect__panel--up {
+  transform-origin: bottom center;
+}
+
+/* The info bubble beside a price.
+
+   FADE ONLY, NO SCALE. This one carries an inline `translateX` that nudges it
+   back inside the viewport (see CurrencyNote), and `transform` is one
+   property — a scale keyframe would win while it ran and then, with `both`,
+   keep `scale(1)` and throw the clamp away for good. The bubble would settle
+   hanging off the edge it was measured back from. A fade is enough at this
+   size anyway. */
+.currencyNote__bubble {
+  animation: t-fade-in var(--dur-quick) var(--ease-out) both;
+}
+
+@keyframes t-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookingDialog[open] .bookingDialog__panel,
+  .bookingDialog[open]::backdrop,
+  .formSelect__panel,
+  .currencyNote__bubble {
+    animation: none !important;
+  }
+}

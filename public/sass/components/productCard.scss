@@ -539,8 +539,20 @@
     transform: rotate(90deg);
   }
 
+  /* ACCORDION EXPAND — transitions.dev.
+     grid-template-rows 0fr to 1fr animates a height nobody has to measure,
+     so it stays correct when "show all 19 categories" doubles the list. The
+     inner element is what clips; the outer one is only the track. */
   &__body {
-    padding-bottom: 6px;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--dur-quick) var(--ease-out);
+  }
+
+  &__bodyInner {
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity var(--dur-quick) var(--ease-out);
   }
 
   /* The gutter the adventure marks sit in. Fixed width and centred, so four
@@ -672,3 +684,28 @@
  * marks in one visual language make the four adventures comparable at a glance.
  * Four photographs are four different scenes, and the eye reads the scenes.
  * -------------------------------------------------------------------------- */
+
+/* The open state of a filter group. Separate from the block above because the
+   attribute selector has to sit outside the `&` nesting that builds
+   `.filterGroup__body` from the parent. */
+.filterGroup[data-open="true"] {
+  .filterGroup__body {
+    grid-template-rows: 1fr;
+  }
+
+  .filterGroup__bodyInner {
+    opacity: 1;
+    /* Padding lives on the inner element rather than the track: padding on a
+       `grid-template-rows: 0fr` element does not collapse, so a closed group
+       would keep a few pixels of height and the rule under it would sit away
+       from the heading. */
+    padding-bottom: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filterGroup__body,
+  .filterGroup__bodyInner {
+    transition: none !important;
+  }
+}
