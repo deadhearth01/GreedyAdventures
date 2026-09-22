@@ -47,8 +47,11 @@ const Copyright = () => (
             {site.display.language_label}
           </span>
         )}
+        {/* The template had a dollar glyph in front of this. It was decoration
+            when the control was a static "USD" label; next to a switcher
+            reading "฿ THB" it is a second currency contradicting the first.
+            The trigger carries the symbol of whatever is actually selected. */}
         <span className="d-flex items-center text-14 fw-500 text-white">
-          <i className="icon-usd text-16 mr-10" />
           <CurrencyTag className="formSelect--onDark" />
         </span>
       </div>

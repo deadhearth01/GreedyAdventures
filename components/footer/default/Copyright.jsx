@@ -42,8 +42,9 @@ const Copyright = () => {
                   {site.display.language_label}
                 </span>
               )}
+              {/* No dollar glyph in front of the switcher — it contradicts
+                  whatever currency is actually selected. See footer-4. */}
               <span className="d-flex items-center text-14 fw-500 text-dark-1">
-                <i className="icon-usd text-16 mr-10" />
                 {site.display.currency_label}
               </span>
             </div>

@@ -781,3 +781,21 @@
     text-align: left;
   }
 }
+
+/* -----------------------------------------------------------------------------
+ * The footer currency menu opens the other way on a phone.
+ *
+ * `.formSelect--onDark` right-aligns its panel, which is right on a laptop:
+ * the switcher sits at the far right of the footer, 92% of the way across, and
+ * a left-aligned menu would hang past the container.
+ *
+ * The footer stacks below md and the switcher moves to the left margin. The
+ * right-aligned panel then opened leftwards from a trigger 37px from the edge
+ * and finished at -14px — a menu with its first character off the screen.
+ * -------------------------------------------------------------------------- */
+@include media-below(md) {
+  .formSelect--onDark .formSelect__panel {
+    right: auto;
+    left: 0;
+  }
+}
