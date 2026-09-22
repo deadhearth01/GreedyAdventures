@@ -12,7 +12,8 @@
     "db:build": "node --import ./scripts/_register.mjs scripts/db-build.mjs",
     "db:verify": "node --import ./scripts/_register.mjs scripts/db-verify.mjs",
     "rates:update": "node scripts/fetch-rates.mjs",
-    "dialcodes:update": "node scripts/build-dial-codes.mjs"
+    "dialcodes:update": "node scripts/build-dial-codes.mjs",
+    "images:upload": "node --env-file-if-exists=.env.local scripts/upload-imagekit.mjs"
   },
   "dependencies": {
     "@faker-js/faker": "^9.8.0",

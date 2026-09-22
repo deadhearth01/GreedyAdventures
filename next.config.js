@@ -24,9 +24,21 @@ const nextConfig = {
    * which means a busy page re-encodes the same crops all day.
    * ------------------------------------------------------------------------ */
   images: {
-    formats: ["image/avif", "image/webp"],
-    // 30 days. These are photographs of dropzones; they do not change hourly.
-    minimumCacheTTL: 2592000,
+    /* The photographs are served by ImageKit, which resizes and picks the
+       output format itself. `formats` and `minimumCacheTTL` belong to the
+       built-in optimiser and stop applying the moment a custom loader is
+       named, so they are gone rather than left as decoration.
+
+       The loader still falls back to plain local paths when
+       NEXT_PUBLIC_IMAGEKIT_URL is unset, so a fresh clone with no account
+       renders fine. */
+    loader: "custom",
+    loaderFile: "./lib/imagekitLoader.js",
+
+    /* These two do still apply: they decide which widths land in the srcset,
+       and so how many distinct URLs ImageKit is ever asked for. Eleven widths
+       across the catalogue is the number that was measured, and ImageKit does
+       not meter transformations, so there is no reason to trim them. */
     deviceSizes: [390, 640, 828, 1080, 1200, 1920, 2400],
     imageSizes: [96, 128, 210, 256, 384],
   },
