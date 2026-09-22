@@ -109,6 +109,7 @@ export { default as countries } from "./countries";
 export { default as destinations } from "./destinations";
 export { default as partners } from "./partners";
 export { default as experiences } from "./experiences";
+export { default as optionTypes } from "./optionTypes";
 export { default as courses } from "./courses";
 export { default as groupTrips } from "./groupTrips";
 export { default as shopProducts } from "./shopProducts";

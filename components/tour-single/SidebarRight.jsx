@@ -1,3 +1,5 @@
+"use client";
+
 /* -----------------------------------------------------------------------------
  * The booking bar under the gallery on a product page.
  *
@@ -27,34 +29,58 @@
  * nothing, and every booking then cost the team the same six questions by
  * hand. It opens the booking form instead, which asks them and hands the
  * finished enquiry over. See components/booking/BookingDialog.
+ *
+ * WHY THIS IS A CLIENT COMPONENT
+ * On the three package pages the price, the duration and the inclusions count
+ * follow whichever tier is selected, and the price animates as it changes.
+ * It reads that selection from context rather than importing the catalogue,
+ * which would drag the whole of it into the browser bundle. The options are
+ * resolved on the server and handed to PackageProvider.
  * -------------------------------------------------------------------------- */
 
 import BookNowButton from "@/components/booking/BookNowButton";
 import CurrencyTag from "@/components/common/CurrencyTag";
 import Price from "@/components/common/Price";
 
+import PackagePicker from "./PackagePicker";
+import { usePackages } from "./PackageContext";
+
 const SidebarRight = ({ tour }) => {
-  return (
-    <div className="bookingBar rounded-4 border-light bg-white">
+  const packages = usePackages();
+  const options = packages?.options ?? [];
+  const selected = packages?.selected ?? null;
+
+  /* The selected tier where there is one, the product itself otherwise. Every
+     field below reads off this, so the no-packages case is the same code path
+     rather than a second branch that can drift. */
+  const shown = {
+    price: selected?.price ?? tour?.price,
+    currency: selected?.currency ?? "THB",
+    duration: selected?.duration ?? tour?.duration,
+    included: selected?.included ?? tour?.included ?? [],
+  };
+
+  const facts = (
+    <>
       <div className="bookingBar__facts">
         <div className="bookingBar__price">
           <span className="text-14 text-light-1">From</span>
           <span className="text-24 fw-600 text-dark-1">
-            <Price amount={tour?.price} from="THB" />
+            <Price amount={shown.price} from={shown.currency} />
           </span>
-          {/* Beside the number that prompts the question, not in the footer. */}
-          <CurrencyTag />
+          {/* Beside the number that prompts the question, not in the footer.
+              When there are packages it moves to the picker's top corner
+              instead, so one switcher does not sit beside four prices. */}
+          {options.length === 0 && <CurrencyTag />}
         </div>
 
-        {tour?.duration && (
-          <div className="bookingBar__fact">{tour.duration}</div>
-        )}
+        {shown.duration && <div className="bookingBar__fact">{shown.duration}</div>}
 
-        {tour?.included?.length > 0 && (
+        {shown.included.length > 0 && (
           <a href="#included" className="bookingBar__fact detailDisclosure">
             <i className="icon-check text-10 text-green-2 mr-10" />
             <span className="text-dark-1">
-              {tour.included.length} things included in the price
+              {shown.included.length} things included in the price
             </span>
           </a>
         )}
@@ -70,9 +96,30 @@ const SidebarRight = ({ tour }) => {
             want to come back somewhere less load-bearing. */}
         <BookNowButton
           tour={tour}
+          selectedPackage={selected?.title}
           className="button h-50 px-30 -dark-1 bg-blue-1 text-white"
         />
       </div>
+    </>
+  );
+
+  // No packages: the bar as it has always been, down to the DOM.
+  if (options.length === 0) {
+    return <div className="bookingBar rounded-4 border-light bg-white">{facts}</div>;
+  }
+
+  return (
+    <div className="bookingBar -hasOptions rounded-4 border-light bg-white">
+      <div className="bookingBar__options">
+        <div className="bookingBar__optionsHead">
+          <span className="bookingBar__optionsLabel">Choose your package</span>
+          <CurrencyTag />
+        </div>
+
+        <PackagePicker />
+      </div>
+
+      <div className="bookingBar__row">{facts}</div>
     </div>
   );
 };

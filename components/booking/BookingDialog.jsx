@@ -37,24 +37,32 @@ import {
 } from "@/lib/bookingRequest";
 import { site } from "@/data/catalog";
 
-/** The Package select. A product with real variants offers them; one without
- *  offers itself, so the field is never an empty dropdown. */
-const packagesFor = (tour) => {
+/* The Package select. A product with real variants offers them; one without
+   offers itself, so the field is never an empty dropdown.
+
+   `selectedPackage` is the tier chosen in the booking bar. On the package
+   pages the reader can switch tier without the page reloading, so the product
+   this dialog was handed is the one they landed on, not necessarily the one
+   they picked — and the enquiry has to name the one they picked. */
+const packagesFor = (tour, selectedPackage) => {
   const options = tour?.bookingOptions?.length ? tour.bookingOptions : null;
-  if (!options) return [{ value: tour?.title || "Standard", label: tour?.title || "Standard" }];
+  if (!options) {
+    const label = selectedPackage || tour?.title || "Standard";
+    return [{ value: label, label }];
+  }
   return options.map((option) => ({
     value: option.label,
     label: option.note ? `${option.label} — ${option.note}` : option.label,
   }));
 };
 
-const BookingDialog = ({ tour, open, onClose }) => {
+const BookingDialog = ({ tour, selectedPackage, open, onClose }) => {
   const dialog = useRef(null);
   const panel = useRef(null);
   const uid = useId();
   const variant = variantFor(tour);
   const copy = FORM_COPY[variant];
-  const packages = packagesFor(tour);
+  const packages = packagesFor(tour, selectedPackage);
 
   const [request, setRequest] = useState(emptyRequest);
   const [errors, setErrors] = useState({});

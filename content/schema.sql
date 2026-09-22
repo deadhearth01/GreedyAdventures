@@ -115,7 +115,23 @@ CREATE TABLE "experiences" (
   "is_featured" INTEGER,
   "sort_order" REAL,
   "seo_title" TEXT,
-  "seo_description" TEXT
+  "seo_description" TEXT,
+  "option_group" TEXT,
+  "option_type_id" INTEGER
+);
+
+-- option_types  (3 rows)
+-- ECO / DELUXE / VIP, named once. experiences.option_type_id says which tier a
+-- row is; experiences.option_group ties the tiers of one product together so
+-- listings can collapse them to a single card.
+CREATE TABLE "option_types" (
+  "id" INTEGER PRIMARY KEY,
+  "slug" TEXT,
+  "name" TEXT,
+  "tagline" TEXT,
+  "sort_order" REAL,
+  "default_included_json" TEXT,
+  "icon" TEXT
 );
 
 -- courses  (7 rows)

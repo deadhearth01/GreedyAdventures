@@ -90,6 +90,15 @@ const TourProperties = () => {
                 </div>
                 {/* End .row */}
                 <h3 className="text-18 lh-16 fw-500">{item?.title}</h3>
+                {/* ECO, DELUXE and VIP used to be three cards of the same jump.
+                    They are one card now, and this is what tells a reader the
+                    other two exist — without it, "From ฿9,500" looks like the
+                    only price rather than the entry one. */}
+                {item?.packageCount > 1 && (
+                  <span className="packageBadge">
+                    {item.packageCount} packages available
+                  </span>
+                )}
                 <p className="text-14 lh-14 mt-5">{item?.location}</p>
                 {/* Who runs it, per sport.
                     This line was hardcoded to "USPA-certified instructors" on

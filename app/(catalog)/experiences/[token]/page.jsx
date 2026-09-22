@@ -2,7 +2,12 @@ import { notFound } from "next/navigation";
 
 import DetailPage from "../../_DetailPage";
 import { site } from "@/data/catalog";
-import { allTokens, buildHref, getTourViewByToken } from "@/lib/catalog";
+import {
+  allTokens,
+  buildHref,
+  canonicalHrefFor,
+  getTourViewByToken,
+} from "@/lib/catalog";
 import { pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -19,7 +24,9 @@ export async function generateMetadata(props) {
     /* `tour.href` rather than a rebuilt path — it is the URL the rest of the
        site links to, so the canonical can never point somewhere the links do
        not. This was the one page type with no canonical at all. */
-    path: tour.href,
+    /* The group entry, not this tier: the three share a title and a slug, so
+       indexing them separately would set them competing. */
+    path: canonicalHrefFor(tour),
     image: tour.images?.[0]?.src,
     type: "article",
   });

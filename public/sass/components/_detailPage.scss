@@ -1171,3 +1171,516 @@
     }
   }
 }
+
+/* -----------------------------------------------------------------------------
+ * THE PACKAGE PICKER
+ *
+ * ECO / DELUXE / VIP across the top of the booking bar. Only the products that
+ * belong to a group get `-hasOptions`, so every other bar keeps the markup and
+ * the styling it had.
+ *
+ * The bar is a flex row; with a picker above it, it becomes a column and the
+ * old row moves into `__row` unchanged. That is why none of the rules above
+ * needed touching — they still describe `__facts` and `__action` inside a
+ * flex row, which is exactly what `__row` is.
+ * -------------------------------------------------------------------------- */
+.bookingBar.-hasOptions {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+
+  .bookingBar__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 24px 30px;
+  }
+}
+
+.bookingBar__options {
+  padding: 20px 30px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bookingBar__optionsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.bookingBar__optionsLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-dark-1);
+}
+
+.packagePicker {
+  display: grid;
+  /* Equal columns: three tiers should read as three comparable things, and a
+     VIP card wider than the ECO one beside it reads as the recommended one
+     whether or not it is. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+
+  /* A COLUMN, NOT A ROW.
+     The first version put icon, name, price and Details on one line inside
+     each card. Three of those across a container gives each about 300px, and
+     four things competing for 300px is what made it read as a dense strip
+     rather than three choices: the tagline wrapped, the price crowded the
+     button, and nothing lined up with anything in the card beside it.
+
+     Stacked, each line gets the card's full width and the three cards line up
+     row for row — name against name, price against price — which is the
+     comparison the picker exists to make. */
+  &__option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--r-xs);
+    background: white;
+    transition: border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--color-blue-1);
+    }
+
+    /* The same treatment accordion.scss gives an open item, so a selected
+       package and an open section look like the same idea. */
+    &.is-current {
+      border-color: var(--color-blue-1);
+      background-color: color-opac(blue-1, 0.05);
+    }
+  }
+
+  &__link {
+    display: grid;
+    /* The tagline starts in the name's column, not the icon's, so the block of
+       text has one left edge instead of two a few pixels apart. */
+    grid-template-columns: 22px 1fr;
+    grid-template-areas:
+      "icon name"
+      ".    tagline";
+    align-items: center;
+    gap: 4px 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-dark-1);
+    text-align: left;
+    cursor: pointer;
+
+    /* Covers the whole card so clicking anywhere selects — except Details,
+       which lifts above it. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 3px solid var(--color-blue-1);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  &__icon {
+    grid-area: icon;
+    /* Fixed box, icon centred in it. The glyphs are hand-drawn and their
+       intrinsic widths differ — 18, 19 and 21px across the three tiers — so an
+       `auto` column started each tier name at a different x. Three names three
+       pixels apart is the kind of raggedness that reads as broken without
+       anyone being able to say why. */
+    width: 22px;
+    justify-self: center;
+    color: var(--color-blue-1);
+  }
+
+  &__name {
+    grid-area: name;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  &__tagline {
+    grid-area: tagline;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--color-light-1);
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  &__price {
+    font-size: 17px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  &__details {
+    position: relative;
+    /* Above the select button's stretched pseudo-element, which would
+       otherwise swallow this click. */
+    z-index: 1;
+    flex: none;
+    padding: 5px 11px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--r-full);
+    background: white;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-light-1);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      color: var(--color-blue-1);
+      border-color: var(--color-blue-1);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--color-blue-1);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* One column, same card.
+
+   It was a row on mobile — icon and name left, price and Details right — to
+   save vertical space. That squeezed the tagline into whatever was left, so
+   ECO wrapped to two lines and VIP to three and the three cards came out
+   different heights. Uneven cards in a list of three comparable things is
+   worse than the 90px the row saved.
+
+   One card design at every width also means one thing to reason about. */
+@include media-below(md) {
+  .packagePicker {
+    grid-template-columns: 1fr;
+    gap: 8px;
+
+    &__option {
+      padding: 12px 14px;
+    }
+  }
+}
+
+/* Three columns stop being three columns well before the bar stacks: at 992
+   the tagline is wrapping to three lines inside a 150px box. One per row
+   below md, which also puts the tap targets in a single column on a phone. */
+@include media-below(md) {
+  .bookingBar.-hasOptions {
+    .bookingBar__row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 18px;
+      padding: 20px;
+    }
+  }
+
+  .bookingBar__options {
+    padding: 18px 20px;
+  }
+
+}
+
+/* -----------------------------------------------------------------------------
+ * THE PACKAGE DETAILS DIALOG
+ *
+ * What a tier actually is, opened from the Details button on its card. The
+ * picker has room for a name, a price and six words; this is where the
+ * photographs, the full inclusions and the exclusions go.
+ *
+ * Narrower than bookingDialog on purpose. That one is a two-column form and
+ * needs 900px; this is one column of reading, and a 560px measure keeps the
+ * inclusion lines short enough to scan.
+ * -------------------------------------------------------------------------- */
+.packageDialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(88svh, 820px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--color-white);
+  color: var(--color-dark-1);
+  overflow: hidden;
+
+  &::backdrop {
+    background: rgba(5, 16, 34, 0.7);
+    backdrop-filter: blur(6px);
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
+    /* The head and foot stay put; only the middle scrolls. See
+       data-lenis-prevent on this element — without it Lenis scrolls the page
+       behind instead. */
+    overflow: hidden;
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__badge {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: var(--r-xs);
+    background: color-opac(blue-1, 0.08);
+    color: var(--color-blue-1);
+  }
+
+  &__title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  &__tagline {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--color-light-1);
+  }
+
+  &__close {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: var(--r-xs);
+    background: #f4f5fa;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--color-dark-1);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      background: #e9ebf3;
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--color-blue-1);
+      outline-offset: 2px;
+    }
+  }
+
+  &__body {
+    padding: 20px 22px;
+    overflow-y: auto;
+  }
+
+  &__photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+
+    img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: var(--r-xs);
+    }
+  }
+
+  &__summary {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 20px;
+
+    > div {
+      padding: 12px 14px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--r-xs);
+    }
+
+    dt {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-light-1);
+
+      svg {
+        color: var(--color-blue-1);
+      }
+    }
+
+    dd {
+      margin: 5px 0 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+
+  &__per {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-light-1);
+  }
+
+  &__list {
+    margin-bottom: 18px;
+
+    h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      line-height: 1.5;
+
+      svg {
+        flex: none;
+        margin-top: 3px;
+        color: var(--color-green-2, #2bae6a);
+      }
+    }
+
+    /* Muted rather than red, matching IncludedList: these are things to plan
+       for, not warnings. */
+    &.-excluded li {
+      color: var(--color-light-1);
+
+      svg {
+        color: var(--color-light-1);
+      }
+    }
+  }
+
+  &__note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--r-xs);
+    background: #f4f5fa;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-light-1);
+
+    svg {
+      flex: none;
+      margin-top: 2px;
+    }
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 22px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  &__permalink {
+    font-size: 13px;
+    color: var(--color-light-1);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--color-blue-1);
+    }
+  }
+}
+
+@include media-below(md) {
+  .packageDialog {
+    width: calc(100vw - 20px);
+    max-height: 92svh;
+
+    &__body {
+      padding: 16px 18px;
+    }
+
+    &__head {
+      padding: 16px 18px 14px;
+    }
+
+    /* Price and duration side by side get about 130px each on a phone, which
+       is not enough for "About 3 hours at the dropzone". */
+    &__facts {
+      grid-template-columns: 1fr;
+    }
+
+    &__foot {
+      /* The button is the thing being tapped, so it takes the width and the
+         permalink sits under it rather than competing for the row. */
+      flex-direction: column-reverse;
+      align-items: stretch;
+      padding: 14px 18px;
+
+      .button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    &__permalink {
+      text-align: center;
+    }
+  }
+}

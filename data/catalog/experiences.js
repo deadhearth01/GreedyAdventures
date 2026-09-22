@@ -62,9 +62,9 @@ const rows = [
     adventure_id: 1,
     destination_id: 1,
     partner_id: 1,
-    title: "Sea View Skydiving VIP Package — 13,000 ft Tandem",
-    slug: "sea-view-skydiving-vip-package",
-    subtitle: "Personal cameraman, edited video, the full sea-view exit",
+    title: "Sea View Skydiving — Tandem Jump over Pattaya",
+    slug: "sea-view-skydiving",
+    subtitle: "Tandem from 13,000 ft over the Gulf of Thailand — three packages to choose from",
     experience_type: "Tandem Skydiving",
     level: "No experience needed",
     location_display: "Pattaya Dropzone, Thailand",
@@ -183,8 +183,10 @@ const rows = [
     status: "active",
     is_featured: true,
     sort_order: 1,
-    seo_title: "Sea View Skydiving VIP Package — Pattaya, Thailand",
-    seo_description: "Tandem skydive from 13,000 ft over the Gulf of Thailand with a personal cameraman and an edited highlight video."
+    seo_title: "Sea View Skydiving, Pattaya — Tandem Jump from 13,000 ft",
+    seo_description: "Tandem skydive from 13,000 ft over the Gulf of Thailand with a personal cameraman and an edited highlight video.",
+    option_group: "sea-view-skydiving",
+    option_type_id: 3
   },
   {
     id: 2,
@@ -192,9 +194,9 @@ const rows = [
     adventure_id: 1,
     destination_id: 1,
     partner_id: 1,
-    title: "Sea View Skydiving DELUXE Package — Video & Photos",
-    slug: "sea-view-skydiving-deluxe-package",
-    subtitle: "The one most first-timers book",
+    title: "Sea View Skydiving — Tandem Jump over Pattaya",
+    slug: "sea-view-skydiving",
+    subtitle: "Tandem from 13,000 ft over the Gulf of Thailand — three packages to choose from",
     experience_type: "Tandem Skydiving",
     level: "No experience needed",
     location_display: "Pattaya Dropzone, Thailand",
@@ -310,8 +312,10 @@ const rows = [
     status: "active",
     is_featured: true,
     sort_order: 2,
-    seo_title: "Sea View Skydiving DELUXE Package — Video & Photos, Pattaya",
-    seo_description: "Tandem skydive from 13,000 ft over the Gulf of Thailand with video and photos included."
+    seo_title: "Sea View Skydiving, Pattaya — Tandem Jump from 13,000 ft",
+    seo_description: "Tandem skydive from 13,000 ft over the Gulf of Thailand with video and photos included.",
+    option_group: "sea-view-skydiving",
+    option_type_id: 2
   },
   {
     id: 3,
@@ -319,9 +323,9 @@ const rows = [
     adventure_id: 1,
     destination_id: 1,
     partner_id: 1,
-    title: "Sea View Skydiving ECO Package — The First Jump",
-    slug: "sea-view-skydiving-eco-package",
-    subtitle: "The cheapest way to find out what freefall feels like",
+    title: "Sea View Skydiving — Tandem Jump over Pattaya",
+    slug: "sea-view-skydiving",
+    subtitle: "Tandem from 13,000 ft over the Gulf of Thailand — three packages to choose from",
     experience_type: "Tandem Skydiving",
     level: "No experience needed",
     location_display: "Pattaya Dropzone, Thailand",
@@ -439,8 +443,10 @@ const rows = [
     status: "active",
     is_featured: true,
     sort_order: 3,
-    seo_title: "Sea View Skydiving ECO Package — First Tandem Jump, Pattaya",
-    seo_description: "The lowest-priced tandem skydive at Pattaya Dropzone. Exit at 13,000 ft over the Gulf of Thailand."
+    seo_title: "Sea View Skydiving, Pattaya — Tandem Jump from 13,000 ft",
+    seo_description: "The lowest-priced tandem skydive at Pattaya Dropzone. Exit at 13,000 ft over the Gulf of Thailand.",
+    option_group: "sea-view-skydiving",
+    option_type_id: 1
   },
   {
     id: 4,
@@ -568,7 +574,9 @@ const rows = [
     is_featured: true,
     sort_order: 4,
     seo_title: "Group Skydiving — Squads, Stags & Corporate Jumps, Pattaya",
-    seo_description: "Book a dedicated load for your group at Pattaya Dropzone. Minimum six jumpers, per-person rates."
+    seo_description: "Book a dedicated load for your group at Pattaya Dropzone. Minimum six jumpers, per-person rates.",
+    option_group: null,
+    option_type_id: null
   },
   {
     id: 5,
@@ -686,7 +694,9 @@ const rows = [
     is_featured: true,
     sort_order: 5,
     seo_title: "Skydive Dubai — Tandem Jump Over Palm Jumeirah",
-    seo_description: "Tandem skydive from 13,000 ft directly above Palm Jumeirah. Slots arranged by Greedy Adventures."
+    seo_description: "Tandem skydive from 13,000 ft directly above Palm Jumeirah. Slots arranged by Greedy Adventures.",
+    option_group: null,
+    option_type_id: null
   },
   {
     id: 6,
@@ -808,7 +818,9 @@ const rows = [
     is_featured: false,
     sort_order: 6,
     seo_title: "Everest Skydive Pokhara — Tandem Over The Himalayas",
-    seo_description: "Tandem skydive over Pokhara with the Annapurna range at eye level and a landing beside Phewa Lake."
+    seo_description: "Tandem skydive over Pokhara with the Annapurna range at eye level and a landing beside Phewa Lake.",
+    option_group: null,
+    option_type_id: null
   },
   {
     id: 7,
@@ -920,7 +932,9 @@ const rows = [
     is_featured: false,
     sort_order: 7,
     seo_title: "Skydive Consulting — Plan Your Licence Pathway",
-    seo_description: "One-to-one call and a written plan covering the cheapest, fastest route to a skydiving licence."
+    seo_description: "One-to-one call and a written plan covering the cheapest, fastest route to a skydiving licence.",
+    option_group: null,
+    option_type_id: null
   },
   {
     id: 8,
@@ -1040,7 +1054,9 @@ const rows = [
     is_featured: true,
     sort_order: 8,
     seo_title: "Tandem Paragliding in Pokhara — Sarangkot, Nepal",
-    seo_description: "Fly tandem from Sarangkot over Phewa Lake with the Annapurna range behind you. 20–30 minutes, no experience needed."
+    seo_description: "Fly tandem from Sarangkot over Phewa Lake with the Annapurna range behind you. 20–30 minutes, no experience needed.",
+    option_group: null,
+    option_type_id: null
   },
   {
     id: 9,
@@ -1155,7 +1171,9 @@ const rows = [
     is_featured: false,
     sort_order: 9,
     seo_title: "Bir Billing Tandem Paragliding — Himachal Pradesh",
-    seo_description: "Tandem paragliding from Billing at 2,400 m over the Kangra valley. Season, price and what the flight is like."
+    seo_description: "Tandem paragliding from Billing at 2,400 m over the Kangra valley. Season, price and what the flight is like.",
+    option_group: null,
+    option_type_id: null
   },
   {
     id: 10,
@@ -1276,7 +1294,9 @@ const rows = [
     is_featured: true,
     sort_order: 10,
     seo_title: "Discover Scuba Diving on Koh Tao, Thailand",
-    seo_description: "Try diving for a day on Koh Tao — two dives to 12 m with an instructor beside you. No course, no exam."
+    seo_description: "Try diving for a day on Koh Tao — two dives to 12 m with an instructor beside you. No course, no exam.",
+    option_group: null,
+    option_type_id: null
   },
   {
     id: 11,
@@ -1387,7 +1407,9 @@ const rows = [
     is_featured: false,
     sort_order: 11,
     seo_title: "Snowboarding in Gulmarg — Beginner Day, Kashmir",
-    seo_description: "A full day snowboarding in Gulmarg with an instructor, board, boots and gondola pass. Beginners welcome."
+    seo_description: "A full day snowboarding in Gulmarg with an instructor, board, boots and gondola pass. Beginners welcome.",
+    option_group: null,
+    option_type_id: null
   }
 ];
 

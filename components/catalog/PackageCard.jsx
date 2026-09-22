@@ -128,6 +128,14 @@ const PackageCard = ({ item, href, meta, badge, type = "course" }) => {
           )}
 
           <h4 className="tourCard__title productCard__title">{item.title}</h4>
+          {/* One card stands for the whole group of tiers — see
+              collapsePackages. Without this, "From &#3647;9,500" reads as the only
+              price rather than the entry one. */}
+          {item.package_count > 1 && (
+            <span className="packageBadge">
+              {item.package_count} packages available
+            </span>
+          )}
           <p className="productCard__meta">{item.location_display}</p>
 
           <CardFooter

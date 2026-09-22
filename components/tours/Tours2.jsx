@@ -159,6 +159,14 @@ const Tours2 = ({
                     <span>{item?.title}</span>
                   </h4>
 
+                  {/* One card stands for the whole group of tiers — see
+                      collapsePackages in lib/catalog. */}
+                  {item?.packageCount > 1 && (
+                    <span className="packageBadge">
+                      {item.packageCount} packages available
+                    </span>
+                  )}
+
                   <p className="productCard__meta">{item?.location}</p>
 
                   {/* `item.price` is the THB figure toTourView already

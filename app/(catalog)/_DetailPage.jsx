@@ -40,25 +40,28 @@ import Link from "next/link";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import CallToActions from "@/components/common/CallToActions";
-import TourGallery from "@/components/tour-single/TourGallery";
 import SidebarRight from "@/components/tour-single/SidebarRight";
 import Price from "@/components/common/Price";
-import FactGrid from "@/components/tour-single/FactGrid";
 import SectionNav from "@/components/tour-single/SectionNav";
-import Overview from "@/components/tour-single/Overview";
-import IncludedList from "@/components/tour-single/IncludedList";
-import ImportantInfo from "@/components/tour-single/ImportantInfo";
-import Itinerary from "@/components/tour-single/itinerary";
+import IncludedForPackage from "@/components/tour-single/IncludedForPackage";
+import {
+  FactGridForPackage,
+  FaqForPackage,
+  GalleryForPackage,
+  ImportantInfoForPackage,
+  ItineraryForPackage,
+  OverviewForPackage,
+} from "@/components/tour-single/PackageSections";
+import { PackageProvider } from "@/components/tour-single/PackageContext";
 import HandIcon from "@/components/icons/HandIcon";
 import JsonLd from "@/components/common/JsonLd";
 import { breadcrumbLd, faqLd, productLd } from "@/lib/seo";
 import DetailCrumbs from "@/components/common/DetailCrumbs";
-import Faq from "@/components/faq/Faq";
 
 import { generalFaqs } from "@/data/catalog/faqs";
 import { site } from "@/data/catalog";
 import { formatDateRange, formatPrice } from "@/data/catalog/_helpers";
-import { galleryPhotos, tourFacts } from "@/lib/catalog";
+import { galleryPhotos, packageOptionsFor, tourFacts } from "@/lib/catalog";
 
 /** The star row. Half a star is not drawable in this icon font, so it rounds. */
 const Stars = ({ average }) => (
@@ -124,7 +127,7 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
   ].filter(Boolean);
 
   return (
-    <>
+    <PackageProvider options={packageOptionsFor(tour)}>
       {/* THE PAGE, AS DATA.
           A product page is the one place on this site where an answer engine
           can be genuinely useful — "what does a tandem at Pattaya cost, and
@@ -203,14 +206,14 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
           button follow further down. `galleryPhotos` tops the product's own two
           or three pictures up to five from its siblings at the same dropzone —
           see the note on that function. */}
-      <TourGallery tour={tour} photos={galleryPhotos(tour)} />
+      <GalleryForPackage tour={tour} photos={galleryPhotos(tour)} />
 
       {/* THE FACTS. First, and before any prose — this is what people came to
           check, and it is the cheapest thing on the page to read. */}
       {facts.length > 0 && (
         <section className="pt-30">
           <div className="container">
-            <FactGrid facts={facts} />
+            <FactGridForPackage facts={facts} />
           </div>
         </section>
       )}
@@ -258,12 +261,12 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
         title={isCourse ? "About this course" : "About this jump"}
         icon={isCourse ? "openBook" : "parachute"}
       >
-        <Overview tour={tour} />
+        <OverviewForPackage tour={tour} />
       </Section>
 
       {hasIncluded && (
         <Section id="included" title="What's included" icon="checklist">
-          <IncludedList
+          <IncludedForPackage
             included={tour.included}
             excluded={tour.excluded}
             note={tour.note}
@@ -277,7 +280,7 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
           title={isCourse ? "How the course runs" : "How the day runs"}
           icon="timer"
         >
-          <Itinerary steps={tour.steps} />
+          <ItineraryForPackage tour={tour} steps={tour.steps} />
         </Section>
       )}
 
@@ -304,7 +307,7 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
 
       {hasInfo && (
         <Section id="know" title="Know before you go" icon="caution">
-          <ImportantInfo tour={tour} sectionTitle="Know before you go" />
+          <ImportantInfoForPackage tour={tour} sectionTitle="Know before you go" />
         </Section>
       )}
 
@@ -314,7 +317,7 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
             <div className="accordion -simple row y-gap-20 js-accordion" id="tourFaq">
               {/* The product's own questions, falling back to the site-wide
                   list only when it has none. */}
-              <Faq faqs={tour.faqs?.length ? tour.faqs : generalFaqs} group="tourFaq" />
+              <FaqForPackage tour={tour} fallback={generalFaqs} group="tourFaq" />
             </div>
           </div>
         </div>
@@ -324,7 +327,7 @@ const DetailPage = ({ tour, breadcrumbs = [], related = null }) => {
 
       <CallToActions />
       <SiteFooter />
-    </>
+    </PackageProvider>
   );
 };
 

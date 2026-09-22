@@ -13,7 +13,7 @@ import { useState } from "react";
 import BookingDialog from "@/components/booking/BookingDialog";
 import { FORM_COPY, variantFor } from "@/lib/bookingRequest";
 
-const BookNowButton = ({ tour, className = "", label }) => {
+const BookNowButton = ({ tour, className = "", label, selectedPackage }) => {
   const [open, setOpen] = useState(false);
 
   /* NOT `site.booking.primary_cta_label`.
@@ -36,7 +36,12 @@ const BookNowButton = ({ tour, className = "", label }) => {
         <i className="icon-arrow-top-right ml-10" />
       </button>
 
-      <BookingDialog tour={tour} open={open} onClose={() => setOpen(false)} />
+      <BookingDialog
+        tour={tour}
+        selectedPackage={selectedPackage}
+        open={open}
+        onClose={() => setOpen(false)}
+      />
     </>
   );
 };

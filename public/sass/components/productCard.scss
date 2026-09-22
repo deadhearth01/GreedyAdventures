@@ -723,3 +723,24 @@
 .priceSlider__track {
   padding-inline: 8px;
 }
+
+/* -----------------------------------------------------------------------------
+ * "3 packages available"
+ *
+ * On the one card that stands for a collapsed group. It is a statement of fact
+ * rather than a promotion, so it is quiet: the blue is the site's own, at the
+ * weight the fact deserves, and it sits with the title rather than floating
+ * over the photograph where the "best seller" tag lives.
+ * -------------------------------------------------------------------------- */
+.packageBadge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  padding: 3px 9px;
+  border-radius: var(--r-full);
+  background: color-opac(blue-1, 0.08);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-blue-1);
+}
