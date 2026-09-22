@@ -159,13 +159,11 @@ const Tours2 = ({
                     <span>{item?.title}</span>
                   </h4>
 
-                  {/* One card stands for the whole group of tiers — see
-                      collapsePackages in lib/catalog. */}
-                  {item?.packageCount > 1 && (
-                    <span className="packageBadge">
-                      {item.packageCount} packages available
-                    </span>
-                  )}
+                  {/* No package badge on this card. One card still stands for
+                      the whole group — see collapsePackages in lib/catalog —
+                      but a homepage card is title, place and price read as one
+                      block, and a fourth line breaks that. The /book row has
+                      the width for it. */}
 
                   <p className="productCard__meta">{item?.location}</p>
 
